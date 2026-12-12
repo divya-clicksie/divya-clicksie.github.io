@@ -1,0 +1,43 @@
+---
+import ShopperPreview from '../../amazon-a-plus/ShopperPreview.astro';
+import ProductionNotes from '../../amazon-a-plus/ProductionNotes.astro';
+import { mockupPath, productionPath } from '../../amazon-a-plus/content';
+import '../../amazon-a-plus/preview.css';
+
+// This creative review is served by Astro dev and has no production paths.
+export function getStaticPaths() {
+  if (!import.meta.env.DEV) return [];
+  return [{ params: { preview: undefined } }, { params: { preview: 'production' } }];
+}
+
+const production = Astro.params.preview === 'production';
+const title = production ? 'Production notes | Nubo Amazon Premium A+' : 'Nubo Remote | Amazon Premium A+ Preview';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="A creative review for the Nubo Remote Amazon listing images, gallery video, and Premium A+ modules." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/quicksand-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="review-header">
+      <div class="review-header-inner">
+        <a class="review-brand" href={mockupPath} aria-label="Nubo, shopper preview">
+          <img src="/images/nubo-logo.svg" alt="" width="76" height="24" />
+        </a>
+        <span class="review-label">Amazon Premium A+</span>
+        <nav class="review-nav" aria-label="Creative review">
+          <a href={mockupPath} aria-current={!production ? 'page' : undefined}>Shopper preview</a>
+          <a href={productionPath} aria-current={production ? 'page' : undefined}>Production notes</a>
+        </nav>
+      </div>
+    </header>
+    {production ? <ProductionNotes /> : <ShopperPreview />}
+  </body>
+</html>

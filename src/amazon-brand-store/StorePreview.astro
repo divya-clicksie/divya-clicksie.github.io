@@ -1,0 +1,97 @@
+---
+import SiteIcon from '../components/SiteIcon.astro';
+import { care } from '../amazon-a-plus/content';
+import { noticedComparison } from '../amazon-a-plus/plus-carousel';
+import { campaignImages } from '../amazon-a-plus/visuals';
+import { amazonProduct, hero, insights, product, story, workflow } from './content';
+---
+
+<main class="store-preview" id="main-content" aria-label="Nubo Store homepage preview" data-store-preview>
+  <header class="store-masthead" id="store-header" style={`--header-photo: url(${campaignImages.tabletop})`}>
+    <img src="/images/nubo-logo.svg" width="172" height="54" alt="Nubo" />
+  </header>
+
+  <div class="store-content">
+    <section class="store-hero store-split" id="hero" aria-labelledby="hero-title">
+      <div class="store-hero-copy">
+        <p class="store-kicker">{hero.name}</p>
+        <h1 id="hero-title">{hero.headline[0]} <span>{hero.headline[1]}</span></h1>
+        <p>{hero.body}</p>
+        <a class="store-action" href={amazonProduct} target="_blank" rel="noopener noreferrer">{hero.action}<span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="store-hero-art" id="hero-art">
+        <img class="store-hero-desktop" src={campaignImages.hero} width="1680" height="945" alt={hero.alt} fetchpriority="high" />
+        <img class="store-hero-mobile" src={campaignImages.heroMobile} width="1440" height="880" alt={hero.alt} />
+      </div>
+    </section>
+
+    <section class="store-product" id="remote" aria-labelledby="remote-title">
+      <div class="store-product-art" id="remote-art">
+        <img src="/images/hero-device.webp" width="520" height="1077" loading="lazy" alt={product.alt} />
+      </div>
+      <div class="store-product-copy">
+        <h2 id="remote-title">{product.title}</h2>
+        <p>{product.body}</p>
+      </div>
+      <a class="store-action store-action-secondary" href={amazonProduct} target="_blank" rel="noopener noreferrer">{product.action}<span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section class="store-workflow" id="how-it-works" aria-labelledby="workflow-title">
+      <h2 id="workflow-title">{workflow.title}</h2>
+      <ol class="store-steps">
+        {workflow.steps.map((step) => (
+          <li>
+            <div class:list={['store-step-art', `store-step-${step.id}`]} id={`${step.id}-art`}>
+              {step.id === 'tap' && <img src={campaignImages.buttonMacro} width="1680" height="945" alt={step.alt} loading="lazy" />}
+              {step.id === 'sync' && (
+                <figure class="store-phone">
+                  <div class="store-phone-camera" aria-hidden="true"></div>
+                  <div class="store-phone-screen">
+                    <div class="store-phone-title"><img src="/images/nubo-logo.svg" width="54" height="17" alt="Nubo" /><span>Today</span></div>
+                    <p>Shared timeline</p>
+                    <ul>
+                      {care.example.map(({ time, label, icon }) => (
+                        <li><span class="store-event-icon" style={`--event-icon: url(${icon})`} aria-hidden="true"></span><strong>{label}</strong><span>{time}</span></li>
+                      ))}
+                    </ul>
+                    <span class="store-phone-sample">Sample timeline</span>
+                  </div>
+                </figure>
+              )}
+              {step.id === 'share' && <img src={campaignImages.careClose} width="900" height="1200" alt={step.alt} loading="lazy" />}
+            </div>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="store-insights store-split" id="insights" aria-labelledby="insights-title">
+      <div class="store-insights-copy">
+        <p class="store-kicker"><SiteIcon name="sparkles" size={17} />{insights.name}</p>
+        <h2 id="insights-title">{insights.title}</h2>
+        <p>{insights.body}</p>
+      </div>
+      <div class="store-insights-art" id="insights-art">
+        <figure class="store-noticed">
+          <p class="store-noticed-brand"><SiteIcon name="sparkles" size={18} /> Nubo Noticed</p>
+          <div>
+            <p class="store-noticed-finding">{insights.finding}</p>
+            <dl>
+              {noticedComparison.map(({ period, amount }) => (
+                <div><dt>{period}</dt><dd>{amount} <span>oz/day</span></dd></div>
+              ))}
+            </dl>
+          </div>
+          <figcaption>Sample app data</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="store-story" id="our-story" aria-labelledby="story-title">
+      <h2 id="story-title">{story.title}</h2>
+      <p>{story.body}</p>
+    </section>
+  </div>
+</main>

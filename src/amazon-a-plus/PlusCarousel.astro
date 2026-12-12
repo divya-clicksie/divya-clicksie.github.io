@@ -1,0 +1,90 @@
+---
+import SiteIcon from '../components/SiteIcon.astro';
+import { alexaCommand, noticedComparison, mobileRhythmExample, plusPanels, plusSlideFooter, sleepForecastExample } from './plus-carousel';
+import { campaignImages, rhythmScreenshot } from './visuals';
+
+const panelHashAliases: Record<string, string> = {
+  insights: 'plus-overview plus-intelligence',
+  'sleep-forecast': 'plus-sleep-prediction',
+};
+const rhythmPercent = (minutes: number) => 100 * minutes / (12 * 60);
+const rhythmTime = (minutes: number) => new Date(Date.UTC(2000, 0, 1, 20, minutes)).toLocaleTimeString('en-US', {
+  hour: 'numeric',
+  minute: '2-digit',
+  timeZone: 'UTC',
+});
+---
+<section class="module navigation-carousel" id="plus" aria-labelledby="plus-title" data-carousel>
+  <h2 class="visually-hidden" id="plus-title">Nubo Plus features</h2>
+  <div class="carousel-tabs" role="tablist" aria-label="Explore Nubo Plus features" hidden>
+    {plusPanels.map(({ id, tab }, index) => (
+      <button type="button" role="tab" id={'plus-tab-' + id} aria-controls={'plus-' + id} aria-selected={index === 0} tabindex={index === 0 ? 0 : -1}>{tab}</button>
+    ))}
+  </div>
+  <div class="carousel-stage">
+    {plusPanels.map(({ id, title, mobileTitle, description }) => (
+      <article class:list={['banner', 'plus-banner', 'plus-slide-' + id]} id={'plus-' + id} role="tabpanel" aria-labelledby={'plus-tab-' + id} tabindex="0" data-hash-aliases={panelHashAliases[id]}>
+        <div class="plus-copy">
+          <h3><span class="art-desktop">{title}</span><span class="art-mobile">{mobileTitle}</span></h3>
+          <p class="art-desktop">{description}</p>
+        </div>
+        <div class="plus-visual">
+          {id === 'insights' && (
+            <figure class="noticed-example">
+              <div class="noticed-card">
+                <p class="noticed-brand"><SiteIcon name="sparkles" size={22} /> Nubo Noticed</p>
+                <div class="noticed-body">
+                  <p class="sample-title">More milk from bottles</p>
+                  <dl class="sample-comparison">
+                    {noticedComparison.map(({ period, amount }) => (
+                      <div><dt>{period}</dt><dd>{amount} <span>oz/day</span></dd></div>
+                    ))}
+                  </dl>
+                </div>
+              </div>
+              <figcaption>Sample app data</figcaption>
+            </figure>
+          )}
+          {id === 'rhythm' && (
+            <figure class="rhythm-example">
+              <div class="rhythm-crop"><img src={rhythmScreenshot} alt="A week of recorded sleep, feeds, and other care events shown by day and time" width="1284" height="2778" loading="lazy" decoding="async" /></div>
+              <div class="mobile-carousel-sample mobile-rhythm">
+                <p class="sample-title">Overnight sleep</p>
+                <ul class="sample-rhythm-days">
+                  {mobileRhythmExample.map(({ day, start, end }) => (
+                    <li>
+                      <span>{day}</span>
+                      <span class="visually-hidden">{rhythmTime(start)} to {rhythmTime(end)}</span>
+                      <span aria-hidden="true" class="sample-rhythm-track" style={`--start: ${rhythmPercent(start)}%; --duration: ${rhythmPercent(end - start)}%`}></span>
+                    </li>
+                  ))}
+                </ul>
+                <div class="sample-rhythm-axis" aria-hidden="true"><span>8 PM</span><span>2 AM</span><span>8 AM</span></div>
+              </div>
+              <figcaption><span class="desktop-carousel-caption">Sample app data</span><span class="mobile-carousel-caption">Illustrative sleep data</span></figcaption>
+            </figure>
+          )}
+          {id === 'sleep-forecast' && (
+            <figure class="forecast-example">
+              <div class="forecast-card">
+                <p class="forecast-label">{sleepForecastExample.label}</p>
+                <strong><span class="art-desktop">{sleepForecastExample.estimate}</span><span class="art-mobile">{sleepForecastExample.mobileTime}</span></strong>
+                <p class="forecast-preparation art-desktop">{sleepForecastExample.preparation}</p>
+              </div>
+              <figcaption>{sleepForecastExample.caption}</figcaption>
+            </figure>
+          )}
+          {id === 'alexa' && (
+            <figure class="alexa-example">
+              <img src={campaignImages.echoShow} alt="Nubo dashboard on an Amazon Echo Show" width="1021" height="685" loading="lazy" decoding="async" />
+              <figcaption>{alexaCommand}</figcaption>
+            </figure>
+          )}
+        </div>
+        <p class="plus-slide-footer">{plusSlideFooter}</p>
+      </article>
+    ))}
+    <button class="carousel-arrow carousel-prev" type="button" aria-label="Previous feature" hidden></button>
+    <button class="carousel-arrow carousel-next" type="button" aria-label="Next feature" hidden></button>
+  </div>
+</section>

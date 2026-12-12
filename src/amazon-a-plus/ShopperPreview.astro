@@ -1,0 +1,172 @@
+---
+import SiteIcon from '../components/SiteIcon.astro';
+import CareMomentsCarousel from './CareMomentsCarousel.astro';
+import DemoStoryboard from './DemoStoryboard.astro';
+import ListingImages from './ListingImages.astro';
+import LoggingComparisonCarousel from './LoggingComparisonCarousel.astro';
+import PlusCarousel from './PlusCarousel.astro';
+import TabletopFrame from './TabletopFrame.astro';
+import { hero, remoteCloseup, remotePlus, hardware, productionPath, videoTime } from './content';
+import { galleryShots, galleryVideo } from './gallery';
+import { campaignImages } from './visuals';
+
+const tabletopBackground = { '--tabletop-photo': `url(${campaignImages.tabletop})` };
+const heroAlt = 'A parent cradles her sleeping newborn. Nubo Remote is mounted on the nursery wall above the side table.';
+---
+<main class="review-main" id="main-content" style={tabletopBackground}>
+  <div class="preview-heading">
+    <div>
+      <p class="eyebrow">Nubo Remote <span aria-hidden="true">/</span> ASIN B0CJLNBG4P</p>
+      <p class="preview-title">Amazon listing preview</p>
+      <div class="preview-jump-links">
+        <a href="#product-description">View A+ story</a>
+        <a href="#care-moments">View newborn care moments</a>
+        <a href="#listing-images">View listing image concepts</a>
+      </div>
+    </div>
+    <div class="preview-switch" hidden aria-label="Preview size" role="group">
+      <button type="button" data-size="desktop" aria-pressed="true"><span class="screen-icon" aria-hidden="true"></span>Desktop</button>
+      <button type="button" data-size="mobile" aria-pressed="false"><span class="mobile-icon" aria-hidden="true"></span>Mobile</button>
+    </div>
+  </div>
+
+  <div class="preview-shell" data-preview="desktop">
+    <section class="gallery-video" id="gallery" aria-labelledby="gallery-heading">
+      <div class="gallery-poster">
+        <TabletopFrame shot={galleryShots[0]} thumbnail />
+        <button class="gallery-play" aria-controls="gallery-storyboard" aria-haspopup="dialog" aria-label="Play How Nubo Remote works storyboard" type="button">
+          <span class="play-dot" aria-hidden="true"><span></span></span>
+          <span class="gallery-length" aria-hidden="true">{videoTime(galleryShots[galleryShots.length - 1].end)}</span>
+        </button>
+      </div>
+      <div class="gallery-copy">
+        <p class="eyebrow">Product gallery · Video</p>
+        <h2 id="gallery-heading">{galleryVideo.title}</h2>
+        <p>{galleryVideo.description}</p>
+        <noscript><a href={productionPath + '#gallery'}>Read the filming storyboard</a></noscript>
+      </div>
+    </section>
+    <p class="preview-title product-description-title" id="product-description">Product description</p>
+    <div class="modules">
+      <section class="banner hero-banner" id="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="hero-mark art-desktop">Nubo Remote</div>
+          <h1 id="hero-title">
+            <span class="art-desktop">{hero.title[0]}<br /><span class="hero-accent">{hero.title[1]}</span></span>
+            <span class="art-mobile">{hero.mobileTitle}</span>
+          </h1>
+          <p class="hero-description art-desktop">{hero.description}</p>
+          <p class="hero-description art-mobile">{hero.mobileDescription}</p>
+        </div>
+        <div class="hero-photo">
+          <img class="hero-photo-desktop" src={campaignImages.hero}
+            srcset={`${campaignImages.heroSmall} 840w, ${campaignImages.hero} 1680w`}
+            sizes="(min-width: 1290px) 700px, 57vw"
+            alt={heroAlt} width="1680" height="945" fetchpriority="high" />
+          <img class="hero-photo-mobile" src={campaignImages.heroMobile}
+            srcset={`${campaignImages.heroMobileSmall} 840w, ${campaignImages.heroMobile} 1440w`}
+            sizes="(min-width: 748px) 375px, 89vw"
+            alt={heroAlt} width="1440" height="880" loading="lazy" fetchpriority="high" />
+        </div>
+      </section>
+
+      <CareMomentsCarousel />
+
+      <section class="module" id="demo" aria-labelledby="demo-title">
+        <div class="banner closeup-banner">
+          <img class="closeup-photo" src={campaignImages.buttonMacro} alt={remoteCloseup.alt} width="1680" height="945" loading="lazy" decoding="async" />
+          <div class="closeup-copy">
+            <h2 id="demo-title">{remoteCloseup.title}</h2>
+            <figure class="closeup-result art-desktop">
+              <figcaption>{remoteCloseup.resultLabel}</figcaption>
+              <div class="closeup-entry">
+                <SiteIcon name="bottle" size={18} />
+                <strong>{remoteCloseup.entry.label} · {remoteCloseup.entry.detail}</strong>
+                <span>{remoteCloseup.entry.time}</span>
+              </div>
+            </figure>
+            <p class="closeup-mobile-entry art-mobile">
+              <SiteIcon name="bottle" size={18} />
+              <span>{remoteCloseup.entry.label} · {remoteCloseup.entry.time}</span>
+            </p>
+          </div>
+        </div>
+        <p class="native-footer">{remoteCloseup.footer}</p>
+      </section>
+
+      <LoggingComparisonCarousel />
+
+      <section class="module" id="plus-access" aria-labelledby="plus-access-title">
+        <div class="banner plus-access-banner">
+          <div class="plus-access-copy">
+            <h2 id="plus-access-title"><span class="art-desktop">{remotePlus.title}</span><span class="art-mobile">{remotePlus.mobileTitle}</span></h2>
+            <p class="art-desktop">{remotePlus.credit}</p>
+            <p class="plus-access-mobile-detail art-mobile">{remotePlus.mobileDetail}</p>
+          </div>
+          <ul class="plus-access-features art-desktop" role="list" aria-label="Nubo Plus highlights">
+            {remotePlus.checklist.map((item) => <li><SiteIcon name="check" size={24} /><span>{item}</span></li>)}
+          </ul>
+        </div>
+        <p class="native-footer">{remotePlus.access}</p>
+      </section>
+
+      <PlusCarousel />
+
+      <section class="module" id="hardware" aria-labelledby="hardware-title">
+        <div class="banner hardware-banner">
+          <h2 id="hardware-title">{hardware.title}</h2>
+          <div class="hardware-visual">
+            <svg width="0" height="0" aria-hidden="true" focusable="false">
+              <defs>
+                <filter id="hardware-photo-grade" color-interpolation-filters="sRGB">
+                  <!-- The pale face has a high red channel, while the teal casing has very little red. -->
+                  <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" />
+                  <feComponentTransfer result="face-mask">
+                    <feFuncA type="table" tableValues="0 0 0 .8 1" />
+                  </feComponentTransfer>
+                  <feComponentTransfer in="SourceGraphic" result="warmed-photo">
+                    <feFuncR type="table" tableValues="0 .25 .5 .818 1" />
+                    <feFuncG type="table" tableValues="0 .25 .5 .783 1" />
+                    <feFuncB type="table" tableValues="0 .25 .5 .722 .974" />
+                  </feComponentTransfer>
+                  <feComposite in="warmed-photo" in2="face-mask" operator="in" />
+                  <feComposite in2="SourceGraphic" operator="over" />
+                </filter>
+              </defs>
+            </svg>
+            <img class="hardware-remote" src={campaignImages.flatAngle} alt="Nubo Remote lying flat, with its white buttons and teal casing visible" width="1401" height="922" loading="lazy" decoding="async" />
+          </div>
+          <ul class="hardware-features">
+            {hardware.features.map(({ title, detail, icon }, index) => (
+              <li class:list={{ 'art-desktop': index === 3 }}><span class="hardware-icon"><SiteIcon name={icon} size={20} /></span><div><strong>{title}</strong><small>{detail}</small></div></li>
+            ))}
+          </ul>
+        </div>
+        <p class="native-footer">{hardware.footer}</p>
+      </section>
+    </div>
+    <ListingImages />
+  </div>
+  <DemoStoryboard variant="gallery" />
+</main>
+
+<script>
+  import { initNavigationCarousels } from './navigation-carousel';
+
+  initNavigationCarousels();
+
+  const preview = document.querySelector<HTMLElement>('.preview-shell');
+  const switcher = document.querySelector<HTMLElement>('.preview-switch');
+  if (preview && switcher) {
+    switcher.hidden = false;
+    switcher.addEventListener('click', (event) => {
+      if (!(event.target instanceof Element)) return;
+      const selected = event.target.closest<HTMLButtonElement>('button[data-size]');
+      if (!selected) return;
+      preview.dataset.preview = selected.dataset.size;
+      for (const button of switcher.querySelectorAll('button')) {
+        button.setAttribute('aria-pressed', String(button === selected));
+      }
+    });
+  }
+</script>

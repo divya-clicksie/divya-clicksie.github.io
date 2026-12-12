@@ -1,0 +1,73 @@
+---
+import BuildNotes from '../../amazon-brand-store/BuildNotes.astro';
+import StorePreview from '../../amazon-brand-store/StorePreview.astro';
+import { buildNotesPath, storePath } from '../../amazon-brand-store/content';
+import '../../amazon-brand-store/preview.css';
+
+// Keep creative previews out of the public site build.
+export function getStaticPaths() {
+  if (!import.meta.env.DEV) return [];
+  return [{ params: { preview: undefined } }, { params: { preview: 'production' } }];
+}
+
+const production = Astro.params.preview === 'production';
+const title = production ? 'Build notes | Nubo Amazon Brand Store' : 'Nubo | Amazon Brand Store Mockup';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="A desktop and mobile creative preview for the Nubo Amazon Brand Store." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/quicksand-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="store-skip" href="#main-content">Skip to content</a>
+    <header class="store-toolbar">
+      <div class="store-toolbar-inner">
+        <a class="store-review-title" href={storePath}>Amazon Brand Store</a>
+        <nav class="store-toolbar-nav" aria-label="Mockup">
+          <a href={storePath} aria-current={!production ? 'page' : undefined}>Preview</a>
+          <a href={buildNotesPath} aria-current={production ? 'page' : undefined}>Build notes</a>
+        </nav>
+        {!production && (
+          <div class="store-size-switch" role="group" aria-label="Preview size" hidden>
+            <button type="button" data-store-size="desktop" aria-pressed="true">Desktop</button>
+            <button type="button" data-store-size="mobile" aria-pressed="false">Mobile</button>
+          </div>
+        )}
+      </div>
+    </header>
+    {production ? <BuildNotes /> : <StorePreview />}
+  </body>
+</html>
+
+<script>
+  const preview = document.querySelector<HTMLElement>('[data-store-preview]');
+  const switcher = document.querySelector<HTMLElement>('.store-size-switch');
+
+  if (preview && switcher) {
+    const buttons = switcher.querySelectorAll<HTMLButtonElement>('button[data-store-size]');
+    const url = new URL(window.location.href);
+    const displaySize = (size: string) => {
+      preview.dataset.storePreview = size;
+      for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.storeSize === size));
+    };
+
+    displaySize(url.searchParams.get('view') === 'mobile' ? 'mobile' : 'desktop');
+    switcher.hidden = false;
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const size = button.dataset.storeSize === 'mobile' ? 'mobile' : 'desktop';
+        displaySize(size);
+        if (size === 'mobile') url.searchParams.set('view', size);
+        else url.searchParams.delete('view');
+        window.history.replaceState(null, '', url);
+      });
+    }
+  }
+</script>

@@ -1,0 +1,37 @@
+---
+import SiteIcon from '../components/SiteIcon.astro';
+import { buttonGroups, remoteButtons, type GalleryShot } from './gallery';
+
+interface Props {
+  shot: GalleryShot;
+  thumbnail?: boolean;
+}
+const { shot, thumbnail = false } = Astro.props;
+const press = !thumbnail && shot.press ? remoteButtons[shot.press] : undefined;
+const screen = shot.screen;
+---
+<div class:list={['tabletop-frame', { 'tabletop-guide': shot.view === 'buttons' }]} aria-hidden={thumbnail ? 'true' : undefined}>
+  <div class="tabletop-remote">
+    <img src="/images/hero-device.webp" alt="Nubo Remote viewed from above" width="520" height="1077" decoding="async" />
+    {press && <span class="tabletop-press" style={`left: ${press[0]}%; top: ${press[1]}%`} aria-hidden="true"></span>}
+  </div>
+  {shot.view === 'buttons' ? (
+    <div class="tabletop-key">
+      {buttonGroups.map(([left, right]) => <div><span>{left}</span><span>{right}</span></div>)}
+    </div>
+  ) : shot.view === 'away' ? (
+    <div class="tabletop-empty"><SiteIcon name="phone" /><span>Phone out of range</span></div>
+  ) : (
+    <div class="tabletop-phone">
+      <div class="tabletop-screen">
+        <span class="tabletop-camera" aria-hidden="true"></span>
+        <strong class="tabletop-app-label">{screen?.heading ?? 'Baby timeline'}</strong>
+        {screen?.event && (
+          <div class="tabletop-entry"><strong>{screen.event}</strong><span>{screen.detail}</span></div>
+        )}
+        {screen?.action ? <span class="tabletop-save">{screen.action}</span> : <span class="tabletop-app-lines" aria-hidden="true"></span>}
+      </div>
+    </div>
+  )}
+  {shot.extraCaption === 'Later' && <span class="tabletop-time-chip">{shot.extraCaption}</span>}
+</div>

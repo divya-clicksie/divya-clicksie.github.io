@@ -1,0 +1,28 @@
+---
+import { remotePhoto, rhythmScreenshot } from './visuals';
+---
+
+<div class="plus-artwork">
+  <img class="plus-artwork-remote" src={remotePhoto} alt="Nubo Remote" width="520" height="1077" loading="lazy" decoding="async" />
+  <div class="rhythm-crop">
+    <img src={rhythmScreenshot} alt="Sample Nubo app chart showing a week of feeds, sleep, and diapers" width="1284" height="2778" loading="lazy" decoding="async" />
+  </div>
+</div>
+
+<style>
+  .plus-artwork {
+    display: grid;
+    grid-template-columns: minmax(0, .57fr) minmax(0, 1fr);
+    align-content: center;
+    align-items: center;
+    gap: 7%;
+    width: 100%;
+    min-height: 0;
+  }
+  .plus-artwork-remote {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 6px 6px #244d4833);
+  }
+  .plus-artwork .rhythm-crop { display: block; }
+</style>

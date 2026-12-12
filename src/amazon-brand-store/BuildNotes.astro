@@ -1,0 +1,65 @@
+---
+import { amazonMobileGuide, amazonProduct, amazonStoreGuide, hero, insights, product, storePath, story, workflow } from './content';
+---
+
+<main class="store-build" id="main-content">
+  <header>
+    <h1>Build notes</h1>
+    <p>Recreate the mockup as one Store homepage. Set the headlines and body copy in Store Builder. Capture the image areas from the preview for the image tiles.</p>
+    <p class="store-build-links"><a href={amazonStoreGuide} target="_blank" rel="noopener noreferrer">Amazon Store tile specifications ↗</a><a href={amazonMobileGuide} target="_blank" rel="noopener noreferrer">Amazon mobile preview guide ↗</a></p>
+  </header>
+
+  <ol class="store-build-order">
+    <li>
+      <h2><a href={`${storePath}#store-header`}>Brand header</a></h2>
+      <p>Capture the shallow oat banner with the wordmark at 3000 × 600 px. Use the same dimensions for both header images. Upload a separate square Nubo logo of at least 400 × 400 px for the Store navigation.</p>
+    </li>
+    <li>
+      <h2><a href={`${storePath}#hero`}>Hero</a></h2>
+      <p>Use a split row with a Text tile and a standalone Image tile. Keep the copy first in the mobile layout. Use the desktop and mobile nursery compositions shown in the preview.</p>
+      <dl class="store-build-copy">
+        <div><dt>Label</dt><dd>{hero.name}</dd></div>
+        <div><dt>Headline</dt><dd>{hero.headline.join(' ')}</dd></div>
+        <div><dt>Body</dt><dd>{hero.body}</dd></div>
+        <div><dt>Link</dt><dd>{hero.action} to ASIN B0CJLNBG4P</dd></div>
+        <div><dt>Image alt text</dt><dd>{hero.alt}</dd></div>
+      </dl>
+      <p>Export the 4:3 hero image at 1800 × 1350 px for desktop and 1680 × 1260 px for mobile. Use the full-resolution nursery masters and preserve both faces and the wall-mounted Remote.</p>
+    </li>
+    <li>
+      <h2><a href={`${storePath}#remote`}>Product tile</a></h2>
+      <p>Use a full-width Product editorial tile for <a href={amazonProduct} target="_blank" rel="noopener noreferrer">ASIN B0CJLNBG4P</a>. Amazon supplies the product image and link. The mockup shows the Remote cutout as a visual reference for this placement.</p>
+      <dl class="store-build-copy">
+        <div><dt>Title</dt><dd>{product.title}</dd></div>
+        <div><dt>Description</dt><dd>{product.body}</dd></div>
+      </dl>
+    </li>
+    <li>
+      <h2><a href={`${storePath}#how-it-works`}>How it works</a></h2>
+      <p>Use “{workflow.title}” as the section heading. Capture three square images at 1500 × 1500 px, then add the corresponding headings and short descriptions in native Text tiles. Keep the order on mobile. The middle visual illustrates a sample timeline.</p>
+      <dl class="store-build-copy">
+        {workflow.steps.map(({ title, body, alt }) => (
+          <div><dt>{title}</dt><dd>{body}<small>Image alt text · {alt}</small></dd></div>
+        ))}
+      </dl>
+    </li>
+    <li>
+      <h2><a href={`${storePath}#insights`}>Nubo Intelligence</a></h2>
+      <p>Use a split row with a Text tile and an Image tile for the Nubo Noticed example. Keep the sample data label inside the image. Check the periods and amounts at actual phone size.</p>
+      <dl class="store-build-copy">
+        <div><dt>Label</dt><dd>{insights.name}</dd></div>
+        <div><dt>Headline</dt><dd>{insights.title}</dd></div>
+        <div><dt>Body</dt><dd>{insights.body}</dd></div>
+        <div><dt>Image alt text</dt><dd>{insights.alt}</dd></div>
+      </dl>
+    </li>
+    <li>
+      <h2><a href={`${storePath}#our-story`}>Brand story</a></h2>
+      <p>Close with a centered Text tile.</p>
+      <dl class="store-build-copy">
+        <div><dt>Headline</dt><dd>{story.title}</dd></div>
+        <div><dt>Body</dt><dd>{story.body}</dd></div>
+      </dl>
+    </li>
+  </ol>
+</main>

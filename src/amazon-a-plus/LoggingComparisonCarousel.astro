@@ -1,0 +1,135 @@
+---
+import { comparisonPanels, diaryEntries } from './logging-comparison';
+import { noticedComparison } from './plus-carousel';
+import { campaignImages } from './visuals';
+
+const dailyTotal = diaryEntries.reduce((total, { ounces }) => total + ounces, 0);
+const trend = [...noticedComparison].reverse();
+const maxTrendAmount = Math.max(...trend.map(({ amount }) => Number(amount)));
+---
+
+<section class="module navigation-carousel comparison-carousel" id="why-remote" aria-labelledby="why-remote-title" data-carousel>
+  <h2 class="visually-hidden" id="why-remote-title">Why use Nubo Remote?</h2>
+  <div class="carousel-tabs" role="tablist" aria-label="Compare ways to log baby care" hidden>
+    {comparisonPanels.map(({ id, tab }, index) => (
+      <button type="button" role="tab" id={`why-remote-tab-${id}`} aria-controls={`why-remote-${id}`} aria-selected={index === 0} tabindex={index === 0 ? 0 : -1}>{tab}</button>
+    ))}
+  </div>
+  <div class="carousel-stage">
+    {comparisonPanels.map(({ id, title, mobileTitle, description, alt }) => (
+      <article class:list={['banner', 'comparison-banner', `comparison-${id}`]} id={`why-remote-${id}`} role="tabpanel" aria-labelledby={`why-remote-tab-${id}`} tabindex="0">
+        <div class="comparison-copy">
+          <h3><span class="art-desktop">{title}</span><span class="art-mobile">{mobileTitle}</span></h3>
+          <p class="art-desktop">{description}</p>
+        </div>
+        {id === 'app' ? (
+          <div class="comparison-photo">
+            <img src="/images/nubo-home-feeding-v1-960.webp"
+              srcset="/images/nubo-home-feeding-v1-640.webp 640w, /images/nubo-home-feeding-v1-960.webp 960w, /images/nubo-home-feeding-v1-1536.webp 1536w"
+              sizes="(min-width: 1290px) 735px, (min-width: 790px) 60vw, 100vw"
+              alt={alt} width="960" height="640" loading="lazy" decoding="async" />
+          </div>
+        ) : (
+          <figure class="diary-sample">
+            <div class="diary-paper-photo">
+              <img src={campaignImages.diaryLogbook}
+                alt={'Day and night paper logbook with the bottle total left blank. ' + diaryEntries.map(({ time, ounces }) => `${ounces} oz at ${time}`).join(', ') + '.'}
+                width="1536" height="1024" loading="lazy" decoding="async" />
+            </div>
+            <div class="diary-app-summary art-desktop">
+              <div class="diary-total">
+                <div>
+                  <p>Nubo app</p>
+                  <h4>Bottle total today</h4>
+                </div>
+                <strong>{dailyTotal} <small>oz</small></strong>
+              </div>
+              <h4 class="diary-trend-title">Bottle intake trend</h4>
+              <dl class="diary-trend">
+                {trend.map(({ period, amount }) => (
+                  <div style={{ '--trend-width': `${100 * Number(amount) / maxTrendAmount}%` }}>
+                    <dt>{period}</dt>
+                    <dd>{amount} oz/day</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <div class="diary-mobile-result art-mobile">
+              <p>Nubo app</p>
+              <strong>{dailyTotal} <small>oz</small></strong>
+              <p>Bottle total today</p>
+            </div>
+            <figcaption><span class="art-desktop">Sample bottle-feed data</span><span class="art-mobile">Sample data</span></figcaption>
+          </figure>
+        )}
+      </article>
+    ))}
+    <button class="carousel-arrow carousel-prev" type="button" aria-label="Previous comparison" hidden></button>
+    <button class="carousel-arrow carousel-next" type="button" aria-label="Next comparison" hidden></button>
+  </div>
+</section>
+
+<style>
+  .comparison-carousel .carousel-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .comparison-banner {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-rows: minmax(0, 1fr);
+    padding-top: var(--carousel-artwork-inset);
+  }
+  .comparison-banner:focus-visible { outline-offset: -4px; }
+  .comparison-copy { align-self: center; padding: 2cqw 2cqw 2cqw 7.5cqw; }
+  .comparison-copy h3 { max-width: 14ch; font-size: 4.35cqw; line-height: 1.05; letter-spacing: -.045em; text-wrap: balance; }
+  .comparison-copy > p { margin-top: 1.15cqw; max-width: 39ch; color: var(--secondary); font-size: max(14px, 1.55cqw); text-wrap: pretty; }
+  .comparison-app { background: var(--midnight); color: var(--light-ink); }
+  .comparison-app .comparison-copy h3 { max-width: 18ch; font-size: 3.9cqw; }
+  .comparison-app .comparison-copy > p { color: var(--light-ink); }
+  .comparison-photo { min-height: 0; }
+  .comparison-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 29%; }
+  .comparison-diary { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.95fr); background: linear-gradient(118deg, var(--ivory), var(--eucalyptus)); }
+  .diary-sample {
+    align-self: center;
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: .85cqw 1.2cqw;
+    align-items: center;
+    margin: 0 7.5cqw 0 1cqw;
+    font: 400 clamp(12px, 1.18cqw, 15px)/1.25 var(--body-font);
+  }
+  .diary-paper-photo, .diary-app-summary { border-radius: 12px; }
+  .diary-paper-photo { overflow: hidden; background: #eee2cd; }
+  .diary-paper-photo img { width: 100%; height: auto; }
+  .diary-app-summary { padding: 1.65cqw; background: var(--paper); border: 1px solid #cbded6; box-shadow: 0 8px 20px #224f4321; }
+  .diary-total { display: flex; align-items: end; justify-content: space-between; gap: .5em; padding-bottom: .8em; border-bottom: 1px solid var(--line); }
+  .diary-total p { margin-bottom: .25em; color: var(--brand); font-size: .91em; font-weight: 700; line-height: 1.2; }
+  .diary-total h4 { margin: 0; }
+  .diary-total strong { color: var(--brand); font: 700 clamp(21px, 2.9cqw, 38px)/1 Quicksand, sans-serif; white-space: nowrap; }
+  .diary-total small { font-size: .54em; }
+  .diary-trend-title { margin-block: .75em .5em; }
+  .diary-trend { display: grid; gap: .45em; }
+  .diary-trend > div { display: grid; grid-template-columns: 1fr auto; column-gap: .35em; }
+  .diary-trend > div::after { content: ''; grid-column: 1 / -1; width: var(--trend-width); height: .38em; margin-top: .22em; border-radius: 1em; background: #608d82; }
+  .diary-trend dd { font-weight: 700; white-space: nowrap; }
+  .diary-sample figcaption { grid-column: 1 / -1; color: var(--secondary); font-size: .9em; }
+
+  @container (width < 710px) {
+    .comparison-banner { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .comparison-copy { padding: 1cqw 6% 3cqw; text-align: center; }
+    .comparison-copy h3, .comparison-app .comparison-copy h3 { max-width: none; font-size: var(--mobile-art-headline); }
+    .comparison-photo { position: relative; }
+    .comparison-photo img { position: absolute; inset: 0; }
+    .diary-sample { grid-template-columns: 1.15fr 1fr; margin: 0 6%; gap: 2.4cqw 2.8cqw; font-size: max(10px, 2.8cqw); }
+    .diary-paper-photo, .diary-mobile-result { border-radius: 2.3cqw; }
+    .diary-mobile-result {
+      padding: 3.5cqw 2cqw;
+      text-align: center;
+      background: var(--paper);
+      box-shadow: 0 5px 16px #244d4820;
+    }
+    .diary-mobile-result p { color: var(--brand); font-size: max(12px, 3.65cqw); font-weight: 700; }
+    .diary-mobile-result strong { display: block; margin-block: .12em; color: var(--ink); font: 700 11cqw/1 Quicksand, sans-serif; white-space: nowrap; }
+    .diary-mobile-result small { font-size: .49em; }
+    .diary-mobile-result p:last-child { color: var(--secondary); font-weight: 400; }
+    .diary-sample figcaption { grid-column: 2; text-align: center; }
+  }
+</style>

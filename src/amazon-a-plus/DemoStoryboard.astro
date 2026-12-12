@@ -1,0 +1,135 @@
+---
+import { productionPath, scenes, videoTime } from './content';
+import { galleryShots, galleryVideo } from './gallery';
+import TabletopFrame from './TabletopFrame.astro';
+
+interface Props {
+  variant: 'lifestyle' | 'gallery';
+}
+const { variant } = Astro.props;
+const gallery = variant === 'gallery';
+const id = gallery ? galleryVideo.id : 'demo';
+const shots = gallery ? galleryShots : scenes;
+const duration = shots[shots.length - 1].end;
+const dialogId = id + '-storyboard';
+const rangeId = id + '-progress';
+---
+<dialog class:list={['storyboard', { 'gallery-storyboard': gallery }]} id={dialogId} aria-labelledby={dialogId + '-title'}>
+  <div class="storyboard-header">
+    <div>
+      <p class="eyebrow">{gallery ? 'Amazon gallery video' : 'Future A+ video'}</p>
+      <h2 id={dialogId + '-title'}>{gallery ? galleryVideo.title : 'Lifestyle video storyboard'}</h2>
+    </div>
+    <form method="dialog"><button class="storyboard-close" type="submit" aria-label="Close storyboard" autofocus>×</button></form>
+  </div>
+  <div class="storyboard-player">
+    {shots.map((shot, index) => (
+      <figure class:list={[
+        'storyboard-frame',
+        {
+          'frame-tabletop': gallery,
+          'frame-app': !gallery && index === 3,
+          'frame-product': !gallery && index === 5,
+        },
+      ]} data-start={shot.start} hidden={index !== 0}>
+        {'image' in shot ? (
+          <img src={shot.image} alt={shot.name} loading="lazy" decoding="async" />
+        ) : (
+          <TabletopFrame shot={shot} />
+        )}
+        <figcaption>
+          {shot.caption}
+          {'extraCaption' in shot && shot.extraCaption && shot.extraCaption !== 'Later' && <small>{shot.extraCaption}</small>}
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+  <div class="storyboard-controls">
+    <button type="button" data-playback>Play</button>
+    <label class="visually-hidden" for={rangeId}>Storyboard position, seconds</label>
+    <input id={rangeId} data-progress type="range" min="0" max={duration} value="0" />
+    <span class="storyboard-time"><span data-time>0:00</span> / {videoTime(duration)}</span>
+  </div>
+  <div class="storyboard-shots" aria-label="Jump to shot" role="group">
+    {shots.map(({ name, start }, index) => (
+      <button type="button" data-jump={start} aria-current={index === 0 ? 'step' : undefined}>
+        <small>{videoTime(start)}</small>{name}
+      </button>
+    ))}
+  </div>
+  <p class="storyboard-note">{gallery ? <>Storyboard preview with illustrative app screens. <a href={productionPath + '#' + id}>Read the filming notes</a></> : 'Still-image timing preview.'}</p>
+</dialog>
+
+<script>
+  import { videoTime } from './content';
+
+  for (const dialog of document.querySelectorAll<HTMLDialogElement>('.storyboard')) {
+    const opener = document.querySelector<HTMLButtonElement>(`button[aria-controls="${dialog.id}"]`);
+    const playback = dialog.querySelector<HTMLButtonElement>('[data-playback]');
+    const progress = dialog.querySelector<HTMLInputElement>('[data-progress]');
+    const timeLabel = dialog.querySelector<HTMLElement>('[data-time]');
+    if (!opener || !playback || !progress || !timeLabel) continue;
+
+    const frames = [...dialog.querySelectorAll<HTMLElement>('[data-start]')];
+    const shots = [...dialog.querySelectorAll<HTMLButtonElement>('[data-jump]')];
+    const duration = Number(progress.max);
+    let position = 0;
+    let activeFrame = 0;
+    let interval: number | undefined;
+
+    const show = (time: number) => {
+      position = time;
+      progress.value = String(time);
+      timeLabel.textContent = videoTime(time);
+
+      const frameIndex = frames.findLastIndex((frame) => time >= Number(frame.dataset.start));
+      if (frameIndex === activeFrame) return;
+      frames[activeFrame].hidden = true;
+      shots[activeFrame].removeAttribute('aria-current');
+      frames[frameIndex].hidden = false;
+      shots[frameIndex].setAttribute('aria-current', 'step');
+      activeFrame = frameIndex;
+    };
+
+    const pause = () => {
+      window.clearInterval(interval);
+      interval = undefined;
+      playback.textContent = position === duration ? 'Replay' : 'Play';
+    };
+
+    const play = () => {
+      if (position === duration) show(0);
+      playback.textContent = 'Pause';
+      const startedAt = performance.now() - position * 1000;
+      interval = window.setInterval(() => {
+        const time = Math.min(Math.floor((performance.now() - startedAt) / 1000), duration);
+        if (time !== position) show(time);
+        if (time === duration) pause();
+      }, 100);
+    };
+
+    opener.addEventListener('click', () => {
+      show(0);
+      dialog.showModal();
+      play();
+    });
+    playback.addEventListener('click', () => {
+      if (interval === undefined) play();
+      else pause();
+    });
+    progress.addEventListener('input', () => {
+      show(Number(progress.value));
+      pause();
+    });
+    for (const shot of shots) {
+      shot.addEventListener('click', () => {
+        show(Number(shot.dataset.jump));
+        pause();
+      });
+    }
+    dialog.addEventListener('close', () => {
+      pause();
+      opener.focus();
+    });
+  }
+</script>

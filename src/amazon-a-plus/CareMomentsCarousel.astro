@@ -1,0 +1,96 @@
+---
+import { careMoments, handoffLogs } from './care-moments';
+---
+
+<section class="module navigation-carousel" id="care-moments" aria-labelledby="care-moments-title" data-carousel>
+  <h2 class="visually-hidden" id="care-moments-title">Newborn care moments</h2>
+  <div class="carousel-tabs" role="tablist" aria-label="Newborn care moments" hidden>
+    {careMoments.map(({ id, tab }, index) => (
+      <button type="button" role="tab" id={`moment-tab-${id}`} aria-controls={`moment-${id}`} aria-selected={index === 0} tabindex={index === 0 ? 0 : -1}>{tab}</button>
+    ))}
+  </div>
+  <div class="carousel-stage">
+    {careMoments.map((moment) => (
+      <article class:list={['banner', 'moment-banner', `moment-${moment.id}`]} id={`moment-${moment.id}`} role="tabpanel" aria-labelledby={`moment-tab-${moment.id}`} tabindex="0" data-hash-aliases={'alias' in moment ? moment.alias : undefined}>
+        <div class="moment-copy">
+          <h3><span class="art-desktop">{moment.title}</span><span class="art-mobile">{moment.mobileTitle}</span></h3>
+          <p class="art-desktop">{moment.setup}</p>
+          <p class="moment-action art-desktop">{moment.action}</p>
+        </div>
+        <div class="moment-photo" style={{ '--moment-position': moment.position, '--moment-mobile-position': moment.mobilePosition }}>
+          <img src={moment.image} alt={moment.alt} loading="lazy" decoding="async" />
+          {moment.id === 'handoff' && (
+            <div class="moment-timeline art-desktop">
+              <p>Shared timeline</p>
+              <ul>
+                {handoffLogs.map((log) => (
+                  <li><span class="moment-log-icon" aria-hidden="true" style={{ '--event-icon': `url("${log.icon}")` }}></span><strong>{log.label}{'detail' in log && ` · ${log.detail}`}</strong><span>{log.time}</span></li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {moment.id === 'handoff' && (
+            <p class="moment-log art-mobile">{handoffLogs[0].label} · {handoffLogs[0].time}</p>
+          )}
+        </div>
+      </article>
+    ))}
+    <button class="carousel-arrow carousel-prev" type="button" aria-label="Previous care moment" hidden></button>
+    <button class="carousel-arrow carousel-next" type="button" aria-label="Next care moment" hidden></button>
+  </div>
+</section>
+
+<style>
+  .moment-banner {
+    display: grid;
+    grid-template-columns: 45% 55%;
+    grid-template-rows: minmax(0, 1fr);
+    padding-top: var(--carousel-artwork-inset);
+    background: var(--ivory);
+  }
+  .moment-banner:focus-visible { outline-offset: -4px; }
+  .moment-copy { align-self: center; padding: 5% 9% 5% 15%; }
+  .moment-copy h3 { font-size: 3.75cqw; line-height: 1.06; letter-spacing: -.045em; text-wrap: balance; }
+  .moment-copy > p { margin-top: 1.2cqw; color: var(--secondary); font-size: 1.5cqw; }
+  .moment-copy .moment-action { margin-top: .45cqw; color: var(--brand); font-weight: 700; }
+  .moment-night { background: var(--midnight); color: var(--light-ink); }
+  .moment-night .moment-copy > p { color: var(--light-ink); }
+  .moment-night .moment-copy .moment-action { color: var(--light-accent); }
+  .moment-handoff { background: var(--eucalyptus); }
+  .moment-grandma { background: var(--oat); }
+  .moment-checkup { background: var(--pale-teal); }
+  .moment-photo { position: relative; min-height: 0; }
+  .moment-photo img { width: 100%; height: 100%; object-fit: cover; object-position: var(--moment-position); }
+  .moment-timeline {
+    position: absolute;
+    right: 8%;
+    bottom: 8%;
+    width: min(260px, 66%);
+    padding: .72rem .85rem;
+    border-radius: 8px;
+    background: var(--paper);
+    box-shadow: 0 4px 15px #202d293d;
+    font: 400 .83rem/1.2 var(--body-font);
+  }
+  .moment-timeline > p { color: var(--brand); font-size: inherit; font-weight: 700; }
+  .moment-timeline ul { margin-top: .35rem; list-style: none; }
+  .moment-timeline li { display: grid; grid-template-columns: auto 1fr auto; gap: .55rem; align-items: center; border-top: 1px solid var(--line); padding-block: .32rem; }
+  .moment-log-icon { width: 1.1rem; height: 1.1rem; background: var(--brand); mask: var(--event-icon) center / contain no-repeat; }
+
+  @container (width < 710px) {
+    .moment-banner { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .moment-copy { padding: 1cqw 6% 3cqw; text-align: center; }
+    .moment-copy h3 { font-size: var(--mobile-art-headline); text-wrap: pretty; }
+    .moment-photo img { position: absolute; inset: 0; object-position: var(--moment-mobile-position); }
+    .moment-photo .moment-log {
+      position: absolute;
+      inset: auto 6% 4cqw auto;
+      padding: .55em .8em;
+      border-radius: 8px;
+      color: var(--brand);
+      background: var(--paper);
+      font-size: max(12px, 3.7cqw);
+      font-weight: 700;
+    }
+  }
+</style>
