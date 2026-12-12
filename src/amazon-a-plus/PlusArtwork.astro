@@ -1,28 +1,62 @@
 ---
-import { remotePhoto, rhythmScreenshot } from './visuals';
----
+import { remotePlus } from './content';
+import { campaignImages, remotePhoto } from './visuals';
 
-<div class="plus-artwork">
-  <img class="plus-artwork-remote" src={remotePhoto} alt="Nubo Remote" width="520" height="1077" loading="lazy" decoding="async" />
-  <div class="rhythm-crop">
-    <img src={rhythmScreenshot} alt="Sample Nubo app chart showing a week of feeds, sleep, and diapers" width="1284" height="2778" loading="lazy" decoding="async" />
+interface Props { square?: boolean }
+const { square = false } = Astro.props;
+const Heading = square ? 'strong' : 'h2';
+---
+<div class:list={['plus-art', square ? 'square' : 'wide']}>
+  <img class="surface" src={campaignImages.tabletop} alt="" loading="lazy" />
+  <div class="copy">
+    <Heading class="plus-title" id={square ? undefined : 'plus-access-title'}>
+      <img src={campaignImages.appIcon} alt="" width="1024" height="1024" loading="lazy" />
+      {remotePlus.title}
+    </Heading>
+    <p class="offer">{remotePlus.offer}</p>
+  </div>
+  <div class="devices" role="img" aria-label={remotePlus.alt}>
+    <div class="phone">
+      <img class="screen" src={campaignImages.appHome} width="1206" height="2622" alt="" loading="lazy" />
+    </div>
+    <img class="remote" src={remotePhoto} width="520" height="1077" alt="" loading="lazy" />
   </div>
 </div>
 
 <style>
-  .plus-artwork {
-    display: grid;
-    grid-template-columns: minmax(0, .57fr) minmax(0, 1fr);
-    align-content: center;
-    align-items: center;
-    gap: 7%;
-    width: 100%;
-    min-height: 0;
+  .plus-art { position: absolute; inset: 0; background: #fcf8ef; isolation: isolate; }
+  .surface {
+    position: absolute; right: 0; width: 72%; height: 100%; object-fit: cover; z-index: -1;
+    transform: scaleX(-1); mask-image: linear-gradient(90deg, black 53%, #0008 72%, #0001 90%, transparent);
   }
-  .plus-artwork-remote {
-    width: 100%;
-    height: auto;
-    filter: drop-shadow(0 6px 6px #244d4833);
+  .copy { position: absolute; left: 6%; width: 45%; top: 50%; transform: translateY(-50%); }
+  .plus-art .plus-title {
+    display: flex; align-items: center; gap: .27em; color: #28596a; font-size: 5.45cqw;
+    line-height: 1.1; letter-spacing: -.045em; font-weight: 700;
   }
-  .plus-artwork .rhythm-crop { display: block; }
+  .plus-title img { width: 1.05em; height: auto; border-radius: 22%; }
+  .plus-art .offer { margin-top: 1.7cqw; font: 700 3.47cqw/1.14 Quicksand, sans-serif; letter-spacing: -.04em; text-wrap: balance; }
+  .devices { position: absolute; right: 5%; width: 41%; top: 0; height: 100%; }
+  .phone {
+    position: absolute; top: 5.1%; left: 5.65%; width: 42.7%; padding: 1.35%; border-radius: 15% / 7.15%;
+    background: #181917; transform: rotate(-6deg);
+    box-shadow: 0 0 0 .11cqw #787775, 0 0 0 .18cqw #433d37, .28cqw .47cqw .45cqw #49362a66, .55cqw 1.1cqw 1.55cqw #48322152;
+  }
+  .screen { width: 100%; height: auto; border-radius: 13% / 6%; }
+  .remote {
+    position: absolute; left: 60%; top: 18%; width: 32%; height: auto; transform: rotate(7deg);
+    filter: drop-shadow(.2cqw .38cqw .28cqw #3e271a70) drop-shadow(.45cqw 1.15cqw 1cqw #422a185c);
+  }
+  .square .copy { inset: 5% 5% auto; width: auto; text-align: center; transform: none; }
+  .square .plus-title { justify-content: center; font-size: 8.5cqw; }
+  .square .offer { font-size: 5.25cqw; }
+  .square .devices { top: 34%; right: 17%; width: 66%; height: 66%; }
+  .square .surface { width: 100%; mask-image: linear-gradient(transparent 25%, black 66%); }
+  @container (width < 710px) {
+    .wide .copy { left: 4.5%; width: 43%; }
+    .wide .plus-title { font-size: 7.25cqw; }
+    .wide .offer { font-size: 5.4cqw; margin-top: 3cqw; }
+    .wide .devices { width: 52%; right: 0; top: 16%; height: 68%; }
+    .wide .surface { mask-image: linear-gradient(90deg, black 41%, transparent 80%); }
+  }
 </style>

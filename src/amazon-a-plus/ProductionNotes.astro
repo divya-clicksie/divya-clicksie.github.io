@@ -1,19 +1,15 @@
 ---
 import { amazonSpecs, mockupPath, modules, palette, remotePlus, scenes, videoTime } from './content';
-import { careMoments, handoffLogs } from './care-moments';
+import { careMoments } from './care-moments';
 import { buttonGroups, galleryShots, galleryVideo, listingImages } from './gallery';
-import { comparisonPanels } from './logging-comparison';
-import { alexaCommand, plusPanels, plusSlideFooter, sleepForecastExample } from './plus-carousel';
+import { buttonPanels } from './button-guide';
+import { alexaCommand, alexaRequirement, exampleCaption, plusPanels, plusSlideFooter, sleepForecast } from './plus-carousel';
 import DemoStoryboard from './DemoStoryboard.astro';
 
-const carouselAssetKeys: Record<string, string[]> = {
-  plus: plusPanels.flatMap(({ assetKeys }) => [...assetKeys]),
-  'why-remote': comparisonPanels.flatMap(({ id }) => [`why-remote-${id}-desktop`, `why-remote-${id}-mobile`]),
-};
 const moduleAssets = [galleryVideo, ...modules].flatMap(group =>
   group.assets.map((label, index) => ({
     label,
-    key: carouselAssetKeys[group.id]?.[index] ?? `${group.id === 'demo' ? 'bottle-logging' : group.id}-${index}`,
+    key: group.id === 'plus' ? `plus-${label}` : `${group.id}-${index}`,
   })),
 );
 const checklistItems = [
@@ -61,20 +57,18 @@ const imageSize = '1464 × 600 desktop · 600 × 450 mobile';
       <article class="production-module" id="listing-images" aria-labelledby="listing-images-production-title">
         <div class="production-module-label"><p class="eyebrow">Amazon product gallery · Stills</p><a href={mockupPath + '#listing-images'}>Preview image concepts <span aria-hidden="true">↗</span></a></div>
         <h2 id="listing-images-production-title">Listing image shot list</h2>
-        <p>Lead with the Remote and the benefit of logging without interrupting care. Use the timed example as proof, then explain what comes with the purchase. Follow with shared care, an app example, and the setup facts.</p>
+        <p>Show the Remote, the bottle press, and the night feed first. Follow with the shared timeline, Plus access, the button guide, and the closing question.</p>
         <p class="production-spec">2000 × 2000 px square masters · RGB JPEG</p>
         <div class="shot-list listing-shot-list">
           <ol>
-            {listingImages.map(({ name, current, title, description, example, timings, details, direction }, index) => (
+            {listingImages.map(({ name, title, description, example, details, direction }, index) => (
               <li>
                 <span>Image {index + 1}</span>
                 <div>
                   <h3>{name}</h3>
-                  {current && <p><strong>Live image</strong> {current}</p>}
                   {title && <p class="listing-shot-copy">
                     <strong>{title}</strong>
                     {description && <><br />{description}</>}
-                    {timings?.map(({ label, seconds }) => <><br />{label} · {seconds} sec</>)}
                     {example && <><br />{example}</>}
                     {details?.map((detail) => <><br />{detail}</>)}
                   </p>}
@@ -86,7 +80,7 @@ const imageSize = '1464 × 600 desktop · 600 × 450 mobile';
         </div>
         <div class="field-notes">
           <h3>Suggested replacement for the fourth listing bullet</h3>
-          <p><strong>{remotePlus.title}.</strong> {remotePlus.access}</p>
+          <p><strong>Nubo Plus, our premium app plan, is included for the life of your Nubo Remote with regular syncing.</strong> {remotePlus.footer}</p>
         </div>
       </article>
 
@@ -99,7 +93,7 @@ const imageSize = '1464 × 600 desktop · 600 × 450 mobile';
         <div class="field-notes">
           <h3>Set up the tabletop</h3>
           <ul class="submission-list">
-            <li>Mount the camera directly overhead. Put the Remote on the left and Phone A on the right, on a matte warm-ivory surface. Use diffuse lighting and leave room along the bottom for captions.</li>
+            <li>Mount the camera directly overhead. Open with the Remote on the left, locked Phone A in the middle, and invited Phone B on the right, on a matte warm-ivory surface. Use diffuse lighting and leave room along the bottom for captions.</li>
             <li>Pair Phone A ahead of filming. Load a demo baby profile and invite Phone B as a caregiver. Set the bottle increment to 1 oz per press and clear notifications from both phones.</li>
             <li>Record the physical action and a clean screen capture of the same event. Match their timestamps in the edit. Hold long enough to read each result at phone size. The browser storyboard uses illustrative screens, so capture the current Nubo app for the final video.</li>
           </ul>
@@ -130,7 +124,7 @@ const imageSize = '1464 × 600 desktop · 600 × 450 mobile';
 
         <div class="field-notes">
           <h3>Gallery thumbnail</h3>
-          <p>Capture a clean 16:9 overhead still from the opening setup. Keep the Remote face and timeline readable, with open space between the devices for Amazon’s play overlay. Use “How Nubo Remote works” as the listing video title.</p>
+          <p>Capture a clean 16:9 overhead still with just the Remote and the partner’s phone after sync. Keep the Remote face and timeline readable, with open space between the devices for Amazon’s play overlay. Use “How Nubo Remote works” as the listing video title.</p>
         </div>
       </article>
 
@@ -148,8 +142,8 @@ const imageSize = '1464 × 600 desktop · 600 × 450 mobile';
         </div>
         <div class="field-notes">
           <h3>Campaign photography</h3>
-          <p>The generated campaign stills follow one family across a morning cuddle, the quiet after a lamplit bottle feed, and the handoff from Mom to Grandma. The mobile handoff uses a three-generation portrait from the same set. Matte oat limestone ties the tabletop demo to the hardware artwork, while pale eucalyptus frames the Nubo Noticed capture.</p>
-          <p>Use the full-resolution PNGs for final exports. The hero master includes the Remote from the supplied wall-mount photo. The 3 a.m. master includes the lamplit Remote from the flat-angle reference. Check the generated hardware details against the production unit. Apply type after checking the desktop and mobile crops.</p>
+          <p>Photograph the nightstand from directly above. Set Nubo Remote flat on bare walnut, with the burp cloth to its left. On desktop, show part of the bottle in the upper right corner with a few milk droplets inside the nipple. On mobile, crop out the bottle and leave space for the headline to the left of the Remote. Keep the warm highlights on the left and the contact shadow on the wood at the lower right. Use the wider nursery scene for the offline example. Match the flush white face and turquoise edge to hero-device.webp. Check generated product details against the real Remote before publishing.</p>
+          <p>Tag any photorealistic AI-generated people with the required image metadata before upload. Check Amazon’s <a href="https://sellercentral.amazon.com/help/hub/reference/external/GGW8U76SSNTRTBX7" target="_blank" rel="noopener noreferrer">A+ content guidelines</a> for disclosure and image requirements.</p>
         </div>
         <p>Start with the actual product photo, the nighttime scene, and the matching tap and timeline capture. Use the same Remote across the artwork and a consistent demo profile for app screens. Keep the Remote, lanyard, magnets, and spare battery out of the baby’s reach in every setup.</p>
       </section>
@@ -185,24 +179,24 @@ const imageSize = '1464 × 600 desktop · 600 × 450 mobile';
             </div>
           )}
           {module.footer && <div class="field-notes"><h3>Native footer</h3><p>{module.footer}</p></div>}
+          {module.desktopFooter && <div class="field-notes"><h3>Optional desktop-only footer</h3><p>{module.desktopFooter}</p></div>}
           {module.alt && <div class="field-notes"><h3>Suggested image alt text</h3><p>{module.alt}</p></div>}
-          {module.id === 'care-moments' && (
+          {module.id === 'why-remote' && (
             <div class="carousel-production">
               <div class="field-notes">
                 <h3>Set up the carousel</h3>
-                <p>Put the scenes immediately after the hero, before the Remote close-up and included Plus banner. Enter the four tab labels in this order. Check that the 3 a.m. card tells a complete story on its own in both crops. <a href={amazonSpecs + '#premiumnavigationcarouselmodule'} target="_blank" rel="noopener noreferrer">Amazon’s carousel specifications <span aria-hidden="true">↗</span></a></p>
+                <p>Open on the phone upstairs scene. Keep the action visible in each crop. <a href={amazonSpecs + '#premiumnavigationcarouselmodule'} target="_blank" rel="noopener noreferrer">Amazon’s carousel specifications <span aria-hidden="true">↗</span></a></p>
               </div>
-              {careMoments.map(({ id, tab, title, mobileTitle, setup, action, direction, alt }) => (
+              {careMoments.map(({ id, tab, title, mobileTitle, mobileAction, setup, action, direction, alt }) => (
                 <section class="copy-box carousel-panel-notes" aria-labelledby={`moment-notes-${id}`}>
                   <h3 id={`moment-notes-${id}`}><a href={`${mockupPath}#moment-${id}`}>{tab}</a></h3>
                   <dl>
                     <div><dt>Desktop title</dt><dd>{title}</dd></div>
                     <div><dt>Desktop body</dt><dd>{setup}<br />{action}</dd></div>
-                    <div><dt>Mobile title</dt><dd>{mobileTitle}</dd></div>
+                    <div><dt>Mobile copy</dt><dd>{mobileTitle}<br />{mobileAction}</dd></div>
                     <div><dt>Artwork direction</dt><dd>{direction}</dd></div>
                     <div><dt>Preview alt text</dt><dd>{alt}</dd></div>
                   </dl>
-                  {id === 'handoff' && <p><strong>Example timeline</strong> {handoffLogs.map((log) => `${log.label}${'detail' in log ? ` (${log.detail})` : ''} at ${log.time}`).join(' · ')}</p>}
                 </section>
               ))}
             </div>
@@ -211,8 +205,16 @@ const imageSize = '1464 × 600 desktop · 600 × 450 mobile';
             <>
               <div class="field-notes">
                 <h3>Capture the synced bottle log</h3>
-                <p>The 7:10 AM entry is a layout example. For the final artwork, capture a real button press and its matching app entry from the same demo profile.</p>
+                <p>Use the same demo feed for the opening sequence. The 3:10 AM time and three ounces are examples. Capture the actual result of three presses at one ounce per press. Match the time in both caregiver views.</p>
               </div>
+              {buttonPanels.map(({id, tab, title, action, result, alt}) => (
+                <section class="copy-box">
+                  <h3><a href={mockupPath + '#demo-' + id}>{tab}</a></h3>
+                  <p>{title} {action}</p>
+                  <p><strong>Example after sync</strong> {result}</p>
+                  <p><strong>Suggested alt text</strong> {alt}</p>
+                </section>
+              ))}
               <div class="shot-list">
                 <h3>Future A+ lifestyle video</h3>
                 <p>The original 20-second draft follows a nighttime feed through the morning handoff. If filmed, capture the tap and the resulting log as real footage and burn in captions for sound-off viewing.</p>
@@ -222,32 +224,17 @@ const imageSize = '1464 × 600 desktop · 600 × 450 mobile';
               </div>
             </>
           )}
-          {module.id === 'why-remote' && (
-            <div class="carousel-production">
-              {comparisonPanels.map(({ id, tab, title, mobileTitle, description, art, alt }) => (
-                <section class="copy-box carousel-panel-notes" aria-labelledby={`comparison-notes-${id}`}>
-                  <h3 id={`comparison-notes-${id}`}><a href={`${mockupPath}#why-remote-${id}`}>{tab}</a></h3>
-                  <dl>
-                    <div><dt>Desktop title</dt><dd>{title}</dd></div>
-                    <div><dt>Desktop body</dt><dd>{description}</dd></div>
-                    <div><dt>Mobile title</dt><dd>{mobileTitle}</dd></div>
-                    <div><dt>Artwork direction</dt><dd>{art}</dd></div>
-                    <div><dt>Suggested alt text</dt><dd>{alt}</dd></div>
-                  </dl>
-                </section>
-              ))}
-            </div>
-          )}
           {module.id === 'plus' && (
             <div class="carousel-production">
               <div class="field-notes">
                 <h3>Navigation and on-image copy</h3>
-                <p>Open on Nubo Insights with one example from Nubo Noticed. Enter each tab label in Seller Central. The optional title, subtitle, and description fields can stay blank because the slide copy is in the artwork. <a href={amazonSpecs + '#premiumnavigationcarouselmodule'} target="_blank" rel="noopener noreferrer">Amazon’s carousel specifications <span aria-hidden="true">↗</span></a></p>
+                <p>Open on Sleep Forecast. Enter each tab label in Seller Central. The optional title, subtitle, and description fields can stay blank because the slide copy is in the artwork. <a href={amazonSpecs + '#premiumnavigationcarouselmodule'} target="_blank" rel="noopener noreferrer">Amazon’s carousel specifications <span aria-hidden="true">↗</span></a></p>
               </div>
               <div class="field-notes">
                 <h3>Capture the panel artwork</h3>
-                <p>Export each slide at 1464 × 600 on desktop and 600 × 450 on mobile. Desktop includes the headline, description, and example. Mobile uses the short headline and one example. Center the shared footer at the bottom of each slide. Capture the artwork by itself so Amazon supplies the tabs and arrows.</p>
-                <p><strong>Shared footer</strong> {plusSlideFooter}</p>
+                <p>Export each slide at 1464 × 600 on desktop and 600 × 450 on mobile. Desktop includes the headline, description, and example. Mobile uses the short headline and one example. Keep each caption with its example and center the shared footer at the bottom of every slide. Capture the artwork by itself so Amazon supplies the tabs and arrows.</p>
+                <p>Center “{exampleCaption}” below each data card. Use the same small, regular-weight gray type for the Alexa device note.</p>
+                <p><strong>Footer for all four slides</strong> {plusSlideFooter}</p>
               </div>
               {plusPanels.map(({ id, tab, title, mobileTitle, description, art, alt }) => (
                 <section class="copy-box carousel-panel-notes" aria-labelledby={'plus-notes-' + id}>
@@ -259,13 +246,13 @@ const imageSize = '1464 × 600 desktop · 600 × 450 mobile';
                     <div><dt>Artwork direction</dt><dd>{art}</dd></div>
                     <div><dt>Suggested alt text</dt><dd>{alt}</dd></div>
                   </dl>
-                  {id === 'sleep-forecast' && <p><strong>Illustrative card</strong> {sleepForecastExample.label} · {sleepForecastExample.estimate} · {sleepForecastExample.preparation}</p>}
+                  {id === 'sleep-forecast' && <p>Next nap around {sleepForecast.estimate} · Start winding down around {sleepForecast.windDown}</p>}
                   {id === 'alexa' && <p><strong>On-image example</strong> {alexaCommand}</p>}
                 </section>
               ))}
               <div class="field-notes">
-                <h3>Sleep Forecast release check</h3>
-                <p>Confirm that Sleep Forecast is released and covered by the Remote’s included Plus access before submitting the Plus access banner and Sleep Forecast card. Use a current demo-profile capture for the card’s final artwork.</p>
+                <h3>Feature availability</h3>
+                <p>Verify Sleep Forecast access with Remote-activated Plus on both platforms. Place “{alexaRequirement}” beneath the Alexa example.</p>
               </div>
             </div>
           )}
@@ -276,7 +263,7 @@ const imageSize = '1464 × 600 desktop · 600 × 450 mobile';
         <h2 id="review-title">Before submitting</h2>
         <ul class="submission-list">
           <li>Check the tabletop video and thumbnail in the product media gallery for this ASIN. Confirm the captions and app results are readable at phone size.</li>
-          <li>Check all {modules.length} modules in Seller Central’s desktop and mobile previews. Confirm the 3 a.m. and Nubo vs. App panels open first in their carousels, the tabs clear the headlines and visuals, and the Plus tagline and sync terms read together.</li>
+          <li>Check all {modules.length} modules in Seller Central’s desktop and mobile previews. Confirm Bottles, Phone upstairs, and Sleep Forecast open first in their carousels, the tabs clear the headlines and visuals, and the Plus tagline and sync terms read together.</li>
           <li>Compare the tap, sync wording, Nubo Plus terms, hardware specs, and accessories against the current app and the actual ASIN package.</li>
           <li>Keep prices, discount language, competitor comparisons, testimonials, external links, and QR codes out of the shopper assets.</li>
         </ul>
@@ -290,7 +277,7 @@ const imageSize = '1464 × 600 desktop · 600 × 450 mobile';
 <script>
   const checklist = document.querySelector<HTMLElement>('.production-checklist');
   if (checklist) {
-    const storageKey = 'nubo-amazon-aplus-assets';
+    const storageKey = 'nubo-amazon-aplus-assets-handoff';
     const inputs = [...checklist.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')];
     const progress = checklist.querySelector('progress');
     const count = checklist.querySelector<HTMLElement>('[data-count]');

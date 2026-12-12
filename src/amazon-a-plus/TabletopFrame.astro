@@ -10,11 +10,12 @@ const { shot, thumbnail = false } = Astro.props;
 const press = !thumbnail && shot.press ? remoteButtons[shot.press] : undefined;
 const screen = shot.screen;
 ---
-<div class:list={['tabletop-frame', { 'tabletop-guide': shot.view === 'buttons' }]} aria-hidden={thumbnail ? 'true' : undefined}>
+<div class:list={['tabletop-frame', { 'tabletop-guide': shot.view === 'buttons', 'tabletop-handoff': shot.view === 'handoff' && !thumbnail }]} aria-hidden={thumbnail ? 'true' : undefined}>
   <div class="tabletop-remote">
     <img src="/images/hero-device.webp" alt="Nubo Remote viewed from above" width="520" height="1077" decoding="async" />
     {press && <span class="tabletop-press" style={`left: ${press[0]}%; top: ${press[1]}%`} aria-hidden="true"></span>}
   </div>
+  {shot.view === 'handoff' && !thumbnail && <div class="tabletop-phone locked-phone"><SiteIcon name="phone" /><span>Phone locked</span></div>}
   {shot.view === 'buttons' ? (
     <div class="tabletop-key">
       {buttonGroups.map(([left, right]) => <div><span>{left}</span><span>{right}</span></div>)}
@@ -25,7 +26,7 @@ const screen = shot.screen;
     <div class="tabletop-phone">
       <div class="tabletop-screen">
         <span class="tabletop-camera" aria-hidden="true"></span>
-        <strong class="tabletop-app-label">{screen?.heading ?? 'Baby timeline'}</strong>
+        <strong class="tabletop-app-label">{screen?.heading ?? (shot.view === 'handoff' ? 'Partner’s phone' : 'Baby timeline')}</strong>
         {screen?.event && (
           <div class="tabletop-entry"><strong>{screen.event}</strong><span>{screen.detail}</span></div>
         )}

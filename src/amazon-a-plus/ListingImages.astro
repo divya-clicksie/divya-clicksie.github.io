@@ -1,9 +1,9 @@
 ---
+import HandoffArtwork from './HandoffArtwork.astro';
 import PlusArtwork from './PlusArtwork.astro';
-import SiteIcon from '../components/SiteIcon.astro';
 import { productionPath } from './content';
-import { listingImages } from './gallery';
-import { campaignImages } from './visuals';
+import { listingImages, buttonGroups } from './gallery';
+import { remotePhoto } from './visuals';
 ---
 
 <section class="listing-images" id="listing-images" aria-labelledby="listing-images-title">
@@ -12,49 +12,30 @@ import { campaignImages } from './visuals';
     <a href={productionPath + '#listing-images'}>See shot list</a>
   </div>
   <ol class="listing-image-grid">
-    {listingImages.map(({ id, name, title, description, example, image, alt, timings, details }, index) => (
+    {listingImages.map(({ id, name, title, description, example, image, alt }, index) => (
       <li id={`listing-image-${id}`}>
         <figure>
           <div class:list={['listing-art', `listing-art-${id}`]}>
-            {title && <div class="listing-art-copy">
+            {id === 'plus-included' ? <PlusArtwork square /> : title && <div class="listing-art-copy">
               <strong>{title}</strong>
               {description && <p>{description}</p>}
             </div>}
             {image && <div class="listing-art-photo"><img src={image} alt={alt} loading="lazy" decoding="async" /></div>}
-            {id === 'plus-included' && (
-              <>
-                <PlusArtwork />
-                <p class="listing-plus-terms">{example}</p>
-              </>
+            {id === 'handoff' && <HandoffArtwork />}
+            {id === 'buttons' && (
+              <div class="button-key">
+                <img src={remotePhoto} alt="Nubo Remote with nine controls" loading="lazy" />
+                <dl>
+                  {buttonGroups.map(([left, right], index) => (
+                    <div>
+                      <dt class="visually-hidden">{index === 0 ? 'Assist' : 'Left and right buttons'}</dt>
+                      {index === 0 ? <dd>Pair &amp; sync</dd> : <><dd>{left}</dd><dd>{right}</dd></>}
+                    </div>
+                  ))}
+                </dl>
+              </div>
             )}
-            {timings && (
-              <dl class="listing-timings">
-                {timings.map(({ label, seconds }, position) => (
-                  <div>
-                    <dt>{label}</dt>
-                    <dd>
-                      <span class="listing-timing-visual" aria-hidden="true">
-                        {position === 0 ? (
-                          <img src={campaignImages.nightTap} alt="" loading="lazy" decoding="async" />
-                        ) : (
-                          <span class="listing-entry-phone">
-                            <span>Bottle feed</span>
-                            <strong>3 oz</strong>
-                            <span class="listing-entry-save">Save</span>
-                          </span>
-                        )}
-                      </span>
-                      <strong class="listing-timing-value">{seconds} <span>sec</span></strong>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            )}
-            {example && id !== 'plus-included' && <p class="listing-art-example">
-              {id === 'handoff' && <SiteIcon name="check" size={16} />}
-              {example}
-            </p>}
-            {details && <ul class="listing-art-details">{details.map((detail) => <li>{detail}</li>)}</ul>}
+            {example && <p class="listing-art-example">{example}</p>}
           </div>
           <figcaption>{index + 1}. {name}</figcaption>
         </figure>
@@ -83,54 +64,42 @@ import { campaignImages } from './visuals';
   .listing-art-copy { z-index: 1; padding: 6% 7% 4%; }
   .listing-art-copy strong { display: block; font-size: 8.2cqw; line-height: 1.05; letter-spacing: -.04em; }
   .listing-art-copy p, .listing-art-example { font: 400 5cqw/1.25 var(--body-font); }
-  .listing-art-copy p { margin-top: 3cqw; }
+  .listing-art-copy p { margin-top: 3cqw; text-wrap: pretty; }
   .listing-art-photo { position: relative; flex: 1; min-height: 0; }
   .listing-art-photo img { width: 100%; height: 100%; object-fit: cover; }
   .listing-art-example { z-index: 1; padding: 4% 7%; font-weight: 700; }
   .listing-art-main { background: #fff; }
   .listing-art-main img { object-fit: contain; padding: 3%; }
-  .listing-art-night-feed { background: var(--oat); }
-  .listing-art-night-feed .listing-art-photo, .listing-art-handoff .listing-art-photo { margin-inline: 5%; border-radius: 8px; overflow: hidden; }
-  .listing-art-night-feed .listing-art-photo { margin-bottom: 5%; }
-  .listing-art-night-feed img { object-position: 79% bottom; }
-  .listing-art-logging-speed { background: var(--ivory); }
-  .listing-timings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3%; flex: 1; min-height: 0; margin: 0 7%; }
-  .listing-timings > div { display: flex; flex-direction: column; min-height: 0; padding-bottom: 3cqw; border-radius: 8px; overflow: hidden; background: #fff; text-align: center; }
-  .listing-timings > div:first-child { background: var(--eucalyptus); color: var(--brand); }
-  .listing-timings dt { margin-top: 1.35cqw; font: 700 4.6cqw/1.15 var(--body-font); }
-  .listing-timings dd { display: flex; flex-direction: column; gap: 2.8cqw; flex: 1; min-height: 0; order: -1; }
-  .listing-timing-visual { position: relative; display: grid; place-items: center; flex: 1; min-height: 0; background: #ede1d2 var(--tabletop-photo) center / cover; }
-  .listing-timing-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 85% center; }
-  .listing-timing-value { font-size: 12cqw; line-height: 1; letter-spacing: -.045em; white-space: nowrap; }
-  .listing-timing-value span { font-size: 5cqw; letter-spacing: 0; }
-  .listing-entry-phone { display: grid; align-content: center; justify-items: center; gap: 2cqw; width: 61%; aspect-ratio: 9 / 15; padding: 7%; border: 1cqw solid #293432; border-radius: 3cqw; background: #fff; box-shadow: 0 1cqw 2cqw #202d2945; transform: rotate(-8deg); color: var(--ink); font: 700 3.1cqw/1.15 var(--body-font); }
-  .listing-entry-phone strong { font-size: 6cqw; }
-  .listing-entry-save { width: 100%; padding: .8cqw 0; border-radius: .8cqw; background: var(--brand); color: #fff; }
-  .listing-art-logging-speed .listing-art-example { color: var(--secondary); font-size: 4.2cqw; font-weight: 400; text-align: center; }
-  .listing-art-plus-included { background: linear-gradient(135deg, var(--pale-teal), #e9e4f6); }
-  .listing-art-plus-included .listing-art-copy strong { color: var(--brand); font-size: 7.25cqw; text-wrap: balance; }
-  .listing-art-plus-included :global(.plus-artwork) { width: 62%; margin: auto; }
-  .listing-plus-terms { padding: 2% 7% 5%; text-align: center; font: 400 4.55cqw/1.25 var(--body-font); }
-  .listing-art-handoff { background: #f0edf4; }
-  .listing-art-handoff img { object-position: center 44%; }
-  .listing-art-handoff .listing-art-example {
-    display: flex;
-    align-items: center;
-    gap: 2.5cqw;
-    margin: 3% 7%;
-    padding: 2.5% 4%;
-    border-radius: 6px;
-    background: white;
-    color: var(--brand);
-  }
-  .listing-art-insights { background: var(--pale-teal); }
-  .listing-art-insights .listing-art-photo { flex: none; width: 86%; margin: auto; aspect-ratio: 2 / 1; overflow: hidden; border-radius: 10px; }
-  .listing-art-insights img { position: absolute; width: 126%; height: auto; max-width: none; left: -13%; bottom: -29%; }
-  .listing-art-everyday-care { background: var(--eucalyptus); }
-  .listing-art-everyday-care .listing-art-photo { margin: 0 12% 2%; }
-  .listing-art-everyday-care img { position: absolute; inset: 0; object-fit: contain; filter: drop-shadow(0 2cqw 2cqw #202d2926); }
-  .listing-art-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2cqw; margin: 0 7% 6%; list-style: none; }
-  .listing-art-details li { display: grid; place-items: center; padding: 2.7cqw 2cqw; border-radius: 5px; background: #fff; text-align: center; font: 700 4.3cqw/1.16 var(--body-font); }
+  .listing-art-night-feed { background: var(--midnight); color: white; }
+  .listing-art-night-feed img { object-position: 75% bottom; }
+  .listing-art-bottle { background: #f2e9dc; }
+  .listing-art-bottle .listing-art-copy { position: absolute; width: 54%; left: 0; top: 42%; transform: translateY(-50%); padding: 0 0 0 6%; }
+  .listing-art-bottle .listing-art-copy strong { text-wrap: balance; font-size: 7.15cqw; }
+  .listing-art-bottle .listing-art-copy p { text-wrap: balance; }
+  .listing-art-bottle img { object-position: 76% center; }
+  .listing-art-bottle .listing-art-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg,#f2e9dc 20%,transparent 62%); }
+  .listing-art-bottle .listing-art-example { background: #fff; color: var(--brand); text-align: center; font-size: 5.7cqw; }
+  .listing-art-bottle .listing-art-photo, .listing-art-night-feed .listing-art-photo { overflow: hidden; }
+  .listing-art-handoff { background: var(--eucalyptus); }
+  .listing-art-buttons { background: var(--oat); }
+  .listing-art-buttons .listing-art-copy { text-align: center; }
+  .button-key { margin: 0 4% 5%; flex: 1; min-height: 0; position: relative; }
+  .button-key img { height: 100%; width: auto; margin: auto; filter: drop-shadow(.5cqw 1cqw 1.5cqw #342c2721); }
+  .button-key dl { position: absolute; inset: 0; font: 700 4.2cqw/1.1 var(--body-font); color: var(--brand); }
+  .button-key dl div { position: absolute; transform: translateY(-50%); width: 100%; display: flex; align-items: center; justify-content: space-between; }
+  .button-key dl dd { position: relative; width: 24%; text-align: right; text-wrap: balance; }
+  .button-key dl dd:last-child { text-align: left; margin-left: auto; }
+  .button-key dl dd::before { content: ''; position: absolute; left: calc(100% + 1cqw); top: 50%; width: 5.5cqw; height: .4cqw; background: var(--brand); }
+  .button-key dl dd:last-child::before { left: auto; right: calc(100% + 1cqw); }
+  .button-key dl div:nth-child(1) { top: 16%; }
+  .button-key dl div:nth-child(2) { top: 33%; }
+  .button-key dl div:nth-child(3) { top: 48%; }
+  .button-key dl div:nth-child(4) { top: 61%; }
+  .button-key dl div:nth-child(5) { top: 78%; }
+  .listing-art-everyday-care { background: var(--pale-teal); }
+  .listing-art-everyday-care .listing-art-copy { padding: 9% 6% 3%; text-align: center; }
+  .listing-art-everyday-care .listing-art-photo { margin: 0 10% 6%; }
+  .listing-art-everyday-care img { position: absolute; inset: 0; transform: rotate(52deg) scale(1.08); object-fit: contain; filter: drop-shadow(0 2cqw 2cqw #202d2926); }
 
   @container (width < 860px) { .listing-image-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @container (width < 600px) { .listing-image-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

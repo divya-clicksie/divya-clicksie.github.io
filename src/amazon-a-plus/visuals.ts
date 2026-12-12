@@ -12,12 +12,16 @@ export const timelineIcons = {
 };
 
 export const campaignImages = {
+  appIcon: imageRoot + 'nubo-app-icon.png',
+  appHome: imageRoot + 'nubo-home-screen.png',
   hero: imageRoot + 'campaign-hero.webp',
   heroSmall: imageRoot + 'campaign-hero-840.webp',
   heroMobile: imageRoot + 'campaign-hero-mobile.webp',
   heroMobileSmall: imageRoot + 'campaign-hero-mobile-840.webp',
   buttonMacro: imageRoot + 'button-macro.webp',
   nightTap: imageRoot + 'night-tap.webp',
+  nightFeedHero: imageRoot + 'night-feed-hero.webp',
+  morningHandoff: imageRoot + 'morning-handoff.webp',
   nightFeed: imageRoot + 'night-feed.webp',
   nightTable: imageRoot + 'night-table.webp',
   nightTableSmall: imageRoot + 'night-table-840.webp',

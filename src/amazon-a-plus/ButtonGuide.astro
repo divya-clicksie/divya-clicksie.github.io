@@ -1,0 +1,61 @@
+---
+import { buttonPanels } from './button-guide';
+import { remotePhoto } from './visuals';
+---
+
+<section class="module navigation-carousel" id="demo" aria-labelledby="demo-title" data-carousel>
+  <h2 class="visually-hidden" id="demo-title">How to use the buttons</h2>
+  <div class="carousel-tabs" role="tablist" aria-label="Nubo Remote button guide" hidden>
+    {buttonPanels.map(({ id, tab }, index) => (
+      <button type="button" role="tab" id={`demo-tab-${id}`} aria-controls={`demo-${id}`} aria-selected={index === 0} tabindex={index === 0 ? 0 : -1}>{tab}</button>
+    ))}
+  </div>
+  <div class="carousel-stage">
+    {buttonPanels.map(({ id, title, row, action, alt, result }) => (
+      <article class="banner button-example" id={`demo-${id}`} role="tabpanel" aria-labelledby={`demo-tab-${id}`} tabindex="0">
+        <div class="guide-copy">
+          <h3>{title}</h3>
+          <p>{action}</p>
+          <div class="guide-result">
+            <span>Example after sync</span>
+            <strong>{result}</strong>
+          </div>
+        </div>
+        <div class="guide-remote">
+          <img src={remotePhoto} alt={alt} width="520" height="1077" loading="lazy" decoding="async" />
+          <div class:list={['guide-highlight', id]} style={{top: row + '%'}}></div>
+        </div>
+      </article>
+    ))}
+    <button class="carousel-arrow carousel-prev" type="button" aria-label="Previous button example" hidden></button>
+    <button class="carousel-arrow carousel-next" type="button" aria-label="Next button example" hidden></button>
+  </div>
+</section>
+
+<style>
+  .button-example {
+    display: grid;
+    grid-template-columns: 60% 40%;
+    grid-template-rows: minmax(0, 1fr);
+    align-items: center;
+    padding: var(--carousel-artwork-inset) 7.5% 1.8cqw 10%;
+    background: linear-gradient(115deg, var(--ivory), #f0e8dc);
+  }
+  .guide-copy h3 { font-size: 4.1cqw; line-height: 1.04; letter-spacing: -.045em; text-wrap: balance; }
+  .guide-copy p { margin-top: 1.35cqw; font-size: 1.62cqw; max-width: 44ch; color: var(--secondary); }
+  .guide-result { margin-top: 1.65cqw; background: white; border-radius: 1cqw; width: fit-content; padding: .95cqw 1.5cqw; font: 400 1.25cqw/1.25 var(--body-font); color: var(--secondary); }
+  .guide-result strong { display: block; margin-top: .34em; color: var(--brand); font-size: 1.68cqw; }
+  .guide-remote { position: relative; height: 100%; aspect-ratio: 520 / 1077; justify-self: center; filter: drop-shadow(.5cqw .75cqw .65cqw #33291835); }
+  .guide-remote img { width: 100%; height: 100%; }
+  .guide-highlight { position: absolute; left: 10%; width: 80%; height: 13%; transform: translateY(-50%); border: max(2px, .25cqw) solid var(--brand); background: #12bfba12; border-radius: 6cqw; }
+  .guide-highlight.bottle { height: 16.5%; }
+  .guide-highlight.custom { left: 48%; width: 36%; height: auto; aspect-ratio: 1; border-radius: 50%; }
+  @container (width < 710px) {
+    .button-example { padding: 8cqw 3% 3cqw 5%; }
+    .guide-copy h3 { font-size: 6.8cqw; }
+    .guide-copy p { font-size: 4.15cqw; line-height: 1.26; margin-top: 2.3cqw; }
+    .guide-result { margin-top: 3cqw; border-radius: 2cqw; font-size: 3.3cqw; padding: 1.9cqw 2.5cqw; }
+    .guide-result strong { font-size: 3.85cqw; text-wrap: balance; }
+    .guide-highlight { border-width: .65cqw; }
+  }
+</style>

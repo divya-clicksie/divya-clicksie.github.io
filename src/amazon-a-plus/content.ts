@@ -1,7 +1,7 @@
 import { careMoments, handoffLogs } from './care-moments';
-import { comparisonPanels } from './logging-comparison';
+import { buttonPanels, bottleEntry } from './button-guide';
 import { campaignImages } from './visuals';
-import { plusPanels, sleepForecastExample } from './plus-carousel';
+import { plusPanels } from './plus-carousel';
 
 export const mockupPath = '/amazon-a-plus/';
 export const productionPath = '/amazon-a-plus/production/';
@@ -9,10 +9,10 @@ export const amazonSpecs = 'https://developer-docs.amazon/sp-api/docs/a-plus-pre
 export const videoTime = (seconds: number) => Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
 
 export const palette = [
-  { name: 'Linen', color: '#F8F4EC', use: 'Hero' },
+  { name: 'Midnight', color: '#0D151F', use: 'Night feed hero' },
   { name: 'Eucalyptus', color: '#EAF2ED', use: 'Shared care' },
   { name: 'Pale teal', color: '#E6F4F2', use: 'Intelligence and app features' },
-  { name: 'Lilac', color: '#E9E4F6', use: 'Nubo Plus banner' },
+  { name: 'Ivory', color: '#FCF8EF', use: 'Nubo Plus banner' },
   { name: 'Oat', color: '#F1E8DD', use: 'Hardware' },
   { name: 'Dusk', color: '#182630', use: 'Night logging' },
   { name: 'Ink', color: '#202D29', use: 'Primary type' },
@@ -20,46 +20,40 @@ export const palette = [
 ];
 
 export const hero = {
-  title: ['Track baby care', 'without interrupting it.'],
-  description: 'Log feeds, sleeps, and diapers with one tap.',
-  mobileTitle: 'Log feeds, sleep, and diapers with one tap.',
-  mobileDescription: 'Your phone can stay down.',
+  title: 'Log the night feed with one hand.',
+  description: 'No bright phone screens.',
+  detail: 'No late-night scrolling.',
+  footer: 'Tap Nubo Remote to log feeds, sleep, and diapers. It saves the time so you don’t have to remember it in the morning.',
+  alt: 'A parent presses the bottle button on Nubo Remote with one finger on a dimly lit nightstand.',
 };
-export const remoteCloseup = {
-  title: 'Like a light switch for baby tracking.',
-  resultLabel: 'In the app after sync',
-  entry: handoffLogs[0],
-  footer: 'The Remote saves the time you tapped. The log appears in the shared timeline after Bluetooth sync with a nearby paired phone.',
-  alt: 'A finger presses the bottle button on Nubo Remote.',
-} as const;
+
 export const care = {
-  title: 'When did the baby last eat?',
+  title: 'When was the last bottle?',
+  description: 'Your partner can check while you sleep.',
   example: handoffLogs,
+  footer: 'A nearby paired phone syncs with Nubo Remote over Bluetooth. When online, it shares the log with invited caregivers in the Nubo app.',
+  image: campaignImages.morningHandoff,
+  alt: 'A father holds his baby by a window at sunrise. The shared timeline shows a bottle at 3:10 AM.',
 } as const;
+
 export const remotePlus = {
-  title: 'Nubo Plus premium subscription included for the life of your remote',
-  mobileTitle: 'Nubo Plus',
-  mobileDetail: 'Premium app subscription included for the life of the Remote.',
-  credit: 'Powered by Nubo Intelligence',
-  checklist: [
-    sleepForecastExample.label,
-    'Personalized insights',
-    'Smart reminders',
-    'Advanced growth metrics',
-    'Doctor visit recaps',
-    'and more',
-  ],
-  access: 'Sync regularly with Nubo Remote in the app to keep Plus active on each phone.',
+  title: 'Nubo Plus',
+  offer: 'Premium subscription benefits included for the life of your remote.',
+  footer: 'Each caregiver can unlock Nubo Plus in the app by syncing their phone with Nubo Remote. Every sync renews Plus for 30 days on that phone.',
+  alt: 'Nubo Remote beside the app showing a sleep timer, recent feeds, and a nursing trend.',
 } as const;
+
 export const hardware = {
-  title: 'Made for everyday care.',
+  lead: 'You’ll log feeds, sleep, and diaper changes several times a day.',
+  mobileLead: 'You’ll log feeds, sleep, and diapers around the clock.',
+  title: 'Why not make it easier from day one?',
   features: [
     { title: 'Months of battery life', detail: 'Replaceable CR2032 battery', icon: 'check' },
-    { title: 'Magnetic mount', detail: 'Keep it within grown-up reach', icon: 'leaf' },
+    { title: 'iPhone and Android', detail: 'Shared Nubo app timeline', icon: 'phone' },
     { title: 'Bluetooth sync', detail: 'Logs without Wi-Fi', icon: 'bluetooth' },
-    { title: 'Splash-resistant', detail: 'Handles light splashes', icon: 'drop' },
+    { title: 'Magnetic mount', detail: 'Place it within your reach', icon: 'leaf' },
   ],
-  footer: 'In the box: Nubo Remote with battery installed, milk volume sticker, magnetic mount sticker, spare CR2032 battery, lanyard, and setup and user guides.',
+  desktopFooter: 'Start logging with the battery already installed. The box includes Nubo Remote, a milk volume sticker, a magnetic mount sticker, a spare CR2032 battery, a lanyard, and setup and user guides.',
 } as const;
 export const scenes = [
   {
@@ -67,7 +61,7 @@ export const scenes = [
     image: campaignImages.nightFeed, direction: 'Open on the bassinet and the bottle on the nightstand after a feed. Show the parent, closed curtains, and one amber lamp. Establish the late hour without showing a phone.',
   },
   {
-    start: 3, end: 6, name: 'The tap', caption: 'One tap to log care.',
+    start: 3, end: 6, name: 'The tap', caption: 'Log the feed with one hand.',
     image: campaignImages.nightTap, direction: 'Cut to a real press of the Formula button on the nightstand by second four. Stay in the same lamplight and keep the actual bottle symbol readable.',
   },
   {
@@ -83,80 +77,78 @@ export const scenes = [
     image: campaignImages.careHandoff, direction: 'Cut to the morning handoff in the same room. Show Grandma checking the same entry. Use a demo baby profile and keep the event readable.',
   },
   {
-    start: 17, end: 20, name: 'Product close', caption: 'Nubo Remote. One-tap baby tracking.',
+    start: 17, end: 20, name: 'Product close', caption: 'Nubo Remote. One less thing to remember.',
     image: '/images/hero-device.webp', direction: 'Finish on the real Remote and the official Nubo wordmark. Give the closing caption a full three seconds on screen.',
   },
 ];
 
+const heroImageCopy = ['Nubo Remote', hero.title, hero.description, hero.detail];
+const plusImageCopy = [remotePlus.title, remotePlus.offer];
+
+const panelAssets = (panels: readonly { tab: string }[]) =>
+  panels.flatMap(({ tab }) => [tab + ' · desktop', tab + ' · mobile']);
+
 export const modules = [
   {
-    id: 'hero', name: 'Emotional hero', type: 'Premium Full Image',
-    goal: 'Introduce Nubo Remote as a physical baby tracker and show how the buttons and the Nubo app work together.',
-    assets: ['Hero banner · desktop', 'Hero banner · mobile'],
-    desktop: 'Use the 01e-hero-wall-daylight.png master. Keep the parent and baby on the right and the headline on the left. The wall-mounted Remote is already color-matched to the morning light.',
-    mobile: 'Center the headline and supporting line in a shallow band above the full-width mobile daylight photo. End the fade above the parent’s head and keep both faces and the wall-mounted Remote visible.',
-    mobileImageCopy: [hero.mobileTitle, hero.mobileDescription],
-    imageCopy: ['Nubo Remote', ...hero.title, hero.description],
-    alt: 'A parent cradles a sleeping newborn beside a wall-mounted Nubo Remote.',
+    id: 'hero', name: 'One-handed night feed', type: 'Premium Full Image',
+    goal: 'Show the physical button press before asking shoppers to imagine a night feed.',
+    assets: ['Hero · desktop', 'Hero · mobile'],
+    desktop: 'Place light type over the shadowed wood. Keep the cloth to the left of Nubo Remote. Crop the upright bottle into the upper right corner with bare walnut between the bottle and Remote.',
+    mobile: 'Crop the bottle out of the right edge. Keep the Remote and fingertip on the right. Set the headline on two lines and put each supporting sentence on its own line.',
+    imageCopy: heroImageCopy,
+    mobileImageCopy: heroImageCopy,
+    footer: hero.footer, alt: hero.alt,
   },
   {
-    id: 'care-moments', name: 'Newborn care moments', type: 'Premium Navigation Carousel',
-    panelCount: careMoments.length,
-    goal: 'Help expecting parents picture the moments that make a physical tracker and a shared log worth having.',
-    assets: careMoments.flatMap(({ tab }) => [tab + ' scene · desktop', tab + ' scene · mobile']),
-    desktop: 'Open on the nighttime feed. Place the setup and action on the left and a lifestyle scene on the right, below the tab clearance.',
-    mobile: 'Center one short headline above each full-width photo. Show a single timestamped entry on Next shift.',
-    imageCopy: [],
+    id: 'care-moments', name: 'The next shift', type: 'Premium Full Image',
+    goal: 'Give the next caregiver the answer without requiring a swipe.',
+    assets: ['Handoff · desktop', 'Handoff · mobile'],
+    desktop: 'Keep the sunrise above the treetops visible to the left of Dad and the baby. Show the feed in the shared timeline beside the photo.',
+    mobile: 'Keep the sunrise in frame and the feed time below both faces. Place the question and answer above the photo.',
+    imageCopy: [care.title, care.description, 'Shared timeline', bottleEntry],
+    mobileImageCopy: [care.title, care.description, handoffLogs[0].label + ' · ' + handoffLogs[0].time],
+    footer: care.footer, alt: care.alt,
   },
   {
-    id: 'demo', name: 'Nubo Remote close-up', type: 'Premium Full Image',
-    goal: 'Show the bottle button press and the entry it adds to the shared timeline after sync.',
-    assets: ['Remote close-up · desktop', 'Remote close-up · mobile'],
-    desktop: 'Use the 02b-button-macro.png master. Show the full Remote and fingertip on the right. In the open oat area on the left, pair the headline with one bottle entry captured after syncing a real button press.',
-    mobile: 'Keep the light-switch headline and one timestamped bottle log. Let the Remote and fingertip carry the demonstration. Use the native footer for the Bluetooth sync explanation.',
-    mobileImageCopy: [remoteCloseup.title, `${remoteCloseup.entry.label} · ${remoteCloseup.entry.time}`],
-    imageCopy: [remoteCloseup.title, remoteCloseup.resultLabel, `${remoteCloseup.entry.label} · ${remoteCloseup.entry.detail} · ${remoteCloseup.entry.time}`],
-    footer: remoteCloseup.footer,
-    alt: 'A finger presses the bottle button on Nubo Remote. The matching app entry shows the bottle amount and time.',
+    id: 'demo', name: 'Button guide', type: 'Premium Navigation Carousel',
+    panelCount: buttonPanels.length, assets: panelAssets(buttonPanels), imageCopy: [],
+    goal: 'Show how each tap appears in the app, including a log parents can choose for the + button.',
+    desktop: 'Place the front view of the Remote on the right. Highlight the relevant pair on the first four slides and circle just the + button on the fifth.',
+    mobile: 'Keep the instructions and a readable log example beside the Remote on every panel.',
   },
   {
-    id: 'why-remote', name: 'Why use Nubo Remote?', type: 'Premium Navigation Carousel',
-    panelCount: comparisonPanels.length,
-    goal: 'Show how logging with Nubo Remote gives parents one less reason to pick up a phone. Then show the totals and trends they can see from synced logs.',
-    assets: comparisonPanels.flatMap(({ tab }) => [tab + ' panel · desktop', tab + ' panel · mobile']),
-    desktop: 'Open on Nubo vs. App. Below the tab clearance, place the headline and body on the left and the parent-and-baby photo or bottle-feed example on the right.',
-    mobile: 'Center one headline per panel. Make the family photo full width on App. On Diary, put the filled-in logbook next to one large daily total from the Nubo app.',
-    imageCopy: [],
+    id: 'why-remote', name: 'Everyday care', type: 'Premium Navigation Carousel',
+    panelCount: careMoments.length, assets: panelAssets(careMoments), imageCopy: [],
+    goal: 'Show how the Remote helps when the phone is out of reach, a grandparent takes over, or a clinician asks about feeding.',
+    desktop: 'Pair each situation with a single action and a family photo.',
+    mobile: 'Keep the action above the photograph, below the tab strip.',
   },
   {
-    id: 'plus-access', name: 'Included Nubo Plus access', type: 'Premium Full Image',
-    goal: 'Show the premium app access included with Nubo Remote once shoppers have seen what they can do with it.',
-    assets: ['Nubo Plus access banner · desktop', 'Nubo Plus access banner · mobile'],
-    desktop: 'Set the tagline and Nubo Intelligence credit on the left and the checklist on the right. Use teal checkmarks and light dividers for every row, including “and more.”',
-    mobile: 'Center “Nubo Plus” and the subscription statement together in the artwork. Put the sync details in the native footer.',
-    mobileImageCopy: [remotePlus.mobileTitle, remotePlus.mobileDetail],
-    imageCopy: [remotePlus.title, remotePlus.credit, ...remotePlus.checklist],
-    footer: remotePlus.access,
-    alt: 'Nubo Plus includes Sleep Forecast, insights, reminders, growth metrics, and doctor visit recaps.',
+    id: 'plus-access', name: 'Nubo Plus included with Nubo Remote', type: 'Premium Full Image',
+    goal: 'Explain what Nubo Plus is and how long the Remote includes access. The next carousel shows the features.',
+    assets: ['Plus access · desktop', 'Plus access · mobile'],
+    desktop: 'Place the subscription offer beside the Nubo home screen and Remote. Explain renewal in the native caption.',
+    mobile: 'Keep the app icon and subscription offer legible alongside the phone and Remote.',
+    imageCopy: plusImageCopy,
+    mobileImageCopy: plusImageCopy,
+    footer: remotePlus.footer, alt: remotePlus.alt,
   },
   {
     id: 'plus', name: 'Nubo Plus features', type: 'Premium Navigation Carousel',
-    panelCount: plusPanels.length,
-    goal: 'Show Nubo Plus features for spotting changes, seeing routines, planning the wind-down, and logging with Alexa.',
-    assets: plusPanels.flatMap(({ tab }) => [tab + ' panel · desktop', tab + ' panel · mobile']),
-    desktop: 'Reserve the top 65 px for Amazon’s navigation overlay. Center the title and description on the left and the example on the right within the visible area beneath the tabs.',
-    mobile: 'Center one headline over a large example on each panel. Keep the shared footer and example labels where applicable.',
-    imageCopy: [],
+    panelCount: plusPanels.length, assets: panelAssets(plusPanels), imageCopy: [],
+    goal: 'Lead with the next nap estimate. Then show how to spot sleep patterns, compare bottle amounts, and log by voice.',
+    desktop: 'Place a single example to the right of each benefit.',
+    mobile: 'Use one short headline and one large example per panel.',
   },
   {
-    id: 'hardware', name: 'Hardware and box contents', type: 'Premium Full Image',
-    goal: 'Set expectations for mounting, maintenance, and what comes in the box.',
-    assets: ['Hardware banner · desktop', 'Hardware banner · mobile'],
-    desktop: 'Use Nubo-FlatAngle.png as the product source. Mask along the casing and bring the cool white face closer to neutral. Preserve the teal trim and button markings. Use a soft contact shadow close to the Remote. Center it on the oat texture with the headline above and four equal-width callouts below. Use the native footer for the box contents.',
-    mobile: 'Make the flat-angle product cutout the focus. Keep the three essential hardware labels legible beneath it. Use the native footer for the box contents.',
-    mobileImageCopy: [hardware.title, ...hardware.features.slice(0, 3).map(({ title }) => title)],
-    imageCopy: [hardware.title, ...hardware.features.flatMap(({ title, detail }) => [title, detail])],
-    footer: hardware.footer,
-    alt: 'Nubo Remote features include a replaceable battery, magnetic mounting, Bluetooth sync, and splash resistance.',
+    id: 'hardware', name: 'Easier from day one', type: 'Premium Full Image',
+    goal: 'Connect the daily routine of logging feeds, sleep, and diaper changes to the value of having Nubo Remote from day one.',
+    assets: ['Hardware · desktop', 'Hardware · mobile'],
+    desktop: 'Lead with how often parents log care. Emphasize the question above the angled Remote and four setup facts. Leave the footer blank if it would also appear on mobile.',
+    mobile: 'Place the short reminder about logging feeds, sleep, and diapers above the closing question. Keep the Remote large and leave the footer blank.',
+    mobileImageCopy: [hardware.mobileLead, hardware.title],
+    imageCopy: [hardware.lead, hardware.title, ...hardware.features.flatMap(({ title, detail }) => [title, detail])],
+    desktopFooter: hardware.desktopFooter,
+    alt: 'Nubo Remote with white care buttons and a turquoise edge, lying flat on a warm ivory surface.',
   },
 ];

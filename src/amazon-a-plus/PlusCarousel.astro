@@ -1,11 +1,11 @@
 ---
 import SiteIcon from '../components/SiteIcon.astro';
-import { alexaCommand, noticedComparison, mobileRhythmExample, plusPanels, plusSlideFooter, sleepForecastExample } from './plus-carousel';
+import { alexaCommand, alexaRequirement, exampleCaption, noticedComparison, mobileRhythmExample, plusPanels, plusSlideFooter, sleepForecast } from './plus-carousel';
 import { campaignImages, rhythmScreenshot } from './visuals';
 
 const panelHashAliases: Record<string, string> = {
-  insights: 'plus-overview plus-intelligence',
   'sleep-forecast': 'plus-sleep-prediction',
+  insights: 'plus-overview plus-intelligence',
 };
 const rhythmPercent = (minutes: number) => 100 * minutes / (12 * 60);
 const rhythmTime = (minutes: number) => new Date(Date.UTC(2000, 0, 1, 20, minutes)).toLocaleTimeString('en-US', {
@@ -29,6 +29,15 @@ const rhythmTime = (minutes: number) => new Date(Date.UTC(2000, 0, 1, 20, minute
           <p class="art-desktop">{description}</p>
         </div>
         <div class="plus-visual">
+          {id === 'sleep-forecast' && (
+            <figure class="forecast-example">
+              <div class="forecast-card">
+                <p class="forecast-estimate">Next nap around <strong>{sleepForecast.estimate}</strong></p>
+                <p class="forecast-wind-down">Start winding down around <strong>{sleepForecast.windDown}</strong></p>
+              </div>
+              <figcaption>{exampleCaption}</figcaption>
+            </figure>
+          )}
           {id === 'insights' && (
             <figure class="noticed-example">
               <div class="noticed-card">
@@ -42,7 +51,7 @@ const rhythmTime = (minutes: number) => new Date(Date.UTC(2000, 0, 1, 20, minute
                   </dl>
                 </div>
               </div>
-              <figcaption>Sample app data</figcaption>
+              <figcaption>{exampleCaption}</figcaption>
             </figure>
           )}
           {id === 'rhythm' && (
@@ -61,23 +70,14 @@ const rhythmTime = (minutes: number) => new Date(Date.UTC(2000, 0, 1, 20, minute
                 </ul>
                 <div class="sample-rhythm-axis" aria-hidden="true"><span>8 PM</span><span>2 AM</span><span>8 AM</span></div>
               </div>
-              <figcaption><span class="desktop-carousel-caption">Sample app data</span><span class="mobile-carousel-caption">Illustrative sleep data</span></figcaption>
-            </figure>
-          )}
-          {id === 'sleep-forecast' && (
-            <figure class="forecast-example">
-              <div class="forecast-card">
-                <p class="forecast-label">{sleepForecastExample.label}</p>
-                <strong><span class="art-desktop">{sleepForecastExample.estimate}</span><span class="art-mobile">{sleepForecastExample.mobileTime}</span></strong>
-                <p class="forecast-preparation art-desktop">{sleepForecastExample.preparation}</p>
-              </div>
-              <figcaption>{sleepForecastExample.caption}</figcaption>
+              <figcaption>{exampleCaption}</figcaption>
             </figure>
           )}
           {id === 'alexa' && (
             <figure class="alexa-example">
               <img src={campaignImages.echoShow} alt="Nubo dashboard on an Amazon Echo Show" width="1021" height="685" loading="lazy" decoding="async" />
-              <figcaption>{alexaCommand}</figcaption>
+              <p class="alexa-command">{alexaCommand}</p>
+              <figcaption>{alexaRequirement}</figcaption>
             </figure>
           )}
         </div>
