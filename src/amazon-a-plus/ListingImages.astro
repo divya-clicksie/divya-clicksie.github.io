@@ -1,9 +1,12 @@
 ---
-import HandoffArtwork from './HandoffArtwork.astro';
+import SiteIcon from '../components/SiteIcon.astro';
 import PlusArtwork from './PlusArtwork.astro';
 import { productionPath } from './content';
-import { listingImages, buttonGroups } from './gallery';
-import { remotePhoto } from './visuals';
+import { handoffLogs } from './care-moments';
+import { diaperComparison, listingImages, listingButtons, travelFeatures } from './gallery';
+import { campaignImages } from './visuals';
+
+const heartPath = 'M12 21 3.6 12.6C-2 6.9 5.9-.8 12 5.5 18.1-.8 26 6.9 20.4 12.6Z';
 ---
 
 <section class="listing-images" id="listing-images" aria-labelledby="listing-images-title">
@@ -12,30 +15,80 @@ import { remotePhoto } from './visuals';
     <a href={productionPath + '#listing-images'}>See shot list</a>
   </div>
   <ol class="listing-image-grid">
-    {listingImages.map(({ id, name, title, description, example, image, alt }, index) => (
+    {listingImages.map(({ id, name, title, exampleLabel, exampleIcon, example, image, alt }, index) => (
       <li id={`listing-image-${id}`}>
         <figure>
           <div class:list={['listing-art', `listing-art-${id}`]}>
-            {id === 'plus-included' ? <PlusArtwork square /> : title && <div class="listing-art-copy">
-              <strong>{title}</strong>
-              {description && <p>{description}</p>}
-            </div>}
-            {image && <div class="listing-art-photo"><img src={image} alt={alt} loading="lazy" decoding="async" /></div>}
-            {id === 'handoff' && <HandoffArtwork />}
-            {id === 'buttons' && (
-              <div class="button-key">
-                <img src={remotePhoto} alt="Nubo Remote with nine controls" loading="lazy" />
-                <dl>
-                  {buttonGroups.map(([left, right], index) => (
-                    <div>
-                      <dt class="visually-hidden">{index === 0 ? 'Assist' : 'Left and right buttons'}</dt>
-                      {index === 0 ? <dd>Pair &amp; sync</dd> : <><dd>{left}</dd><dd>{right}</dd></>}
-                    </div>
-                  ))}
-                </dl>
+            {id === 'plus-included' ? (
+              <PlusArtwork square />
+            ) : id !== 'comparison' && title && (
+              <div class="listing-art-copy">
+                {id === 'night-feed' && <span><SiteIcon name="moon" />{example}</span>}
+                <strong>{title}</strong>
               </div>
             )}
-            {example && <p class="listing-art-example">{example}</p>}
+            {image && <div class="listing-art-photo">
+              <img src={image} alt={alt} loading="lazy" decoding="async" />
+              {id === 'shared-care' && <img class="sleep-press" src={campaignImages.remoteInHand} alt="A thumb presses Sleep on Nubo Remote." loading="lazy" />}
+            </div>}
+            {id === 'comparison' && (
+              <div class="diaper-comparison" role="group" aria-label={title}>
+                <span class="versus" aria-hidden="true">vs</span>
+                {diaperComparison.map(({ label, alerts, action, outcome }) => (
+                  <div class="method">
+                    <strong>{label}</strong>
+                    {alerts ? (
+                      <div class="locked-screen">
+                        <SiteIcon name="lock" />{handoffLogs[1].time}
+                        <ul class="phone-alerts" aria-label="Example phone notifications">
+                          {alerts.map(({ icon, label, count }) => (
+                            <li>
+                              {icon === 'heart'
+                                ? <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d={heartPath} /></svg>
+                                : <SiteIcon name={icon} />}
+                              {label}
+                              <span>{count}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ) : (
+                      <div class="wet-button"><img src={campaignImages.remoteFront} alt="The wet diaper button is highlighted at the bottom right." loading="lazy" /></div>
+                    )}
+                    <p>{action}<span>{!alerts && <SiteIcon name="moon" />}{outcome}</span></p>
+                  </div>
+                ))}
+              </div>
+            )}
+            {id === 'buttons' && (
+              <div class="button-key">
+                <img src={campaignImages.remoteFront} alt="Nubo Remote with nine controls" loading="lazy" />
+                <ul>
+                  {listingButtons.map(({ tab, row }) => <li style={{ top: row + '%' }}>{tab}</li>)}
+                </ul>
+              </div>
+            )}
+            {id === 'everyday-care' && (
+              <ul class="travel-features">
+                {travelFeatures.map(({ label, icon }) => (
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d={icon} />
+                    </svg>
+                    {label}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {example && id !== 'night-feed' && (
+              <div class="listing-art-example">
+                {exampleLabel && <span><SiteIcon name="users" />{exampleLabel}</span>}
+                <p>
+                  {exampleIcon && <span class="event-symbol" aria-hidden="true" style={{ '--icon': 'url(' + exampleIcon + ')' }}></span>}
+                  {example}
+                </p>
+              </div>
+            )}
           </div>
           <figcaption>{index + 1}. {name}</figcaption>
         </figure>
@@ -48,7 +101,7 @@ import { remotePhoto } from './visuals';
   .listing-images { margin-block: 36px; }
   .listing-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 14px; }
   .listing-heading a { color: var(--brand); font-size: .85rem; }
-  .listing-image-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; list-style: none; }
+  .listing-image-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; list-style: none; }
   figcaption { margin-top: 7px; color: var(--secondary); font-size: .83rem; }
   .listing-art {
     container-type: inline-size;
@@ -61,47 +114,122 @@ import { remotePhoto } from './visuals';
     background: var(--ivory);
     border: 1px solid var(--line);
   }
-  .listing-art-copy { z-index: 1; padding: 6% 7% 4%; }
-  .listing-art-copy strong { display: block; font-size: 8.2cqw; line-height: 1.05; letter-spacing: -.04em; }
-  .listing-art-copy p, .listing-art-example { font: 400 5cqw/1.25 var(--body-font); }
-  .listing-art-copy p { margin-top: 3cqw; text-wrap: pretty; }
+  .listing-art-copy { z-index: 1; padding: 5.5% 6% 4%; }
+  .listing-art-copy strong { display: block; font-size: 8cqw; line-height: 1.04; letter-spacing: -.045em; text-wrap: balance; }
+  .listing-art-example { font: 400 5cqw/1.22 var(--body-font); text-wrap: balance; }
   .listing-art-photo { position: relative; flex: 1; min-height: 0; }
   .listing-art-photo img { width: 100%; height: 100%; object-fit: cover; }
-  .listing-art-example { z-index: 1; padding: 4% 7%; font-weight: 700; }
+  .listing-art-example { z-index: 1; padding: 2.5% 5%; background: white; color: var(--brand); text-align: center; }
+  .listing-art-example p { display: flex; justify-content: center; align-items: center; gap: 1.5cqw; }
+  .listing-art-example :global(svg) { flex: none; width: 6cqw; height: 6cqw; }
   .listing-art-main { background: #fff; }
-  .listing-art-main img { object-fit: contain; padding: 3%; }
-  .listing-art-night-feed { background: var(--midnight); color: white; }
-  .listing-art-night-feed img { object-position: 75% bottom; }
-  .listing-art-bottle { background: #f2e9dc; }
-  .listing-art-bottle .listing-art-copy { position: absolute; width: 54%; left: 0; top: 42%; transform: translateY(-50%); padding: 0 0 0 6%; }
-  .listing-art-bottle .listing-art-copy strong { text-wrap: balance; font-size: 7.15cqw; }
-  .listing-art-bottle .listing-art-copy p { text-wrap: balance; }
-  .listing-art-bottle img { object-position: 76% center; }
-  .listing-art-bottle .listing-art-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg,#f2e9dc 20%,transparent 62%); }
-  .listing-art-bottle .listing-art-example { background: #fff; color: var(--brand); text-align: center; font-size: 5.7cqw; }
-  .listing-art-bottle .listing-art-photo, .listing-art-night-feed .listing-art-photo { overflow: hidden; }
-  .listing-art-handoff { background: var(--eucalyptus); }
-  .listing-art-buttons { background: var(--oat); }
-  .listing-art-buttons .listing-art-copy { text-align: center; }
-  .button-key { margin: 0 4% 5%; flex: 1; min-height: 0; position: relative; }
-  .button-key img { height: 100%; width: auto; margin: auto; filter: drop-shadow(.5cqw 1cqw 1.5cqw #342c2721); }
-  .button-key dl { position: absolute; inset: 0; font: 700 4.2cqw/1.1 var(--body-font); color: var(--brand); }
-  .button-key dl div { position: absolute; transform: translateY(-50%); width: 100%; display: flex; align-items: center; justify-content: space-between; }
-  .button-key dl dd { position: relative; width: 24%; text-align: right; text-wrap: balance; }
-  .button-key dl dd:last-child { text-align: left; margin-left: auto; }
-  .button-key dl dd::before { content: ''; position: absolute; left: calc(100% + 1cqw); top: 50%; width: 5.5cqw; height: .4cqw; background: var(--brand); }
-  .button-key dl dd:last-child::before { left: auto; right: calc(100% + 1cqw); }
-  .button-key dl div:nth-child(1) { top: 16%; }
-  .button-key dl div:nth-child(2) { top: 33%; }
-  .button-key dl div:nth-child(3) { top: 48%; }
-  .button-key dl div:nth-child(4) { top: 61%; }
-  .button-key dl div:nth-child(5) { top: 78%; }
-  .listing-art-everyday-care { background: var(--pale-teal); }
-  .listing-art-everyday-care .listing-art-copy { padding: 9% 6% 3%; text-align: center; }
-  .listing-art-everyday-care .listing-art-photo { margin: 0 10% 6%; }
-  .listing-art-everyday-care img { position: absolute; inset: 0; transform: rotate(52deg) scale(1.08); object-fit: contain; filter: drop-shadow(0 2cqw 2cqw #202d2926); }
+  .listing-art-main img { object-fit: contain; padding: 2%; }
 
-  @container (width < 860px) { .listing-image-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @container (width < 600px) { .listing-image-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .listing-art-night-feed { background: #0d151f; color: white; }
+  .listing-art-night-feed .listing-art-copy { position: absolute; top: 50%; transform: translateY(-50%); width: 52%; padding: 0 0 0 6%; }
+  .listing-art-night-feed strong { font-size: 8.35cqw; }
+  .listing-art-night-feed span { display: flex; align-items: center; gap: 1.5cqw; margin-bottom: 4cqw; color: var(--light-accent); font-size: 5.6cqw; font-weight: 700; }
+  .listing-art-night-feed :global(svg) { width: 6cqw; height: 6cqw; }
+  .listing-art-night-feed img { object-position: 46% center; }
+  .listing-art-night-feed .listing-art-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #0d151f 5%, #0d151fd9 32%, transparent 55%); }
+
+  .diaper-comparison { display: grid; grid-template-columns: 1fr 1fr; flex: 1; text-align: center; }
+  .versus { position: absolute; left: 50%; top: 9%; transform: translate(-50%, -50%); font-size: 4.6cqw; font-weight: 700; color: var(--secondary); }
+  .method { background: var(--ivory); display: grid; justify-items: center; grid-template-rows: 18cqw 57cqw 1fr; align-items: center; }
+  .method:last-child { background: #d9efea; color: #075759; }
+  .method strong { font-size: 5.9cqw; letter-spacing: -.04em; }
+  .method p { font: 400 4.25cqw/1.15 var(--body-font); }
+  .method p span { display: flex; align-items: center; justify-content: center; gap: 1cqw; margin-top: 1.6cqw; font: 700 5.6cqw/1.1 Quicksand, sans-serif; letter-spacing: -.035em; }
+  .method p :global(svg) { width: 5cqw; height: 5cqw; }
+  .locked-screen, .wet-button { height: 100%; filter: drop-shadow(.4cqw .8cqw 1cqw #342c2733); }
+  .locked-screen {
+    width: 28cqw; border: 1cqw solid #191d21; border-radius: 4cqw; background: linear-gradient(155deg, #182630, #46677b);
+    display: flex; flex-direction: column; align-items: center; gap: 1cqw; padding-top: 5cqw; color: white; font-size: 4cqw; font-weight: 700;
+  }
+  .locked-screen :global(svg) { width: 4cqw; height: 4cqw; }
+  .locked-screen::after { content: ''; width: 40%; height: .5cqw; border-radius: 1cqw; margin: auto 0 1cqw; background: white; }
+  .phone-alerts { display: grid; gap: 1.6cqw; margin-top: 2cqw; list-style: none; width: 36cqw; }
+  .phone-alerts li {
+    display: flex; align-items: center; gap: 1.5cqw; padding: 1.55cqw 1.8cqw;
+    background: white; color: var(--ink); border-radius: 2.4cqw; box-shadow: 0 .8cqw 2cqw #17222e40;
+    font: 700 3.75cqw/1.2 var(--body-font); white-space: nowrap;
+  }
+  .phone-alerts li:nth-child(odd) { transform: translateX(-2cqw); }
+  .phone-alerts li:nth-child(even) { transform: translateX(2cqw); }
+  .phone-alerts li :global(svg) { width: 4.8cqw; height: 4.8cqw; color: #cd4663; stroke-width: 2; }
+  .phone-alerts li:nth-child(2) :global(svg) { color: #147962; }
+  .phone-alerts li:nth-child(3) :global(svg) { color: #3762a0; }
+  .phone-alerts span {
+    margin-left: auto; display: grid; place-items: center; background: #be3445; color: white;
+    min-width: 5.5cqw; height: 5.5cqw; padding-inline: .8cqw; border-radius: 3cqw; font-size: 3.2cqw;
+  }
+  .wet-button { position: relative; aspect-ratio: 1268 / 2626; }
+  .wet-button img { height: 100%; }
+  /* Center on the physical button at (798, 2054) in the 1268 × 2626 photo. */
+  .wet-button::after {
+    content: ''; position: absolute; left: 62.9%; top: 78.2%; transform: translate(-50%, -50%);
+    width: 37.7%; height: 13.65%; border: .65cqw solid var(--brand); border-radius: 5cqw; background: #12bfba24;
+  }
+
+  .listing-art-handoff, .listing-art-shared-care { background: var(--eucalyptus); }
+  .listing-art-handoff .listing-art-copy, .listing-art-shared-care .listing-art-copy, .listing-art-gift .listing-art-copy {
+    padding: 5.5% 3%; text-align: center;
+  }
+  .listing-art-handoff strong, .listing-art-shared-care strong { font-size: 7.5cqw; }
+  .listing-art-handoff img, .listing-art-shared-care img:first-child, .listing-art-gift img { position: absolute; inset: 0; }
+  .listing-art-handoff img { object-position: 8% center; }
+  .listing-art-handoff .listing-art-example {
+    position: absolute; bottom: 5%; left: 5%; padding: 2.7% 4%;
+    border-radius: 3cqw; box-shadow: 0 1cqw 4cqw #19242230;
+  }
+  .listing-art-handoff .listing-art-example > span { display: flex; align-items: center; gap: 1.5cqw; color: var(--secondary); font-size: 4.2cqw; }
+  .listing-art-handoff span :global(svg) { width: 5cqw; height: 5cqw; }
+  .listing-art-handoff .listing-art-example p { margin-top: 1cqw; font-size: 6.8cqw; font-weight: 700; }
+  .listing-art-handoff .event-symbol { width: 7cqw; height: 8.3cqw; mask-size: auto 100%; }
+
+  .listing-art-buttons { background: linear-gradient(130deg, #fcf8ef, var(--oat)); }
+  .listing-art-buttons .listing-art-copy { text-align: center; }
+  .button-key { margin: 0 0 4% 10%; flex: 1; min-height: 0; position: relative; }
+  .button-key img { height: 100%; width: auto; filter: drop-shadow(.5cqw 1cqw 1.5cqw #342c2726); }
+  .button-key ul { position: absolute; inset: 0 0 0 48cqw; list-style: none; color: var(--brand); }
+  .button-key li { position: absolute; transform: translateY(-50%); font-size: 6cqw; font-weight: 700; letter-spacing: -.025em; }
+  .button-key li::before { content: ''; position: absolute; top: 50%; right: calc(100% + 2cqw); width: 11cqw; height: .45cqw; background: currentColor; }
+  .button-key li::after { content: ''; position: absolute; top: 50%; right: calc(100% + 13cqw); transform: translate(50%, -50%); width: 1.6cqw; height: 1.6cqw; border-radius: 50%; background: currentColor; }
+
+
+  .listing-art-shared-care .listing-art-photo { overflow: hidden; }
+  .listing-art-shared-care .listing-art-photo img:first-child { object-position: left center; }
+  .listing-art-shared-care .sleep-press { position: absolute; width: 41%; height: auto; top: 6%; right: -6%; transform: rotate(9deg); filter: drop-shadow(-.5cqw 1cqw 1.6cqw #342c2740); }
+  .listing-art-shared-care .listing-art-example { background: transparent; padding: 2.7cqw 0; font: 700 5.7cqw/1.1 Quicksand, sans-serif; letter-spacing: -.035em; }
+  .listing-art-shared-care .listing-art-example p { gap: 1.8cqw; }
+  .event-symbol { flex: none; width: 11.6cqw; aspect-ratio: 1; background: var(--brand); mask: var(--icon) center / contain no-repeat; }
+
+  .listing-art-everyday-care {
+    display: grid; grid-template-columns: 47% 53%; grid-template-rows: 22% 1fr;
+    background: linear-gradient(135deg, #fcf8ef 15%, #f5e6cf 85%);
+  }
+  .listing-art-everyday-care .listing-art-copy { grid-column: 1 / -1; align-self: center; text-align: center; padding: 0; }
+  .listing-art-everyday-care .listing-art-copy strong { font-size: 7.5cqw; }
+  .listing-art-everyday-care .listing-art-photo {
+    position: absolute; inset: 0; overflow: clip;
+    filter: drop-shadow(-.65cqw 1.3cqw 1.4cqw #5845221c);
+  }
+  /* Only use the cutout's alpha so the original product photograph stays intact. */
+  .listing-art-everyday-care img {
+    position: absolute; bottom: 0; right: -12.5%; width: 79%; height: auto;
+    mask: url('./images/diaper-bag-mask.png') center / contain no-repeat;
+  }
+  .travel-features { grid-area: 2 / 1; display: grid; grid-template-rows: repeat(3, 1fr); padding: 3cqw 3.5cqw 6cqw; list-style: none; }
+  .travel-features li { display: flex; align-items: center; gap: 2.6cqw; text-wrap: balance; font-size: 4.6cqw; line-height: 1.13; letter-spacing: -.035em; font-weight: 700; }
+  .travel-features li + li { border-top: .25cqw solid #60461f31; }
+  .travel-features svg { flex: none; width: 9cqw; height: 9cqw; color: var(--brand); }
+
+  .listing-art-gift { background: #fcf8ef; }
+  .listing-art-gift .listing-art-copy strong { font-size: 7.5cqw; }
+  .listing-art-gift .listing-art-photo { overflow: hidden; }
+  .listing-art-gift img { object-position: 30% center; }
+  .listing-art-gift .listing-art-example { background: transparent; padding: 4% 2%; font: 700 5.7cqw/1.2 Quicksand, sans-serif; letter-spacing: -.035em; }
+
+  @container (width < 780px) { .listing-image-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @container (width < 480px) { .listing-image-grid { grid-template-columns: 1fr; } }
 </style>

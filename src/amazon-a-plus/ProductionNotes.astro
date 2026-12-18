@@ -57,20 +57,20 @@ const imageSize = '1464 × 600 desktop · 600 × 450 mobile';
       <article class="production-module" id="listing-images" aria-labelledby="listing-images-production-title">
         <div class="production-module-label"><p class="eyebrow">Amazon product gallery · Stills</p><a href={mockupPath + '#listing-images'}>Preview image concepts <span aria-hidden="true">↗</span></a></div>
         <h2 id="listing-images-production-title">Listing image shot list</h2>
-        <p>Show the Remote, the bottle press, and the night feed first. Follow with the shared timeline, Plus access, the button guide, and the closing question.</p>
+        <p>Start with the product and a one-handed night feed. Compare logging a wet diaper on a locked phone and on Nubo Remote. Then show the morning handoff, daily buttons, Plus benefits and the familiar icons that help different caregivers use the same Remote. Show Nubo Remote going into a diaper bag with its battery life, splash resistance and offline logging benefits, then close with a baby shower gift.</p>
         <p class="production-spec">2000 × 2000 px square masters · RGB JPEG</p>
         <div class="shot-list listing-shot-list">
           <ol>
-            {listingImages.map(({ name, title, description, example, details, direction }, index) => (
+            {listingImages.map(({ name, title, exampleLabel, example, details, direction }, index) => (
               <li>
                 <span>Image {index + 1}</span>
                 <div>
                   <h3>{name}</h3>
                   {title && <p class="listing-shot-copy">
                     <strong>{title}</strong>
-                    {description && <><br />{description}</>}
-                    {example && <><br />{example}</>}
                     {details?.map((detail) => <><br />{detail}</>)}
+                    {exampleLabel && <><br />{exampleLabel}</>}
+                    {example && <><br />{example}</>}
                   </p>}
                   <p>{direction}</p>
                 </div>
@@ -80,7 +80,7 @@ const imageSize = '1464 × 600 desktop · 600 × 450 mobile';
         </div>
         <div class="field-notes">
           <h3>Suggested replacement for the fourth listing bullet</h3>
-          <p><strong>Nubo Plus, our premium app plan, is included for the life of your Nubo Remote with regular syncing.</strong> {remotePlus.footer}</p>
+          <p><strong>{remotePlus.title}</strong><br />{remotePlus.listingOffer}</p>
         </div>
       </article>
 
@@ -150,7 +150,8 @@ const imageSize = '1464 × 600 desktop · 600 × 450 mobile';
 
       <section class="art-direction" id="story-options" aria-labelledby="story-options-title">
         <h2 id="story-options-title">A+ sequence</h2>
-        <p>Show the Remote in use, follow a button press into the shared log, and answer why to use the Remote before explaining the Plus access included with the purchase.</p>
+        <p>Follow the 3:10 AM bottle into the 6:04 AM handoff. Open the button guide on Bottles so parents can see how the app got the 3 oz amount. Then show everyday care, Plus access and hardware.</p>
+        <p>When reusing an earlier checklist, recheck the night feed, handoff, button guide and Plus artwork against the updated copy before export.</p>
         <div class="production-meta">
           <a href={mockupPath + '#product-description'}>Preview all {modules.length} modules</a>
         </div>
@@ -205,7 +206,8 @@ const imageSize = '1464 × 600 desktop · 600 × 450 mobile';
             <>
               <div class="field-notes">
                 <h3>Capture the synced bottle log</h3>
-                <p>Use the same demo feed for the opening sequence. The 3:10 AM time and three ounces are examples. Capture the actual result of three presses at one ounce per press. Match the time in both caregiver views.</p>
+                <p>Use the same demo feed for the opening sequence. The 3:10 AM time and three ounces are examples. Capture the actual result of three presses at one ounce per press. Match the time and amount in both caregiver views.</p>
+                <p>Keep the guide to four pairs of care buttons. The + button is used for pairing. Leave custom logging out unless verified on shipping hardware and supported apps.</p>
               </div>
               {buttonPanels.map(({id, tab, title, action, result, alt}) => (
                 <section class="copy-box">

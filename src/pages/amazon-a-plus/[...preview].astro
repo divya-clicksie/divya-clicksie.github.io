@@ -1,4 +1,5 @@
 ---
+import { storePath } from '../../amazon-brand-store/content';
 import ShopperPreview from '../../amazon-a-plus/ShopperPreview.astro';
 import ProductionNotes from '../../amazon-a-plus/ProductionNotes.astro';
 import { mockupPath, productionPath } from '../../amazon-a-plus/content';
@@ -35,6 +36,7 @@ const title = production ? 'Production notes | Nubo Amazon Premium A+' : 'Nubo R
         <nav class="review-nav" aria-label="Creative review">
           <a href={mockupPath} aria-current={!production ? 'page' : undefined}>Shopper preview</a>
           <a href={productionPath} aria-current={production ? 'page' : undefined}>Production notes</a>
+          <a href={storePath}>Brand Store</a>
         </nav>
       </div>
     </header>

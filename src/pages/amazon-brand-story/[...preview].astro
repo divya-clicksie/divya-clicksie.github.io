@@ -1,0 +1,105 @@
+---
+import { campaignImages as photos } from '../../amazon-a-plus/visuals';
+import '../../amazon-brand-story/preview.css';
+
+// Creative review only, like the Amazon Store and A+ previews.
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { preview: undefined } }] : [];
+}
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="A founder-led Brand Story carousel concept for the Nubo Remote Amazon listing." />
+    <title>Nubo | Amazon Brand Story mockup</title>
+  </head>
+  <body>
+    <header>
+      <div class="toolbar">
+        <h1>Amazon Brand Story</h1>
+        <div role="group" aria-label="Preview layout" hidden>
+          <button data-view="desktop" aria-pressed="true">Desktop</button>
+          <button data-view="mobile" aria-pressed="false">Mobile</button>
+          <button data-view="all" aria-pressed="false">All cards</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <h2 id="brand">From the brand</h2>
+      <section aria-labelledby="brand">
+        <div class="track" tabindex="0" role="group" aria-label="Nubo story">
+          <div class="cover">
+            <img class="cover-photo" src={photos.heroMobile} alt="A mother holding her sleeping baby in a nursery chair" fetchpriority="high" />
+            <img class="logo" src="/images/nubo-horizontal.svg" alt="Nubo" />
+            <h3>Created by a mom.<br />Designed for real life.</h3>
+            <svg viewBox="0 0 210 14" aria-hidden="true"><path d="M3 11Q94 -4 207 8Q88 4 3 11" fill="#c98457"/></svg>
+          </div>
+
+          <article class="note">
+            <svg class="letter" viewBox="0 0 86 68" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+              <g transform="rotate(-9 43 34)">
+                <path d="M14 26 39 8q4-3 8 0l25 18v34H14z" fill="#f3dfc9"/>
+                <path d="M22 34V15h42v19" fill="#fffdf7"/>
+                <path d="M14 26 43 46 72 26v34H14z" fill="#fcf2df"/>
+                <path d="M15 59 40 41q3-2 6 0l25 18"/>
+                <path d="M43 35c-3-3-12-9-7-13q4-3 7 2 3-5 7-2c5 4-4 11-7 13" fill="#cc744d" stroke="none"/>
+              </g>
+              <path d="m65 10 3-6m3 11 7-4M9 22l-5-3"/>
+            </svg>
+            <p class="eyebrow">A note from our founder</p>
+            <h3>Hi, I’m Divya.</h3>
+            <p>I’m a mom and an engineer. When I had my baby, I was surprised by how much I had to remember on so little sleep.</p>
+            <p>That’s where Nubo began.</p>
+            <svg class="signature" viewBox="0 0 154 62" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 43Q20 25 26 9M6 20C23 -6 62 4 45 24S-6 48 7 34Q18 28 38 38Q44 41 57 24C46 48 61 36 68 26C74 17 62 44 72 37C77 34 85 19 80 22Q77 29 90 26M60 16l1-1M91 23C75 57 101 30 106 22C87 83 65 56 99 40L114 31M129 25C128 16 107 28 112 36Q115 42 129 23Q117 46 147 27"/>
+            </svg>
+          </article>
+
+          <article class="scene night">
+            <img src={photos.nightSettle} alt="A mother beside her baby's bassinet in the glow of a night light" />
+            <div>
+              <h3>Was it 2 a.m.<br />or 3 a.m.?</h3>
+              <p>When did I last feed the baby? Which side did I nurse on? By morning, the night was a blur.</p>
+            </div>
+          </article>
+
+          <article class="invention">
+            <img src={photos.buttonMacro} alt="A fingertip pressing the bottle button on Nubo Remote" />
+            <div>
+              <h3>I just wanted<br />a button.</h3>
+              <p>Something I could tap with one hand, without lighting up the room with my phone.</p>
+              <p><strong>So I built Nubo Remote.</strong></p>
+            </div>
+          </article>
+
+          <article class="scene morning">
+            <img src={photos.morningHandoff} loading="lazy" alt="A dad holding his baby close in the morning light" />
+            <div>
+              <h3>Now it’s your<br />turn to sleep.</h3>
+              <p>Your partner can check the last feed in the Nubo app without waking you to ask.</p>
+            </div>
+          </article>
+
+          <article class="closing">
+            <img src={photos.careHandoff} loading="lazy" alt="A mother and grandmother sharing a quiet moment with the baby" />
+            <div>
+              <h3>A little less<br />to remember.</h3>
+              <p>More room for the cuddles, the quiet moments, and maybe a little more sleep.</p>
+              <p class="signoff">With love, Divya <svg viewBox="0 0 33 30" aria-hidden="true"><path d="M17 27C10 22-4 9 4 4Q11 0 15 13C25-8 42 5 17 27Z" fill="none" stroke="#bf6c45" stroke-width="2.5" stroke-linejoin="round"/></svg></p>
+            </div>
+          </article>
+        </div>
+        <button class="arrow previous" aria-label="Previous card" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button class="arrow next" aria-label="Next card" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </section>
+    </main>
+    <footer>Concept preview · Illustrative photography and draft founder copy for Divya’s review.</footer>
+  </body>
+</html>
+<script>
+  import '../../amazon-brand-story/preview';
+</script>

@@ -1,65 +1,85 @@
 ---
-import { amazonMobileGuide, amazonProduct, amazonStoreGuide, hero, insights, product, storePath, story, workflow } from './content';
----
+import { campaignImages } from '../amazon-a-plus/visuals';
+import {
+  amazonMobileGuide, amazonProduct, amazonStoreGuide, banner, benefits, box, chair,
+  gift, grandma, hero, insights, nap, night, privacy, product, storePath, story, voice,
+} from './content';
 
+const sections = [
+  {
+    id: 'store-header', title: 'Brand header', body: banner.join(' '),
+    note: 'Prepare a 3000 × 600 banner. Keep the logo, promise and faces inside the mobile crop. Check the live crop in Store Builder. The navigation links are local preview controls.',
+  },
+  {
+    id: 'hero', title: hero.name, body: [hero.headline.join(' '), hero.body, ...benefits.map(item => item.text)].join(' '),
+    alt: hero.alt, note: 'Keep the real app screen paired with the Remote. On mobile, set the devices below the copy. Use a native shopping link.',
+  },
+  {
+    id: 'remote', title: product.title, body: product.body,
+    note: 'Use a Product tile. The local price reflects the intended promotion. Let Amazon supply live pricing and shopping controls. Leave prices and buttons out of image exports.',
+  },
+  {
+    id: 'how-it-works', title: grandma.name, body: grandma.headline.join(' ') + ' ' + grandma.body, alt: grandma.alt,
+    note: 'Preserve the three generations and the hand on the Remote. Follow with Sleep and Awake in time order. Keep both button highlights aligned.',
+  },
+  {
+    id: 'timeline', title: nap.label, body: nap.result + ' ' + nap.caption + ' ' + nap.body,
+    note: 'Use the same nap start time and duration as the Grandma story. Keep the sample label visible.',
+  },
+  {
+    id: 'voice', title: voice.name, body: [voice.headline.join(' '), voice.body, voice.example].join(' '),
+    alt: voice.alt, note: 'Use the two previous events from the same sample day. Keep the voice example distinct from the Remote buttons.',
+  },
+  {
+    id: 'insights', title: insights.name, body: [insights.title, insights.body, insights.access].join(' '),
+    alt: insights.alt, note: 'Keep the sample data label and the Plus availability line with the comparison. Check both daily averages at phone size.',
+  },
+  {
+    id: 'privacy', title: privacy.name, body: [privacy.headline.join(' '), privacy.body, ...privacy.details].join(' '),
+    alt: privacy.alt, note: 'Keep the privacy promises specific to nursing details, pumping records and in-app voice logs.',
+  },
+  {
+    id: 'night', title: 'Night feeds', body: night.map(scene => scene.headline.join(' ') + ' ' + scene.body).join(' '),
+    alt: night.map(scene => scene.alt).join(' '), note: 'Pair the bottle press with the lullaby. Stack in that order on mobile.',
+  },
+  {
+    id: 'chair', title: chair.name, body: chair.headline.join(' ') + ' ' + chair.body, alt: chair.alt,
+    note: 'Use the mobile nursery crop on phones. Keep the mounted Remote visible beside the chair.',
+  },
+  {
+    id: 'box', title: box.headline, body: box.items.map(item => item.body).join(' '), alt: box.alt,
+    note: 'Confirm the accessory list against the shipping package. Keep the per-phone sync terms next to Plus access.',
+  },
+  {
+    id: 'gift', title: gift.name, body: gift.headline.join(' ') + ' ' + gift.body, alt: gift.alt,
+    note: 'Preserve the retail package in the open gift. The outer gift box is a prop.',
+  },
+  {
+    id: 'our-story', title: story.title, body: story.body,
+    note: 'Close with the heart, the parent story and a native shopping link for the same product.',
+  },
+];
+---
 <main class="store-build" id="main-content">
   <header>
     <h1>Build notes</h1>
-    <p>Recreate the mockup as one Store homepage. Set the headlines and body copy in Store Builder. Capture the image areas from the preview for the image tiles.</p>
+    <p>Local proposal for <a href={storePath}>desktop</a> and <a href={storePath + '?view=mobile'}>mobile</a>. Use native text and shopping controls for <a href={amazonProduct} target="_blank" rel="noopener noreferrer">ASIN B0CJLNBG4P</a>. Upload the <a href={campaignImages.appIcon} download="nubo-store-logo.png">square logo</a> separately.</p>
+    <p>The timeline, voice entries and comparison use illustrative records. Verify against a demo profile before preparing artwork. Confirm the AI image disclosure for each desktop and mobile asset, including the Grandma, morning handoff, bottle, lullaby and nursery scenes.</p>
     <p class="store-build-links"><a href={amazonStoreGuide} target="_blank" rel="noopener noreferrer">Amazon Store tile specifications ↗</a><a href={amazonMobileGuide} target="_blank" rel="noopener noreferrer">Amazon mobile preview guide ↗</a></p>
   </header>
-
   <ol class="store-build-order">
-    <li>
-      <h2><a href={`${storePath}#store-header`}>Brand header</a></h2>
-      <p>Capture the shallow oat banner with the wordmark at 3000 × 600 px. Use the same dimensions for both header images. Upload a separate square Nubo logo of at least 400 × 400 px for the Store navigation.</p>
-    </li>
-    <li>
-      <h2><a href={`${storePath}#hero`}>Hero</a></h2>
-      <p>Use a split row with a Text tile and a standalone Image tile. Keep the copy first in the mobile layout. Use the desktop and mobile nursery compositions shown in the preview.</p>
-      <dl class="store-build-copy">
-        <div><dt>Label</dt><dd>{hero.name}</dd></div>
-        <div><dt>Headline</dt><dd>{hero.headline.join(' ')}</dd></div>
-        <div><dt>Body</dt><dd>{hero.body}</dd></div>
-        <div><dt>Link</dt><dd>{hero.action} to ASIN B0CJLNBG4P</dd></div>
-        <div><dt>Image alt text</dt><dd>{hero.alt}</dd></div>
-      </dl>
-      <p>Export the 4:3 hero image at 1800 × 1350 px for desktop and 1680 × 1260 px for mobile. Use the full-resolution nursery masters and preserve both faces and the wall-mounted Remote.</p>
-    </li>
-    <li>
-      <h2><a href={`${storePath}#remote`}>Product tile</a></h2>
-      <p>Use a full-width Product editorial tile for <a href={amazonProduct} target="_blank" rel="noopener noreferrer">ASIN B0CJLNBG4P</a>. Amazon supplies the product image and link. The mockup shows the Remote cutout as a visual reference for this placement.</p>
-      <dl class="store-build-copy">
-        <div><dt>Title</dt><dd>{product.title}</dd></div>
-        <div><dt>Description</dt><dd>{product.body}</dd></div>
-      </dl>
-    </li>
-    <li>
-      <h2><a href={`${storePath}#how-it-works`}>How it works</a></h2>
-      <p>Use “{workflow.title}” as the section heading. Capture three square images at 1500 × 1500 px, then add the corresponding headings and short descriptions in native Text tiles. Keep the order on mobile. The middle visual illustrates a sample timeline.</p>
-      <dl class="store-build-copy">
-        {workflow.steps.map(({ title, body, alt }) => (
-          <div><dt>{title}</dt><dd>{body}<small>Image alt text · {alt}</small></dd></div>
-        ))}
-      </dl>
-    </li>
-    <li>
-      <h2><a href={`${storePath}#insights`}>Nubo Intelligence</a></h2>
-      <p>Use a split row with a Text tile and an Image tile for the Nubo Noticed example. Keep the sample data label inside the image. Check the periods and amounts at actual phone size.</p>
-      <dl class="store-build-copy">
-        <div><dt>Label</dt><dd>{insights.name}</dd></div>
-        <div><dt>Headline</dt><dd>{insights.title}</dd></div>
-        <div><dt>Body</dt><dd>{insights.body}</dd></div>
-        <div><dt>Image alt text</dt><dd>{insights.alt}</dd></div>
-      </dl>
-    </li>
-    <li>
-      <h2><a href={`${storePath}#our-story`}>Brand story</a></h2>
-      <p>Close with a centered Text tile.</p>
-      <dl class="store-build-copy">
-        <div><dt>Headline</dt><dd>{story.title}</dd></div>
-        <div><dt>Body</dt><dd>{story.body}</dd></div>
-      </dl>
-    </li>
+    {sections.map(section => (
+      <li>
+        <h2><a href={storePath + '#' + section.id}>{section.title}</a></h2>
+        <p>{section.note}</p>
+        <dl class="store-build-copy">
+          <div><dt>Copy</dt><dd>{section.body}</dd></div>
+          {section.alt && <div><dt>Image alt text</dt><dd>{section.alt}</dd></div>}
+          {section.id === 'how-it-works' && nap.steps.map(({ time, title, body, alt }) => (
+            <div><dt>{time}</dt><dd>{title.join(' ')} {body}<small>Image alt text · {alt}</small></dd></div>
+          ))}
+        </dl>
+      </li>
+    ))}
   </ol>
 </main>

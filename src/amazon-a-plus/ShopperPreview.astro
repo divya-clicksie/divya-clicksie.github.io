@@ -22,6 +22,7 @@ const tabletopBackground = { '--tabletop-photo': `url(${campaignImages.tabletop}
       <div class="preview-jump-links">
         <a href="#product-description">View A+ story</a>
         <a href="#care-moments">View caregiver handoff</a>
+        <a href="#demo">View button guide</a>
         <a href="#listing-images">View listing image concepts</a>
       </div>
     </div>
@@ -53,7 +54,7 @@ const tabletopBackground = { '--tabletop-photo': `url(${campaignImages.tabletop}
         <div class="banner closeup-banner">
           <img class="closeup-photo" src={campaignImages.nightFeedHero} alt={hero.alt} width="3840" height="2160" fetchpriority="high" />
           <div class="closeup-copy">
-            <div class="hero-mark">Nubo Remote</div>
+            <div class="hero-mark">{hero.label}</div>
             <h1 id="hero-title">{hero.title}</h1>
             <p>{hero.description}<br />{hero.detail}</p>
           </div>
@@ -73,7 +74,7 @@ const tabletopBackground = { '--tabletop-photo': `url(${campaignImages.tabletop}
           </div>
           <div class="handoff-photo">
             <img src={care.image} alt={care.alt} width="3456" height="2400" loading="lazy" decoding="async" />
-            <span class="art-mobile">{care.example[0].label} · {care.example[0].time}</span>
+            <span class="art-mobile">{bottleEntry}</span>
           </div>
         </div>
         <p class="native-footer">{care.footer}</p>

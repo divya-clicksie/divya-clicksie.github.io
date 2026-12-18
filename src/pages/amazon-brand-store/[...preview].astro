@@ -1,4 +1,5 @@
 ---
+import { mockupPath } from '../../amazon-a-plus/content';
 import BuildNotes from '../../amazon-brand-store/BuildNotes.astro';
 import StorePreview from '../../amazon-brand-store/StorePreview.astro';
 import { buildNotesPath, storePath } from '../../amazon-brand-store/content';
@@ -33,6 +34,7 @@ const title = production ? 'Build notes | Nubo Amazon Brand Store' : 'Nubo | Ama
         <nav class="store-toolbar-nav" aria-label="Mockup">
           <a href={storePath} aria-current={!production ? 'page' : undefined}>Preview</a>
           <a href={buildNotesPath} aria-current={production ? 'page' : undefined}>Build notes</a>
+          <a href={mockupPath + '#product-description'}>Listing &amp; A+</a>
         </nav>
         {!production && (
           <div class="store-size-switch" role="group" aria-label="Preview size" hidden>
@@ -52,18 +54,31 @@ const title = production ? 'Build notes | Nubo Amazon Brand Store' : 'Nubo | Ama
 
   if (preview && switcher) {
     const buttons = switcher.querySelectorAll<HTMLButtonElement>('button[data-store-size]');
-    const url = new URL(window.location.href);
     const displaySize = (size: string) => {
       preview.dataset.storePreview = size;
       for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.storeSize === size));
+      document.title = `Nubo Store | ${size === 'mobile' ? 'Mobile' : 'Desktop'} preview`;
     };
 
-    displaySize(url.searchParams.get('view') === 'mobile' ? 'mobile' : 'desktop');
+    displaySize(new URLSearchParams(location.search).get('view') === 'mobile' ? 'mobile' : 'desktop');
     switcher.hidden = false;
+    const sections = [...preview.querySelectorAll('section')];
     for (const button of buttons) {
       button.addEventListener('click', () => {
         const size = button.dataset.storeSize === 'mobile' ? 'mobile' : 'desktop';
+        if (preview.dataset.storePreview === size) return;
+        // Keep the section under the sticky toolbar in view across layout changes.
+        const top = switcher.closest('header')!.getBoundingClientRect().bottom + 16;
+        const section = sections.find(el => el.getBoundingClientRect().bottom > top);
+        const before = section?.getBoundingClientRect();
         displaySize(size);
+        if (section && before && before.top <= top) {
+          requestAnimationFrame(() => {
+            const progress = (top - before.top) / before.height;
+            window.scrollTo(0, section.offsetTop + progress * section.offsetHeight - top);
+          });
+        }
+        const url = new URL(window.location.href);
         if (size === 'mobile') url.searchParams.set('view', size);
         else url.searchParams.delete('view');
         window.history.replaceState(null, '', url);

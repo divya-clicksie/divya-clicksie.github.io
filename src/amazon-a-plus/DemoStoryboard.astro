@@ -1,6 +1,7 @@
 ---
 import { productionPath, scenes, videoTime } from './content';
 import { galleryShots, galleryVideo } from './gallery';
+import BrandMark from './BrandMark.astro';
 import TabletopFrame from './TabletopFrame.astro';
 
 interface Props {
@@ -29,7 +30,7 @@ const rangeId = id + '-progress';
         {
           'frame-tabletop': gallery,
           'frame-app': !gallery && index === 3,
-          'frame-product': !gallery && index === 5,
+          'frame-close': index === shots.length - 1,
         },
       ]} data-start={shot.start} hidden={index !== 0}>
         {'image' in shot ? (
@@ -37,6 +38,7 @@ const rangeId = id + '-progress';
         ) : (
           <TabletopFrame shot={shot} />
         )}
+        {index === shots.length - 1 && <div class="closing-logo"><BrandMark id={dialogId} /></div>}
         <figcaption>
           {shot.caption}
           {'extraCaption' in shot && shot.extraCaption && shot.extraCaption !== 'Later' && <small>{shot.extraCaption}</small>}

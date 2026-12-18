@@ -1,0 +1,31 @@
+---
+import { campaignImages } from './visuals';
+
+interface Props {
+  id: string;
+  symbolOnly?: boolean;
+}
+
+const { id, symbolOnly = false } = Astro.props;
+const maskId = id + '-heart';
+---
+
+<span class:list={['brand-mark', { 'symbol-only': symbolOnly }]} role={symbolOnly ? undefined : 'img'} aria-label={symbolOnly ? undefined : 'Nubo'} aria-hidden={symbolOnly || undefined}>
+  <svg viewBox="128 180 768 664" aria-hidden="true">
+    <defs>
+      <!-- Use the ivory heart as a luminance mask so the square app background drops out. -->
+      <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+        <image href={campaignImages.appIcon} width="1024" height="1024" style="filter: grayscale(1) contrast(4)" />
+      </mask>
+    </defs>
+    <rect width="1024" height="1024" mask={`url(#${maskId})`} />
+  </svg>
+  {!symbolOnly && <span class="wordmark"></span>}
+</span>
+
+<style>
+  .brand-mark { display: flex; align-items: center; gap: 5%; width: 100%; color: #2e6073; }
+  .brand-mark svg { width: 25%; fill: currentColor; }
+  .symbol-only svg { width: 100%; }
+  .wordmark { width: 70%; aspect-ratio: 110.848 / 34.492; background: currentColor; mask: url('/images/nubo-logo.svg') center / contain no-repeat; }
+</style>

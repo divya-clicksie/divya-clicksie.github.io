@@ -1,70 +1,124 @@
 ---
+import BrandMark from '../amazon-a-plus/BrandMark.astro';
 import SiteIcon from '../components/SiteIcon.astro';
-import { care } from '../amazon-a-plus/content';
 import { noticedComparison } from '../amazon-a-plus/plus-carousel';
-import { campaignImages } from '../amazon-a-plus/visuals';
-import { amazonProduct, hero, insights, product, story, workflow } from './content';
+import { campaignImages, timelineIcons } from '../amazon-a-plus/visuals';
+import {
+  amazonProduct, banner, benefits, box, chair, gift, grandma, hero, insights,
+  nap, night, privacy, product, story, timeline, voice,
+} from './content';
 ---
 
 <main class="store-preview" id="main-content" aria-label="Nubo Store homepage preview" data-store-preview>
-  <header class="store-masthead" id="store-header" style={`--header-photo: url(${campaignImages.tabletop})`}>
-    <img src="/images/nubo-logo.svg" width="172" height="54" alt="Nubo" />
+  <header class="store-masthead" id="store-header">
+    <img src="/images/hero-mother-baby.webp" alt="" fetchpriority="high" />
+    <div class="store-banner">
+      <div class="store-lockup"><BrandMark id="store-header" /></div>
+      <p>{banner[0]} {banner[1]} <em>{banner[2]}</em></p>
+    </div>
   </header>
+  <nav class="store-navigation" aria-label="Nubo Store preview sections">
+    <a href="#store-header"><img src={campaignImages.appIcon} width="44" height="44" alt="" />Nubo</a>
+    <a href="#hero">Nubo Remote</a>
+    <a href="#how-it-works">How it works</a>
+    <a href="#gift">Gifts</a>
+  </nav>
 
   <div class="store-content">
-    <section class="store-hero store-split" id="hero" aria-labelledby="hero-title">
-      <div class="store-hero-copy">
-        <p class="store-kicker">{hero.name}</p>
-        <h1 id="hero-title">{hero.headline[0]} <span>{hero.headline[1]}</span></h1>
-        <p>{hero.body}</p>
-        <a class="store-action" href={amazonProduct} target="_blank" rel="noopener noreferrer">{hero.action}<span aria-hidden="true">↗</span></a>
+    <section id="hero" aria-labelledby="hero-title">
+      <div class="store-lead" style={`--surface: url(${campaignImages.tabletop})`}>
+        <div class="store-copy">
+          <p class="store-kicker">{hero.name}</p>
+          <h1 id="hero-title">{hero.headline[0]} <em>{hero.headline[1]}</em></h1>
+          <p>{hero.body}</p>
+          <a class="store-action" href={amazonProduct} target="_blank" rel="noopener noreferrer">{hero.action}<span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="store-pair" role="img" aria-label={hero.alt}>
+          <div class="store-phone"><img src={campaignImages.appHome} width="1206" height="2622" alt="" fetchpriority="high" /></div>
+          <img class="store-device" src={campaignImages.remoteFront} width="1268" height="2626" alt="" fetchpriority="high" />
+        </div>
       </div>
-      <div class="store-hero-art" id="hero-art">
-        <img class="store-hero-desktop" src={campaignImages.hero} width="1680" height="945" alt={hero.alt} fetchpriority="high" />
-        <img class="store-hero-mobile" src={campaignImages.heroMobile} width="1440" height="880" alt={hero.alt} />
-      </div>
+      <ul class="store-benefits">
+        {benefits.map(({ icon, text }) => <li><SiteIcon name={icon} size={23} />{text}</li>)}
+      </ul>
     </section>
 
     <section class="store-product" id="remote" aria-labelledby="remote-title">
       <div class="store-product-art" id="remote-art">
-        <img src="/images/hero-device.webp" width="520" height="1077" loading="lazy" alt={product.alt} />
+        <img src="/images/hero-device.webp" width="520" height="1077" alt={product.alt} />
       </div>
       <div class="store-product-copy">
         <h2 id="remote-title">{product.title}</h2>
         <p>{product.body}</p>
       </div>
-      <a class="store-action store-action-secondary" href={amazonProduct} target="_blank" rel="noopener noreferrer">{product.action}<span aria-hidden="true">↗</span></a>
+      <div class="store-price"><strong>{product.price}</strong> <s>List {product.listPrice}</s></div>
+      <a class="store-action" href={amazonProduct} target="_blank" rel="noopener noreferrer">View on Amazon<span aria-hidden="true">↗</span></a>
     </section>
 
-    <section class="store-workflow" id="how-it-works" aria-labelledby="workflow-title">
-      <h2 id="workflow-title">{workflow.title}</h2>
-      <ol class="store-steps">
-        {workflow.steps.map((step) => (
-          <li>
-            <div class:list={['store-step-art', `store-step-${step.id}`]} id={`${step.id}-art`}>
-              {step.id === 'tap' && <img src={campaignImages.buttonMacro} width="1680" height="945" alt={step.alt} loading="lazy" />}
-              {step.id === 'sync' && (
-                <figure class="store-phone">
-                  <div class="store-phone-camera" aria-hidden="true"></div>
-                  <div class="store-phone-screen">
-                    <div class="store-phone-title"><img src="/images/nubo-logo.svg" width="54" height="17" alt="Nubo" /><span>Today</span></div>
-                    <p>Shared timeline</p>
-                    <ul>
-                      {care.example.map(({ time, label, icon }) => (
-                        <li><span class="store-event-icon" style={`--event-icon: url(${icon})`} aria-hidden="true"></span><strong>{label}</strong><span>{time}</span></li>
-                      ))}
-                    </ul>
-                    <span class="store-phone-sample">Sample timeline</span>
-                  </div>
-                </figure>
-              )}
-              {step.id === 'share' && <img src={campaignImages.careClose} width="900" height="1200" alt={step.alt} loading="lazy" />}
+    <section id="how-it-works" aria-labelledby="grandma-title">
+      <div class="store-hero store-split">
+        <div class="store-copy">
+          <p class="store-kicker">{grandma.name}</p>
+          <h2 id="grandma-title">{grandma.headline[0]} <em>{grandma.headline[1]}</em></h2>
+          <p>{grandma.body}</p>
+        </div>
+        <div class="store-photo" id="hero-art">
+          <img src={campaignImages.careHandoff} width="1680" height="945" alt={grandma.alt} loading="lazy" />
+          <img class="store-hand" src={campaignImages.remoteInHand} width="2642" height="4640" alt="" loading="lazy" />
+        </div>
+      </div>
+      <ol class="store-split store-steps">
+        {nap.steps.map(({ button, time, title, body, alt }) => (
+          <li class={`store-step store-${button}`}>
+            <div>
+              <p class="store-kicker">{time}</p>
+              <h3>{title[0]} <em>{title[1]}</em></h3>
+              <p>{body}</p>
             </div>
-            <h3>{step.title}</h3>
-            <p>{step.body}</p>
+            <div class="store-button" id={`${button}-art`}>
+              <img src={campaignImages.remoteFront} width="1268" height="2626" loading="lazy" alt={alt} />
+              <svg viewBox="0 0 1268 2626" fill="none" stroke-width="17" aria-hidden="true">
+                {button === 'awake' ? (
+                  <circle cx="418" cy="852" r="148" />
+                ) : (
+                  <rect x="591" y="704" width="416" height="296" rx="148" />
+                )}
+              </svg>
+            </div>
           </li>
         ))}
       </ol>
+    </section>
+
+    <section class="store-split store-result" id="timeline" aria-labelledby="timeline-title">
+      <div class="store-copy">
+        <p class="store-kicker"><SiteIcon name="users" size={19} />{nap.label}</p>
+        <h2 id="timeline-title">{nap.result} <em>{nap.caption}</em></h2>
+        <p>{nap.body}</p>
+      </div>
+      <figure class="store-log">
+        <figcaption>Sam’s day <span>Sample timeline</span></figcaption>
+        <ol>
+          {timeline.map(({ icon, time, event }) => (
+            <li><img src={timelineIcons[icon]} width="36" height="36" alt="" />{event}<span>{time}</span></li>
+          ))}
+        </ol>
+      </figure>
+    </section>
+
+    <section class="store-split store-voice" id="voice" aria-labelledby="voice-title">
+      <div class="store-copy">
+        <p class="store-kicker"><SiteIcon name="sparkles" size={19} />{voice.name}</p>
+        <h2 id="voice-title">{voice.headline[0]} <em>{voice.headline[1]}</em></h2>
+        <p>{voice.body}</p>
+      </div>
+      <figure class="voice-example">
+        <blockquote><SiteIcon name="mic" size={26} />{voice.example}</blockquote>
+        <figcaption>Example voice log</figcaption>
+        {timeline.slice(0, 2).map(({ icon, event, time }) => (
+          <div><img src={timelineIcons[icon]} width="23" height="23" alt="" />{event}<span>{time}</span></div>
+        ))}
+      </figure>
     </section>
 
     <section class="store-insights store-split" id="insights" aria-labelledby="insights-title">
@@ -72,6 +126,7 @@ import { amazonProduct, hero, insights, product, story, workflow } from './conte
         <p class="store-kicker"><SiteIcon name="sparkles" size={17} />{insights.name}</p>
         <h2 id="insights-title">{insights.title}</h2>
         <p>{insights.body}</p>
+        <p class="store-access">{insights.access}</p>
       </div>
       <div class="store-insights-art" id="insights-art">
         <figure class="store-noticed">
@@ -89,9 +144,68 @@ import { amazonProduct, hero, insights, product, story, workflow } from './conte
       </div>
     </section>
 
+    <section class="store-split store-private" id="privacy" aria-labelledby="privacy-title">
+      <div class="store-photo">
+        <img src={campaignImages.morningHandoff} alt={privacy.alt} loading="lazy" />
+      </div>
+      <div class="store-copy">
+        <p class="store-kicker"><SiteIcon name="lock" size={18} />{privacy.name}</p>
+        <h2 id="privacy-title">{privacy.headline[0]} <em>{privacy.headline[1]}</em></h2>
+        <p>{privacy.body}</p>
+        <ul>{privacy.details.map(detail => <li><SiteIcon name="check" size={19} />{detail}</li>)}</ul>
+      </div>
+    </section>
+
+    <section class="store-split store-night" id="night" aria-label="Night feeds">
+      {night.map(({ name, headline, body, image, alt }) => (
+        <div>
+          <img src={image} loading="lazy" alt={alt} />
+          <div class="store-copy">
+            <p class="store-kicker">{name}</p>
+            <h2>{headline[0]} <em>{headline[1]}</em></h2>
+            <p>{body}</p>
+          </div>
+        </div>
+      ))}
+    </section>
+    <section class="store-split store-chair" id="chair" aria-labelledby="chair-title">
+      <div class="store-photo" id="chair-art">
+        <img class="chair-wide" src={campaignImages.hero} width="1680" height="945" alt={chair.alt} loading="lazy" />
+        <img class="chair-mobile" src={campaignImages.heroMobile} width="1440" height="880" alt={chair.alt} loading="lazy" />
+      </div>
+      <div class="store-copy">
+        <p class="store-kicker">{chair.name}</p>
+        <h2 id="chair-title">{chair.headline[0]} <em>{chair.headline[1]}</em></h2>
+        <p>{chair.body}</p>
+      </div>
+    </section>
+
+    <section class="store-split store-box" id="box" aria-labelledby="box-title">
+      <div class="store-copy">
+        <h2 id="box-title">{box.headline}</h2>
+        <dl>
+          {box.items.map(({ name, body }) => <div><dt>{name}</dt><dd>{body}</dd></div>)}
+        </dl>
+      </div>
+      <img src={campaignImages.remoteBox} width="2864" height="3504" alt={box.alt} loading="lazy" />
+    </section>
+
+    <section class="store-split store-gift" id="gift" aria-labelledby="gift-title">
+      <div class="store-photo" id="gift-art">
+        <img src={campaignImages.remoteGift} width="6000" height="4000" alt={gift.alt} loading="lazy" />
+      </div>
+      <div class="store-copy">
+        <p class="store-kicker">{gift.name}</p>
+        <h2 id="gift-title">{gift.headline[0]} <em>{gift.headline[1]}</em></h2>
+        <p>{gift.body}</p>
+      </div>
+    </section>
+
     <section class="store-story" id="our-story" aria-labelledby="story-title">
+      <div class="store-signature"><BrandMark id="store-story" symbolOnly /></div>
       <h2 id="story-title">{story.title}</h2>
       <p>{story.body}</p>
+      <a class="store-action" href={amazonProduct} target="_blank" rel="noopener noreferrer">{product.action}<span aria-hidden="true">↗</span></a>
     </section>
   </div>
 </main>

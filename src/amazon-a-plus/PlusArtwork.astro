@@ -13,13 +13,13 @@ const Heading = square ? 'strong' : 'h2';
       <img src={campaignImages.appIcon} alt="" width="1024" height="1024" loading="lazy" />
       {remotePlus.title}
     </Heading>
-    <p class="offer">{remotePlus.offer}</p>
+    <p class="offer">{square ? remotePlus.listingOffer : remotePlus.offer}</p>
   </div>
   <div class="devices" role="img" aria-label={remotePlus.alt}>
     <div class="phone">
       <img class="screen" src={campaignImages.appHome} width="1206" height="2622" alt="" loading="lazy" />
     </div>
-    <img class="remote" src={remotePhoto} width="520" height="1077" alt="" loading="lazy" />
+    <img class="remote" src={square ? campaignImages.remoteFront : remotePhoto} width="520" height="1077" alt="" loading="lazy" />
   </div>
 </div>
 
@@ -47,10 +47,10 @@ const Heading = square ? 'strong' : 'h2';
     position: absolute; left: 60%; top: 18%; width: 32%; height: auto; transform: rotate(7deg);
     filter: drop-shadow(.2cqw .38cqw .28cqw #3e271a70) drop-shadow(.45cqw 1.15cqw 1cqw #422a185c);
   }
-  .square .copy { inset: 5% 5% auto; width: auto; text-align: center; transform: none; }
-  .square .plus-title { justify-content: center; font-size: 8.5cqw; }
-  .square .offer { font-size: 5.25cqw; }
-  .square .devices { top: 34%; right: 17%; width: 66%; height: 66%; }
+  .square .copy { inset: 6% 5% auto; width: auto; text-align: center; transform: none; }
+  .square .plus-title { justify-content: center; font-size: 9cqw; }
+  .square .offer { font-size: 5.7cqw; margin-top: 2.5cqw; }
+  .square .devices { width: 64%; right: 18%; top: 34%; height: 63%; }
   .square .surface { width: 100%; mask-image: linear-gradient(transparent 25%, black 66%); }
   @container (width < 710px) {
     .wide .copy { left: 4.5%; width: 43%; }

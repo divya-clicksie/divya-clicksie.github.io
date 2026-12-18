@@ -1,61 +1,107 @@
-import { bottleEntry } from './button-guide';
-import { hardware, remotePlus } from './content';
-import { campaignImages, remotePhoto } from './visuals';
+import { buttonPanels } from './button-guide';
+import { handoffLogs } from './care-moments';
+import { care, remotePlus } from './content';
+import { campaignImages, timelineIcons } from './visuals';
+
+const careButtons = [
+  ['Awake', 'Sleep'],
+  ['Left nursing', 'Right nursing'],
+  ['Formula', 'Pumped milk'],
+  ['Dirty diaper', 'Wet diaper'],
+] as const;
+
+export const buttonGroups = [['Assist (+)', 'Pairing'], ...careButtons] as const;
+export const listingButtons = [{ tab: 'Pairing', row: 15.7 }, ...buttonPanels].sort((a, b) => a.row - b.row);
+const phoneAlerts = [
+  { icon: 'heart', label: 'New posts', count: 12 },
+  { icon: 'questions', label: 'Messages', count: 5 },
+  { icon: 'mail', label: 'Emails', count: 24 },
+] as const;
+export const diaperComparison = [
+  { label: 'Phone App', alerts: phoneAlerts, action: 'Unlock → Open → Log', outcome: 'A quick scroll?' },
+  { label: 'Nubo Remote', action: 'Tap once', outcome: 'Back to sleep.' },
+] as const;
 
 interface ListingImage {
   id: string;
   name: string;
   title?: string;
-  description?: string;
   example?: string;
+  exampleLabel?: string;
+  exampleIcon?: string;
   image?: string;
   alt?: string;
   details?: readonly string[];
   direction: string;
 }
 
+const [feed, change] = handoffLogs;
+export const travelFeatures = [
+  { label: 'Months of battery life', icon: 'M4 6h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2ZM23 10v4M6.5 10v4M11 10v4M15.5 10v4' },
+  { label: 'Handles light splashes', icon: 'M10 2C8 6 3.5 10.5 3.5 15a6.5 6.5 0 0 0 13 0C16.5 10.5 12 6 10 2ZM7 15a3 3 0 0 0 3 3M19 2.5c-.8 1.5-2.5 3.5-2.5 5a2.5 2.5 0 0 0 5 0c0-1.5-1.7-3.5-2.5-5Z' },
+  { label: 'Works offline anywhere', icon: 'M2 2l20 20M2 8a15 15 0 0 1 3.1-2M9 4.4A15 15 0 0 1 22 8M5 12a10 10 0 0 1 4.2-2.4M14.4 9.3A10 10 0 0 1 19 12M8.5 16a5 5 0 0 1 6.5-.4M12 20h.01' },
+] as const;
+
 export const listingImages: ListingImage[] = [
   {
-    id: 'main', name: 'Main product photo',
-    image: remotePhoto, alt: 'Nubo Remote viewed straight on, with its buttons visible.',
-    direction: 'Use the full product on pure white, filling at least 85% of the long edge. Use a high-resolution photograph of the production unit for upload.',
+    id: 'main', name: 'Nubo Remote',
+    image: campaignImages.remoteFront, alt: 'Front view of Nubo Remote with all nine buttons visible.',
+    direction: 'Use the full-resolution front photograph on pure white. Fill at least 85% of the long edge. Keep the turquoise rim intact and leave out text and props.',
   },
   {
-    id: 'bottle', name: 'Bottle button demonstration',
-    title: 'Three taps. Three ounces.',
-    description: 'Choose one ounce per tap in the app.',
-    image: campaignImages.buttonMacro, alt: 'A finger pressing the formula button.',
-    example: bottleEntry,
-    direction: 'Show the formula button and the synced result from the same demo profile used in the handoff.',
+    id: 'night-feed', name: 'One-handed night feed',
+    title: 'Log a feed without your phone.',
+    example: feed.time,
+    image: campaignImages.nightFeedHero, alt: 'A finger presses the bottle button on Nubo Remote in the dim light of a nightstand.',
+    direction: 'Use a moon and the time above the headline. Keep the fingertip and bottle button in view. Repeat the same time in the morning handoff.',
   },
   {
-    id: 'night-feed', name: 'Screen-free tracking',
-    title: 'It’s 3 a.m. Your baby is finally settling.',
-    description: 'Log the feed without unlocking your phone.',
-    image: campaignImages.nightTable, alt: 'Nubo Remote and a bottle beside a parent and baby after a nighttime feed.',
-    direction: 'Show the Remote and bottle within reach on the nightstand.',
+    id: 'comparison', name: 'Late-night distractions',
+    title: diaperComparison.map(({ label }) => label).join(' vs '),
+    details: diaperComparison.map(({ alerts, action, outcome }) => [
+      ...(alerts ?? []).map(({ label, count }) => label + ' (' + count + ')'), action, outcome,
+    ].join(' · ')),
+    direction: 'Stack three unbranded notifications below ' + change.time + ' on the phone. Use illustrative unread counts for social posts, messages and email. Keep the alerts separate from the tracking app. Circle the wet diaper button on Nubo Remote and pair the return to sleep with a crescent moon.',
   },
   {
-    id: 'handoff', name: 'Caregiver handoff',
-    title: 'Your partner can check while you sleep.',
-    description: 'After sync, the same feed appears on both phones.',
-    direction: 'Repeat the bottle time and amount from image two on both phones. Use the invited caregiver view on the right.',
+    id: 'handoff', name: 'The next caregiver',
+    title: 'When was the last bottle?',
+    image: care.image, alt: 'A father holds his baby at sunrise. The synced bottle entry is visible to the invited caregiver.',
+    exampleLabel: 'Partner’s app after sync', exampleIcon: feed.icon, example: feed.time + ' · ' + feed.detail,
+    direction: 'Place Nubo’s bottle icon beside the synced time and amount. Keep the sunrise and both faces visible above the entry. Check the example on an invited caregiver’s phone after Bluetooth sync and online sharing.',
   },
   {
-    id: 'plus-included', name: 'Nubo Plus included with Nubo Remote',
-    title: remotePlus.title, description: remotePlus.offer,
-    direction: 'Pair the subscription offer with the Nubo app icon, home screen, and Remote.',
+    id: 'buttons', name: 'Daily care buttons',
+    title: 'Real buttons for feeds, sleep, and diapers.',
+    details: listingButtons.map(panel => panel.tab),
+    direction: 'Use one label per row, aligned with the corresponding buttons. The A+ button guide covers the individual controls and bottle settings, including how three taps log 3 oz at 1 oz per tap.',
   },
   {
-    id: 'buttons', name: 'Button guide',
-    title: 'What the buttons do',
-    direction: 'Place each label on the same side as its button. Label the plus button for pairing and syncing.',
+    id: 'plus-included', name: 'Plus access with Nubo Remote',
+    title: remotePlus.title,
+    details: [remotePlus.listingOffer],
+    direction: 'Use the A+ app icon, home screen and Remote. Keep the focus on the included premium app features.',
   },
   {
-    id: 'everyday-care', name: 'Easier from day one',
-    title: hardware.title,
-    image: remotePhoto, alt: 'Front view of Nubo Remote.',
-    direction: 'Show only the closing question above a large, angled Nubo Remote.',
+    id: 'shared-care', name: 'Grandparents and nannies',
+    title: 'Same buttons for every caregiver.',
+    exampleIcon: timelineIcons.sleep, example: 'Nap. Siesta. Same button.',
+    image: campaignImages.careHandoff, alt: 'Grandma cradles a sleeping baby beside the baby’s mother.',
+    direction: 'Keep the family and the thumb pressing Sleep visible. Place a single Sleep icon beside “Nap. Siesta. Same button.” below the photo.',
+  },
+  {
+    id: 'everyday-care', name: 'Nubo Remote on the go',
+    title: 'One less thing to charge.',
+    image: campaignImages.remoteDiaperBag, alt: 'A parent slips Nubo Remote into the front pocket of a teal diaper bag.',
+    details: travelFeatures.map(feature => feature.label),
+    direction: 'Set the bag and hands directly on warm honey beige. Keep the buttons and the open pocket visible. Use a battery, droplets and a crossed-out Wi-Fi symbol. The replaceable CR2032 battery lasts several months with typical use. Show light splashes only. Nubo Remote saves logs offline and syncs with a nearby paired phone over Bluetooth.',
+  },
+  {
+    id: 'gift', name: 'Baby shower gift',
+    title: 'The most useful gift for new parents?',
+    example: 'The one they reach for at 3 a.m.',
+    image: campaignImages.remoteGift, alt: 'An expectant parent opens a gift box with Nubo Remote inside.',
+    direction: 'Frame the gift photo between the question and the 3 a.m. answer. Keep the Nubo Remote package visible. The outer box is a styling prop. Keep the installed battery and magnetic mount details in the listing bullets and A+ hardware section.',
   },
 ];
 
@@ -66,14 +112,6 @@ export const galleryVideo = {
   assets: ['75-second gallery demo', 'Gallery video thumbnail'],
   amazonGuide: 'https://sell.amazon.com/blog/amazon-product-video',
 };
-
-export const buttonGroups = [
-  ['Assist (+)', 'Pairing'],
-  ['Awake', 'Sleep'],
-  ['Left nursing', 'Right nursing'],
-  ['Formula', 'Pumped milk'],
-  ['Dirty diaper', 'Wet diaper'],
-] as const;
 
 export const remoteButtons = {
   formula: [33, 60.5],
@@ -179,6 +217,6 @@ export const galleryShots: GalleryShot[] = [
     start: 72, end: 75, name: 'Product close',
     caption: 'Nubo Remote. One less thing to remember.',
     screen: { event: 'Today’s baby timeline', detail: 'Feeds, sleep, and diapers' },
-    direction: 'Return to the clean overhead two-shot with the populated timeline visible and the Remote face up. Add the official Nubo wordmark to the closing frame and hold for three seconds.',
+    direction: 'Return to the clean overhead two-shot with the populated timeline visible and the Remote face up. Place the slate teal heart and Nubo wordmark to the left of both devices. Hold for three seconds.',
   },
 ];

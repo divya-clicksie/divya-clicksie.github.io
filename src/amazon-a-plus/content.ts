@@ -20,26 +20,27 @@ export const palette = [
 ];
 
 export const hero = {
-  title: 'Log the night feed with one hand.',
-  description: 'No bright phone screens.',
-  detail: 'No late-night scrolling.',
-  footer: 'Tap Nubo Remote to log feeds, sleep, and diapers. It saves the time so you don’t have to remember it in the morning.',
-  alt: 'A parent presses the bottle button on Nubo Remote with one finger on a dimly lit nightstand.',
+  label: `Nubo Remote · ${handoffLogs[0].time}`,
+  title: 'Log the bottle. Skip the screen.',
+  description: 'One hand on baby.',
+  detail: 'One finger free.',
+  footer: 'Press the Formula button to log the feed. Nubo Remote saves the time while your phone stays dark.',
+  alt: 'A finger presses Formula on Nubo Remote during a 3:10 AM bottle feed.',
 };
 
 export const care = {
-  title: 'When was the last bottle?',
-  description: 'Your partner can check while you sleep.',
-  example: handoffLogs,
-  footer: 'A nearby paired phone syncs with Nubo Remote over Bluetooth. When online, it shares the log with invited caregivers in the Nubo app.',
+  title: 'When did she eat?',
+  description: '6:04 AM · Let them sleep.',
+  footer: 'A nearby paired phone syncs with Nubo Remote over Bluetooth. Once it shares the log online, an invited caregiver can check the last feed in the Nubo app.',
   image: campaignImages.morningHandoff,
-  alt: 'A father holds his baby by a window at sunrise. The shared timeline shows a bottle at 3:10 AM.',
+  alt: 'A dad holds his baby at sunrise. The shared log shows a 3 oz bottle at 3:10 AM.',
 } as const;
 
 export const remotePlus = {
   title: 'Nubo Plus',
-  offer: 'Premium subscription benefits included for the life of your remote.',
-  footer: 'Each caregiver can unlock Nubo Plus in the app by syncing their phone with Nubo Remote. Every sync renews Plus for 30 days on that phone.',
+  listingOffer: 'Premium app features included with Nubo Remote.',
+  offer: 'Sync your phone for 30 days of Nubo Plus.',
+  footer: 'Every sync with Nubo Remote refreshes 30 days of premium app features on that phone. Each caregiver can sync their own phone.',
   alt: 'Nubo Remote beside the app showing a sleep timer, recent feeds, and a nursing trend.',
 } as const;
 
@@ -78,11 +79,11 @@ export const scenes = [
   },
   {
     start: 17, end: 20, name: 'Product close', caption: 'Nubo Remote. One less thing to remember.',
-    image: '/images/hero-device.webp', direction: 'Finish on the real Remote and the official Nubo wordmark. Give the closing caption a full three seconds on screen.',
+    image: '/images/hero-device.webp', direction: 'Place the slate teal heart and Nubo wordmark to the left of the real Remote on warm ivory. Give the closing caption a full three seconds on screen.',
   },
 ];
 
-const heroImageCopy = ['Nubo Remote', hero.title, hero.description, hero.detail];
+const heroImageCopy = [hero.label, hero.title, hero.description, hero.detail];
 const plusImageCopy = [remotePlus.title, remotePlus.offer];
 
 const panelAssets = (panels: readonly { tab: string }[]) =>
@@ -106,14 +107,14 @@ export const modules = [
     desktop: 'Keep the sunrise above the treetops visible to the left of Dad and the baby. Show the feed in the shared timeline beside the photo.',
     mobile: 'Keep the sunrise in frame and the feed time below both faces. Place the question and answer above the photo.',
     imageCopy: [care.title, care.description, 'Shared timeline', bottleEntry],
-    mobileImageCopy: [care.title, care.description, handoffLogs[0].label + ' · ' + handoffLogs[0].time],
+    mobileImageCopy: [care.title, care.description, bottleEntry],
     footer: care.footer, alt: care.alt,
   },
   {
     id: 'demo', name: 'Button guide', type: 'Premium Navigation Carousel',
     panelCount: buttonPanels.length, assets: panelAssets(buttonPanels), imageCopy: [],
-    goal: 'Show how each tap appears in the app, including a log parents can choose for the + button.',
-    desktop: 'Place the front view of the Remote on the right. Highlight the relevant pair on the first four slides and circle just the + button on the fifth.',
+    goal: 'Open on Bottles. Show how the 3 oz feed from the morning handoff was logged at 1 oz per press.',
+    desktop: 'Place the front view of the Remote on the right. Highlight the relevant pair on each of the four slides.',
     mobile: 'Keep the instructions and a readable log example beside the Remote on every panel.',
   },
   {
