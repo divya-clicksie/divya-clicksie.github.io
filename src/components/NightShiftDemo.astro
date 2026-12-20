@@ -1,26 +1,23 @@
 ---
 // Full iOS simulator captures with a fictional family and an inert QR code.
 // The Lock Screen is a SwiftUI preview using Nubo's Live Activity layout.
-const charts = [
-  { id: 'rhythm', label: 'Daily Rhythm', alt: 'Daily Rhythm combines Ella’s sleep, feeds and diaper changes on one weekly timeline with Nubo Plus.' },
+const journalViews = [
+  { id: 'logs', label: 'Free shared logs', alt: 'Ella slept from 12:34 to 1:56 AM, nursed from 2:00 to 2:14 AM and had a diaper change at 2:30 AM. Her current sleep started at 2:45 AM.' },
+  { id: 'rhythm', label: 'Daily Rhythm · Plus', alt: 'Daily Rhythm combines Ella’s sleep, feeds and diaper changes on one weekly timeline with Nubo Plus.' },
   { id: 'awake', label: 'Wake windows', alt: 'Wake windows shows how long Ella stayed awake between naps each day.' },
   { id: 'growth', label: 'Growth', alt: 'Ella’s recorded height rises from the 45th to the 55th percentile. A dotted line connects her last measurement of 20.6 inches to today’s estimate of 21.6 inches, 18 days later.' },
 ];
 
 const scenes = [
-  { id: 'welcome', parent: 'Mom', label: 'Free download', quote: 'I got Nubo so Dad and I can care for Ella as a team.', alt: 'Nubo’s welcome screen with Get started at the bottom.' },
-  { id: 'name', parent: 'Mom', label: 'Baby profile', quote: 'I’ll set up a profile for Ella.', alt: 'Mom enters Ella’s name in step two of setup.' },
   { id: 'invite', parent: 'Mom', label: 'Free sharing', quote: 'Dad, scan this QR code and you’ll see Ella’s Journal in seconds.', alt: 'The Invite caregiver screen shows a sample QR code for Dad to scan in Nubo.' },
-  { id: 'quick', parent: 'Mom', label: 'Colorful mode · Plus', quote: 'I tap Left to start nursing, then Right when we switch sides.', alt: 'The nursing timer runs on the left, then on the right. Ella nurses for 8 minutes on the left and 6 on the right, 14 minutes in all.' },
-  { id: 'lock', parent: 'Dad', label: 'Live Activities preview · Plus', quote: 'My turn. My Lock Screen shows when she ate, got changed and fell asleep.', alt: 'At 3 AM, Dad’s Lock Screen shows that Ella finished nursing at 2:14 AM, had a diaper change at 2:30 AM and has been asleep for 15 minutes since 2:45 AM.' },
-  { id: 'logs', parent: 'Dad', label: 'Shared Journal', quote: 'I can see every feed, nap and change Mom logs in our Journal.', alt: 'Ella slept from 12:34 to 1:56 AM, nursed from 2:00 to 2:14 AM and had a diaper change at 2:30 AM. Her current sleep started at 2:45 AM.' },
-  { id: 'reply', parent: 'Dad', label: 'Messages · Plus', quote: 'I’ve got it.', alt: 'Mom writes, “She’s asleep. That little song you made up helped.” Dad replies, “I’ve got it,” with a heart.' },
-  { id: 'pump', parent: 'Mom', label: 'Private pumping', quote: 'I’ll pump for a few minutes. Only I can see the details.', alt: 'The private Pumping Tracker has Combined selected. Each bar shows both pumped and collected milk.' },
-  { id: 'sitter', parent: 'Mom', label: 'Free temporary access', quote: 'I can invite my mom for the weekend or a sitter for a few hours.', alt: 'Mom chooses Temporary access for four hours and shares the last 24 hours of logs. After four hours, she opens Nubo online to remove the sitter.' },
-  { id: 'charts', parent: 'Mom', label: 'Shared Journal', quote: 'Everyone I invite can see Ella’s shared logs and charts.' },
+  { id: 'journal', parent: 'Dad', label: 'Shared Journal', quote: 'I can see every feed, nap and diaper change Mom logs.' },
+  { id: 'quick', parent: 'Mom', label: 'Free timer · Colorful mode with Plus', quote: 'I tap Left to start nursing, then Right when we switch sides.', alt: 'The nursing timer runs on the left, then on the right. Ella nurses for 8 minutes on the left and 6 on the right, 14 minutes in all.' },
+  { id: 'lock', parent: 'Dad', label: 'Live Activities preview · Plus', quote: 'She finished nursing 46 minutes ago. I didn’t even have to unlock my phone.', alt: 'At 3 AM, Dad’s Lock Screen shows that Ella finished nursing at 2:14 AM, had a diaper change at 2:30 AM and has been asleep for 15 minutes since 2:45 AM.' },
+  { id: 'pump', parent: 'Mom', label: 'Private pumping', quote: 'My pumping sessions stay private.', alt: 'The private Pumping Tracker has Combined selected. Each bar shows both pumped and collected milk.' },
+  { id: 'sitter', parent: 'Mom', label: 'Free temporary access', quote: 'I can invite Grandma for the weekend or a sitter for a few hours.', alt: 'Mom chooses Temporary access for four hours and shares the last 24 hours of logs. After four hours, she opens Nubo online to remove the sitter.' },
 ];
 
-const screens = [...scenes.filter(scene => scene.id !== 'charts'), ...charts];
+const screens = [...scenes.filter(scene => scene.id !== 'journal'), ...journalViews];
 ---
 
 <section id="caregivers" class="shift" aria-labelledby="shift-title" data-parent="Mom">
@@ -64,7 +61,7 @@ const screens = [...scenes.filter(scene => scene.id !== 'charts'), ...charts];
       </svg>
       <div class="words" aria-live="polite" aria-atomic="true">
         {scenes.map(({ id, parent, label, quote }, index) => (
-          <div data-step={id} data-speaker={parent} class:list={{ current: id === 'welcome' }}>
+          <div data-step={id} data-speaker={parent} class:list={{ current: index === 0 }}>
             <span class="sr-only">Step {index + 1} of {scenes.length}.</span>
             <p class="label"><strong>{parent}</strong> <span>{label}</span></p>
             <p class="quote">“{quote}”</p>
@@ -89,7 +86,7 @@ const screens = [...scenes.filter(scene => scene.id !== 'charts'), ...charts];
       </svg>
       <button class="phone" type="button" disabled aria-label="Enlarge the current screen">
         {screens.map(({ id, alt }) => (
-          <img data-screen={id} class:list={{current: id === 'welcome'}} alt={alt}
+          <img data-screen={id} class:list={{current: id === scenes[0].id}} alt={alt}
             src={`/images/night-shift/${id}-640.webp`}
             srcset={`/images/night-shift/${id}-640.webp 640w, /images/night-shift/${id}-960.webp 960w`}
             sizes="(min-width: 48rem) 320px, min(70vw, 300px)" width="1206" height="2622" loading="lazy" />
@@ -103,8 +100,9 @@ const screens = [...scenes.filter(scene => scene.id !== 'charts'), ...charts];
           </svg>
         </span>
       </button>
-      <div class="chart-choices" role="group" aria-label="Journal charts" hidden>
-        {charts.map(({ id, label }) => (
+      <div class="chart-choices" role="group" aria-label="Journal logs and charts" hidden>
+        <span class="view-label" aria-hidden="true"></span>
+        {journalViews.map(({ id, label }) => (
           <button type="button" data-chart={id} data-label={label} aria-label={label} aria-pressed="false">
             <span aria-hidden="true"></span>
           </button>
@@ -150,6 +148,7 @@ const screens = [...scenes.filter(scene => scene.id !== 'charts'), ...charts];
   const timer = nursing.querySelector('video')!;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const chartChoices = demo.querySelector<HTMLElement>('.chart-choices')!;
+  const viewLabel = chartChoices.querySelector<HTMLElement>('.view-label')!;
   const chartButtons = chartChoices.querySelectorAll<HTMLButtonElement>('[data-chart]');
   let current = 0;
   let activeScreen = phone.querySelector<HTMLImageElement>('img.current')!;
@@ -167,6 +166,7 @@ const screens = [...scenes.filter(scene => scene.id !== 'charts'), ...charts];
     const cycling = play && !reducedMotion.matches;
     chartChoices.classList.toggle('cycling', cycling);
     showScreen(chartButtons[index].dataset.chart!);
+    viewLabel.textContent = chartButtons[index].dataset.label!;
     chartButtons.forEach((button, i) => {
       const active = i === index;
       const action = !active || reducedMotion.matches ? 'Show' : cycling ? 'Pause on' : 'Resume from';
@@ -218,11 +218,10 @@ const screens = [...scenes.filter(scene => scene.id !== 'charts'), ...charts];
     const last = index === steps.length - 1;
     stopTimer();
     const { step, speaker } = steps[index].dataset;
-    if (step === 'invite' && !reducedMotion.matches) timer.preload = 'auto';
     demo.dataset.parent = speaker;
     steps.forEach((item, i) => item.classList.toggle('current', i === index));
-    chartChoices.hidden = step !== 'charts';
-    if (step === 'charts') showChart(0, true);
+    chartChoices.hidden = step !== 'journal';
+    if (step === 'journal') showChart(0, true);
     else showScreen(step!);
     playTimer(phone);
     count.textContent = String(index + 1);
@@ -290,7 +289,7 @@ const screens = [...scenes.filter(scene => scene.id !== 'charts'), ...charts];
   .words > div { grid-area: 1/1; visibility: hidden; }
   .words > .current { visibility: visible; }
   .label { display: flex; align-items: center; gap: .65em; font-size: .83rem; line-height: 1.25; }
-  .label strong { font: 700 1.15rem/1.25 var(--font-display); color: var(--accent); }
+  .label strong { flex: none; font: 700 1.15rem/1.25 var(--font-display); color: var(--accent); }
   .label span { border-left: 1px solid #ffffff70; padding-left: .65em; }
   .quote {
     font: 400 clamp(1.2rem, 5.55vw, 1.63rem)/1.12 var(--font-speech);
@@ -307,13 +306,20 @@ const screens = [...scenes.filter(scene => scene.id !== 'charts'), ...charts];
     left: 50%;
     transform: translateX(-50%);
     display: flex;
+    align-items: center;
+  }
+  .view-label {
+    width: 9rem;
+    font-size: .875rem;
+    text-align: center;
+    white-space: nowrap;
   }
   .chart-choices button {
     height: 36px;
     padding-inline: 9px;
     border-radius: 1rem;
   }
-  .chart-choices span {
+  .chart-choices button span {
     width: 8px;
     height: 8px;
     overflow: hidden;
@@ -332,8 +338,10 @@ const screens = [...scenes.filter(scene => scene.id !== 'charts'), ...charts];
     height: 100%;
     border-radius: inherit;
     background: var(--accent);
-    animation: chart-progress 1.5s linear forwards;
+    animation: chart-progress var(--view-duration, 3s) linear forwards;
   }
+  /* Give Dad’s first view enough time to read the nursing entry before the charts. */
+  .chart-choices [data-chart="logs"] { --view-duration: 5s; }
   @keyframes chart-progress {
     from { width: 8px; }
     to { width: 100%; }

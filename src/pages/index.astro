@@ -285,7 +285,8 @@ const portraits = ['embrace', 'embrace-02', 'embrace-03', 'embrace-04'].map(name
     }
   }
   @media (35.5rem <= width < 48rem) {
-    .opening { padding: 1rem 2.75vw; gap: .75rem; }
+    .opening { min-width: min(56%, 20rem); padding: 1rem 2.75vw; gap: .75rem; }
+    .family::after { background: linear-gradient(90deg, #2b1835de, #2b1835bc 50%, transparent 65%); }
     .opening h1 { font-size: 5.5vw; }
     .opening .lead { font-size: 1rem; line-height: 1.4; }
   }
