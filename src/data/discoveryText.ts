@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { comparisonRows } from './appFeatureComparison';
 import { alexaURL, amazonURL, appStoreURL, links, playStoreURL, prices, productNames, releases, reviewedOn } from './destinations';
 import {
   hasForecasts, forecastsQualifier, hasHuckleberryImport, huckleberryQualifier,
@@ -21,44 +22,111 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
       '',
       entry('Download on the App Store', appStoreURL),
       entry('Get it on Google Play', playStoreURL),
-      entry('App features', '/app/'),
+      entry('App features', '/app/', full ? '' : 'Each child gets a timeline and nap timer. Track growth, medicine, first foods and milestones for free.'),
+      ...(full ? [
+        entry('How Nubo works', '/blog/product/nubo-ecosystem-how-it-works/', 'Quick Log, in-app voice, Apple Watch, Nubo Remote and the Alexa skill all add entries to the same baby timeline. Daily tracking and sharing work without a subscription or extra hardware.'),
+      ] : []),
       entry(`US store releases checked ${reviewedOn}`, links.releases, full
         ? `iPhone ${releases.ios.version} (${releases.ios.date}) requires iOS 18 or later. Android ${releases.android.version} (${releases.android.date}) requires Android 11 or later.`
-        : ''),
+        : 'Minimum versions are iOS 18 and Android 11.'),
       '',
       '## Daily tracking and sharing',
       '',
-      entry('Quick Log', links.quickLog, 'Each tap adds the amount you set. Track on one phone without an account, even offline.'),
-      entry('Free in-app voice logging', links.voice, 'Nubo processes English speech on your phone, even offline. Review the entry before saving. Saved transcripts can sync with caregivers.'),
-      ...(full ? [entry('Log a bottle or nap by voice', links.voiceGuide, 'For example, say “She had three ounces of formula at 2:14 AM.” Check the time, amount and feed type before saving.')] : []),
-      entry('Caregiver sync', '/caregivers/#invite', 'Each caregiver signs in separately. The profile owner approves the request to join. Caregivers can see earlier shared entries and notes. Both phones need internet access to sync.'),
-      entry(qualified('Free private pumping', pumpingOn), '/exclusive-pumping/', 'Sign in to track pumping privately. Caregivers using their own accounts can see a separately logged bottle after sync. They cannot see the pump session.'),
-      ...(full && hasNursingControls ? [
-        entry(qualified('Free nursing controls', nursingQualifier), links.nursing, 'The owner can hide the time on each side from individual caregivers for sessions logged by others. Total time stays visible. The record can still sync.'),
+      entry('Quick Log', links.quickLog, full
+        ? 'Set the bottle amount per tap in Quick Actions. With 1 oz per tap, three taps on Formula log a 3 oz feed. You can also enter an earlier feed manually.'
+        : 'Tap to log bottles. Quick Log, nursing timers and sleep timers work offline without an account.'),
+      ...(full ? [
+        entry('Offline tracking', links.quickLog, 'Quick Log, English voice logging and the sleep and nursing timers work on one phone without an account or internet access. Nubo saves entries on the phone.'),
+        entry('Twins and siblings', '/app/#profiles', 'Create a free profile for each child. Each has a separate timeline and nap timer.'),
+        entry('One-handed logging', '/blog/product/phone-hand-mode-one-handed/', 'The free Phone Hand setting moves Quick Actions buttons to the left or right. You can put frequent activities first.'),
+        entry('Night mode', '/blog/product/midnight-ember-night-mode/', 'Dark mode is free. Plus adds a schedule for the red Midnight Ember theme.'),
+        entry('Daily activities', '/app/#daily-activities', 'Track tummy time, baths, reading, play and walks. Add notes and record milestones with dates.'),
+        entry('What To Expect', '/blog/product/what-to-expect-age-specific-guidance/', 'Free articles about feeding, sleep and diapers cover birth through day 90. They require a birth date and are unavailable for profiles showing birth before 37 weeks.'),
+        entry('Vaccine log', '/blog/product/vaccine-tracker-immunization-record/', 'Keep a free personal record of vaccine names and dates. Entries do not update a clinic or immunization registry.'),
+        entry('First foods', '/blog/feeding/baby-allergen-introduction-tracker/', 'Record foods and observations in the free allergen journal. Allergen SafeStart with Plus helps organize introductions and the time between them.'),
       ] : []),
-      entry('Apple Watch', links.watch, 'Logging is free with a paired iPhone. Requires watchOS 11 or later and iOS 18 or later. Live Activities on iPhone require Plus.'),
-      entry('Free sleep history', links.sleep, 'Check when a nap ended and how long it lasted. The example nap runs from 9:14 to 9:55 AM, a total of 41 minutes.'),
-      ...(full ? [entry('Journal', '/app/#journal', 'Save or share a visual summary for free. Daily Rhythm with Plus shows logged sleep side by side across days.')] : []),
+      entry('Free in-app voice logging', links.voice, 'Nubo processes English speech on your phone, even offline. Review the entry before saving. Saved transcripts can sync with caregivers.'),
+      ...(full ? [
+        entry('Catch up by voice', links.voiceGuide, 'Say “She had three ounces of formula at 2:14 AM.” Check the time, amount and feed type before saving. You can also describe a bottle and a diaper change together and review both entries.'),
+        entry('Apple Watch', links.watch, 'Check the last feed or log a bottle, nap or diaper for free with watchOS 11 or later and a paired iPhone running iOS 18 or later.'),
+        entry('Live Activities', '/blog/caregiver/baby-care-at-a-glance-shared-live-activity/', 'With Plus, compatible iPhones can show active timers, recent feeds and diaper changes on the Lock Screen. Updates from other caregivers appear after sync. Home Screen widgets are free on iPhone and Android.'),
+        '',
+        '## Caregiver access and private records',
+        '',
+      ] : [
+        entry('Apple Watch', links.watch, 'Logging is free with watchOS 11 or later and a paired iPhone.'),
+      ]),
+      entry('Caregiver sync', '/caregivers/#invite', full
+        ? 'Each caregiver signs in separately. The profile owner approves the request to join. Caregivers can see earlier shared entries and notes. Both phones need internet access to sync.'
+        : 'Each caregiver signs in separately. After syncing online, an approved caregiver on Android can stop a nap timer started on iPhone.'),
+      ...(full ? [
+        entry('Shared timers', links.sharing, 'A caregiver can scan the owner’s QR code to join. After sync, a grandparent on Android can stop a nap timer started by a parent on iPhone.'),
+        entry('Shared history', '/privacy/#sharing', 'Approved caregivers can add, edit and delete shared entries. Nubo encrypts shared entries before sending them through its service. Removing a caregiver stops future updates after sync. Copies saved separately can remain.'),
+        entry('Caregiver Messages', '/app/#handoff', `Messages go to everyone on the profile. ${productFacts.messages.caveat}`),
+        entry('Care Vault', '/blog/caregiver/grandma-baby-handoff-checklist/', `Store care instructions and emergency contacts. ${productFacts.careVault.caveat}`),
+      ] : []),
+      entry(qualified('Free private pumping', pumpingOn), '/exclusive-pumping/', full
+        ? 'Sign in to record pumping time and output by side. If you pump 4 oz and your baby drinks 3 oz, caregivers on their own accounts see only the separately logged 3 oz bottle after sync. Nubo does not calculate a running freezer stash.'
+        : 'Sign in to keep pump sessions private. Log bottles separately on the shared timeline.'),
+      ...(hasNursingControls ? [
+        entry(qualified('Free nursing controls', nursingQualifier), links.nursing, full
+          ? 'The owner can hide the time on each side from individual caregivers for sessions logged by others. Total time stays visible. The record can still sync.'
+          : 'The owner can hide time per side for nursing logged by others. Total time stays visible.'),
+      ] : []),
+      '',
+      '## Sleep and daily patterns',
+      '',
+      ...(full ? [
+        entry('Free sleep history', links.sleep, 'Track sleep from birth. Journal shows when a nap ended, how long it lasted and time awake between logged sleeps.'),
+        entry('Journal', '/app/#journal', 'Save or share a visual summary for free. Daily Rhythm with Plus shows logged sleep side by side across days.'),
+        entry('Nubo Noticed', '/app/#journal', `With enough history, Nubo can spot changes in daily totals such as bottle intake. ${hasMondayNoticed ? 'Read available observations for free on Mondays or with Plus all week.' : 'Viewing observations requires Plus.'}`),
+      ] : [
+        entry('Free sleep history', links.sleep, 'Track naps and past wake windows from birth.'),
+        entry('Journal', '/app/#journal', `Share visual summaries for free. Read Nubo Noticed observations ${hasMondayNoticed ? 'free on Mondays or ' : ''}with Plus all week.`),
+      ]),
       ...(hasForecasts ? [
-        entry(qualified('Free Sleep Forecasts', forecastsQualifier), links.sleep, `${productFacts.forecasts.benefit} ${productFacts.forecasts.caveat}`),
-        ...(full ? [entry('Sleep Forecasts with and without enough history', links.sleepGuide)] : []),
+        entry(qualified('Free Sleep Forecasts', forecastsQualifier), links.sleep, full
+          ? `${productFacts.forecasts.benefit} ${productFacts.forecasts.caveat}`
+          : `Nubo estimates when to wind down for naps at ages 3 through 18 months. ${productFacts.forecasts.caveat}`),
+        ...(full ? [
+          entry('When a forecast appears', links.sleepGuide, 'Stop the Sleep timer in Quick Actions on the phone where you want the estimate. A late edit or stopping the timer on another phone can leave the nap in history without a forecast. You can pause estimates for the day or hide them for that baby on this phone.'),
+        ] : []),
       ] : []),
       ...(hasImprints ? [
-        entry(qualified(productNames.imprints, imprintsQualifier), '/imprints/', `${productFacts.imprints.benefit} ${productFacts.imprints.caveat} Plus adds custom dates, personalization on supported designs and print-ready PDFs.`),
+        entry(qualified(productNames.imprints, imprintsQualifier), '/imprints/', full
+          ? `${productFacts.imprints.benefit} ${productFacts.imprints.caveat} Plus adds custom dates, personalization on supported designs and print-ready PDFs.`
+          : `${productFacts.imprints.benefit} Plus adds custom dates and print-ready PDFs.`),
         ...(full ? [
           entry(qualified('Sample Imprints', imprintsQualifier), '/imprints/#sleep-mandala', 'Sleep Mandala and We Just Changed You are examples made with fictional records.'),
           entry(qualified('Sharing artwork', imprintsQualifier), '/privacy/#imprints', 'Check names, dates and totals before sending. A Milk Bar print can include your private pumping time.'),
         ] : []),
       ] : []),
       '',
-      '## Plans and optional extras',
-      '',
-      entry('Free and Nubo Plus', '/pricing/', 'The optional upgrade adds reminders, Daily Rhythm and CSV export. Check your store for current prices and renewal terms.'),
       ...(full ? [
+        '## Free and Nubo Plus features',
+        '',
+        `${link('Compare plans', '/pricing/#compare-plans')} for iPhone and Android. Platform-specific features are labeled below.`,
+        '',
+        '| Feature | Free | Nubo Plus |',
+        '| --- | --- | --- |',
+        ...comparisonRows.map(({ feature, free, plus }) => `| ${feature} | ${free} | ${plus} |`),
+        '',
+        '## Pricing, sharing and renewal',
+        '',
+        entry('Free and Nubo Plus', '/pricing/', 'Check your store for current prices and renewal terms.'),
         entry('US App Store prices', '/pricing/#store-price', `On ${prices.ios.checked}, the US App Store listed Monthly Premium at ${prices.ios.monthly} ${prices.ios.currency} per month and Yearly Premium at ${prices.ios.yearly} ${prices.ios.currency} per year for Nubo Plus. Google Play and regional offers can differ.`),
-      ] : []),
+        entry('Family cost', '/pricing/#family', 'Two parents and a sitter can share the same baby’s timeline across iPhone and Android for $0 per year.'),
+      ] : [
+        '## Plans and optional extras',
+        '',
+        entry('Free and Nubo Plus', '/pricing/#compare-plans', 'Home Screen widgets are free. Plus adds reminders, Daily Rhythm, CSV export, advanced growth metrics and iPhone Live Activities.'),
+        entry('US App Store prices', '/pricing/#store-price', `On ${prices.ios.checked}, Plus was listed as Premium at ${prices.ios.monthly}/month or ${prices.ios.yearly}/year. Google Play and regional prices can differ.`),
+        entry('Plus Preview', links.afterPlus, productFacts.preview.benefit),
+      ]),
       ...(hasPlusSharing ? [
-        entry('Sharing Nubo Plus', links.familyPlus, 'A verified active subscription automatically covers approved caregivers on the same baby profile across iPhone and Android after sync. Each buyer manages their own bill. Sharing leaves permissions unchanged and does not cancel existing subscriptions.'),
+        entry('Sharing Nubo Plus', links.familyPlus, full
+          ? 'A verified active subscription automatically covers approved caregivers on the same baby profile across iPhone and Android after sync. Each buyer manages their own bill. Sharing leaves permissions unchanged and does not cancel existing subscriptions.'
+          : 'After sync, one verified active subscription covers approved caregivers on the same profile across iPhone and Android.'),
         ...(full ? [
           entry('When shared access ends', links.afterPlus, 'Removal or expiration ends that shared access after sync. Other valid access continues. A Preview, Remote or shared access cannot extend Plus to another caregiver.'),
         ] : []),
@@ -66,32 +134,50 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
       ...(full ? [
         entry('Plus Preview', links.afterPlus, `${productFacts.preview.benefit} ${productFacts.preview.caveat}`),
         entry('After Plus', links.afterPlus, 'Keep your logs and continue tracking and syncing for free. The Preview ends automatically. A separate store subscription renews until canceled. The purchaser manages it in the store that billed them.'),
-        ...(hasMondayNoticed ? [
-          entry('Nubo Noticed', '/app/#journal', 'Read available observations for free on Mondays or with Plus all week. Comparisons need enough history.'),
-        ] : []),
-        entry('Caregiver Messages', links.afterPlus, productFacts.messages.caveat),
+        '',
+        '## Alexa and Nubo Remote',
+        '',
       ] : []),
       entry('Alexa skill with Plus', '/alexa/', 'The skill requires a linked Nubo account and internet access. Amazon processes Alexa requests.'),
-      ...(full ? [entry('Nubo skill on Amazon', alexaURL, 'To open the linked skill, say “Alexa, open Newborn Tracker.”')] : []),
-      entry(productNames.remote, '/device/', `${productFacts.remote.benefit} ${productFacts.remote.caveat}`),
-      entry('Talli Baby alternative', '/compare/talli/', 'Compare Nubo Remote with the Talli Baby One-Touch Tracker. Nubo stores button presses offline and syncs with a paired phone over Bluetooth. Talli sends events over Wi-Fi.'),
-      ...(full ? [entry('Buy on Amazon', amazonURL, `US Amazon price $${prices.remote.amazon}. Retail price $${prices.remote.retail}.`)] : []),
+      ...(full ? [
+        entry('Nubo skill on Amazon', alexaURL, 'Enable Nubo Baby Tracker and say “Alexa, open Newborn Tracker.” Ask about the last feed or log one event at a time. Linking shares your child’s name and recent activities with Alexa.'),
+      ] : []),
+      entry(productNames.remote, '/device/', full
+        ? `${productFacts.remote.benefit} ${productFacts.remote.caveat}`
+        : `$${prices.remote.amazon} on Amazon US. Buttons log offline and sync over Bluetooth. Plus is included for the life of the Remote. Each phone must connect at least once every 30 days to keep Plus active.`),
+      ...(full ? [
+        entry('Remote buttons', '/device/#device-logs', 'After setup, anyone can log sleep and wake times, nursing by side, formula or pumped milk bottles, and wet, dirty or mixed diapers without opening the app. The customizable button can log an activity such as tummy time.'),
+        entry('Remote sync', '/faq/#remote', 'The Remote stores each event and its time without Wi-Fi. A nearby paired phone receives it over Bluetooth, then needs internet access to share it with caregivers. After more than 30 days away, Plus from the Remote pauses on that phone until it reconnects.'),
+      ] : []),
+      entry('Talli Baby alternative', '/compare/talli/', full ? 'Compare Nubo Remote with the Talli Baby One-Touch Tracker. Nubo stores button presses offline and syncs with a paired phone over Bluetooth. Talli sends events over Wi-Fi.' : 'Compare Bluetooth and Wi-Fi tracking.'),
+      ...(full ? [entry('Buy on Amazon', amazonURL, `One-time purchase. US Amazon price $${prices.remote.amazon}. Retail price $${prices.remote.retail}.`)] : []),
       '',
       '## Switching apps',
       '',
-      entry('Free CSV import', links.migration, 'Import supported Nara Baby and Nubo records on iPhone and Android. Check the child, dates and duplicates before confirming. CSV export requires Plus.'),
+      entry('Free CSV import', links.migration, full
+        ? 'Import supported Nara Baby and Nubo records on iPhone and Android. Check the child, dates and duplicates before confirming. CSV export requires Plus.'
+        : 'Preview supported Nara Baby and Nubo records on iPhone and Android before importing.'),
       ...(hasHuckleberryImport ? [
         entry(qualified('Free Huckleberry CSV import', huckleberryQualifier || 'on iPhone and Android'), links.huckleberry, 'Review supported records and check dates and times in your phone’s time zone.'),
       ] : []),
       entry('Baby Tracker by Nighp', links.nighp, 'A direct import has not been verified.'),
       entry('Nara Baby', links.nara, `Sign in ${pumpingQualifier || 'on iPhone or Android'} to include private pumping records. Some entries may import as notes.`),
       entry('Compare baby trackers', '/compare/'),
+      ...(full ? [
+        entry('Import privacy', '/privacy/#support', 'Nubo previews the CSV on your phone. Sending an in-app import support request uploads the file, including personal notes. You can email support without attaching the file.'),
+      ] : []),
       '',
       '## Privacy and help',
       '',
-      entry('Data and sharing', '/privacy/', full ? 'An iCloud or Google Drive backup is separate from caregiver sync. The website uses cookieless Plausible analytics.' : ''),
+      entry('Data and sharing', '/privacy/', full
+        ? 'Nubo does not sell or rent personal information. The app uses Firebase Analytics and Crashlytics. The website uses cookieless Plausible analytics.'
+        : 'Free automatic backups require sign-in and internet access. Encrypted backups to your own iCloud or Google Drive are separate from caregiver sync.'),
+      ...(full ? [
+        entry('Free automatic backups', '/privacy/#deletion', 'The profile owner signs in to set up encrypted backups to their own iCloud on iPhone or Google Drive on Android. Backups require internet access and are separate from caregiver sync and CSV export.'),
+        entry('Changing phones', '/faq/#account', 'Check the latest successful backup in Settings under Backup & Restore. The owner restores using the same Nubo and cloud accounts. Signing in alone cannot recover local-only entries.'),
+      ] : []),
       entry('Privacy policy', '/privacy-policy/'),
-      entry('FAQ', '/faq/', full ? 'Nubo records daily routines. It is not a medical device or a source of medical advice.' : ''),
+      entry('FAQ', '/faq/', full ? 'Nubo records daily routines. It is not a medical device or a source of medical advice.' : 'Nubo is not a medical device.'),
       entry('Contact support', '/contact/'),
       ...(full ? [
         entry('Terms of use', '/terms-of-use/'),
@@ -100,7 +186,7 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
         entry('Blog', '/blog/'),
         entry('Guides', '/guides/'),
         entry('Gift ideas', '/gift/'),
-      ] : [entry('Full summary', '/llms-full.txt')]),
+      ] : [entry('Full feature comparison and product details', '/llms-full.txt')]),
     ];
     return new Response(lines.join('\n') + '\n', {
       headers: { 'Content-Type': 'text/plain; charset=utf-8' },

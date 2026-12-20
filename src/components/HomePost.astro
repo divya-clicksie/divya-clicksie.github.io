@@ -8,7 +8,12 @@ import { editorialMedia, type EditorialArt } from '../data/editorialMedia';
 import type { HomePost as Props } from '../data/homePosts';
 
 const { art, color, label, intelligence, heading, caption, alt, href, action, demo } = Astro.props;
-const openLabel = art === 'sleep-mandala' ? 'Explore designs' : art === 'ember-night' ? 'Compare modes' : 'See in action';
+const openLabels: Record<string, string> = {
+  'sleep-mandala': 'Explore designs',
+  'ember-night': 'Compare modes',
+  sounds: 'Try Gentle Shush',
+};
+const openLabel = openLabels[art] ?? 'See in action';
 const original = (width: number) => `/images/feed/${art}-${width}.webp`;
 const sources = [400, 720, 940].map(width => `${original(width)} ${width}w`).join(', ');
 const sizes = 'auto, (min-width: 60rem) 34vw, (min-width: 40rem) 50vw, 100vw';
@@ -230,6 +235,15 @@ const sizes = 'auto, (min-width: 60rem) 34vw, (min-width: 40rem) 50vw, 100vw';
   .pump-sides .front { min-height: clamp(32rem, 147cqw, 38rem); }
   .handoff .front { min-height: 33rem; }
   .pump-sides .back, .handoff .back { gap: .5rem; }
+  .sounds .front { --photo: clamp(23.5rem, 84cqw, 30rem); min-height: 38.25rem; }
+  .sounds .art { height: calc(var(--photo) + 1.5rem); background: #071338; }
+  .sounds .art :global(img) {
+    object-fit: contain;
+    object-position: center;
+    mask-image: radial-gradient(circle closest-side, black 85%, transparent);
+  }
+  .sounds .art::after { background: linear-gradient(transparent 74%, var(--shade) 96%); }
+  .sounds .back { gap: .5rem; padding-block: min(4cqw, 1.5rem) .625rem; }
   .pump-sides .art::after { background: linear-gradient(transparent 74%, var(--shade)); }
   .art::after {
     content: "";

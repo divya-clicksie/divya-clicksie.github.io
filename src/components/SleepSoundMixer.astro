@@ -1,0 +1,213 @@
+---
+// BundledSleepSoundCatalog from the mobile apps, with the homepage demo's starting mix.
+const sounds = [
+  { id: 'soft_white_noise', name: 'Soft White Noise', volume: 45 },
+  { id: 'gentle_shush', name: 'Gentle Shush', volume: 75, selected: true },
+  { id: 'pink_noise', name: 'Pink Noise', volume: 45, selected: true },
+  { id: 'brown_noise', name: 'Brown Noise', volume: 55 },
+  { id: 'soft_rain', name: 'Soft Rain', volume: 60 },
+  { id: 'ocean_waves', name: 'Ocean Waves', volume: 25 },
+  { id: 'fan', name: 'Fan', volume: 42 },
+  { id: 'womb_hum', name: 'Womb Hum', volume: 52 },
+  { id: 'heartbeat_womb', name: 'Heartbeat + Womb', volume: 52 },
+  { id: 'gentle_stream', name: 'Gentle Stream', volume: 40 },
+];
+---
+
+<sleep-sound-mixer>
+  <div class="heading">
+    <h3>Sound mixer</h3>
+    <button type="button" aria-describedby="mix-note">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path d="M3 1L15 8 3 15Z" />
+        <rect x="2" y="2" width="12" height="12" rx="2" />
+      </svg>
+      <span>Play</span>
+    </button>
+  </div>
+  <p id="mix-note">The sliders balance the sounds. Keep your device volume low and the speaker away from your baby.</p>
+  <div class="levels"><strong>Mix levels</strong> <span role="status">Choose up to 3 sounds.</span></div>
+  <ul aria-label="Sleep sounds">
+    {sounds.map(({ id, name, volume, selected }) => (
+      <li>
+        <label>
+          <input type="checkbox" value={id} checked={selected} />
+          {name}
+        </label>
+        <input type="range" aria-label={`${name} volume`} min="10" max="100" value={volume}
+          aria-valuetext={`${volume}%`} hidden={!selected} />
+        <b hidden={!selected} aria-hidden="true">{volume}%</b>
+      </li>
+    ))}
+  </ul>
+</sleep-sound-mixer>
+
+<script>
+  class SleepSoundMixer extends HTMLElement {
+    private cleanup?: () => void;
+
+    connectedCallback() {
+      const button = this.querySelector('button')!;
+      const status = this.querySelector<HTMLElement>('[role=status]')!;
+      const tracks = Array.from(this.querySelectorAll('li'), row => ({
+        check: row.querySelector<HTMLInputElement>('[type=checkbox]')!,
+        volume: row.querySelector<HTMLInputElement>('[type=range]')!,
+        percent: row.querySelector('b')!,
+        player: null as { source: AudioBufferSourceNode; gain: GainNode; request: AbortController } | null,
+      }));
+      let context: AudioContext | undefined;
+
+      function render() {
+        const count = tracks.filter(t => t.check.checked).length;
+        for (const { check, volume, percent } of tracks) {
+          check.disabled = !check.checked && count === 3;
+          volume.hidden = percent.hidden = !check.checked;
+        }
+        button.disabled = !count;
+        button.toggleAttribute('data-playing', !!context);
+        button.querySelector('span')!.textContent = context ? 'Stop' : 'Play';
+        status.textContent = tracks.some(t => t.player && !t.player.source.buffer)
+          ? 'Loading sounds…'
+          : count === 3 ? 'Remove a sound to add another.' : 'Choose up to 3 sounds.';
+      }
+
+      function stop() {
+        if (!context) return;
+        for (const track of tracks) {
+          track.player?.request.abort();
+          track.player = null;
+        }
+        void context.close();
+        context = undefined;
+        render();
+      }
+
+      function failed() {
+        stop();
+        status.textContent = 'Couldn’t play audio. Tap Play to retry.';
+      }
+
+      // Decode only the selected loops. Gain nodes allow independent volume on mobile Safari.
+      async function start(track: typeof tracks[number], audio: AudioContext) {
+        const source = audio.createBufferSource();
+        const gain = audio.createGain();
+        const request = new AbortController();
+        track.player = { source, gain, request };
+        render();
+        try {
+          const response = await fetch(`/audio/sleep-sounds/${track.check.value}.m4a`, { signal: request.signal });
+          if (!response.ok) throw new Error('Audio unavailable');
+          const buffer = await audio.decodeAudioData(await response.arrayBuffer());
+          if (request.signal.aborted) return;
+          source.buffer = buffer;
+          source.loop = true;
+          gain.gain.value = 0;
+          gain.gain.setTargetAtTime(track.volume.valueAsNumber / 100, audio.currentTime, .06);
+          source.connect(gain).connect(audio.destination);
+          source.start();
+          render();
+        } catch {
+          if (!request.signal.aborted) failed();
+        }
+      }
+
+      button.onclick = () => {
+        if (context) return stop();
+        try {
+          const audio = new AudioContext();
+          context = audio;
+          audio.resume().catch(() => { if (context === audio) failed(); });
+          for (const track of tracks) {
+            if (track.check.checked) void start(track, audio);
+          }
+        } catch {
+          failed();
+        }
+      };
+
+      for (const track of tracks) {
+        const { check, volume, percent } = track;
+        check.onchange = () => {
+          if (check.checked && context) return void start(track, context);
+          if (track.player && context) {
+            const { source, gain, request } = track.player;
+            request.abort();
+            if (source.buffer) {
+              gain.gain.setTargetAtTime(0, context.currentTime, .015);
+              source.stop(context.currentTime + .08);
+            }
+            track.player = null;
+            if (!tracks.some(t => t.check.checked)) return stop();
+          }
+          render();
+        };
+        volume.oninput = () => {
+          percent.textContent = volume.value + '%';
+          volume.setAttribute('aria-valuetext', percent.textContent);
+          if (track.player && context) {
+            track.player.gain.gain.setTargetAtTime(volume.valueAsNumber / 100, context.currentTime, .015);
+          }
+        };
+      }
+
+      const back = this.closest<HTMLElement>('.back')!;
+      const observer = new MutationObserver(() => { if (back.inert) stop(); });
+      observer.observe(back, { attributes: true, attributeFilter: ['inert'] });
+      const onVisibility = () => { if (document.hidden) stop(); };
+      document.addEventListener('visibilitychange', onVisibility);
+      window.addEventListener('pagehide', stop);
+      this.cleanup = () => {
+        stop();
+        observer.disconnect();
+        document.removeEventListener('visibilitychange', onVisibility);
+        window.removeEventListener('pagehide', stop);
+      };
+      render();
+    }
+
+    disconnectedCallback() { this.cleanup?.(); }
+  }
+
+  customElements.define('sleep-sound-mixer', SleepSoundMixer);
+</script>
+
+<style>
+  sleep-sound-mixer {
+    --row-height: clamp(2.375rem, 9.5cqw, 2.75rem);
+    display: block;
+    font: 550 clamp(.875rem, 3.8cqw, 1.0625rem)/1.2 var(--font-body);
+    accent-color: var(--accent);
+    color-scheme: dark;
+  }
+  .heading, button, li, label { display: flex; align-items: center; gap: .5rem; }
+  .heading { justify-content: space-between; }
+  h3 { font: italic 400 clamp(1.65rem, 8cqw, 2.5rem)/1.1 var(--font-speech); color: var(--accent); }
+  button {
+    justify-content: center;
+    min-width: 6rem;
+    min-height: 44px;
+    border: 0;
+    border-radius: 2rem;
+    font-weight: 700;
+    color: var(--shade);
+    background: var(--accent);
+  }
+  button[data-playing] path, button:not([data-playing]) rect { display: none; }
+  button:disabled { opacity: .55; cursor: default; }
+  p { margin: .45rem 0 .75rem; font-weight: 400; text-wrap: pretty; }
+  .levels { display: flex; flex-wrap: wrap; gap: .25rem .5rem; margin-bottom: .4rem; font-size: .94em; }
+  .levels strong { color: var(--accent); }
+  ul { background: #ffffff0c; border-radius: 1rem; }
+  li { padding: 0 min(3cqw, 1rem); }
+  li + li { border-top: 1px solid #ffffff1f; }
+  li:first-child { border-radius: 1rem 1rem 0 0; }
+  li:last-child { border-radius: 0 0 1rem 1rem; }
+  li:has(:checked) { background: #ffda8d14; color: var(--accent); }
+  label { cursor: pointer; min-height: var(--row-height); flex: 1; }
+  label:has(:disabled) { cursor: default; color: #c4cbd4; }
+  input { cursor: inherit; }
+  [type=checkbox] { width: 1.15rem; height: 1.15rem; flex: none; }
+  [type=range] { width: 30%; min-width: 0; height: var(--row-height); cursor: pointer; }
+  b { width: 4ch; font-size: .88em; font-variant-numeric: tabular-nums; text-align: right; }
+  :focus-visible { outline-color: white; box-shadow: none; }
+</style>

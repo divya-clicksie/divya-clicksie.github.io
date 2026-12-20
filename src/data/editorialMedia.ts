@@ -46,6 +46,7 @@ export const editorialMedia = {
   'voice-review': picture('voice-review', 'A baby looks at a nearly empty bottle held by a caregiver.', '50% 40%'),
   'laugh-grandma': picture('laugh-grandma', 'A laughing grandmother cuddles a baby in a red sweater.', '50% 32%', '50% 32%', 627),
   'sleep-signal': picture('sleep-signal', 'A baby in a blue sweater rubs one eye.', '50% 50%'),
+  'sounds': picture('shushing-moon', 'A golden felt moon gently shushes a sleepy star.', '50% 50%'),
   'watch': picture('watch-grip', 'A baby holds the finger of a caregiver wearing an Apple Watch.', '50% 50%'),
   'ember-night': picture('ember-night', 'In deep red light, a parent leans close to a wide-awake baby.', '50% 52%'),
   'yawn': picture('yawn', 'A baby in yellow lets out a big yawn.', '50% 68%', '50% 90%'),

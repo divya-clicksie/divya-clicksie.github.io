@@ -6,6 +6,7 @@ import FormulaQuickLog from './FormulaQuickLog.astro';
 import LiveActivities from './LiveActivities.astro';
 import WatchPreview from './WatchPreview.astro';
 import AppearancePreview from './AppearancePreview.astro';
+import SleepSoundMixer from './SleepSoundMixer.astro';
 import ImprintCarousel from './imprints/ImprintCarousel.astro';
 import type { HomePost } from '../data/homePosts';
 
@@ -48,6 +49,8 @@ const sizes = '(min-width: 90rem) 440px, (min-width: 60rem) 30vw, (min-width: 40
         <WatchPreview />
       ) : panel.kind === 'appearance' ? (
         <AppearancePreview />
+      ) : panel.kind === 'sounds' ? (
+        <SleepSoundMixer />
       ) : (
         <div class="example">
           <strong>{panel.label}</strong>
@@ -67,7 +70,6 @@ const sizes = '(min-width: 90rem) 440px, (min-width: 60rem) 30vw, (min-width: 40
                 {value && <b>{value}</b>}
                 {note && <span class="note">{note}</span>}
                 {art === 'notice-look' && <span class="bar" style={`--amount: ${index ? 100 : 83.33}%`}></span>}
-                {art === 'sounds' && <span class="bar" style={`--amount: ${value}`}></span>}
               </div>
             ))}
           </div>

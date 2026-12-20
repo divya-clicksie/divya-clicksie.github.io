@@ -11,6 +11,7 @@ type Panel =
   | { kind: 'live-activities' }
   | { kind: 'watch' }
   | { kind: 'appearance' }
+  | { kind: 'sounds' }
   | { kind: 'imprints' }
   | { kind: 'pumping'; label: string; sessions: { start: number; minutes: number; left: number; right: number }[] }
   | { kind: 'feeds'; label: string; bottles: { start: number; ounces: number }[] }
@@ -83,7 +84,7 @@ export const homeDemos = {
   'nursing-secret': demo('One feed, two views', screen(media['nursing-detail'], 'Full details'), screen(media['nursing-total'], 'Total only')),
   'shot-date': demo('A note from the visit', example('Vaccine log', ['Hepatitis B', 'Dec 6', 'Morning appointment'])),
   tummy: demo('One verse together', example('Tummy time', ['10:30 AM', '1 min', 'Smiled during the first verse of our song.'])),
-  sounds: demo('Mix two sounds', example('Sleep Sounds', ['Soft Rain', '60%'], ['Ocean Waves', '25%'])),
+  sounds: demo('', { kind: 'sounds' }),
   'live-glance': demo('Without unlocking your phone.', { kind: 'live-activities' }),
   backup: demo('Before switching phones', example('iCloud backup', ['Last backup', 'Today', '8:15 AM'])),
   'voice-whisper': demo('A week old', example('What To Expect', ['Feeding', '', 'How often do newborns eat?'], ['Diapers', '', 'What counts as a wet diaper?'])),
