@@ -1,0 +1,13 @@
+---
+import bookmarks from '../../data/articleBookmarks.json';
+
+// Previous heading fragments can survive in search results and family bookmarks.
+// Group them by current heading so native links still work without JavaScript.
+// The empty key sends retired topics to the article introduction.
+interface Props { heading: string; }
+const slug = Astro.url.pathname.split('/').filter(Boolean).at(-1)!;
+const sections: Record<string, string[]> | undefined = bookmarks[slug as keyof typeof bookmarks];
+const ids = sections?.[Astro.props.heading] || [];
+---
+
+{ids.map(id => <span id={id} aria-hidden="true"></span>)}

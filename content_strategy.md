@@ -1,116 +1,94 @@
-# Nubo Content Strategy — Claude Code Execution Tracker
+# Nubo content strategy and execution tracker
 
-> **IMPORTANT:** This document is the single source of truth for Nubo's content strategy. Read the full file before starting any task. Update task statuses and log entries as you complete work. Never delete historical log entries. Follow the instructions in each task block exactly.
+For [www.nubotracker.com](https://www.nubotracker.com/). Reviewed December 19, 2026. The current editorial instructions and link map come first. Earlier briefs are archived below. Their product assumptions, medical references, counts and sample copy are historical. Keep the dated execution log intact.
 
----
+## What a reader needs first
 
-## Project Overview
+A parent who has just finished a feed might only need to tell the next person how much the baby drank. Answer that question in plain language before introducing an app. A short example, an honest qualification and a next step are usually enough.
 
-**Brand:** Nubo — a baby tracking ecosystem (physical device + companion app + Alexa skill)
-**Website:** https://divya-clicksie.github.io/
-**Goal:** Build a blog that drives organic SEO traffic and converts new parents into buyers
-**Competitors analyzed:** Talli (talli.me) · Huckleberry (huckleberrycare.com)
-**Strategy created:** 2026-03-30
+Nubo Baby Tracker is free on iPhone and Android. Start with the app. Show the optional Nubo Remote when a physical button helps, and Alexa when a linked speaker makes sense. Keep a pen and paper in the comparison if they would do the job. A family does not have to buy hardware, pay for Plus or start a trial to log everyday care.
 
-### The Nubo ecosystem — three ways to track with one system
+The source of truth for current access, platform wording and release state is [productFacts.ts](src/data/productFacts.ts). Follow [destinations.ts](src/data/destinations.ts) for canonical paths, marketplace links and the scope and date of a price check. Verify against the actual app, release evidence and relevant primary sources before changing a claim. See [the editorial brief](docs/app-discovery/09-editorial.md) and [release evidence](docs/app-discovery/01-evidence.md) for the rationale.
 
-Nubo is not a single product. It is three input surfaces that feed into one unified data layer in the Nubo App:
+## Current product language
 
-| Product | What it does | Where to get it |
-|---------|-------------|-----------------|
-| **Nubo Device** | Physical one-touch BLE tracker. Tap to log feeds, sleep, diapers. Syncs to the app via Bluetooth. Coin cell battery, months of life, no charging. | Amazon |
-| **Nubo App** | iOS + Android companion app. Where all data lives. Charts, growth tracking, smart averages, reminders, caregiver sync, CSV export, Fenton preemie charts, Midnight Ember night mode, vaccine records, CDC milestones. | App Store, Google Play |
-| **Nubo Alexa Skill** | Voice-based logging. "Alexa, tell Newborn Tracker that Emma had 4 ounces of formula 20 minutes ago." Supports relative and absolute times. Events sync to all caregivers. | Amazon Alexa Skills |
+| Parent’s question | What the article should explain |
+| --- | --- |
+| Can I start now? | Free daily logging without a Nubo Remote. One phone can start without signing in. Use a specific example such as a 3 oz bottle, a nap or a diaper. |
+| How do I catch up? | Quick Log, manual entry or English in-app voice with review before saving. Voice processing runs on the phone. Saved entries can include a transcript that syncs or backs up. Alexa is a separate connected service with Nubo Plus and Amazon account linking. |
+| Can someone else see the last feed? | Unlimited caregiver sync is free. Use separate sign-ins, approval and a shared baby profile. Entries can be logged offline. The phones need to connect and sync before another person sees an update. |
+| What stays private? | Keep the signed-in parent’s free pumping record distinct from a bottle the baby drank. Use the platform qualifier. Explain exactly which records can sync or appear in a view. Avoid guarantees that nothing leaves a phone. |
+| What changes with Plus? | Make the free and paid boundaries explicit where the decision depends on them. Reminders, CSV export, Midnight Ember and iPhone Live Activities require Plus. Receiving a message and sending one have different access rules. Check owner permissions for Care Vault. |
+| Is there a trial? | Check the eligibility rules for the app Preview. A one-time 14-day Preview for an eligible born profile or confirmed arrival ends without starting a charge. A subscription is a separate purchase managed in the buyer’s store. |
+| Can I log from my wrist? | A compatible Apple Watch paired with an iPhone supports free logging. Keep Watch separate from Lock Screen controls and Alexa. |
+| Can I move my records? | Explain the source file, supported rows, child, time zone and duplicates. Qualify Huckleberry by platform. Use Nara Baby or Nubo CSV only where verified. There is no verified Nighp importer. Keep the original export. |
+| Can I see a change in routine? | History describes saved events. Available Nubo Noticed observations require enough recent and comparison history. They are free on Mondays. Plus opens access throughout the week. |
+| Do I need buttons? | Nubo Remote is optional and sold separately on Amazon. A press reaches a nearby paired phone over Bluetooth. Online caregiver sync is a separate step. Each qualifying Remote sync refreshes 30 days of Plus on that phone. Avoid unverified prices, range and timing promises. |
 
-**The key differentiator:** No other baby tracker offers all three input methods feeding into the same dataset. Huckleberry is app-only. Talli is device + app. BabyConnect is app-only. Nubo gives parents a device for hands-free moments, an app for detailed review and analytics, and a voice skill for when both hands and eyes are occupied. The parent picks the right tool for the moment.
+### Release-sensitive writing
 
-### Product differentiators to weave into every post
-- **Ecosystem, not a single product** — three input methods (device, app, voice), one data layer
-- Multi-caregiver sync (nanny, grandparents, partner all see the same data)
-- Privacy-first: local-first architecture, end-to-end encrypted sync, no server-side data access
-- Works in the dark, one-handed, at 3am (device); eyes-free from across the room (Alexa)
-- Nubo App is a full-featured tracker on its own, with smart averages, Fenton charts, vaccine tracking, and CDC milestones. Nubo Plus adds Live Activities on iPhone and Midnight Ember.
-- Coin cell battery — months of life, no charging anxiety
+Use the server-rendered availability and platform helpers in the article, its navigation and its examples. Keep titles, descriptions, social previews, tags, schema, links, image captions and listing excerpts consistent with what is visible in a given build. The historical sleep slug is intentional. Its title and summary follow [editorial.ts](src/data/editorial.ts).
 
----
+- **Sleep Forecasts** require an eligible age, comparable history and a recent wake recorded by stopping Sleep in Quick Actions on that phone. If available, the free estimate starts three months after birth, or three months after the due date for a baby born early. It ends before 19 months from birth. An unusual day, late edit or another phone’s stop may give no estimate. Keep the newborn guide focused on sleep history.
+- **Nursing details** can be hidden for individual caregivers where supported. Explain what a person sees for nursing logged by others. Total time remains visible. Display settings do not determine whether underlying records sync.
+- **Shared Plus** depends on a verified, account-linked active subscription, caregiver approval for that baby and synchronization. Billing remains with the buyer. Existing subscriptions do not cancel automatically. Avoid treating a Remote window or Preview as transferable.
+- **Nubo Imprints** needs the platform gate for every reference and link. A sample is for viewing. Personal artwork needs qualifying logs and a completed period. The original PNG for the latest eligible period is free. Personalization, custom dates, parent-written designs and PDF export require Plus. Use fictional examples and remind people to review names, dates and totals before sharing.
+- A release candidate is for local review. Check both its rendering and the public build. Product availability must be confirmed before changing the shared release facts.
 
-## The Three Ways to Track — Recurring Narrative Framework
+## Writing and publishing workflow
 
-There are two narrative layers. The first is the **category-level** comparison (paper vs app vs physical device) that creates credibility by being honest about all options. The second is the **Nubo ecosystem** layer (Device + App + Alexa Skill) that shows how Nubo alone covers the full spectrum. Both should surface across the blog at different moments.
+1. Read the repository instructions and this current guidance. Start with a requested topic or the next active pending task in phase order. Read related MDX first. Update an existing destination when it already answers the question.
+2. Identify the decision and the evidence. Use a warm, concrete opening. Acknowledge fatigue without predicting what every parent feels. Avoid fear, guilt, invented first-person stories, blanket rankings and speed claims. Use sentence-case headings. No em dashes.
+3. Put the search question or natural primary keyword in the first 80 to 100 words. Keep the title concise and write a useful, unique description and excerpt. Name the task, the person involved and any material access restriction.
+4. Keep examples specific. A light mention may be a single way to keep a note. A medium treatment can compare recording methods for one handoff. Reserve a full paper, app and button comparison for a reader choosing among them. Never impose a number of ways to log. For sensitive health topics, keep product coverage brief and secondary to care.
+5. Use the original size tiers when planning a new reference article. A focused correction, short setup task or new comparison can be shorter. Aim for about 450 to 700 words of core copy on app comparisons. Cut repetition before adding another paragraph.
+6. Use descriptive anchors and link to existing routes. Pick two to five relevant internal links where useful. Include additional source or safety links when needed. Use direct marketplace destinations and the shared store badge component. External marketplace, store, social and video links need `target="_blank"` and `rel="noopener noreferrer"`.
+7. Keep original publication dates and categories. Set `dateModified` to the actual revision date. Use the MDX collection schema, then run the build and review the rendered page in a browser. Check mobile and desktop, keyboard and no-script navigation, tables, live anchors, metadata, local image text, alternative text and shared app links.
+8. Mark completed writing work with its date and append an entry under **Execution Log**. Preserve all previous entries. Distinguish a local revision from publication or deployment. If a claim cannot be verified, remove or qualify it and record the gap.
 
-### Layer 1: Category comparison (paper / app / device)
+### Evidence and health guidance
 
-Every parent who decides to track eventually lands on one of three methods. This framework is the connective tissue across the entire blog. It should surface in every post, sometimes as a full section, sometimes as a passing sentence, but always reinforcing the same idea: there are three roads, each with real tradeoffs, and the right choice depends on your life.
+Verify each academic or health claim against the cited study or current institutional guidance. Check that the link resolves, the cited population and age match, and that an association has not become a promise. Link the specific guidance by name near the claim. Current starting points include the [CDC on newborn breastfeeding](https://www.cdc.gov/infant-toddler-nutrition/breastfeeding/newborn-basics.html), [AAP on safe sleep](https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx) and [AAP on common food allergens](https://www.healthychildren.org/English/healthy-living/nutrition/Pages/when-to-introduce-egg-peanut-butter-and-other-common-food-allergens-to-your-baby-food-allergy-prevention-tips.aspx).
 
-| Method | What it looks like | Strengths | Weaknesses |
-|--------|--------------------|-----------|------------|
-| **Pen & paper** | Fridge chart, hospital worksheet, notebook on the nightstand | Zero learning curve, no batteries, familiar | Illegible at 3am, only one person sees it, impossible to total or trend, gets lost |
-| **Phone app** | Huckleberry, BabyConnect, or similar | Rich analytics, reminders, history graphs, AI sleep predictions | Requires unlocking phone mid-feed, screen time guilt, blue light at night, login-sharing friction for caregivers, most collect data |
-| **Physical device** | Nubo device (one-tap tracker that syncs to a companion app) | One-handed, works in the dark, no phone needed, caregiver sync built in, privacy-first | No push notifications, less granular manual input, requires the companion app for review |
+Separate fictional amounts from feeding advice. A chart can describe recorded activity. A feeding timer cannot measure milk transfer, a sleep estimate cannot certify safety and a food journal cannot diagnose or clear an allergen. A personal vaccine log cannot substitute for official documentation. Never recommend waiting to complete a log before seeking care. Do not present clinicians or medical organizations as endorsing Nubo.
 
-### Layer 2: Nubo ecosystem (Device + App + Alexa)
+### App comparisons
 
-Once the reader understands the category comparison, the Nubo ecosystem is the payoff. Most trackers force you to pick one input method. Nubo gives you three that share the same data.
+Name Nubo as publisher. Start with who should stay and who might switch. Explain actual task cost for a family, free access after a preview or trial, age and platform limits, a switching checklist and one concrete example. Use a compact comparison table, current first-party evidence and visible check dates with country and store where relevant. Distinguish a checked source, a parser test and a hands-on trial. Review monthly and after a price, release, entitlement, privacy or import change.
 
-| Surface | When to use it | The moment it solves |
-|---------|---------------|---------------------|
-| **Nubo Device** | Hands full, dark room, baby in arms | 3am diaper change, mid-feed logging, contact nap start/stop |
-| **Nubo App** | Reviewing data, detailed input, charts, pediatrician visits | Adding notes, checking daily totals, viewing growth charts, exporting CSV |
-| **Nubo Alexa Skill** | Both hands occupied, across the room, multitasking | Cooking dinner with baby on hip: "Alexa, tell Newborn Tracker that Mila had a wet diaper just now" |
+### Files and shared presentation
 
-**How to introduce the ecosystem:**
-- **Never lead with it.** Start with the category comparison (Layer 1). Establish credibility by being fair to paper and competitor apps.
-- **Introduce one surface at a time** in the context of a specific parenting moment. Don't dump all three at once.
-- **The "aha" moment** is when the reader realizes one system covers the dark-room problem (device), the daytime analytics problem (app), and the hands-full-across-the-room problem (Alexa). That realization should feel earned, not pitched.
-- **The comparison posts** (POST-009, POST-020) are where the full ecosystem gets explicit treatment. In other posts, it's a sentence or a passing mention.
+Use `src/content/blog/<slug>.mdx` or `src/content/guides/<slug>.mdx`. Follow [the collection schema](src/content/config.ts). Both collections use `title`, `description`, `datePublished`, `dateModified` and an author defaulting to Nubo Team. Add `excerpt` and useful `tags`. Blog posts also take `primaryKeyword` and a category of `sleep`, `feeding`, `tracking`, `caregiver`, `privacy`, `product` or `gifts`. Optional local image fields are `heroImage` and `ogImage`.
 
-### How the narrative works across posts
+Blog and guide layouts provide article metadata and store links. Keep the publication date out of body copy. Dated source checks remain visible where claims change. Use [reviewed media](src/data/discoveryMedia.ts) when a screen teaches the reader something. Identify fictional examples and reject old screenshots containing outdated prices, plan labels or feature claims.
 
-- **The framework is honest.** Never dismiss paper or apps. Acknowledge when they win. Credibility comes from fairness.
-- **The reader should recognize themselves.** Most parents start with paper in the hospital, graduate to an app, then either love it or hate it. The physical device is the third option they may not know exists. The Alexa skill is the bonus they discover after buying in.
-- **Nubo is always the third reveal.** Introduce paper and apps first (the methods readers already know), then present the physical device as the option they may not have considered. The ecosystem (device + app + Alexa together) is the fourth reveal in posts where it fits.
-- **Vary the weight per post.** Some posts need a full three-way comparison section. Others only need a single sentence like "Whether you jot it on a notepad, tap it in an app, or press a button on a tracker, the important thing is that you capture it." See each post's `Three ways angle` instruction for the right dosage.
+## Active link map
 
-### Dosage guide
+| Reader task | Destination | Where to continue |
+| --- | --- | --- |
+| Start a newborn log | `/guides/track-feeding-sleep-diapers-first-12-weeks/` | `/app/`, `/faq/`, `/caregivers/` |
+| Recover a missed bottle | `/blog/tracking/catch-up-baby-logging-after-the-fact/` | `/app/#voice` |
+| Choose an app or switch | `/compare/` | Existing tracking articles for Huckleberry, Nara Baby and Baby Tracker by Nighp, then `/app/#switch` |
+| Check free access | `/blog/tracking/free-baby-tracker-no-paywalls/` | `/pricing/#free`, `/pricing/#plus` |
+| Share a shift | `/blog/caregiver/how-to-share-baby-tracking-with-nanny/` | `/caregivers/#invite`, `/privacy/` |
+| Print a handoff | `/blog/caregiver/returning-to-work-baby-caregiver-handoff/` | `/blog/caregiver/grandma-baby-handoff-checklist/` |
+| Keep pumping private | `/blog/privacy/pumping-tracker-private-data/` | `/exclusive-pumping/`, `/blog/feeding/exclusive-pumping-tracker/` |
+| Understand a nap | `/blog/product/why-nubo-does-not-predict-your-baby/` | `/app/#sleep`, `/pricing/` |
+| Save a keepsake when supported | `/imprints/` | Qualifying logs and completion in the app, then `/pricing/` for extras |
+| Read about data use | `/blog/privacy/nubo-privacy-architecture/` | `/privacy/`, `/privacy-policy/` |
+| Choose paper, the app or buttons | `/blog/tracking/physical-baby-tracker-vs-app/` | `/compare/#hardware`, `/compare/talli/`, `/device/` |
+| Find more help | `/resources/` | `/blog/`, `/guides/`, `/faq/`, `/contact/` |
 
-| Dosage | When to use | Example |
-|--------|-------------|---------|
-| **Light** (1 sentence) | Posts where tracking is background context, not the topic | "However you log it, on paper, in an app, or with a physical tracker, having that number ready makes the visit smoother." |
-| **Medium** (1 paragraph or a sidebar) | Posts where the tracking method affects the experience | A short paragraph explaining why tracking cluster feeds is hard with a phone (baby is latched, hands are full) and easier with a one-tap device. Mention the Alexa skill if the scenario fits (e.g., hands-free from a rocking chair). |
-| **Heavy** (dedicated H2 section or comparison table) | Posts where the method IS the topic, or where the three-way choice drives the decision | Full comparison section with a table, or the post is structured around the three methods. Ecosystem posts may include a Device/App/Alexa scenario table. |
+### Backlog
 
----
+POST-020 is superseded by the comparison hub and its three existing app comparisons. Keep the hardware comparison at its current address. There is no new four-way article to publish. Check query and support evidence before adding a separate Apple Watch walkthrough, CSV troubleshooting guide, mixed-phone Plus FAQ or further app comparison.
 
-## How Claude  Should Use This File
+## Archived planning material
 
-> **MOST IMPORTANT RULE: No AI slop.** If a post cannot provide genuine value, unique insight, or real product description, do not write it. Do not fill posts with generic filler content. Evaluate this **before** starting each post (does it have something real to say?) and **after** finishing (did it actually say it?). Do not publish weak, overlapping, or generic posts just to increase count. Kill or merge a post before publishing slop.
+<details>
+<summary>Original size tiers, research leads, cross-links and phase briefs from the 2026 plan</summary>
 
-1. **Before starting:** Read this entire file to understand context, brand voice, and which tasks are pending.
-2. **Picking a task:** Choose the next `[ ] PENDING` task in phase order. Do not skip phases.
-3. **Quality gate (before writing):** Ask: does this post have a genuine insight, a unique angle, or real product knowledge that no competitor blog covers? If the answer is no, mark it `[!] BLOCKED — no unique value` and move on. Do not pad thin topics into full posts.
-4. **During work:** Follow the task instructions exactly. Match the brand voice guidelines below.
-5. **Quality gate (after writing):** Re-read the draft. If any section is filler, vague reassurance, or restates what every other parenting blog says without adding anything, cut it or rewrite it with specific detail. A shorter post with real substance beats a longer post with padding.
-6. **After completing:** Mark the task `[x] DONE`, fill in the completion date, and append a log entry under `## Execution Log`.
-7. **If blocked:** Mark the task `[!] BLOCKED`, note the reason in the log, and move to the next task.
-8. **Never modify:** Do not edit the `## Execution Log` section except to append new entries at the bottom.
-
----
-
-## Brand Voice Guidelines
-
-| Attribute | Description |
-|-----------|-------------|
-| Tone | Warm, direct, non-judgmental. Written by a tired mom who also happens to be an engineer. |
-| Reading level | Grade 8. No jargon unless defined. |
-| Perspective | Always validate the parent's exhaustion first, then offer practical help. |
-| Three ways thread | Every post acknowledges that parents track with paper, apps, or a physical device. Be honest about all three. Nubo is the third option the reader may not know about yet. See each post's `Three ways angle` for dosage. |
-| Nubo mentions | Include 1-2 natural product mentions per post. Never promotional. Always in context of solving a real problem. Nubo appears as the "third way" reveal, not the only way. When mentioning the app, highlight a specific feature advantage (not generic praise). When the scenario fits, mention the Alexa skill as a bonus input surface. Avoid tier and subscription detail in general parenting posts. Pricing-intent and product comparison posts may discuss it when accurate and necessary. |
-| CTA style | Soft, at the end. E.g. "If you want to remove one more thing from your mental load at 3am, Nubo was built exactly for this." |
-| Avoid | Scare tactics, guilt, prescriptive "you must" language, excessive hedging, dismissing paper or app methods |
-| Headings | H2 for main sections, H3 for sub-sections. All sentence case. |
-| Target length | See **Post sizing tiers** below. Not every post needs 1,500 words. |
-
----
+The following plans document earlier decisions. The active instructions above replace old access rules, device-led positioning, clinical claims, feature counts, example links, word targets for corrections and file naming. The completed MDX and shared product data are authoritative. Do not use this archive as copy or as an open task list.
 
 ## Post Sizing Tiers
 
@@ -129,87 +107,6 @@ Not every post needs to be big. Some topics have a sharp, single insight that ge
 | **Full** | 001, 002, 003, 004, 005, 006, 008, 009, 011, 012, 013, 015, 016, 020, 022, 026, 027, 028 |
 | **Medium** | 007, 010, 018 |
 | **Mini** | 014, 017, 019, 021, 023, 024, 025 |
-
-### Publishing cadence note
-
-Mini posts are low effort. Interleave them between full posts to maintain a steady publishing rhythm. Do not save all minis for Phase 4. POST-017 (diaper output) is a high-volume query and pure reference piece; move it to early Phase 2 publishing priority regardless of its Phase 3 label.
-
----
-
-## Reusable Image Assets
-
-Create these once and reuse across multiple posts:
-
-| Asset | Description | Used in |
-|-------|-------------|---------|
-| **Nubo device product photo** | Clean product shot of the device | POST-006, 008, 009, 016, 020, 027 |
-| **Nubo ecosystem diagram** | Device + App + Alexa feeding into one data layer | POST-003, 009, 020, 027 |
-| **Live Activities lock screen** | Sleep/nursing timers plus recent feed and diaper details from the shared timeline | POST-007, 008, 019, 027, caregiver handoff spotlight |
-| **Midnight Ember screenshot** | Full app in night mode, amber/red palette | POST-001, 007, 008, 021 |
-| **Shared caregiver timeline** | App timeline showing events from different caregivers | POST-006, 010, 014 |
-| **Smart Averages daily view** | Feeding summary with accurate daily totals | POST-002, 013, 023 |
-| **Guided Allergen Introduction screenshot** | Guided allergen introduction screen showing 9 allergens with progress bar and wait-window status | POST-028 |
-
----
-
-## Nubo App Differentiators — Feature Advantages Over Competitors
-
-The Nubo App is a full-featured baby tracker on its own, not merely a device companion. When competitor apps come up (Huckleberry, BabyConnect, Talli), these features give the Nubo App a genuine edge. Reference them in posts where the context is natural.
-
-### Feature reference table
-
-| Feature | What it does | Why it matters (parent angle) | Best weave-in posts |
-|---------|-------------|------------------------------|---------------------|
-| **Midnight Ember** | Night mode that constrains blue light to amber/red wavelengths (620-700nm), true black backgrounds, 35% max luminance. Activates on schedule with crossfade. | Other "dark modes" use white text that still suppresses melatonin. Midnight Ember preserves dark adaptation so you can log a 2am feed and actually fall back asleep. | POST-001, POST-007, POST-008, POST-019, POST-021 |
-| **Smart Averages** | Detects under-logged days (below 80% of peak) and excludes them from averages. Handles combined formula + pumped volumes correctly. | Naive averages are always low because of incomplete days. Smart Averages give you the real number for the pediatrician. | POST-002, POST-013, POST-015, POST-023 |
-| **Fenton preterm charts** | Fenton 2013 growth charts (22.5-50 weeks PMA) with LMS z-score calculation and automatic corrected-age adjustment. Seamless transition to WHO at 50 weeks. | Preemie parents see falsely alarming percentiles on standard charts. Fenton charts show the real picture. | POST-013, POST-022 |
-| **Phone Hand mode** | Quick-action buttons flip to match your dominant hand. Right-hand default, left-hand toggle. | You're holding a baby in one arm. The tap target should be where your thumb already is. | POST-004 (phone Hand), POST-008, POST-024 |
-| **Vaccine tracker** | 88 WHO standard vaccines + custom entries. Timeline history, per-vaccine notes, caregiver sync. | No more losing the paper immunization card. Searchable, shareable, always with you. | POST-013, POST-025 |
-| **Guided Allergen Introduction** | Guided introduction of FALCPA Top 9 allergens. Structured checklist, wait-window countdown (configurable 1-5 days), reaction logging (None/Mild/Moderate/Severe/Unsure), progress tracking (X/9 introduced), auto-reminders when wait window clears. | The 3-day gap between new allergens is the #1 thing parents lose track of. A live countdown is real-time state a notebook can't provide. Multi-caregiver visibility avoids "did you already give him peanut butter?" confusion. | POST-013, POST-028 |
-| **What To Expect** | In-app, age-specific guidance that unlocks as the baby grows. Pulls from peer-reviewed and institutional sources (AAP, WHO, La Leche League) for feeding, sleep, diapers, growth, and development. Parents can opt in to reminders when new guidance becomes relevant. | Parents do not need a book chapter or a forum rabbit hole at 3am. They need the right normal range for the exact age they are living through right now. | bonus post, POST-002, POST-007, POST-015, POST-017, POST-027 |
-| **Live Activities** | Nubo Plus on iPhone: sleep and nursing timers on the Lock Screen and Dynamic Island, plus recent feed and diaper details. The view updates after another caregiver's log or device event reaches the shared timeline. One-tap side switch (L/R) for nursing and a stop button without unlocking. | A parent can check the last feed or diaper before taking over care, even when someone else logged it. The quick view reduces handoff questions and the need to reconstruct the day. | POST-007, POST-008, POST-019, POST-027, caregiver handoff spotlight |
-| **Auto-Reminders** | Rule-based reminders that reschedule from the last event. Auto-cancel on early events. Quiet hours. | "Remind me 3 hours after the last bottle" works even when the schedule shifts. | POST-002, POST-012, POST-027 |
-| **Alexa voice logging** | Natural language: "Alexa, tell Newborn Tracker that Emma had 4 ounces 20 minutes ago." Relative and absolute times. | Both hands occupied, phone across the room. Voice is the only option. | POST-005, POST-006, POST-010, POST-014, POST-027 |
-| **Privacy architecture** | Local-first SQLite, E2E encrypted caregiver sync (AES/CBC per-child key), encrypted iCloud backup, server never reads event data. | Your baby's health data isn't training someone else's AI. | POST-011, POST-020, POST-026 |
-| **CSV export** | Full event history exportable as CSV. | Data-driven parents who want a spreadsheet or need to share with a specialist. | POST-013, POST-023 |
-| **CDC milestones** | 4 developmental categories across 12 age groups. Radial progress rings. Evidence-based. | Track development without relying on Instagram milestone posts. | POST-013, bonus post |
-| **Color-coded profiles** | 11 system colors per child. Entire UI (headers, buttons, charts) shifts on child switch. | Multi-child families instantly know whose timeline they're viewing. | bonus post |
-
-### How to weave app features into posts
-
-- **Never list features.** Always tie a feature to a specific parenting problem in the post's context.
-- **One feature per mention** in most posts. Feature deep-dives (Phase 4) can cover one feature end-to-end.
-- **Competitor comparison is implicit.** Say what Nubo does. Don't say "unlike Huckleberry, Nubo does X." Let the reader connect the dots.
-- **The app stands on its own.** Even without the device, the Nubo App is a competitive tracker. Posts should make this clear when the context is right (especially POST-020 and feature deep-dive posts).
-
----
-
-## SEO Rules for Every Post
-
-- **Title tag:** Include the primary keyword. Keep under 60 characters.
-- **Meta description:** 150–160 characters. Include keyword. End with a mild CTA.
-- **First paragraph:** Use the primary keyword in the first 100 words.
-- **Headers:** Use H2/H3s that contain secondary keywords naturally.
-- **Internal links:** Link to at least 1 other Nubo post once the blog has 2+ posts.
-- **Image alt text:** Write descriptive alt text for every image placeholder.
-- **Schema markup:** Add FAQ schema if the post includes a FAQ section.
-- **Evergreen:** Avoid date references like "in 2024" — use "in the early weeks" or "in your baby's first months" instead.
-- **No published dates:** Do not display a published date or updated date on blog posts. Dates make evergreen content look stale and hurt click-through rates on older posts.
-- **Academic citations:** Where the post makes a factual claim (sleep totals, feeding frequencies, developmental milestones, blue light science, growth chart methodology), cite authoritative academic or institutional sources. This builds E-E-A-T (Experience, Expertise, Authoritativeness, Trustworthiness) and differentiates from competitor blogs that assert without evidence. See the **Academic Citation Guide** below for formatting and per-post reference suggestions.
-
----
-
-## Academic Citation Guide
-
-### Important: verify every citation
-Every specific paper, author name, journal, and year listed below has been verified against PubMed as of March 2026. When writing posts, **always verify cited references still resolve** before publishing. Never cite a paper you haven't confirmed exists. Institutional sources (AAP, WHO, CDC) should be linked to their current official pages.
-
-### Formatting rules
-- Cite inline as a natural parenthetical or a linked phrase: "Newborns need 14-17 hours of total sleep ([National Sleep Foundation, 2015](URL))." Do not use footnote-style numbering.
-- Prefer institutional and peer-reviewed sources: AAP, WHO, CDC, Cochrane reviews, published pediatric journals (Pediatrics, JAMA Pediatrics, Sleep Medicine Reviews, Journal of Human Lactation).
-- 1-3 citations per post is the sweet spot. More feels academic; fewer feels unsupported. Mini posts: 1. Full posts: 2-3.
-- Link directly to the source (DOI, PubMed, or institutional page). Do not link to a secondary summary unless the primary is paywalled.
-- Keep citation language accessible. "According to a study in Pediatrics" not "Smith et al. (2019) demonstrated in a randomized controlled trial that..."
 
 ### Per-post reference suggestions (all verified)
 
@@ -637,17 +534,6 @@ These links are the most valuable for SEO because they connect different content
 | Product → Product | POST-027 → POST-021..026 | Ecosystem hub links to all feature deep-dives | Internal product mesh |
 | Feeding → Product | POST-028 → POST-025 | Allergen tracker ties to vaccine tracker as health records | Clinical milestones bridge |
 | Feeding → Caregiver | POST-028 → POST-006 | Allergen introduction needs multi-caregiver visibility | Safety-critical sync |
-
-### Implementation rules
-
-1. **Publish POST-003 first or second.** It's the hub. Most posts need to link to it.
-2. **Add links as posts go live.** When POST-005 publishes, go back and add the POST-005 link to POST-002 and POST-015 if they're already live.
-3. **Anchor text must be descriptive.** Use the suggested anchor contexts above, not "click here" or "read more."
-4. **Minimum 2, maximum 5 outbound links per post.** More than 5 feels spammy at 1,200-1,800 words.
-5. **Reciprocal links are fine** but not required. If POST-001 links to POST-004, POST-004 does not need to link back unless the context is natural.
-6. **Update this map** when a post publishes. Mark links as `[LIVE]` so you know which connections are active.
-
----
 
 ## Phase 1 — Foundation (Posts 1–8)
 **Goal:** Capture high-volume, high-intent search traffic. Publish before moving to Phase 2.
@@ -1236,8 +1122,7 @@ These links are the most valuable for SEO because they connect different content
 ---
 
 ### POST-020 · Baby tracker comparison: Nubo vs Huckleberry vs Talli
-**Status:** `[ ] PENDING`
-**Completed:** —
+**Status:** `SUPERSEDED` by the comparison hub and existing pair articles, 2026-12-19
 **Pillar:** Tracking
 **Tier:** Full (1,500-1,800 words)
 **URL slug:** `/blog/tracking/baby-tracker-comparison-nubo-huckleberry-talli`
@@ -1538,29 +1423,7 @@ These are natural minis (500-700 words). Interleave between full posts for publi
 
 ---
 
-## Output File Naming Convention
-
-All post files should be named: `post-NNN-short-description.md`
-All posts should be saved to: `/outputs/blog-posts/`
-
-Each file should begin with this frontmatter block:
-
-```yaml
----
-title: "Full Post Title Here"
-slug: "/blog/pillar/url-slug-here"
-pillar: "sleep | feeding | tracking | caregiver | privacy | product"
-primaryKeyword: "primary keyword here"
-metaDescription: "150-160 char meta description with keyword and soft CTA."
-targetWordCount: 1400
-actualWordCount: 0
-status: "draft | review | published"
----
-```
-
-**No published date in frontmatter or rendered output.** Do not add `date`, `publishedDate`, `completedDate`, or any date field to post frontmatter. Do not render a date on the page.
-
----
+</details>
 
 ## Execution Log
 
@@ -1648,9 +1511,23 @@ status: "draft | review | published"
 
 [2026-09-22] BONUS: REVISED. Reworked src/content/blog/free-huckleberry-alternative.mdx and src/content/blog/free-nighp-baby-tracker-alternative.mdx into decision pages. Compared current free and paid features using official Huckleberry pages and Nighp's App Store listing, explained where each competitor remains a good fit, and added direct app-store CTAs. Kept both indexed URLs. Build and browser review: pass.
 
+[2026-12-19] REVISED. App discovery review of all 42 blog posts and the first 12 weeks guide. Preserved URLs, categories, authors and publication dates. Corrected free and paid access, sharing, imports, app and Remote setup, privacy, sleep history and availability-sensitive examples. Rechecked changed health guidance and removed unsupported medical and stopwatch claims. The shared article layouts, category introductions, indexes and resources directory were reviewed in a local browser. No new articles or deployment.
+
+[2026-12-19] POST-020. SUPERSEDED. The comparison hub at `/compare/` and three existing app comparisons serve the decision. Hardware and paper remain available, including `/compare/talli/`.
+
+[2026-12-19] REVISED. `/blog/tracking/free-huckleberry-alternative/` covers US annual pricing, SweetSpot by age, shared login, migration by platform and a four-log reimport. Includes Nubo attribution, dated sources, a six-row comparison, fictional examples, conditional Imprints and direct install links.
+
+[2026-12-19] REVISED. `/blog/tracking/free-nara-baby-alternative/` explains trial and read-only export, family cost, tested CSV import and pumping privacy. Replaced timed videos with fictional examples. Includes Nubo attribution, dated sources, a six-row comparison, conditional Imprints and direct install links.
+
+[2026-12-19] REVISED. `/blog/tracking/free-nighp-baby-tracker-alternative/` distinguishes ad removal, Group Plus for iOS and Android and What’s Next. Uses an illustrated handoff without promising an import. Includes Nubo attribution, dated sources, a six-row comparison, fictional examples, conditional Imprints and direct install links.
+
+[2026-12-19] REVISED. Reviewed the openings of all 42 posts and the first 12 weeks guide for the local website redesign. Paired 26 stories with distinct Nubo Growth photographs. Kept 17 openings focused on instructions, product evidence or sensitive questions. Updated the handoff, voice and pumping examples, topic indexes and related reading. Rechecked the three app comparison articles against first-party sources. Clarified Huckleberry’s monthly equivalents billed yearly, Nara’s private import limits by platform and Nighp’s Group Plus. Retained the original URLs and publication dates. No new posts or publication.
+
 ---
 
 ## Summary Tracker
+
+Original IDs, planned lengths and completion dates are retained. See the execution log for subsequent revisions.
 
 | Post | Title | Phase | Tier | Words | Status | Completed |
 |------|-------|-------|------|-------|--------|-----------|
@@ -1673,7 +1550,7 @@ status: "draft | review | published"
 | POST-017 | Diaper output | 3* | Mini | 700-900 | `DONE` | 2026-03-30 |
 | POST-018 | Return to work handoff | 3 | Medium | 900-1,100 | `DONE` | 2026-03-30 |
 | POST-019 | Contact napping | 3 | Mini | 600-800 | `DONE` | 2026-03-30 |
-| POST-020 | Baby tracker comparison | 3 | Full | 1,500-1,800 | `PENDING` | — |
+| POST-020 | Baby tracker comparison | 3 | Full | 1,500-1,800 | `SUPERSEDED` | 2026-12-19 |
 | POST-021 | Midnight Ember night mode | 4 | Mini | 600-800 | `DONE` | 2026-03-30 |
 | POST-022 | Fenton preemie growth charts | 4 | Full | 1,400-1,700 | `DONE` | 2026-03-30 |
 | POST-023 | Smart Averages | 4 | Mini | 600-800 | `DONE` | 2026-03-30 |
@@ -1683,9 +1560,3 @@ status: "draft | review | published"
 | POST-027 | The invisible tracker (ecosystem) | 4 | Full | 1,400-1,700 | `DONE` | 2026-03-30 |
 | POST-028 | Allergen introduction tracker | 4 | Full | 1,200-1,500 | `DONE` | 2026-04-02 |
 | BONUS | Nubo Bluetooth sync | 4 | Medium | 900-1,100 | `DONE` | 2026-06-01 |
-
-*POST-017: Phase 3 label retained, but publish early in Phase 2 cadence (high-volume, easy win).
-
----
-
-*Document version: 3.3 · Updated: 2026-04-03 · Added What To Expect strategy guidance, drafted the bonus feature spotlight post, and codified the no free/premium tier language rule for blog posts.*

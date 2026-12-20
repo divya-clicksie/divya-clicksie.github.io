@@ -1,0 +1,71 @@
+---
+import type { ReadingItem } from '../../data/editorial';
+import StoryPicture from './StoryPicture.astro';
+
+interface Props {
+  items: ReadingItem[];
+  compact?: boolean;
+}
+const { items, compact = false } = Astro.props;
+---
+
+<ul class:list={['list', { compact }]}>
+  {items.map(item => (
+    <li>
+      {item.cover && (
+        <div class="thumbnail">
+          <StoryPicture cover={item.cover} sizes={compact ? '(min-width: 40rem) 96px, 20vw' : '(min-width: 40rem) 140px, 24vw'} decorative />
+        </div>
+      )}
+      <h3><a href={item.href}>{item.title}&nbsp;<span aria-hidden="true">→</span></a></h3>
+      {!compact && <p>{item.summary}</p>}
+    </li>
+  ))}
+</ul>
+
+<style>
+  .list { list-style: none; container-type: inline-size; }
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    border-top: 1px solid var(--color-border);
+    gap: .625rem;
+    padding-block: clamp(1.25rem, 2.5vw, 1.875rem);
+  }
+  .thumbnail {
+    grid-area: 1/2;
+    width: min(24vw, 8.75rem);
+    aspect-ratio: 1;
+    margin-left: .5rem;
+  }
+  h3 {
+    grid-area: 1/1;
+    font-size: clamp(1.275rem, 2.375vw, 1.65rem);
+    line-height: 1.2;
+    text-wrap: pretty;
+  }
+  h3 span { color: var(--color-brand); }
+  a::after { content: ''; position: absolute; inset: 0; }
+  a:hover, a:focus-visible { color: var(--color-brand); text-decoration: underline; text-underline-offset: .15em; }
+  p { grid-column: 1/-1; max-width: 64ch; font-size: 1.0625rem; line-height: 1.5; text-wrap: pretty; color: var(--color-text-secondary); }
+  .compact li { padding-block: 1.125rem; }
+  .compact .thumbnail { width: min(20vw, 6rem); }
+  .compact h3 { font-size: clamp(1.25rem, 2vw, 1.45rem); }
+  @container (width < 16rem) {
+    h3 { grid-column: 1 / -1; hyphens: auto; hyphenate-limit-chars: 9 4 3; }
+    .thumbnail { display: none; }
+  }
+  @media (min-width: 40rem) {
+    .thumbnail { grid-area: 1/2/3; margin-left: 1rem; }
+    h3 { align-self: end; }
+    p { grid-column: 1; align-self: start; }
+    .compact .thumbnail { grid-row: 1; }
+    .compact h3 { align-self: center; }
+  }
+  @media print {
+    .thumbnail { display: none; }
+    li { break-inside: avoid; padding-block: .625rem; }
+  }
+</style>

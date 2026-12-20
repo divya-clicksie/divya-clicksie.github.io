@@ -1,10 +1,32 @@
-# Plausible Analytics Setup Guide
+# Nubo conversion measurement
 
-**Site:** nubotracker.com  
-**Current state:** Script installed and firing pageviews via proxied URL. No enhanced measurements enabled, no goals, no integrations.  
-**Goal of this document:** Capture every setup step needed to get full value from Plausible.
+Current implementation, December 19, 2026. [BaseLayout](src/layouts/BaseLayout.astro) loads the approved cookieless Plausible script. It disables automatic outbound, file and form measurements. The dashboard configuration is separate and requires account access. Check the event names in the dashboard before interpreting a missing count.
 
----
+## Events
+
+| Question | Event names |
+| --- | --- |
+| Did a visitor choose a store? | `App Store Click`, `Google Play Click` |
+| Did they open the installation picker or visit pricing or comparisons? | `Download Intent Click`, `Decision Support Click` |
+| Did they choose voice or taps and check the other phone? | `demo-start` (voice), `demo-taps`, `demo-partner`, `demo-reset` |
+| Did they open setup or approve the fictional example? | `demo-setup`, `demo-connected` (website simulation only) |
+| Did they explore the keepsake? | `imprint-open`, `imprint-design`, `imprint-full` |
+| How did they use the comparison bar? | `compare-open`, `compare-select`, `compare-article`, `compare-review`, `compare-copy`, `compare-external` |
+| Did they choose the Remote? | `Amazon Device Click` |
+
+Use the allowed placement and choice codes only. A typed app name that is not a known match has the single bucket `custom`. Never use element text, raw input, a destination URL, a prompt, a child identifier or a care record as a property. The site retains only [the approved Instagram campaign](https://www.nubotracker.com/app/?utm_source=instagram&utm_medium=organic_social&utm_campaign=profile) and canonical page paths. Choosing an app opens ChatGPT with a draft in the external link. Count `compare-external` as a link activation. It cannot tell us whether anyone submitted the prompt.
+
+Verify the actual requests in an isolated browser with delivery intercepted. Check that an image-only badge and a keyboard activation each produce one correctly named event. Try a Unicode name, a rejected URL, an unrecognized tag, a hash, a 404 path and a blocked clipboard. Verify that none of the arbitrary values appears in the request or referrer.
+
+## Evaluate the result
+
+Use the share of eligible landing visits with a store click, segmented by first page, source and operating system when available. If only event counts are available, report taps per 100 visits. The installation picker, artwork and comparison actions are supporting measures. Check whether visitors who reach the store also make a first download using separately authorized, aggregate store reports. Activation and return visits belong in product reporting. Keep identities separate across systems.
+
+Where traffic allows, compare equivalent 28-day periods. Change one important thing at a time. Start with the saved bottle versus voice-first introduction. Set a minimum useful effect and sample size from actual traffic before judging a winner. If the audience is small, have parents walk through the first five seconds, explain what is free, find the last bottle and choose a store. Check whether anyone believes hardware is required. Do not interpret an external prompt click as a recommendation.
+
+## Archived setup notes
+
+The earlier proposal below is retained for its dashboard background. Its automatic tracking, code snippets, campaign suggestions and account assumptions are superseded by the current implementation and privacy contract.
 
 ## Part 1: Plausible Dashboard (no code required)
 

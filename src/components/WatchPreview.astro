@@ -1,0 +1,158 @@
+---
+import { media } from '../data/discoveryMedia';
+
+const screens = [
+  { name: 'Home', image: media['watch-home'] },
+  { name: 'Sleep', image: media['watch-sleep'] },
+  { name: 'Bottle', image: media['watch-log'] },
+  { name: 'Diaper', image: media['watch-diaper'] },
+];
+---
+
+<watch-preview>
+  <div class="device">
+    <div class="band"></div>
+    <div class="crown"></div>
+    <div class="case">
+      <div class="glass">
+        <div class="display" aria-live="polite">
+          {screens.map(({ image }, index) => (
+            <img {...image} hidden={index !== 0} decoding="async" />
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="screens" role="group" aria-label="Preview Apple Watch screens">
+    {screens.map(({ name }, index) => (
+      <button type="button" aria-pressed={index === 0 ? 'true' : 'false'}>{name}</button>
+    ))}
+  </div>
+</watch-preview>
+
+<script>
+  class WatchPreview extends HTMLElement {
+    connectedCallback() {
+      const buttons = this.querySelectorAll('button');
+      const views = this.querySelectorAll('img');
+      buttons.forEach((button, index) => {
+        button.onclick = () => {
+          views.forEach((view, i) => {
+            view.hidden = i !== index;
+            buttons[i].setAttribute('aria-pressed', String(i === index));
+          });
+        };
+      });
+    }
+  }
+  customElements.define('watch-preview', WatchPreview);
+</script>
+
+<style>
+  watch-preview { display: block; }
+  .device {
+    position: relative;
+    width: min(60cqw, 17.5rem);
+    aspect-ratio: 1 / 1.44;
+    margin: 0 auto clamp(.625rem, 3cqw, 1rem);
+    filter: drop-shadow(0 .8rem 1rem #22090066);
+  }
+  .band {
+    position: absolute;
+    inset: 0 12%;
+    border-radius: 20% / 6%;
+    background:
+      linear-gradient(#405347, #192a23 6%, #07120d 11% 89%, #283d32 94%, #455649),
+      #1e382d;
+    box-shadow: inset 0 1px 2px #ffffff5c, inset 0 -2px 3px #061c17;
+  }
+  .band::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #0b140fbb, transparent 8%, #ffffff0b 40%, transparent 86%, #0b120fbf);
+  }
+  .crown {
+    position: absolute;
+    right: -4.7%;
+    top: 26%;
+    width: 8%;
+    height: 13.6%;
+    border-radius: 25% / 11%;
+    background:
+      linear-gradient(90deg, #0009 40%, transparent 72%, #ffffff4a 83%, #0008),
+      repeating-linear-gradient(0deg, #0009 0 1px, #fff2 1px 2px),
+      linear-gradient(#14120f, #726f68 16%, #cacac3 28%, #4f4d48 50%, #272523 85%, #77736b);
+    box-shadow: 1px 1px 2px #17060399;
+  }
+  .crown::after {
+    content: "";
+    position: absolute;
+    top: 245%;
+    left: 10%;
+    width: 45%;
+    height: 148%;
+    border-radius: 30%;
+    background: linear-gradient(#807c75, #282623 10%, #1b1a19 84%, #605a55);
+  }
+  .case {
+    position: absolute;
+    inset: 9.5% 0;
+    border-radius: 25% / 21.4%;
+    background: linear-gradient(128deg, #171613, #aaa69f 12%, #625e58 18%, #171716 38%, #38342f 64%, #79756e 87%, #181816);
+    box-shadow: inset 1px 1px 2px #ffffff8c, inset -1px -2px 2px #000e, 0 0 0 1px #180e0b;
+  }
+  .glass {
+    position: absolute;
+    inset: 1.65% 2%;
+    background: #030303;
+    border-radius: 24% / 20.5%;
+    box-shadow: 0 0 0 1px #111, inset 1px 1px 2px #ffffff96, inset -1px -1px 2px #ffffff55;
+  }
+  .glass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(143deg, #fff3, transparent 19% 72%, #ffffff09 93%, transparent);
+  }
+  .display {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    width: 92%;
+    aspect-ratio: 416 / 496;
+    overflow: hidden;
+    border-radius: 21% / 17.6%;
+    background: black;
+  }
+  img { width: 100%; height: auto; }
+  img[hidden] { display: none; }
+  .screens {
+    margin: auto;
+    display: flex;
+    padding: 3px;
+    border-radius: 2rem;
+    background: #260c0659;
+    border: 1px solid #ffedd133;
+  }
+  button {
+    flex: 1;
+    min-height: 44px;
+    border: none;
+    border-radius: 2rem;
+    padding: 0;
+    color: inherit;
+    background: none;
+    font: 650 clamp(.875rem, 4cqw, 1.125rem)/1.1 var(--font-body);
+  }
+  button:hover { background: #ffffff17; }
+  button[aria-pressed="true"] { background: var(--accent); color: #431905; }
+  button:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+  @media (prefers-reduced-motion: no-preference) {
+    img:not([hidden]) { animation: show-screen .2s ease-out; }
+    @keyframes show-screen { from { opacity: .25; transform: translateX(5%); } }
+  }
+</style>

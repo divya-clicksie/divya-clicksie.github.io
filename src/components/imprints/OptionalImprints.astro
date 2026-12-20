@@ -1,0 +1,9 @@
+---
+// A static import would ship the gallery styles and script on Home and App
+// even when the release ledger omits Imprints.
+const Preview = import.meta.env.NUBO_HAS_IMPRINTS
+  ? (await import('../ImprintsPreview.astro')).default
+  : null;
+---
+
+{Preview && <Preview />}

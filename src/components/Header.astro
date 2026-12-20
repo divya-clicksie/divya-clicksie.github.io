@@ -1,293 +1,410 @@
 ---
+import { links } from '../data/destinations';
+import { hasImprints, imprintsPlatforms, imprintsQualifier } from '../data/productFacts';
+import StoreLinks from './StoreLinks.astro';
+import CompareBar from './CompareBar.astro';
+
 interface Props {
   ctaHref?: string;
   ctaLabel?: string;
   ctaExternal?: boolean;
 }
 
-const {
-  ctaHref = '/app/#app-downloads',
-  ctaLabel = 'Download free app',
-  ctaExternal = false
-} = Astro.props;
-
-const ctaAttrs = ctaExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+const { ctaHref = links.downloads, ctaLabel = 'Get the app', ctaExternal = false } = Astro.props;
+const showStorePicker = !ctaExternal && ctaHref === links.downloads;
+const { pathname } = Astro.url;
+const comparePage = ['/', '/app/', '/pricing/', '/compare/', links.huckleberry, links.nara, links.nighp].includes(pathname);
+const imprintPage = pathname === '/imprints/';
+const appLinks = [
+  ...(hasImprints ? [[`Nubo Imprints ${imprintsQualifier}`.trim(), '/imprints/']] : []),
+  ['Voice logging', links.voice],
+  ['Sleep', links.sleep],
+  ['Apple Watch', links.watch],
+  ['Caregivers', '/caregivers/'],
+  ['Pumping', '/exclusive-pumping/'],
+  ['Privacy', '/privacy/'],
+];
+const navLinks = [
+  ['Pricing', '/pricing/'],
+  ['Compare', '/compare/'],
+  ['Nubo Remote', '/device/'],
+  ['Resources', '/resources/'],
+];
+const mobileLinks = [['App', '/app/'], ...navLinks, ['FAQ', '/faq/'], ['Contact', '/contact/']];
 ---
 
-<header class="site-header" id="site-header">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header" id="site-header" data-placement="header">
   <div class="container header-inner">
-    <a href="/" class="logo" aria-label="Nubo Baby Tracker Home">
-      <img src="/images/nubo-logo.svg" alt="nubo" width="90" height="28" />
+    <a href="/" class="logo" aria-label="Nubo Baby Tracker home">
+      <img src="/images/nubo-horizontal.svg" alt="Nubo" width="108" height="25" />
     </a>
 
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="/device/">Device</a>
-      <a href="/app/">App</a>
-      <a href="/pricing/">Pricing</a>
-      <a href="/compare/">Compare</a>
-      <a href="/resources/">Resources</a>
+    <nav class="nav-links" aria-label="Main">
+      <div class="app-nav">
+        <a href="/app/" aria-current={pathname === '/app/' ? 'page' : undefined}>App</a>
+        <details class="app-menu">
+          <summary>
+            <span class="sr-only">App features</span>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="m3.5 6 4.5 4.5L12.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </summary>
+          <div class="menu-panel">
+            {appLinks.map(([label, href]) => (
+              <a href={href} aria-current={pathname === href ? 'page' : undefined}>{label}</a>
+            ))}
+          </div>
+        </details>
+      </div>
+      {navLinks.map(([label, href]) => (
+        <a href={href} aria-current={pathname === href ? 'page' : undefined}>{label}</a>
+      ))}
     </nav>
 
-    <a href={ctaHref} class="header-cta" {...ctaAttrs}>
+    <a class="header-cta" href={ctaHref} target={ctaExternal ? '_blank' : undefined}
+      rel={ctaExternal ? 'noopener noreferrer' : undefined}
+      data-open-stores={showStorePicker ? '' : undefined}>
       {ctaLabel}
     </a>
 
-    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
-      <span class="hamburger-line"></span>
-      <span class="hamburger-line"></span>
-      <span class="hamburger-line"></span>
-    </button>
-  </div>
-
-  <div class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
-    <nav class="mobile-nav-links">
-      <a href="/device/">Device</a>
-      <a href="/app/">App</a>
-      <a href="/pricing/">Pricing</a>
-      <a href="/resources/">Resources</a>
-      <a href="/faq/">FAQ</a>
-      <a href="/compare/">Compare</a>
-      <a href={ctaHref} class="mobile-nav-cta" {...ctaAttrs}>
-        {ctaLabel}
-      </a>
-    </nav>
+    <details class="mobile-menu">
+      <summary>
+        <span class="sr-only">Menu</span>
+        <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18" />
+          <path d="m5 5 14 14M19 5 5 19" />
+        </svg>
+      </summary>
+      <nav class="menu-panel" aria-label="Main">
+        <div>
+          <p>Explore</p>
+          {mobileLinks.map(([label, href]) => (
+            <a href={href} aria-current={pathname === href ? 'page' : undefined}>{label}</a>
+          ))}
+        </div>
+        <div>
+          <p>In the app</p>
+          {appLinks.map(([label, href]) => (
+            <a href={href} aria-current={pathname === href ? 'page' : undefined}>{label}</a>
+          ))}
+        </div>
+      </nav>
+    </details>
   </div>
 </header>
 
-<style>
-  .site-header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 100;
-    background: transparent;
-    backdrop-filter: blur(0);
-    -webkit-backdrop-filter: blur(0);
-    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+{comparePage && <CompareBar />}
+
+{showStorePicker && (
+  <dialog class="store-picker" id="store-picker" aria-labelledby="store-picker-title">
+    <div>
+      <button type="button" aria-label="Close" autofocus>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="m5 5 14 14M19 5 5 19" />
+        </svg>
+      </button>
+      <img src="/apple-touch-icon.png" alt="" width="64" height="64" loading="lazy" />
+      <h2 id="store-picker-title">Nubo Baby Tracker</h2>
+      <p>{imprintPage && imprintsQualifier ? `Get Nubo Imprints ${imprintsQualifier}.` : 'Free on iPhone and Android. Nubo Remote is optional.'}</p>
+      <StoreLinks placement="header" align="center" platforms={imprintPage ? imprintsPlatforms : undefined} />
+      {!(imprintPage && imprintsQualifier) && (
+        <figure class="scan">
+          <img src="/images/app-downloads.png" width="172" height="172" loading="lazy"
+            alt="QR code for the Nubo app download links" />
+          <figcaption>Scan to choose a store on your phone.</figcaption>
+        </figure>
+      )}
+    </div>
+  </dialog>
+)}
+
+<script>
+  const menus = document.querySelectorAll<HTMLDetailsElement>('#site-header details');
+  const closeOutside = (event: Event) => {
+    for (const menu of menus) {
+      if (!menu.contains(event.target as Node)) menu.open = false;
+    }
+  };
+
+  // The mobile panel takes up space. Let a tap reach its target before closing it.
+  document.addEventListener('click', closeOutside, { capture: true });
+  document.addEventListener('focusin', event => {
+    if ((event.target as Element).matches(':focus-visible')) closeOutside(event);
+  });
+  for (const menu of menus) {
+    menu.addEventListener('click', event => {
+      if ((event.target as Element).closest('a')) menu.open = false;
+    });
+    menu.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
   }
 
-  .site-header.scrolled {
-    background: rgba(255, 250, 247, 0.94);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+  const triggers = document.querySelectorAll<HTMLAnchorElement>('[data-open-stores]');
+  const picker = document.querySelector<HTMLDialogElement>('#store-picker');
+  if (picker && typeof picker.showModal === 'function') {
+    for (const trigger of triggers) {
+      if (trigger.hasAttribute('data-platform-store')) {
+        const ios = /iPhone|iPad|iPod/.test(navigator.userAgent)
+          || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        const platform = /Android/i.test(navigator.userAgent) ? 'android' : ios ? 'ios' : null;
+        const store = platform && picker.querySelector<HTMLAnchorElement>(`[data-store="${platform}"]`);
+        if (store) {
+          trigger.href = store.href;
+          trigger.target = '_blank';
+          trigger.rel = 'noopener noreferrer';
+          trigger.setAttribute('aria-label', `Download for Free on ${ios ? 'the App Store' : 'Google Play'} (opens in a new tab)`);
+          continue;
+        }
+      }
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      trigger.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+        event.preventDefault();
+        picker.showModal();
+        picker.addEventListener('close', () => trigger.focus({ preventScroll: true }), { once: true });
+      });
+    }
+    picker.querySelector('button')?.addEventListener('click', () => picker.close());
+    picker.addEventListener('click', event => {
+      if (event.target === picker) picker.close();
+    });
+  }
+</script>
+
+<style>
+  .skip-link {
+    position: fixed;
+    z-index: 150;
+    top: .5rem;
+    left: .5rem;
+    color: white;
+    background: var(--color-text);
+    padding: .75rem 1rem;
+    border-radius: .75rem;
+    transform: translateY(-150%);
+  }
+
+  .skip-link:focus { transform: none; }
+
+  .site-header {
+    --masthead-height: 3.625rem;
+    container: header / inline-size;
+    position: relative;
+    z-index: 100;
+    background: var(--color-canvas);
+    border-bottom: 1px solid var(--color-border);
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.3;
   }
 
   .header-inner {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 44px;
+    grid-template-rows: minmax(var(--masthead-height), auto) auto;
     align-items: center;
     justify-content: space-between;
-    height: 72px;
-    gap: 2rem;
+    column-gap: 1rem;
   }
 
-  .logo {
+  .logo { justify-self: start; }
+  .logo img { width: 98px; min-width: 64px; filter: brightness(0); }
+  .nav-links { display: none; }
+
+  .header-cta, summary, .menu-panel a, .logo {
     display: flex;
     align-items: center;
-    flex-shrink: 0;
-  }
-
-  .logo img {
-    height: 26px;
-    width: auto;
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 1.5rem;
-  }
-
-  .nav-links a {
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: #3f4348;
-    transition: color 0.2s;
-    letter-spacing: 0;
-  }
-
-  .nav-links a:hover {
-    color: var(--color-brand);
+    min-height: 44px;
   }
 
   .header-cta {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.5rem 1.25rem;
-    font-size: 0.8125rem;
-    font-weight: 700;
-    color: #fff;
-    background: var(--color-brand);
-    border-radius: 100px;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    flex-shrink: 0;
-    letter-spacing: 0;
-  }
-
-  .header-cta:hover {
-    background: var(--color-brand-dark);
-    transform: scale(1.05);
-    box-shadow: 0 4px 20px rgba(19, 188, 195, 0.3);
-  }
-
-  .mobile-menu-btn {
-    display: none;
-    flex-direction: column;
+    font-size: 1rem;
+    text-decoration: underline;
+    text-underline-offset: .28em;
+    text-decoration-thickness: .12em;
+    text-align: center;
     justify-content: center;
-    gap: 5px;
-    width: 36px;
-    height: 36px;
-    padding: 6px;
-    background: none;
-    border: none;
+  }
+
+  .header-cta:hover { color: var(--color-brand); }
+
+  summary {
     cursor: pointer;
-    flex-shrink: 0;
-    -webkit-tap-highlight-color: transparent;
+    list-style: none;
+    justify-content: center;
+    border-radius: .25rem;
+    color: var(--color-text);
   }
 
-  .hamburger-line {
-    display: block;
-    width: 22px;
-    height: 2px;
-    background: #333;
-    border-radius: 2px;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    transform-origin: center;
+  summary::-webkit-details-marker { display: none; }
+  .mobile-menu { grid-column: 1 / -1; }
+  .mobile-menu summary {
+    position: absolute;
+    top: calc((var(--masthead-height) - 44px) / 2);
+    right: calc(var(--gutter) - .5rem);
+    width: 44px;
+  }
+  .mobile-menu[open] path:first-child, .mobile-menu:not([open]) path:last-child { display: none; }
+
+  .menu-panel {
+    padding: .5rem 0 1rem;
+    border-top: 1px solid var(--color-border);
+    max-height: calc(100vh - 120px);
+    max-height: calc(100dvh - var(--masthead-height) - var(--compare-row-height, 0px) - .75rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+    font-size: 1rem;
   }
 
-  .mobile-menu-btn.open .hamburger-line:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
+  .mobile-menu .menu-panel {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    gap: .75rem;
   }
 
-  .mobile-menu-btn.open .hamburger-line:nth-child(2) {
-    opacity: 0;
+  .menu-panel p {
+    font: 650 .8125rem/1.4 var(--font-body);
+    font-weight: 700;
+    color: var(--color-text-secondary);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    margin: .625rem 0 .25rem;
   }
 
-  .mobile-menu-btn.open .hamburger-line:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
+  .menu-panel a {
+    line-height: 1.28;
+    font-weight: 700;
+    padding-block: .375rem;
   }
 
-  .mobile-nav {
-    display: none;
+  nav a:hover, nav a[aria-current="page"], summary:hover { color: var(--color-brand); }
+
+  .menu-panel a[aria-current="page"] {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: .225rem;
   }
 
-  @media (max-width: 768px) {
-    .nav-links { display: none; }
-    .header-cta { display: none; }
-    .header-inner { height: 60px; }
-    .logo img { height: 22px; }
-    .mobile-menu-btn { display: flex; }
+  .store-picker {
+    border: 0;
+    border-radius: .875rem;
+    width: min(26rem, 92vw);
+    max-width: 92vw;
+    container: stores / inline-size;
+    max-height: 92dvh;
+    text-align: center;
+    margin: auto;
+    color: var(--color-text);
+    background: var(--color-canvas);
+  }
 
-    .mobile-nav {
-      display: none;
-      background: rgba(255, 250, 247, 0.98);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border-top: 1px solid rgba(0, 0, 0, 0.06);
-      padding: 1rem 0 1.5rem;
+  .store-picker::backdrop { background: rgb(25 33 41 / 58%); }
+  .store-picker > div { padding: 2rem clamp(1rem, 5vw, 2rem); }
+  .store-picker img { margin: 0 auto 1rem; border-radius: 22%; }
+  .store-picker h2 { font-size: 1.625rem; line-height: 1.25; }
+  .store-picker p { margin: .625rem auto 1.25rem; max-width: 28ch; color: var(--color-text-secondary); font-size: 1rem; line-height: 1.45; }
+  .scan { display: none; }
+  @media (min-width: 56rem) and (min-height: 39rem) and (pointer: fine) {
+    .scan { display: block; margin-top: 1.25rem; padding-top: .5rem; border-top: 1px solid var(--color-border); }
+    .scan img { border-radius: 0; margin: 0 auto; image-rendering: pixelated; }
+    .scan figcaption { font-size: .9375rem; font-weight: 600; color: var(--color-text-secondary); }
+  }
+
+  .store-picker button {
+    position: absolute;
+    inset: .625rem .625rem auto auto;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: .25rem;
+    border: 0;
+    background: transparent;
+    color: var(--color-text);
+  }
+  .store-picker button:hover { background: white; }
+
+  @container stores (width < 18rem) {
+    .store-picker > div { padding: 1.25rem .625rem .75rem; }
+    .store-picker img { width: 48px; margin-bottom: .375rem; }
+    .store-picker h2 { font-size: 1.25rem; }
+    .store-picker p { margin-block: .375rem .75rem; line-height: 1.3; }
+    .store-picker button { inset: .25rem .25rem auto auto; }
+  }
+
+  @container header (width < 22rem) {
+    .header-inner { column-gap: .75rem; }
+    .header-cta { font-size: .9375rem; }
+    .logo img { width: 88px; }
+  }
+
+  @container header (width < 20rem) {
+    .header-inner {
+      grid-template-columns: 1fr 44px;
+      grid-template-rows: var(--masthead-height) auto auto;
     }
+    .header-cta { grid-column: 1 / -1; padding-bottom: .625rem; }
+    .menu-panel { max-height: calc(100dvh - var(--masthead-height) - 7rem); }
+  }
 
-    .mobile-nav.open {
-      display: block;
-    }
+  @container header (min-width: 56rem) {
+    .header-inner { display: flex; min-height: 4.5rem; gap: 1.5rem; }
+    .header-inner:has(.app-menu[open]) { margin-bottom: 3.5rem; }
+    .logo img { width: 124px; }
+    .mobile-menu { display: none; }
 
-    .mobile-nav-links {
+    .nav-links {
       display: flex;
-      flex-direction: column;
-      padding: 0 1.5rem;
-    }
-
-    .mobile-nav-links a {
-      font-size: 1rem;
-      font-weight: 600;
-      color: #2f3337;
-      padding: 0.75rem 0;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-      transition: color 0.2s;
-    }
-
-    .mobile-nav-links a:last-child {
-      border-bottom: none;
-    }
-
-    .mobile-nav-links a:hover {
-      color: var(--color-brand);
-    }
-
-    .mobile-nav-cta {
-      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      margin-top: 0.75rem;
-      padding: 0.75rem 1.5rem;
-      font-size: 0.9375rem;
-      font-weight: 700;
-      color: #fff !important;
-      background: var(--color-brand);
-      border-radius: 100px;
-      border-bottom: none !important;
+      gap: clamp(1rem, 2.6vw, 2.4rem);
+      font-size: 1.0625rem;
     }
 
-    .mobile-nav-cta:hover {
-      color: #fff !important;
-      background: var(--color-brand-dark);
+    .nav-links > a, .app-nav > a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      position: relative;
     }
+
+    .nav-links > a[aria-current], .app-nav > a[aria-current] {
+      text-decoration: underline;
+      text-decoration-color: var(--color-brand);
+      text-decoration-thickness: 2px;
+      text-underline-offset: .4rem;
+    }
+
+    .app-nav {
+      display: flex;
+      align-items: center;
+      margin-right: -.875rem;
+    }
+
+    .app-menu summary { width: 44px; }
+    .app-menu summary:focus-visible { outline-offset: -3px; box-shadow: none; }
+    .app-menu[open] svg { transform: rotate(180deg); }
+
+    .app-menu .menu-panel {
+      position: absolute;
+      inset: 4.5rem var(--gutter) auto;
+      max-width: calc(var(--content-width) - 2 * var(--gutter));
+      margin-inline: auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(.5rem, 1.6vw, 1.75rem);
+      height: 3.5rem;
+      padding: 0;
+    }
+
+    .menu-panel a { padding: .375rem 0; text-align: center; }
+    .menu-panel a:hover { text-decoration: underline; text-underline-offset: .25em; }
+    summary:hover { background: var(--color-brand-light); }
+    .header-cta { font-size: 1.0625rem; }
   }
 </style>
-
-<script>
-  const setupHeaderScroll = () => {
-    const header = document.getElementById('site-header');
-    if (!header) return;
-
-    let ticking = false;
-    let lastScrolled = false;
-    const updateHeaderState = () => {
-      const scrolled = window.scrollY > 40;
-      if (scrolled !== lastScrolled) {
-        header.classList.toggle('scrolled', scrolled);
-        lastScrolled = scrolled;
-      }
-    };
-
-    updateHeaderState();
-    window.addEventListener('scroll', () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        updateHeaderState();
-        ticking = false;
-      });
-    }, { passive: true });
-  };
-
-  const setupMobileMenu = () => {
-    const menuBtn = document.getElementById('mobile-menu-btn');
-    const mobileNav = document.getElementById('mobile-nav');
-    if (!menuBtn || !mobileNav) return;
-
-    menuBtn.addEventListener('click', () => {
-      const isOpen = menuBtn.classList.toggle('open');
-      mobileNav.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', String(isOpen));
-      menuBtn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
-    });
-
-    mobileNav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        menuBtn.classList.remove('open');
-        mobileNav.classList.remove('open');
-        menuBtn.setAttribute('aria-expanded', 'false');
-        menuBtn.setAttribute('aria-label', 'Open menu');
-      });
-    });
-  };
-
-  setupMobileMenu();
-
-  if ('requestIdleCallback' in window) {
-    window.requestIdleCallback(setupHeaderScroll, { timeout: 1000 });
-  } else {
-    window.addEventListener('load', setupHeaderScroll, { once: true });
-  }
-</script>

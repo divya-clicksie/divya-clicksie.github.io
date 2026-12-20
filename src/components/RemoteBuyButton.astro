@@ -1,0 +1,29 @@
+---
+import { amazonURL, prices } from '../data/destinations';
+
+const { retail, amazon } = prices.remote;
+---
+
+<a class="btn-primary remote-buy" href={amazonURL} target="_blank" rel="noopener noreferrer"
+  aria-label={`Buy on Amazon for $${amazon}. Retail price $${retail}.`}>
+  Buy on Amazon
+  <span class="prices"><s>${retail}</s> <strong>${amazon}</strong></span>
+</a>
+
+<style>
+  .btn-primary.remote-buy {
+    gap: .25rem .55rem;
+    flex-wrap: wrap;
+    padding: .8rem clamp(1rem, 4vw, 2rem);
+    background: #08787d;
+    border-radius: 999px;
+    font: 700 clamp(1rem, 2vw, 1.125rem)/1.4 var(--font-display);
+  }
+  .btn-primary.remote-buy:hover { background: var(--color-brand-dark); }
+  .prices { white-space: nowrap; }
+  s { color: #e2f5f6; text-decoration-thickness: .1em; }
+  strong { margin-left: .2em; font-size: 1.1em; }
+  @media print {
+    .remote-buy { display: none; }
+  }
+</style>

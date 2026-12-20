@@ -1,0 +1,169 @@
+---
+import { checked, comparisons, country, rivals, rows, type App, type Rival } from '../data/competitorFacts';
+import ComparisonLink from './ComparisonLink.astro';
+
+interface Props {
+  pair?: Rival;
+}
+
+const { pair } = Astro.props;
+const apps: App[] = pair ? ['nubo', pair] : ['nubo', ...rivals];
+const name = (id: App) => id === 'nubo' ? 'Nubo' : comparisons[id].name;
+const caption = pair ? `Nubo and ${name(pair)}` : 'Nubo, Huckleberry, Nara Baby and Baby Tracker by Nighp';
+const date = new Date(checked).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+const columnId = (app: App) => `compare-column-${app}`;
+---
+
+<div class:list={['comparison-table', pair ? 'pair' : 'hub']}
+  id={pair ? 'comparison-table' : undefined} tabindex={pair ? '-1' : undefined}>
+  <p class="method">
+    Nubo checked these {country} listings and app guides on <time datetime={checked}>{date}</time>. Offers vary by store.
+  </p>
+  <div class="table-frame">
+    <table role="table">
+      <caption class="sr-only">{caption} for six everyday decisions</caption>
+      <thead role="rowgroup">
+        <tr role="row">
+          <th scope="col" role="columnheader">Your question</th>
+          {apps.map(app => <th id={columnId(app)} scope="col" role="columnheader">{name(app)}</th>)}
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        {rows.map(row => (
+          <tr role="row" id={pair ? undefined : row.id} tabindex={pair ? undefined : '-1'}>
+            <th id={`compare-row-${row.id}`} scope="row" role="rowheader">{row.label}</th>
+            {apps.map(app => {
+              const { answer, detail, source, detailSource, unknown } = row.values[app];
+              return (
+                <td role="cell" headers={`compare-row-${row.id} ${columnId(app)}`}>
+                  <span class="mobile-name" aria-hidden="true">{name(app)}</span>
+                  <span>
+                    <ComparisonLink source={source} label={`${answer} ${name(app)} source for “${row.label}”`}>{answer}</ComparisonLink>{' '}
+                    {detailSource ? <ComparisonLink source={detailSource}>{detail}</ComparisonLink> : detail}
+                    {unknown && <span class="unknown"> {unknown}</span>}
+                  </span>
+                </td>
+              );
+            })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<style>
+  .comparison-table {
+    --rule: 1px solid var(--color-border);
+    margin-block: 1rem 1.5rem;
+    container-type: inline-size;
+  }
+  .method {
+    color: var(--color-text-secondary);
+    font-size: .96875rem;
+    line-height: 1.5;
+    margin-bottom: .875rem;
+    text-wrap: pretty;
+  }
+  .table-frame table {
+    display: table;
+    table-layout: fixed;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-block: 1.5px solid var(--color-ink);
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.48;
+    text-wrap: pretty;
+  }
+  .table-frame :is(th, td) {
+    border: 0;
+    padding: 1rem .875rem;
+    text-align: left;
+    vertical-align: top;
+    color: var(--color-text);
+    background: white;
+    overflow-wrap: anywhere;
+  }
+  .table-frame th {
+    font: 700 1.125rem/1.25 var(--font-display);
+    letter-spacing: -.02em;
+  }
+  .table-frame thead th { vertical-align: bottom; font-size: clamp(1rem, 1.65cqw, 1.125rem); line-height: 1.5rem; }
+  .table-frame thead th, .table-frame tr:target th { background: var(--color-canvas); }
+  .table-frame tbody :is(th, td) { border-top: var(--rule); }
+  .table-frame tbody tr:target th { box-shadow: inset .25rem 0 var(--color-brand); }
+  .table-frame th:first-child { width: 23%; }
+  .hub th:first-child { width: 17%; }
+  .table-frame :global(a) { font-weight: 650; }
+  .unknown { color: var(--color-text-secondary); }
+  .mobile-name { display: none; font-weight: 700; margin-bottom: .25rem; }
+
+  /* Leave room for the sticky app names when jumping to a question or tabbing
+     through source links. At phone sizes the names are repeated in each row. */
+  @media screen {
+    .table-frame thead { position: sticky; top: var(--compare-height, 0px); z-index: 1; }
+    /* Include six pixels for the focus outline alongside page scroll padding. */
+    .table-frame tbody tr { scroll-margin-top: 3rem; }
+    .table-frame :global(a) { scroll-margin-top: 4rem; }
+    @container (width < 60rem) {
+      .hub .table-frame, .pair .table-frame { --columns: 2; }
+      .hub .table-frame tbody tr { scroll-margin-top: -.375rem; }
+      .hub .table-frame :global(a) { scroll-margin-top: 0; }
+      .hub .table-frame :is(table, tbody) { display: block; }
+      .hub .table-frame thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      .hub .table-frame tr { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); }
+      .hub .table-frame tbody th {
+        grid-column: 1 / -1;
+        width: auto;
+        padding: .75rem;
+        background: var(--color-canvas);
+      }
+      .hub .table-frame tr:first-child th { border-top: 0; }
+      .hub .table-frame td { padding: .75rem .5rem; }
+      .hub .mobile-name { display: block; }
+    }
+    @container (width < 36rem) {
+      .pair .table-frame tbody tr, .pair .table-frame :global(a) { scroll-margin-top: 0; }
+      .pair .table-frame :is(table, tbody) { display: block; }
+      .pair .table-frame thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      .pair .table-frame tr { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); }
+      .pair .table-frame tbody th {
+        grid-column: 1 / -1;
+        width: auto;
+        padding: .75rem;
+        background: var(--color-canvas);
+      }
+      .pair .table-frame tr:first-child th { border-top: 0; }
+      .pair .table-frame td { padding: .75rem .5rem; }
+      .pair .mobile-name { display: block; }
+      .table-frame table { font-size: .96875rem; }
+    }
+    @container (width < 20rem) {
+      .comparison-table .table-frame { --columns: 1; }
+      .comparison-table .table-frame td { padding-block: .625rem; }
+    }
+  }
+  @media print {
+    .comparison-table { margin-block: .75rem; }
+    .method { font-size: 10pt; }
+    .table-frame table { font-size: 9pt; }
+    .table-frame tr { break-inside: avoid; }
+    .table-frame :is(th, td) { padding: .45rem; }
+    .table-frame th { font-size: 10pt; }
+    .table-frame .mobile-name { display: none; }
+  }
+</style>

@@ -1,5 +1,7 @@
 # Nubo Plus Website Implementation Plan
 
+> **December 19, 2026** · This naming decision introduced Nubo Plus. For current eligibility, prices and platform access use the site reference. See the [current site reference](nubo_static_site_implementation_brief.md).
+
 **Status:** Website implementation complete
 
 **Scope:** Standardize the customer-facing paid and access tier as **Nubo Plus** across `www.nubotracker.com`, without changing prices, eligibility, subscription terms, the 30-day device access window, marketplace destinations, or URL structure.

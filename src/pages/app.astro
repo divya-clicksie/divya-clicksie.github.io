@@ -1,194 +1,529 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import EditorialPicture from '../components/EditorialPicture.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import AttentionLine from '../components/AttentionLine.astro';
-import AppCarousel from '../components/AppCarousel.astro';
-import AppFeatureComparison from '../components/AppFeatureComparison.astro';
+import HandoffDemo from '../components/HandoffDemo.astro';
+import NapCountdown from '../components/NapCountdown.astro';
+import StoreLinks from '../components/StoreLinks.astro';
+import OptionalImprints from '../components/imprints/OptionalImprints.astro';
+import { appSchema } from '../data/appSchema';
+import { media } from '../data/discoveryMedia';
+import { appStoreURL, playStoreURL, links, releases, reviewedOn } from '../data/destinations';
+import {
+  onDevice, forecastsQualifier, hasForecasts, hasHuckleberryImport, huckleberryQualifier, hasImprints, imprintsQualifier,
+  hasMondayNoticed, hasNursingControls, hasPlusSharing, nursingQualifier, pumpingQualifier,
+} from '../data/productFacts';
 
-const title = 'Free Baby Tracker App for iPhone and Android | Nubo';
-const description = 'Download the free Nubo baby tracker app for iPhone and Android. Log feeds, sleep, diapers, voice catch-up, and caregiver sync with no ads.';
-const appStoreURL = 'https://apps.apple.com/us/app/nubo-baby-tracker/id1667461158';
-const playStoreURL = 'https://play.google.com/store/apps/details?id=com.clicksie.nuboapp';
-
-const faqItems = [
-  {
-    q: 'Is Nubo really a free baby tracker app?',
-    a: 'Yes. The free Nubo app covers everyday baby tracking for feeds, sleep, diapers, medicine, growth, notes, voice catch-up, caregiver sync, offline mode, and private storage. Nubo Plus and the Nubo device are optional upgrades.'
-  },
-  {
-    q: 'Does Nubo work on iPhone and Android?',
-    a: 'Yes. Nubo is cross-platform compatible. Parents and caregivers can use iPhone or Android and still share the same baby timeline.'
-  },
-  {
-    q: 'Can I log baby events after they happen?',
-    a: 'Yes. Use voice catch-up in the app to say what happened later, such as a bottle around noon or a wet diaper after a nap, and Nubo files it into the timeline.'
-  },
-  {
-    q: 'Can I use Nubo for exclusive pumping?',
-    a: 'Yes. Log pumped milk bottles as baby feeds in the shared timeline, and use Nubo Plus private pumping to track milk output separately. Caregivers can see baby intake, not your private pumping logs.'
-  },
-  {
-    q: 'Can I see a caregiver\'s log on my iPhone Lock Screen?',
-    a: 'Yes. With Nubo Plus on iPhone, Live Activities show recent feed and diaper information on the Lock Screen. The view updates when another caregiver logs an event or a Nubo device event syncs to the shared timeline.'
-  }
+const title = hasForecasts
+  ? 'Free Baby Tracker App with Sleep Forecasts | Nubo'
+  : 'Free Baby Tracker App with Voice & Apple Watch | Nubo';
+const description = 'Log feeds by voice, track wake windows and share care with unlimited caregivers for free on iPhone and Android. Choose what stays private.';
+const sections = [
+  ['voice', 'Voice'], ['quick-log', 'Quick Log'], ['sleep', hasForecasts ? 'Sleep Forecasts' : 'Sleep'],
+  ...(hasImprints ? [['imprints', `Imprints ${imprintsQualifier}`.trim()]] : []),
+  ['share', 'Caregivers'], ['privacy', 'Privacy'], ['watch', 'Watch'], ['journal', 'Journal'], ['switch', 'Switch'], ['releases', 'Releases'],
 ];
-
-const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'MobileApplication',
-    name: 'Nubo Baby Tracker',
-    operatingSystem: 'iOS, Android',
-    applicationCategory: 'HealthApplication',
-    url: 'https://www.nubotracker.com/app/',
-    description,
-    image: 'https://www.nubotracker.com/images/appscreens/01_onetouch.webp',
-    featureList: [
-      'One-tap quick logs for routine baby care',
-      'On-device voice catch-up in the app',
-      'Feeds, sleep, diapers, growth, vaccines, allergens, milestones, medication, and notes',
-      'Unlimited caregivers across iOS and Android',
-      'Nubo Plus Live Activities on iPhone for recent feeds, diapers, and active timers',
-      'End-to-end encrypted caregiver sharing',
-      'Offline mode and private cloud backup'
-    ],
-    offers: [
-      { '@type': 'Offer', name: 'Nubo free app', price: '0', priceCurrency: 'USD', url: appStoreURL },
-      { '@type': 'Offer', name: 'Nubo Plus', price: '39.99', priceCurrency: 'USD', url: appStoreURL }
-    ],
-    installUrl: [appStoreURL, playStoreURL],
-    downloadUrl: [appStoreURL, playStoreURL]
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqItems.map((faq) => ({
-      '@type': 'Question',
-      name: faq.q,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.a
-      }
-    }))
-  }
-];
+const displayDate = (date: string) => new Date(date + 'T00:00:00Z').toLocaleDateString('en-US', {
+  month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+});
+const cardSize = '(min-width: 64rem) 448px, (min-width: 48rem) 42vw, (min-width: 32rem) 448px, 90vw';
+const journalSize = '(min-width: 80rem) 320px, (min-width: 64rem) 26vw, (min-width: 42rem) 42vw, (min-width: 24rem) 320px, 90vw';
 ---
 
-<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+<BaseLayout title={title} description={description} jsonLd={appSchema} ogImage="/images/voice-social.jpg">
   <Header />
-  <main>
-    <section class="app-hero">
-      <div class="container app-hero-inner">
-        <div>
-          <p class="overline">All-in-one baby tracker</p>
-          <h1>Free baby tracker app for newborn feeds, sleep, and diapers.</h1>
-          <p>Log feeds, sleep, diapers, medicine, growth, and notes with quick taps. Remembered something later? Say it in plain English. Sharing care with another parent, grandparent, or nanny? Keep every caregiver on the same timeline, then compare the optional <a href="/device/" class="text-link">screen-free baby tracker device</a> if phone logging starts to get in the way.</p>
-          <div class="hero-store-links" aria-label="Download Nubo app">
-            <a href={appStoreURL} target="_blank" rel="noopener noreferrer"><img src="/images/appstore-badge.webp" alt="Download on the App Store" width="160" height="56" /></a>
-            <a href={playStoreURL} target="_blank" rel="noopener noreferrer"><img src="/images/playstore-badge.webp" alt="Get it on Google Play" width="160" height="56" /></a>
+  <main id="main-content" data-placement="app">
+    <section class="container opening">
+      <h1>Tap to log a&nbsp;feed. <span>Talk to catch up.</span></h1>
+      <div class="microphone">
+        <EditorialPicture art="voice-mic" priority sizes="(min-width: 80rem) 570px, (min-width: 48rem) 43vw, 44vw" />
+      </div>
+      <div class="lead" id="voice">
+        <p>With Quick Log, each tap adds the amount you set. If you remember later, tell Nubo in English. Check the time, amount and feed type before saving.</p>
+      </div>
+      <div class="voice-demo">
+        <HandoffDemo start="review" />
+      </div>
+      <div class="install">
+        <p>Nubo Baby Tracker is free on iPhone and Android. Nubo Remote is optional.</p>
+        <StoreLinks placement="hero" />
+      </div>
+    </section>
+
+    <nav class="jump container" aria-label="App features">
+      {sections.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+    </nav>
+
+    <section id="quick-log" class="container chapter logging">
+      <div class="story">
+        <h2>Quick Log for a quiet room</h2>
+        <p>Set your usual amount per tap in Quick Actions. Here, one tap on Formula adds 1&nbsp;oz. Three taps log the whole 3&nbsp;oz bottle.</p>
+        <p>You can track on one phone without an account. Quick Log, in-app voice logging and the nursing and sleep timers all work offline. Invited caregivers see entries once the phones reconnect and sync.</p>
+        <details>
+          <summary>Tracking twins or siblings</summary>
+          <p id="profiles">Create a profile for each child. Select the baby who fell asleep before starting the Sleep timer. Switch profiles to record the other child’s bottle or start their own nap timer.</p>
+        </details>
+        <details>
+          <summary>What happens to the words I say?</summary>
+          <p>Nubo Intelligence processes speech on your phone. A saved entry can include a transcript that syncs with caregivers. <a href="/privacy/#sharing">See what caregivers can read</a>.</p>
+          <p>The optional <a href="/alexa/">Alexa skill</a> uses Amazon’s voice service and requires an internet connection, a linked account and Nubo Plus.</p>
+        </details>
+        <a class="text-link" href={links.voiceGuide}>How to log a missed feed or nap <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="quick-proof">
+        <img {...media['quick-formula-empty']} sizes={cardSize} loading="lazy" />
+        <img {...media['quick-formula-tapped']} sizes={cardSize} loading="lazy" />
+        <figcaption>Quick Log before and after three taps</figcaption>
+      </figure>
+    </section>
+
+    <section class="sleep" id="sleep">
+      <div class="container chapter flip">
+        <div class="story sleep-intro">
+          {hasForecasts ? (
+            <>
+              <p class="kicker">Nubo Sleep Forecasts{onDevice(forecastsQualifier)}</p>
+              <h2>When’s the next nap?</h2>
+              <p>First nap cut short? Nubo tracks wake windows and learns your baby’s sleep patterns from the naps and nights you log. It adjusts the next nap forecast to your baby’s last wake-up.</p>
+              <p>In this example, a six-month-old wakes at <strong>9:55&nbsp;AM</strong>. Based on eight days of logs, Nubo suggests winding down around <strong>11:45&nbsp;AM</strong> for a nap around <strong>11:55&nbsp;AM</strong>.</p>
+            </>
+          ) : (
+            <>
+              <p class="kicker">Free sleep history</p>
+              <h2>How long was that nap?</h2>
+              <p>In this example, the nap ran from 9:14 to 9:55&nbsp;AM. That’s <strong>41 minutes</strong> of logged sleep. Check the time between sleeps to see your baby’s wake windows.</p>
+            </>
+          )}
+        </div>
+        <figure class="sleep-proof">
+          <figcaption>Last nap <strong>41 minutes</strong></figcaption>
+          <img {...media['sleep-history']} sizes={cardSize} loading="lazy" />
+          {hasForecasts && (
+            <>
+              <p>Next nap estimate</p>
+              <img {...media['sleep-window']} sizes={cardSize} loading="lazy" />
+              <NapCountdown />
+            </>
+          )}
+        </figure>
+        <div class="story sleep-more">
+          {hasForecasts && (
+            <>
+              <p>Track sleep from day one. Free Sleep Forecasts are available from <strong>3 through 18 months</strong> once Nubo has enough similar days to find a pattern.</p>
+              <details>
+                <summary>When will I see a forecast?</summary>
+                <p>When your baby wakes, stop the Sleep timer on the phone where you want the forecast. Nubo looks at how long your baby stayed awake after similar naps. You can choose <strong>Pause today</strong> and keep logging as usual.</p>
+                <p>For babies born early, estimates start three months after the due date. They end before 19 months from birth.</p>
+                <img {...media['sleep-waiting']} sizes={cardSize} loading="lazy" />
+              </details>
+            </>
+          )}
+          <a class="text-link" href={links.sleepGuide}>{hasForecasts ? 'How Sleep Forecasts work' : 'How to read a day with missing naps'} <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <OptionalImprints />
+
+    <section id="share" class="container share">
+      <div class="chapter village">
+        <div class="story">
+          <p class="kicker">Free for unlimited caregivers</p>
+          <h2>Bring the whole village</h2>
+          <p>You start the nap timer on your iPhone. After the phones sync, Grandma can stop it on Android while you get some sleep, too.</p>
+          <p>Invite your partner, grandparents or nanny to one timeline. Once you’ve each signed in, it takes about two seconds to scan the QR code and start sharing.</p>
+          {hasPlusSharing && (
+            <p>One active <a href={links.familyPlus}>Nubo Plus subscription</a> automatically covers all approved caregivers on your baby’s profile after sync. Your <a href="#privacy">privacy settings</a> stay the same.</p>
+          )}
+          <a class="text-link" href="/caregivers/#invite">See how to invite a caregiver <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="village-photo">
+          <EditorialPicture art="handoff" landscape sizes="(min-width: 80rem) 560px, (min-width: 48rem) 43vw, (min-width: 40rem) 560px, 90vw" />
+        </div>
+      </div>
+
+      <div class="handoff" id="handoff">
+        <h3>What helps at handoff?</h3>
+        <dl>
+          <div>
+            <dt>Recent care at a glance</dt>
+            <dd>Cards on Nubo’s Home screen show the last sleep, feed and diaper change. With Plus, <a href="/blog/caregiver/baby-care-at-a-glance-shared-live-activity/">Live Activities</a> put timers and recent care on your iPhone Lock Screen.</dd>
+          </div>
+          <div>
+            <dt>Standing instructions</dt>
+            <dd>Keep the bedtime routine, allergies and emergency contacts in <strong>Care Vault</strong>. With Plus, the profile owner can share these details{hasNursingControls && <> and choose who sees them in Nubo</>}.</dd>
+          </div>
+          <div>
+            <dt>Private group notes</dt>
+            <dd>“Spare pajamas are in the dryer.” <strong>Caregiver Messages</strong> stay in your group for seven days. Reading is free. Everyone on the profile can send notes when the owner has Plus.</dd>
+          </div>
+        </dl>
+        <div class="remote">
+          <img {...media['remote-angle']} sizes="(min-width: 48rem) 144px, 108px" loading="lazy" />
+          <div>
+            <h4>Prefer a button?</h4>
+            <p>Once you set up the optional <a href="/device/">Nubo Remote</a>, anyone can press a button to log a nap, feed or diaper without opening the app. The Remote syncs over Bluetooth with a nearby paired phone.</p>
           </div>
         </div>
-        <AppCarousel />
       </div>
     </section>
 
-    <AttentionLine lead="Baby care changes fast. Nubo keeps up." variant="plain" />
+    <section id="privacy" class="privacy">
+      <div class="container">
+        <p class="kicker">Privacy between caregivers</p>
+        <h2>What can my family and nanny see?</h2>
+        <div class="permissions">
+          <div class="story">
+            <h3>Pumping is always private</h3>
+            <p>Sign in{onDevice(pumpingQualifier)} to track pumping for free. Only you see your sessions and how much you pumped on each side. If you pump 4&nbsp;oz and your baby drinks 3&nbsp;oz, log the bottle separately to share the feed.</p>
+            <figure class="pump-proof">
+              <figcaption>Only you <strong>4 oz pumped</strong></figcaption>
+              <img {...media['private-pump']} sizes={cardSize} loading="lazy" />
+              <p>All caregivers <strong>3 oz bottle</strong></p>
+              <img {...media['shared-milk']} sizes={cardSize} loading="lazy" />
+            </figure>
+            <a class="text-link" href="/exclusive-pumping/">How private pumping works <span aria-hidden="true">→</span></a>
+          </div>
+          {hasNursingControls && (
+            <div class="story">
+              <h3>Nursing details are your choice</h3>
+              <p>Switching sides can mean six entries for one feed. As the profile owner{onDevice(nursingQualifier)}, you can show your partner the time on each side and give your nanny a single summary with the total duration.</p>
+              <figure class="nursing-proof">
+                <figcaption>Your partner <strong>8m left, 6m right</strong></figcaption>
+                <img {...media['nursing-detail']} sizes={cardSize} loading="lazy" />
+                <p>Your nanny <strong>14 min total</strong></p>
+                <img {...media['nursing-total']} sizes={cardSize} loading="lazy" />
+              </figure>
+              <a class="text-link" href={links.nursing}>Choose each caregiver’s view <span aria-hidden="true">→</span></a>
+            </div>
+          )}
+        </div>
+        <section class="data-privacy" id="baby-data">
+          <h2>How does Nubo handle your baby’s data?</h2>
+          <div class="story">
+            <p>Nubo stores your baby’s logs on your phone and encrypts shared entries before sending them to caregivers. {hasNursingControls && <>Hiding nursing details changes what someone sees in the app. The record can still sync to their phone.</>}</p>
+            <p>Optional encrypted backups go to your own iCloud or Google Drive account. Nubo doesn’t sell or rent personal information.</p>
+            <a class="text-link" href="/privacy/">See what’s stored and shared <span aria-hidden="true">→</span></a>
+          </div>
+        </section>
+      </div>
+    </section>
 
-    <section class="live-activity-section" aria-labelledby="live-activity-title">
-      <div class="container live-activity-grid">
+    <section class="wrist" id="watch">
+      <div class="container chapter flip">
+        <div class="story">
+          <h2>Can I log a feed from Apple Watch?</h2>
+          <p>Yes. Check the last feed or log a bottle, nap or diaper from your wrist for free.</p>
+          <p class="requires">Requires watchOS 11 or later and a paired iPhone with iOS 18 or later.</p>
+          <a href={appStoreURL} class="text-link" target="_blank" rel="noopener noreferrer">Download on the App Store <span aria-hidden="true">↗</span></a>
+          <details>
+            <summary id="live-activity-title">What about my phone’s screen?</summary>
+            <p>For iPhone Lock Screen timers, see <a href="/blog/caregiver/baby-care-at-a-glance-shared-live-activity/">Live Activities with Plus</a>. On Android, try the free Home Screen widgets.</p>
+          </details>
+        </div>
+        <figure class="watch-proof">
+          <img {...media['watch-log']} loading="lazy" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="container journal" id="journal">
+      <div class="story">
+        <p class="kicker">Journal and trends</p>
+        <h2>What changed this week?</h2>
+        <p>This sample week in Journal adds up to <strong>81 hours and 37 minutes</strong> of logged sleep. Save the picture or share it with your partner for free.</p>
+        <p>Want to see when those naps fell? In Daily Rhythm with Plus, each purple band marks a sleep session you logged.</p>
+        <p>Nubo Noticed can spot changes in your logs, like a rise from 20 to 24 oz a day by bottle. {hasMondayNoticed ? 'Free on Mondays, or all week with Plus.' : 'Available with Plus.'}</p>
+        <details>
+          <summary>Growth, milestones and more</summary>
+          <p id="milestones">Record a milestone with its date and a note. When you look back at that first laugh, you’ll remember who got it and how.</p>
+          <p id="daily-activities">Keep bath time, reading, play, walks and tummy time in your baby’s timeline. Add a note to remember a favorite book or game. Put the activities you use most in Quick Actions.</p>
+          <p id="medicine">Record the medicine name and time. Invited caregivers can check the entry on the shared timeline after their phones sync.</p>
+          <p>Save measurements and note new foods. Growth tracking includes WHO and Fenton charts. Plus adds advanced growth measures and automatic reminders.</p>
+        </details>
+        {hasImprints && <a class="text-link" href="/imprints/">See how logs become art{onDevice(imprintsQualifier)} <span aria-hidden="true">→</span></a>}
+      </div>
+      <figure class="chart">
+        <figcaption>Total sleep <span>Free</span></figcaption>
+        <img {...media['journal-quantity']} sizes={journalSize} loading="lazy" />
+      </figure>
+      <figure class="chart">
+        <figcaption>Daily Rhythm <span>Plus</span></figcaption>
+        <img {...media['journal-rhythm']} sizes={journalSize} loading="lazy" />
+      </figure>
+    </section>
+
+    <section id="switch" class="switch">
+      <div class="container chapter">
+        <div class="story">
+          <p class="kicker">Free CSV import</p>
+          <h2>Which logs can I bring to Nubo?</h2>
+          <dl class="import-sources">
+            <div><dt><a href={links.nara}>Nara Baby</a></dt><dd>iPhone and Android</dd></div>
+            {hasHuckleberryImport && <div><dt><a href={links.huckleberry}>Huckleberry</a></dt><dd>{huckleberryQualifier ? `Free import ${huckleberryQualifier}` : 'iPhone and Android'}</dd></div>}
+            <div><dt>Nubo CSV</dt><dd>iPhone and Android</dd></div>
+          </dl>
+          <p>Check the preview before saving. CSV export from Nubo requires <a href={links.plus}>Plus</a>.</p>
+        </div>
+        <div class="story">
+          <details>
+            <summary>See a Nara Baby import</summary>
+            <p>Open a copy of the CSV in Nubo. Choose a baby profile you own or create one. Sign in{onDevice(pumpingQualifier)} to include private pumping records.</p>
+            <p>Check dates, new entries and duplicates before saving. This example shows four activities from Nara Baby.</p>
+            <img class="preview" {...media['nara-review']} sizes="(min-width: 390px) 270px, 70vw" loading="lazy" />
+            <p>After import, the bottle and diaper appear at their original times.</p>
+            <img {...media['import-logs']} sizes={cardSize} loading="lazy" />
+          </details>
+          <details>
+            <summary>Time zones, other apps and backups</summary>
+            {hasHuckleberryImport && <p>Huckleberry files don’t specify a time zone. Nubo uses the phone’s current zone, so check times around travel.</p>}
+            <p>A direct transfer from <a href={links.nighp}>Baby Tracker by Nighp</a> hasn’t been verified. You can keep your previous records and start fresh.</p>
+            <p>Free iCloud or Google Drive backups are separate from a CSV export. <a href={links.afterPlus}>See what stays free after Plus</a>.</p>
+          </details>
+          <a href="/compare/" class="text-link">Compare baby trackers <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container releases" id="releases">
+      <p class="kicker">US store listings checked {displayDate(reviewedOn)}</p>
+      <h2>Recent updates by platform</h2>
+      <div class="release-list">
+        <article>
+          <h3><a href={appStoreURL} target="_blank" rel="noopener noreferrer">iPhone {releases.ios.version} <span aria-hidden="true">↗</span></a></h3>
+          <time datetime={releases.ios.date}>{displayDate(releases.ios.date)}</time>
+          <p>Free private pumping with sign-in and free Apple Watch logging. Requires iOS 18 or later.</p>
+        </article>
+        <article>
+          <h3><a href={playStoreURL} target="_blank" rel="noopener noreferrer">Android {releases.android.version} <span aria-hidden="true">↗</span></a></h3>
+          <time datetime={releases.android.date}>{displayDate(releases.android.date)}</time>
+          <p>Caregiver Messages, Journal sharing and easier voice logging. Requires Android 11 or later.</p>
+        </article>
+      </div>
+      <p id="app-feature-comparison-title"><a href="/pricing/#plans">Compare everything in Free and Plus</a> or <a href="/device/">explore the optional Nubo Remote</a>.</p>
+    </section>
+
+    <section id="app-downloads" class="downloads">
+      <div class="container download-row">
         <div>
-          <p class="overline">Nubo Plus on iPhone</p>
-          <h2 id="live-activity-title">See the last feed or diaper at a glance.</h2>
-          <p>"When did the baby last feed?" The answer can be on your Lock Screen, without opening the app. Nubo Live Activities show recent care details alongside active sleep and nursing timers.</p>
-          <p>When another caregiver logs an event, or a Nubo device log syncs, the shared timeline and your Live Activity update. It is a quick way to get oriented before you take over care.</p>
-          <a href="/blog/caregiver/baby-care-at-a-glance-shared-live-activity/" class="text-link">Read how it helps with handoffs &rarr;</a>
+          <h2>Get Nubo Baby Tracker</h2>
+          <p>Start free on iPhone or Android. Nubo Plus and Nubo Remote are optional.</p>
         </div>
-        <img src="/images/appscreens/04_liveactivities.webp" alt="Nubo iPhone Lock Screen showing the time since the baby's last feed and diaper" width="642" height="1389" loading="lazy" decoding="async" />
-      </div>
-    </section>
-
-    <div class="feature-table-section container">
-      <AppFeatureComparison />
-    </div>
-
-    <section class="proof-section" id="app-downloads">
-      <div class="container">
-        <div class="store-links store-links-centered" aria-label="Download Nubo app">
-          <a href={appStoreURL} target="_blank" rel="noopener noreferrer"><img src="/images/appstore-badge.webp" alt="Download on the App Store" width="160" height="56" loading="lazy" /></a>
-          <a href={playStoreURL} target="_blank" rel="noopener noreferrer"><img src="/images/playstore-badge.webp" alt="Get it on Google Play" width="160" height="56" loading="lazy" /></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="faq-section">
-      <div class="container">
-        <div class="section-intro">
-          <p class="overline">App questions</p>
-          <h2>Quick answers about the Nubo app.</h2>
-        </div>
-        <div class="app-faq-grid">
-          {faqItems.map((faq) => (
-            <article>
-              <h3>{faq.q}</h3>
-              <p>{faq.a}</p>
-            </article>
-          ))}
-        </div>
+        <StoreLinks placement="closing" />
+        <p class="store-names">Look for Clicksie LLC and “Baby Tracker: Nubo Newborn Log” on the App Store and “Nubo: Voice Baby Tracker &amp; Log” on Google Play.</p>
       </div>
     </section>
   </main>
-  <Footer />
+  <Footer showStores={false} />
 </BaseLayout>
 
 <style>
-  .app-hero { padding: 10rem 0 5rem; background: var(--color-bg-ivory); overflow: hidden; }
-  .app-hero-inner { display: grid; grid-template-columns: 1fr 0.75fr; gap: 4rem; align-items: center; }
-  .app-hero-inner > div, .section-intro, .app-faq-grid article { min-width: 0; }
-  .app-hero h1 { font-size: clamp(2.35rem, 5vw, 4rem); line-height: 1.08; margin-bottom: 1rem; overflow-wrap: break-word; }
-  .app-hero p, .app-faq-grid p { color: var(--color-text-secondary); line-height: 1.7; }
-  .hero-store-links { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; margin-top: 2rem; }
-  .hero-store-links img { height: 52px; width: auto; border-radius: 0; box-shadow: none; }
-  .hero-trust { margin-top: 1rem; font-weight: 800; color: var(--color-brand-dark) !important; }
-  :global(.app-hero + .attention-line) { padding-top: 0; padding-bottom: 3.5rem; background: var(--color-bg-ivory); }
-
-  .live-activity-section { padding: 5rem 0; background: var(--color-bg-soft); }
-  .live-activity-grid { display: grid; grid-template-columns: 1fr minmax(220px, 340px); align-items: center; gap: 4rem; }
-  .live-activity-grid h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin-bottom: 1.25rem; }
-  .live-activity-grid p { color: var(--color-text-secondary); line-height: 1.7; margin-bottom: 1rem; }
-  .live-activity-grid img { width: 100%; height: auto; border-radius: var(--radius-xl); box-shadow: 0 16px 38px rgba(31, 41, 55, 0.12); }
-
-  .feature-table-section, .faq-section, .proof-section { padding: 5rem 0; }
-  .feature-table-section { background: #fff; }
-
-  .proof-section { scroll-margin-top: 1rem; }
-  .proof-section, .faq-section { background: var(--color-bg-soft); }
-  .store-links { display: flex; gap: 0.75rem; flex-wrap: wrap; }
-  .store-links-centered { justify-content: center; align-items: center; }
-  .store-links img { height: 48px; width: auto; }
-
-  .app-faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-  .app-faq-grid article { background: #fff; border: 1px solid #e8e8e8; border-radius: var(--radius-xl); padding: 1.75rem; }
-  .app-faq-grid h3 { font-size: 1.125rem; line-height: 1.3; margin-bottom: 0.75rem; color: var(--color-text); }
-
-  @media (max-width: 980px) {
-    .app-hero { padding: 8rem 0 4rem; }
-    .app-hero-inner { grid-template-columns: 1fr; }
-    .live-activity-grid { gap: 2rem; }
-    .app-faq-grid { grid-template-columns: 1fr 1fr; }
+  .container > * { min-width: 0; }
+  .opening {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 41%;
+    align-items: center;
+    gap: 1.25rem .75rem;
+    padding-block: 0 1.625rem;
   }
-
-  @media (max-width: 640px) {
-    .app-hero { padding-top: 7rem; }
-    .app-hero h1 { font-size: clamp(2rem, 10vw, 2.45rem); overflow-wrap: anywhere; }
-    .app-hero .overline { font-size: 0.72rem; letter-spacing: 0.04em; overflow-wrap: anywhere; }
-    .app-hero p, .section-intro h2, .section-sub { overflow-wrap: anywhere; }
-    .live-activity-section { padding: 4rem 0; }
-    .live-activity-grid { grid-template-columns: 1fr; }
-    .live-activity-grid img { max-width: 300px; justify-self: center; }
-    .feature-table-section, .faq-section, .proof-section { padding: 4rem 0; }
-    .app-faq-grid { grid-template-columns: 1fr; }
-    .hero-store-links img { height: 46px; }
-    .store-links a, .store-links img { width: 100%; height: auto; }
+  .microphone {
+    position: relative;
+    align-self: stretch;
+    min-height: 46vw;
+    margin-right: calc(-1 * var(--gutter));
+  }
+  .microphone :global(img) { position: absolute; inset: 0; }
+  h1 {
+    font-size: clamp(1.875rem, 9.2vw, 3.75rem);
+    line-height: 1.06;
+    letter-spacing: -.05em;
+    text-wrap: balance;
+    padding-block: 1rem;
+  }
+  h1 span { display: block; }
+  .lead, .voice-demo, .install { grid-column: 1 / -1; }
+  .lead { font-size: clamp(1.09375rem, 1.55vw, 1.25rem); line-height: 1.45; letter-spacing: -.015em; }
+  .lead, .install p, .story p, .releases p { text-wrap: pretty; }
+  .install { display: grid; gap: .75rem; }
+  .install p { max-width: 44ch; font: 700 1rem/1.35 var(--font-display); color: var(--color-brand-dark); }
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 1rem;
+    border-block: 1px solid var(--color-border);
+    padding-block: .5rem;
+  }
+  .jump a, .text-link {
+    display: inline-flex; gap: .5rem; align-items: center; min-height: 44px;
+    font-size: 1rem; font-weight: 650; color: var(--color-brand);
+  }
+  .jump a:hover, .story a:not(.text-link), .handoff a, .releases a {
+    text-decoration: underline; color: var(--color-brand); font-weight: 650; text-underline-offset: .2em;
+  }
+  .chapter, .journal, .download-row { display: grid; align-items: center; gap: 1.75rem; }
+  .chapter, .journal, .download-row, .releases { padding-block: var(--section-space); }
+  h2 { font-size: clamp(1.875rem, 3.6vw, 3rem); line-height: 1.1; letter-spacing: -.04em; }
+  h3 { font-size: clamp(1.5rem, 2.5vw, 2rem); }
+  .kicker { font: 700 1.0625rem/1.3 var(--font-display); color: var(--color-brand); margin-bottom: .75rem; }
+  .story > p:not(.kicker), .story details p + p, .downloads p { margin-top: 1rem; }
+  .story > a { margin-top: .625rem; }
+  details { margin-top: 1.25rem; border-block: 1px solid var(--color-border); }
+  details + details { margin-top: 0; border-top: 0; }
+  details[open] { padding-bottom: 1.25rem; }
+  details img { width: min(100%, 28rem); margin: 1rem auto; }
+  summary { padding: .875rem 0; color: var(--color-brand-dark); font-weight: 650; }
+  figure { width: min(100%, 28rem); justify-self: center; }
+  figure img { width: 100%; }
+  figcaption, figure p { font: 700 1.125rem/1.3 var(--font-display); }
+  .quick-proof figcaption { text-align: center; margin-top: .375rem; }
+  .sleep { background: #f4effb; }
+  .sleep .kicker, .sleep-proof { color: var(--color-sleep); }
+  .sleep-more > p:first-child { margin-top: 0; }
+  .sleep-proof :is(figcaption, p), .permissions figure :is(figcaption, p) {
+    display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .25rem .75rem; margin: 0 4% .5rem;
+  }
+  .sleep-proof p, .permissions figure p { margin-top: 1.375rem; }
+  .village-photo { aspect-ratio: 1.5; position: relative; }
+  .village-photo :global(img) { position: absolute; inset: 0; }
+  .handoff { padding-bottom: var(--section-space); }
+  .handoff dl, .permissions, .data-privacy { display: grid; gap: 1.25rem; }
+  .handoff dl { margin-block: 1.5rem; }
+  .handoff dl div { border-top: 1px solid var(--color-border); padding-top: 1rem; }
+  .handoff dt, .remote h4 { font: 700 1.25rem/1.25 var(--font-display); color: var(--color-brand-dark); letter-spacing: -.02em; }
+  .handoff dd, .remote p { margin-top: .5rem; text-wrap: pretty; }
+  .remote {
+    display: grid; align-items: center; gap: 1rem;
+    background: var(--color-bg-soft); padding: clamp(1.25rem, 3vw, 2rem);
+  }
+  .remote img { width: 6.75rem; }
+  .privacy { background: var(--color-canvas); padding-block: var(--section-space); }
+  .permissions { margin-block: 2rem var(--section-space); gap: 2rem; }
+  .permissions h3, .permissions figure { color: var(--color-brand-dark); }
+  .permissions figure { margin: 1.5rem auto 0; }
+  .pump-proof strong { color: var(--color-pumped-ink); }
+  .nursing-proof strong { color: var(--color-nursing); }
+  .data-privacy { padding-top: clamp(2rem, 4vw, 3rem); border-top: 1px solid var(--color-border); }
+  .data-privacy .story p:first-child { margin-top: 0; }
+  .wrist { background: var(--color-ink); color: var(--color-canvas); }
+  .wrist .requires { color: #e3e9ea; font-size: 1rem; }
+  .wrist details { border-color: #62717b; }
+  .wrist summary, .wrist .story a { color: #ffca9e; }
+  .watch-proof { width: min(100%, 13rem); }
+  .watch-proof img { border-radius: 25% / 21%; }
+  .chart { max-width: 20rem; align-self: start; }
+  .chart figcaption { display: flex; justify-content: space-between; margin-bottom: 1rem; }
+  .chart span { color: var(--color-sleep); }
+  .switch { background: var(--color-bg-soft); }
+  .switch details:first-child { margin-top: 0; }
+  .preview { max-width: 16.875rem; }
+  .import-sources { margin-top: 1rem; }
+  .import-sources div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .25rem .65rem; padding: .75rem 0; border-bottom: 1px solid var(--color-border); }
+  .import-sources dt { font-weight: 650; }
+  .release-list { display: grid; gap: 1.25rem; margin: 1.625rem auto; }
+  .release-list article { border-top: 1px solid var(--color-border); padding-top: 1rem; }
+  .release-list h3 { display: inline; font-size: 1.3125rem; margin-right: .875rem; }
+  .release-list time { display: inline-block; color: var(--color-text-secondary); font-size: 1rem; }
+  .release-list p { margin: .625rem 0 0; max-width: 48ch; }
+  .downloads { background: var(--color-canvas); }
+  .downloads .store-names { color: var(--color-text-secondary); font-size: .9375rem; margin: 0; }
+  @container page (width < 18rem) {
+    .opening { grid-template-columns: minmax(0, 1fr); }
+    h1 { padding-bottom: 0; }
+    .lead { grid-row: 2; }
+    .microphone { margin-right: 0; aspect-ratio: 1.35; }
+  }
+  @container page (25rem <= width < 48rem) {
+    .wrist .chapter { grid-template-columns: 1fr 36%; gap: 1rem; }
+    .wrist .story { display: contents; }
+    .wrist h2, .wrist details, .wrist .text-link { grid-column: 1 / -1; }
+    .wrist .story > p, .wrist details, .wrist .text-link { margin-top: 0; }
+    .watch-proof { grid-column: 2; grid-row: 2 / span 2; }
+  }
+  @container page (34rem <= width < 48rem) {
+    .opening { grid-template-columns: minmax(0, 1fr) 38%; gap: 1.5rem; }
+    .microphone { grid-column: 2; grid-row: 1 / span 2; }
+    .lead { grid-column: 1; padding-bottom: .625rem; }
+    h1 { font-size: clamp(2.25rem, 7vw, 3.25rem); padding-bottom: 0; }
+  }
+  @container page (width < 48rem) {
+    .chapter, .journal, .share, .privacy .container, .releases, .download-row { max-width: 40rem; }
+    .voice-demo { justify-self: center; width: min(100%, 27rem); }
+  }
+  @container page (min-width: 42rem) {
+    .journal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .journal .story { grid-column: 1 / -1; }
+    .remote { grid-template-columns: auto 1fr; gap: 2rem; }
+  }
+  @container page (min-width: 48rem) {
+    .opening, .chapter, .release-list, .permissions, .data-privacy {
+      grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2.5rem, 5vw, 5rem);
+    }
+    .opening { padding-block: clamp(2rem, 3vw, 3rem); }
+    .lead, .voice-demo, .install { grid-column: 1; }
+    .microphone { grid-column: 2; grid-row: 1 / span 4; min-height: 0; margin-right: 0; }
+    h1 { padding: 0; font-size: clamp(2.4rem, 4.8vw, 4.15rem); }
+    .flip figure { order: -1; }
+    .sleep .chapter { row-gap: 1rem; }
+    .sleep-proof { grid-column: 1; grid-row: 1 / 3; }
+    .sleep-intro { align-self: end; }
+    .sleep-more { align-self: start; }
+    .jump { column-gap: clamp(1rem, 2.75vw, 2.5rem); }
+    .village-photo { aspect-ratio: 1; }
+    .handoff dl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); margin-bottom: 2rem; }
+    .remote img { width: 9rem; }
+    .permissions { row-gap: 0; }
+    .permissions .story { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+    .permissions .text-link { width: fit-content; }
+    .permissions .story:only-child { grid-column: 1 / -1; display: block; max-width: 40rem; }
+    .download-row { grid-template-columns: 1fr minmax(17rem, 21rem); }
+    .store-names { grid-column: 1 / -1; }
+  }
+  @container page (48rem <= width <= 62rem) {
+    .microphone { align-self: center; height: 65vw; }
+  }
+  @container page (min-width: 64rem) {
+    .journal { grid-template-columns: 1.5fr 1fr 1fr; }
+    .journal .story { grid-column: auto; margin-right: 1rem; }
+    .chart { align-self: center; }
+  }
+  @media print {
+    .microphone, .jump, .downloads, .village-photo, .remote img { display: none; }
+    .opening, .chapter, .journal, .releases {
+      display: grid; grid-template-columns: 1.4fr 1fr; align-items: start;
+      gap: .625rem 1rem; padding-block: .75rem; max-width: none;
+      font-size: 11pt; line-height: 1.4; break-inside: avoid;
+    }
+    .lead, .install { grid-column: 1; }
+    .lead, .install p, .story p, .kicker, figcaption, figure p, .text-link { font-size: 11pt; }
+    .voice-demo { grid-column: 2; grid-row: 1 / span 3; }
+    .story, .releases { display: block; }
+    .sleep-proof { grid-column: 2; grid-row: 1 / 3; }
+    .village { display: block; }
+    .handoff, .privacy, .data-privacy { padding-block: .75rem; font-size: 11pt; line-height: 1.4; }
+    .permissions { grid-template-columns: 1fr 1fr; margin-block: 1rem; break-inside: avoid; }
+    .permissions figure, .handoff dl { margin-block: .75rem; }
+    .handoff dl, .data-privacy { gap: .5rem; }
+    .handoff dl div, .remote { padding: .5rem 0; }
+    .handoff, .data-privacy { break-inside: avoid; }
+    .handoff dt, .remote h4, h3 { font-size: 13pt; }
+    .story > p:not(.kicker), .story > a, details, .kicker, .releases p { margin-top: .5rem; }
+    .wrist, .wrist .story :is(p, a, summary) { color: black; background: none; }
+    .watch-proof { width: 9rem; }
+    .journal { grid-template-columns: 1fr 1fr; }
+    .journal .story { grid-column: 1 / -1; }
+    .chart { max-width: 14rem; }
+    .switch .chapter { display: block; break-after: avoid; }
+    .switch details:not([open]) { display: none; }
+    .import-sources, .release-list { margin-block: .5rem; }
+    .import-sources div { padding-block: .375rem; }
+    .release-list { grid-template-columns: 1fr 1fr; }
+    .release-list time { display: block; }
+    .text-link { min-height: 0; }
+    details { border: none; }
+    details::details-content { content-visibility: visible; }
+    summary { list-style: none; padding-block: 0; }
+    h1, h2 { font-size: 20pt; padding: 0; }
   }
 </style>

@@ -2,282 +2,90 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import '../styles/legal.css';
+import { appStoreURL, playStoreURL } from '../data/destinations';
+import { hasImprints, imprintsQualifier } from '../data/productFacts';
 
 const title = 'Privacy Policy | Nubo Baby Tracker';
-const description = 'Nubo is privacy-first. Your baby\'s data stays on your phone, not our servers. No account required. No data sold. Read our full privacy policy.';
-
+const description = 'How Clicksie LLC handles Nubo account details, baby logs, caregiver sync, voice entries, cloud backups, support files, app diagnostics and website analytics.';
 const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "name": "Privacy Policy",
-  "description": description,
-  "url": "https://www.nubotracker.com/privacy-policy/",
-  "publisher": {
-    "@type": "Organization",
-    "name": "Clicksie LLC",
-    "url": "https://www.nubotracker.com"
-  }
+  '@type': 'WebPage', name: title, description, url: 'https://www.nubotracker.com/privacy-policy/',
+  publisher: { '@id': 'https://www.nubotracker.com/#organization' },
 };
 ---
 
 <BaseLayout title={title} description={description} jsonLd={jsonLd}>
   <Header />
-  <main>
-    <section class="page-hero">
+  <main id="main-content" class="legal">
+    <header class="opening">
       <div class="container">
-        <p class="overline">Privacy by Design</p>
-        <h1>Privacy Policy</h1>
-        <p class="page-hero-sub">
-          Nubo is built by parents, for parents. Your baby's data is yours, not ours.
-          Here's exactly how we handle it.
-        </p>
+        <p class="credit">Clicksie LLC · Nubo Baby Tracker</p>
+        <h1>Privacy policy</h1>
+        <p class="lead">This policy covers the Nubo Baby Tracker app, Nubo Remote, our services and this website.</p>
+        <a href="/privacy/" class="text-link">See the plain-language overview <span aria-hidden="true">→</span></a>
       </div>
-    </section>
+    </header>
 
-    <section class="policy-content">
-      <div class="container policy-inner">
-        <p class="policy-updated">Last updated: March 30, 2026</p>
-
-        <div class="policy-summary">
-          <h2>The short version</h2>
-          <ul class="summary-list">
-            <li>No account is required to use the Nubo device or app</li>
-            <li>Activity data (feedings, sleep, diapers) is stored locally on your phone</li>
-            <li>We do not have access to your baby's tracking data</li>
-            <li>Caregiver sharing works across iOS and Android and uses end-to-end encryption</li>
-            <li>Backups go to your own iCloud or Google Drive, not our servers</li>
-            <li>We never sell, rent, or share your personal information</li>
-            <li>No third-party advertising or tracking SDKs in the app</li>
-          </ul>
-        </div>
-
-        <article class="policy-body">
-          <h2>1. What data does the Nubo device collect?</h2>
-          <p>
-            The Nubo device records button presses (feeding, sleep, diaper events) with timestamps.
-            This data is stored on the device until it syncs to the Nubo companion app via Bluetooth.
-            The device does not connect to the internet and does not transmit data to any server.
-          </p>
-
-          <h2>2. What data does the Nubo app collect?</h2>
-          <p>
-            The Nubo app stores your baby's activity logs locally on your phone. If you choose to
-            create an optional account for caregiver sharing, we store only the minimum information
-            needed to enable collaboration:
-          </p>
-          <ul>
-            <li>Email address (optional, for account identification)</li>
-            <li>Display name (optional, shown to other caregivers)</li>
-            <li>Transient encrypted activity data (shared between linked caregivers during syncing)</li>
-          </ul>
-          <p>
-            We do not collect your location, contacts, photos, or any other personal data beyond what is listed above.
-          </p>
-
-          <h2>3. Where is data stored?</h2>
-          <p>
-            Activity data is stored locally on your device by default. If you enable caregiver
-            sharing, encrypted data is temporarily relayed through our servers to sync between
-            devices. We cannot read this data because it is end-to-end encrypted.
-          </p>
-          <p>
-            Optional backups are stored in your personal iCloud or Google Drive account, not on
-            Nubo servers.
-          </p>
-
-          <h2>4. Caregiver sharing and encryption</h2>
-          <p>
-            When you invite a caregiver, a secure sharing link is generated. Activity data shared between caregivers can sync across iOS and Android devices and is encrypted end-to-end. Nubo servers act only as a relay and cannot decrypt or access the content of shared data.
-          </p>
-
-          <h2>5. Analytics and tracking</h2>
-          <p>
-            The Nubo app does not include third-party advertising SDKs. We may collect anonymous,
-            aggregated usage statistics (such as which features are used most often) to improve
-            the app experience. These statistics cannot be linked to individual users or babies.
-          </p>
-          <p>
-            This website uses Plausible for cookieless, privacy-friendly, aggregated website
-            analytics. We do not use tracking pixels, retargeting scripts, session replay,
-            heatmaps, or cookie-banner-dependent tracking.
-          </p>
-
-          <h2>6. Data retention and deletion</h2>
-          <p>
-            You can delete all your data at any time from within the Nubo app. If you delete your account, all associated data (including backups on iCloud and Google Drive) is permanently removed from our systems within 30 days. 
-          </p>
-
-          <h2>7. Children's privacy</h2>
-          <p>
-            Nubo is a tool for parents and caregivers. We do not knowingly collect personal
-            information from children. The app is intended for use by adults to track their
-            baby's activities.
-          </p>
-
-          <h2>8. Third-party services</h2>
-          <p>
-            Nubo integrates with the following third-party services only when you choose to use them:
-          </p>
-          <ul>
-            <li><strong>Apple iCloud / Google Drive</strong> for optional backup</li>
-          </ul>
-          <p>
-            Each of these services is governed by its own privacy policy. Nubo does not share your
-            data with any other third parties.
-          </p>
-
-          <h2>9. Changes to this policy</h2>
-          <p>
-            We may update this privacy policy from time to time. Significant changes will be
-            communicated through the app or on this page. The "Last updated" date at the top
-            reflects the most recent revision.
-          </p>
-
-          <h2>10. Contact</h2>
-          <p>
-            If you have questions about this privacy policy or how Nubo handles your data,
-            please reach out at
-            <a href="mailto:support@clicksie.io">support@clicksie.io</a>.
-          </p>
-
-          <div class="policy-company">
-            <p>
-              <strong>Clicksie LLC</strong><br />
-              Nubo Baby Tracker<br />
-              <a href="https://www.nubotracker.com">www.nubotracker.com</a>
-            </p>
-          </div>
-        </article>
+    <article class="container document">
+      <div class="index">
+        <p class="date">Policy dated <time datetime="2026-03-30">March 30, 2026</time></p>
+        <nav aria-label="Privacy policy sections">
+          <a href="#app">App data</a>
+          <a href="#sharing">Sharing</a>
+          <a href="#support">Support files</a>
+          <a href="#analytics">Analytics</a>
+          <a href="#deletion">Deletion</a>
+          <a href="#contact">Contact</a>
+        </nav>
       </div>
-    </section>
+      <div class="provisions">
+        <h2 id="app">1. App data and accounts</h2>
+        <p>You can log daily care on your phone without creating a Nubo account. Your phone stores profiles and entries you add, such as feeds, sleep, diapers, measurements, medicines, photos and notes. If you use Nubo Remote, it records button presses and times and transfers entries over Bluetooth to a paired phone.</p>
+        <p>Features including caregiver sharing and private pumping require sign-in. When you sign in, we process the sign-in provider and account ID, your name, email and profile image when supplied, and device identifiers and notification tokens. We use these details to connect your account, identify caregivers and deliver updates.</p>
+        <p>Apple and Google process store purchases. Nubo checks purchase and subscription information to determine which features you can use. See our <a href="/terms-of-use/#subscriptions">subscription terms</a>.</p>
+
+        <h2 id="sharing">2. Caregiver sharing and encryption</h2>
+        <p>When you approve a caregiver, you share the selected profile and its activity history. Connected caregivers can view shared logs, add entries and make changes. The app encrypts shared activity entries before sending them through our service to caregivers’ devices. Our service uses account, recipient and profile identifiers to route these updates.</p>
+        <p>Messages go to caregivers on the profile and stay visible for seven days. If you enable Care Vault sharing, details such as care instructions and emergency contacts can sync to connected devices. A setting that controls what a caregiver sees in the app doesn’t necessarily stop data from syncing to a device.</p>
+        <p>You can <a href="/caregivers/">manage caregivers</a> and remove access. Changes need a connection to sync. Removing access cannot recall copies someone saved or shared separately.</p>
+
+        <h2>3. Voice entries and Alexa</h2>
+        <p>In-app voice logging processes speech on your phone. A saved entry can contain a transcript. If you share or back up that entry, the transcript can go with it.</p>
+        <p>If you link the <a href="/alexa/">Nubo skill for Alexa</a>, Amazon processes voice requests through Alexa. Linking allows the skill to record events on your behalf and shares your child’s name and recent activities with Alexa.</p>
+
+        <h2>4. Cloud backups and private pumping</h2>
+        <p>A profile owner can back up baby records to their own iCloud on iPhone or Google Drive on Android. The app encrypts the backup before uploading it. Backup and restore use the connected cloud account.</p>
+        <p>Private pumping records belong to the signed-in person and stay separate from caregiver sync. They can use private storage in iCloud or Google Drive for recovery. A bottle of pumped milk saved in a shared baby profile is a separate entry visible to caregivers.</p>
+
+        <h2 id="support">5. Imports, support and exports</h2>
+        <p>When you select a file for import, the app reads it on your phone. Records you add to a shared baby profile can sync with caregivers.</p>
+        <p>If you contact support, we receive the information you send. In-app feedback uses Formspree to deliver the message, email address and technical details such as device model and app version. A request for import support includes the source app and import diagnostics.</p>
+        <p><strong>Sending an in-app import support request uploads the CSV file.</strong> The file can include names, dates, care logs and personal notes. It goes to Nubo’s storage on Amazon Web Services for investigation. If you prefer to ask for help without sending the file, <a href="/contact/">email us</a> without an attachment.</p>
+        <p>You choose where to save or send exported files and Journal images. {hasImprints && <>A picture from <a href="/privacy/#imprints">Nubo Imprints{imprintsQualifier && ` ${imprintsQualifier}`}</a> may show routines, dates or total pumping time. </>}Check the contents before sharing. Copies outside Nubo remain under the control of the recipient or storage provider.</p>
+
+        <h2 id="analytics">6. App diagnostics and website analytics</h2>
+        <p>We do not sell or rent personal information. The app does not include third-party advertising SDKs. We use Firebase Analytics to understand feature use and Firebase Crashlytics to investigate errors. These services can process app and device details, installation identifiers, usage events and crash reports. For example, an event or setting can indicate whether you use pumping or backups.</p>
+        <p>See the app privacy disclosures on the <a href={appStoreURL} target="_blank" rel="noopener noreferrer">App Store</a> and <a href={playStoreURL} target="_blank" rel="noopener noreferrer">Google Play</a>. Each store uses its own categories. Collection for app functions or diagnostics is separate from sharing records with caregivers.</p>
+        <p>The website uses <a href="https://plausible.io/data-policy" target="_blank" rel="noopener noreferrer">Plausible</a> for cookieless, aggregate analytics, including page visits, store clicks and interactions with examples and comparisons. We do not use advertising pixels, retargeting, heatmaps or session replay. Our host, <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener noreferrer">GitHub Pages</a>, logs visitor IP addresses for security.</p>
+        <p>Choosing an app in the comparison tool opens ChatGPT in a new tab. The link sends our comparison prompt and the app’s name to ChatGPT and may appear in your browser history. If you type a name, it stays in your browser until you choose to open ChatGPT. Leave out personal details. Our website analytics count comparison actions without receiving the prompt or the text you type.</p>
+
+        <h2 id="deletion">7. Data retention and deletion</h2>
+        <p>You can delete individual records and profiles through the controls available in the app. To request account deletion, sign in, open <strong>Settings</strong> and choose <strong>Delete Account</strong>. This affects your account, profiles you own and your caregiver connections.</p>
+        <p>Our March 30, 2026 policy commits us to permanently removing all associated data from our systems within 30 days of account deletion. That commitment includes backups on iCloud and Google Drive.</p>
+        <p><strong>Check your cloud backups separately.</strong> The account deletion screen cannot confirm removal from your personal iCloud or Google Drive. A backup may still be there. Before deleting your account, review <strong>Backup &amp; Restore</strong> in the app. If a backup remains, or you need help confirming removal of a backup or an uploaded support file, <a href="#contact">contact us</a>.</p>
+        <p>Account deletion does not cancel a store subscription. Manage the subscription separately <a href="/faq/#billing">in the store used to subscribe</a>.</p>
+
+        <h2>8. Children’s privacy</h2>
+        <p>Nubo is a tool for parents and caregivers. We do not knowingly collect personal information from children. The app is intended for use by adults to track their baby’s activities.</p>
+
+        <h2>9. Service providers and policy changes</h2>
+        <p>We use service providers for the functions described above. These include Apple, Google and Firebase for platform services such as sign-in, notifications, backup, analytics and diagnostics. Third-party services have their own terms and privacy policies.</p>
+        <p>We may update this privacy policy from time to time. Significant changes will be communicated through the app or on this page.</p>
+
+        <h2 id="contact">10. Contact</h2>
+        <p>For privacy questions or help managing your information, contact Clicksie LLC at <a href="mailto:support@clicksie.io">support@clicksie.io</a>.</p>
+      </div>
+    </article>
   </main>
   <Footer />
 </BaseLayout>
-
-
-<style>
-  .policy-content {
-    padding: 4rem 0 6rem;
-  }
-
-  .policy-inner {
-    max-width: 720px;
-    margin: 0 auto;
-  }
-
-  .policy-updated {
-    font-size: 0.8125rem;
-    color: #999;
-    margin-bottom: 2.5rem;
-  }
-
-  .policy-summary {
-    background: var(--color-bg-soft);
-    border-radius: var(--radius-xl);
-    padding: 2.5rem;
-    margin-bottom: 3rem;
-  }
-
-  .policy-summary h2 {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--color-text);
-    margin-bottom: 1.25rem;
-    letter-spacing: 0;
-  }
-
-  .summary-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-  }
-
-  .summary-list li {
-    font-size: 0.9375rem;
-    color: #444;
-    padding-left: 2rem;
-    position: relative;
-    line-height: 1.5;
-  }
-
-  .summary-list li::before {
-    content: '✓';
-    position: absolute;
-    left: 0;
-    color: var(--color-brand);
-    font-weight: 700;
-  }
-
-  .policy-body h2 {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--color-text);
-    margin-top: 2.5rem;
-    margin-bottom: 0.75rem;
-    letter-spacing: 0;
-  }
-
-  .policy-body p {
-    font-size: 0.9375rem;
-    color: #444;
-    line-height: 1.8;
-    margin-bottom: 1rem;
-  }
-
-  .policy-body ul {
-    list-style: none;
-    margin-bottom: 1rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-  }
-
-  .policy-body ul li {
-    font-size: 0.9375rem;
-    color: #444;
-    padding-left: 1.5rem;
-    position: relative;
-    line-height: 1.7;
-  }
-
-  .policy-body ul li::before {
-    content: '·';
-    position: absolute;
-    left: 0;
-    color: var(--color-brand);
-    font-weight: 900;
-    font-size: 1.25rem;
-    line-height: 1;
-    top: 4px;
-  }
-
-  .policy-body a {
-    color: var(--color-brand);
-    font-weight: 600;
-    transition: color 0.2s;
-  }
-
-  .policy-body a:hover {
-    color: var(--color-brand-dark);
-  }
-
-  .policy-company {
-    margin-top: 3rem;
-    padding-top: 2rem;
-    border-top: 1px solid #eee;
-    font-size: 0.875rem;
-    color: var(--color-text-secondary);
-    line-height: 1.7;
-  }
-
-  .policy-company a {
-    color: var(--color-brand);
-    font-weight: 600;
-  }
-
-  @media (max-width: 768px) {
-    .page-hero { padding: 8rem 0 3rem; }
-    .policy-summary { padding: 1.75rem; }
-  }
-</style>

@@ -1,0 +1,112 @@
+---
+interface Props {
+  activity: 'sleep' | 'nursing' | 'formula';
+  rows: { range: string; detail: string; yesterday?: boolean; hidden?: boolean }[];
+}
+const { activity, rows } = Astro.props;
+---
+
+<div class:list={['history', `${activity}-history`]}>
+  <div class="history-title">Last 24 hours <span aria-hidden="true">Add</span></div>
+  <ul>
+    {rows.map(({ range, detail, yesterday, hidden }) => (
+      <li hidden={hidden}>
+        {yesterday && <abbr title="Yesterday">Y</abbr>}
+        {activity === 'formula' && <span class="bottle" aria-hidden="true"></span>}
+        {range}
+        <span class="duration">{detail}</span>
+      </li>
+    ))}
+  </ul>
+  <div class="journal" aria-hidden="true">Open Journal</div>
+</div>
+
+<style>
+  .history {
+    --action-color: var(--color-sleep);
+    --stripe: #d3c7e8;
+    --row-padding: .49em;
+    background: #faf9fc;
+    border-radius: 0 0 1.1em 1.1em;
+    color: var(--color-ink);
+    font: 400 clamp(.875rem, 3.9cqw, 1.2rem)/1.25 var(--font-body);
+    --rule: 1px solid #dfdfe5;
+  }
+  .nursing-history {
+    --action-color: var(--color-nursing);
+    --stripe: #e5c6d5;
+    --row-padding: .83em;
+    background: #fcf9fb;
+  }
+  .formula-history {
+    --action-color: var(--color-formula-ink);
+    --stripe: #eac7c6;
+    --row-padding: .55em;
+    --feed-height: calc(1.25em + 2 * var(--row-padding) + 1px);
+    --rule: 1px solid #e3ddde;
+    background: #fdf9fa;
+  }
+  /* Reserve one feed below the card so the header stays put on the first tap. */
+  .formula-history:has(li[hidden]) { margin-bottom: var(--feed-height); }
+  .formula-history li { height: var(--feed-height); }
+  @media (prefers-reduced-motion: no-preference) {
+    .formula-history li:first-child:not([hidden]) { animation: insert-feed .26s ease-out; }
+    .formula-history li:first-child:not([hidden]) ~ li,
+    .formula-history ul:has(li:first-child:not([hidden])) + .journal {
+      animation: shift-down .26s ease-out;
+    }
+  }
+  @keyframes insert-feed { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+  @keyframes shift-down { from { transform: translateY(calc(-1 * var(--feed-height))); } }
+  li[hidden] { display: none; }
+  .bottle {
+    width: 1.4em;
+    height: 1.25em;
+    margin-right: .58em;
+    background: var(--color-formula);
+    mask: url('/images/handoff/bottle.svg') center / 1.4em no-repeat;
+  }
+  .history-title, li, .journal {
+    display: flex;
+    align-items: center;
+    padding: var(--row-padding) 4.5%;
+  }
+  .history-title { color: #64646d; justify-content: space-between; font-weight: 500; }
+  .history-title span, .journal { color: var(--action-color); font-weight: 600; }
+  ul { list-style: none; padding: 0; }
+  li {
+    position: relative;
+    margin-left: 12%;
+    border-top: var(--rule);
+    padding-left: 0;
+  }
+  li::before {
+    content: "";
+    height: 1.25em;
+    width: .15em;
+    background: var(--stripe);
+    margin-right: .55em;
+  }
+  abbr {
+    position: absolute;
+    left: -7%;
+    font-size: .8em;
+    font-weight: 600;
+    text-decoration: none;
+    color: #686871;
+  }
+  .duration { margin-left: auto; color: #64646d; }
+  .journal { justify-content: center; border-top: var(--rule); }
+  .history-title span::after, li::after, .journal::after {
+    content: "";
+    display: inline-block;
+    width: .4em;
+    height: .4em;
+    border: solid currentColor;
+    border-width: .1em .1em 0 0;
+    transform: rotate(45deg);
+    margin-left: .45em;
+    vertical-align: .1em;
+  }
+  li::after { color: #bcbcc4; }
+</style>

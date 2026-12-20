@@ -1,129 +1,82 @@
 ---
+import StoreLinks from './StoreLinks.astro';
+import RemoteBuyButton from './RemoteBuyButton.astro';
+import { imprintsPlatforms } from '../data/productFacts';
+
 interface Props {
-  variant?: 'device' | 'app';
+  variant: 'device' | 'app';
 }
 
-const amazonURL = 'https://www.amazon.com/nubo-Newborn-Activity-Tracker-Color/dp/B0CJLNBG4P?maas=maas_adg_465D5CB69C73F660B7AD38831E2D680B_afap_abs&ref_=aa_maas&tag=maas';
-const { variant = 'device' } = Astro.props;
-const appHref = Astro.url.pathname === '/app/' ? '#app-downloads' : '/app/#app-downloads';
-const cta = variant === 'app'
-  ? {
-      href: appHref,
-      label: 'Download app',
-      value: '$0',
-      detail: 'Free on iOS and Android',
-      ariaLabel: 'Choose where to download the free Nubo baby tracker app',
-      external: false,
-    }
-  : {
-      href: amazonURL,
-      label: 'Buy on Amazon',
-      value: '$89',
-      detail: 'Nubo Plus access for active syncing phones',
-      ariaLabel: 'Buy Nubo on Amazon for $89, reduced from the $109 retail price, with a refreshed Nubo Plus access window for active syncing phones',
-      external: true,
-    };
+const { variant } = Astro.props;
+const platforms = Astro.url.pathname === '/imprints/' ? imprintsPlatforms : undefined;
 ---
 
-<a href={cta.href} class:list={["mobile-sticky-cta", { "mobile-sticky-cta-app": variant === 'app' }]} data-mobile-sticky-cta target={cta.external ? '_blank' : undefined} rel={cta.external ? 'noopener noreferrer' : undefined} aria-label={cta.ariaLabel}>
-  <span>{cta.label}</span>
-  <strong>{cta.value}</strong>
-  <span>{cta.detail}</span>
-</a>
+<aside class="mobile-sticky-cta" data-mobile-sticky-cta data-placement="sticky" hidden
+  aria-label={variant === 'device' ? 'Buy Nubo Remote' : 'Get Nubo Baby Tracker'}>
+  {variant === 'device' ? (
+    <RemoteBuyButton />
+  ) : (
+    <StoreLinks placement="sticky" align="center" platforms={platforms} />
+  )}
+</aside>
 
 <script>
-  const setupMobileStickyCTA = () => {
-    if (!window.matchMedia('(max-width: 768px)').matches) return;
-
-    const stickyCTA = document.querySelector<HTMLElement>('[data-mobile-sticky-cta]');
-    if (!stickyCTA) return;
-
-    const href = stickyCTA.getAttribute('href');
-    if (href?.startsWith('#')) {
-      stickyCTA.addEventListener('click', (event) => {
-        const target = document.querySelector<HTMLElement>(href);
-        if (!target) return;
-        event.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        history.replaceState(null, '', href);
-      });
-    }
-
-    const updateVisibility = () => {
-      stickyCTA.classList.toggle('is-visible', window.scrollY > 520);
+  const bar = document.querySelector<HTMLElement>('[data-mobile-sticky-cta]');
+  if (bar && 'IntersectionObserver' in window) {
+    // Keep the reading area clear on the way down. Offer the action when
+    // someone scrolls back, unless an in-page action or the footer is visible.
+    const inView = new Set<Element>();
+    let lastY = window.scrollY;
+    let returning = false;
+    const update = () => {
+      bar.hidden = !returning || window.scrollY < 420 || inView.size > 0;
     };
-
-    updateVisibility();
-    window.addEventListener('scroll', updateVisibility, { passive: true });
-  };
-
-  const scheduleMobileStickyCTA = () => {
-    if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(setupMobileStickyCTA, { timeout: 1200 });
-      return;
-    }
-
-    if (document.readyState === 'complete') {
-      setupMobileStickyCTA();
-      return;
-    }
-
-    window.addEventListener('load', setupMobileStickyCTA, { once: true });
-  };
-
-  scheduleMobileStickyCTA();
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) inView.add(entry.target);
+        else inView.delete(entry.target);
+      }
+      update();
+    });
+    const targets = 'main .store-links, main a[href*="apps.apple.com"], main a[href*="play.google.com"], main a[href*="B0CJLNBG4P"], footer';
+    document.querySelectorAll(targets).forEach(target => observer.observe(target));
+    window.addEventListener('scroll', () => {
+      const y = Math.max(0, window.scrollY);
+      if (Math.abs(y - lastY) < 24 && y > 420) return;
+      returning = y < lastY;
+      lastY = y;
+      update();
+    }, { passive: true });
+  }
 </script>
 
-<style is:global>
-  .mobile-sticky-cta {
-    display: none;
+<style>
+  .mobile-sticky-cta { display: none; }
+
+  @media (max-width: 48rem) and (min-height: 35rem) {
+    :global(html:has(.mobile-sticky-cta:not([hidden]))) { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+
+    .mobile-sticky-cta:not([hidden]) {
+      --store-badge-width: 148px;
+      display: block;
+      position: fixed;
+      z-index: 60;
+      inset: auto 0 0;
+      text-align: center;
+      padding: .375rem .75rem calc(.375rem + env(safe-area-inset-bottom));
+      background: var(--color-canvas);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .mobile-sticky-cta :global(.remote-buy) { padding-block: .625rem; }
+
+    :global(html[data-compare-open="true"]) .mobile-sticky-cta:not([hidden]),
+    :global(body:has(dialog[open], #site-header details[open], main :focus-visible)) .mobile-sticky-cta:not([hidden]) {
+      display: none;
+    }
   }
 
-  @media (max-width: 768px) {
-    body {
-      padding-bottom: 76px;
-    }
-
-    .mobile-sticky-cta {
-      position: fixed;
-      left: 1rem;
-      right: 1rem;
-      bottom: 1rem;
-      z-index: 120;
-      display: grid;
-      grid-template-columns: auto auto 1fr;
-      align-items: center;
-      gap: 0.5rem;
-      min-height: 56px;
-      padding: 0.75rem 1rem;
-      border-radius: 999px;
-      background: #1d1d1f;
-      color: #fff;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(24px);
-      transition: opacity 0.25s ease, transform 0.25s ease;
-      font-size: 0.8125rem;
-      line-height: 1.2;
-    }
-
-    .mobile-sticky-cta.is-visible {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
-    }
-
-    .mobile-sticky-cta strong {
-      color: #77f0f4;
-      white-space: nowrap;
-    }
-
-    .mobile-sticky-cta span:last-child {
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
+  @media (width < 18rem) {
+    .mobile-sticky-cta:not([hidden]) { display: none; }
   }
 </style>

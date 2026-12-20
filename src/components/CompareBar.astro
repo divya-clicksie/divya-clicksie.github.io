@@ -1,0 +1,725 @@
+---
+import { chatGPTComparisonURL, comparisonChoices, comparisonPrompt, temporaryChatURL } from '../data/comparisonChoices';
+import { links } from '../data/destinations';
+
+const articles = comparisonChoices.filter(choice => choice.article);
+const preset = articles.find(choice => choice.article === Astro.url.pathname);
+const template = comparisonPrompt(preset?.identity);
+const initialLabel = preset ? 'Jump to comparison' : 'Read our comparison';
+const initialHref = preset ? '#comparison-table' : links.apps;
+---
+
+<aside class="compare-bar" aria-label="Compare Nubo" data-compare-bar data-placement="compare">
+  <div class="container">
+    <details class="fallback">
+      <summary>Compare apps</summary>
+      <div class="app-choices">
+        <p id="choice-hint">Choose an app to open ChatGPT in a new tab.</p>
+        <ul id="compare-choice" aria-label="Compare Nubo with another app in ChatGPT">
+          {comparisonChoices.map(({ code, name, identity }) => (
+            <li>
+              <a href={chatGPTComparisonURL(identity)} target="_blank" rel="noopener noreferrer" data-chatgpt={code}>
+                <span>{name}<span class="sr-only">, opens ChatGPT in a new tab</span></span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="fallback-links">
+        <a href={links.apps}>Compare baby trackers</a>
+        {articles.map(({ article, name }) => <a href={article === Astro.url.pathname ? initialHref : article}>Nubo vs {name}</a>)}
+      </div>
+      <label for="static-prompt">{preset
+        ? 'If ChatGPT opens without the prompt, copy and paste it from here.'
+        : 'For another app, copy our question into ChatGPT and replace [insert another app name] with the app’s name.'}</label>
+      <textarea id="static-prompt" readonly rows="5" autocomplete="off">{template}</textarea>
+      <a href={temporaryChatURL} target="_blank" rel="noopener noreferrer">Open ChatGPT <span aria-hidden="true">↗</span></a>
+    </details>
+
+    <div class="interactive" hidden>
+      <div class="desktop">
+        <span id="compare-label">Compare Nubo with</span>
+        <button type="button" id="compare-desktop" class="picker" aria-haspopup="dialog" aria-controls="compare-dialog"
+          aria-labelledby="compare-label selected-app">
+          <span id="selected-app">{preset?.name || 'Choose an app'}</span>
+          <span class="chevron" aria-hidden="true"></span>
+        </button>
+        <span class="hint">Opens ChatGPT <span aria-hidden="true">↗</span></span>
+        <a class="options" target="_blank" rel="noopener noreferrer" data-chatgpt hidden>Ask ChatGPT <span aria-hidden="true">↗</span></a>
+        <a class="local" href={initialHref}>{initialLabel}</a>
+        <button type="button" class="icon-button collapse" aria-label="Collapse comparison bar" title="Collapse comparison bar">
+          <span class="chevron" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="compact">
+        <button type="button" class="expand" aria-haspopup="dialog" aria-controls="compare-dialog">
+          <span>Compare <span class="apps">apps</span><span class="with-chatgpt"> with ChatGPT</span></span>
+          <span class="chevron" aria-hidden="true"></span>
+        </button>
+        <a class="options" target="_blank" rel="noopener noreferrer" data-chatgpt hidden>Ask ChatGPT <span aria-hidden="true">↗</span></a>
+        {Astro.url.pathname === '/' && (
+          <a class="download" href="#buy" data-open-stores data-platform-store data-placement="sticky">
+            <span>Download for Free</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+</aside>
+
+<dialog id="compare-dialog" class="comparison-sheet" aria-labelledby="compare-title" aria-describedby="choice-hint" data-placement="compare">
+  <div class="sheet-body">
+    <div class="sheet-top">
+      <h2 id="compare-title">Compare Nubo with</h2>
+      <button type="button" class="icon-button close" aria-label="Close comparison">
+        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="m5 5 14 14M19 5 5 19" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="choose">
+      <div class="choice-actions">
+        <button type="button" class="text-link other">Enter another app</button>
+      </div>
+    </div>
+
+    <div class="custom" hidden>
+      <label for="other-app">Enter another app</label>
+      <input id="other-app" type="text" dir="auto" placeholder="App name" autocomplete="off" autocapitalize="off"
+        spellcheck="false" autocorrect="off" enterkeyhint="go" aria-describedby="name-hint sheet-error" />
+      <p id="name-hint">Use up to 64 characters. Leave out personal details. When you ask ChatGPT, the link includes this name and our prompt.</p>
+      <p id="sheet-error" class="error" role="alert"></p>
+      <div class="ambiguous" hidden>
+        <p>Which Baby Tracker should we open in ChatGPT?</p>
+        {comparisonChoices.filter(({ code }) => ['nighp', 'my-baby'].includes(code)).map(({ code, name }) => (
+          <button type="button" class="text-link" data-disambiguate={code}>{name} <span aria-hidden="true">↗</span></button>
+        ))}
+      </div>
+      <div class="self" hidden>
+        <p>You’ve chosen Nubo. See what’s included in each plan.</p>
+        <a href="/pricing/" class="btn-primary">Compare Free and Plus</a>
+      </div>
+      <button type="button" class="ask btn-primary">Ask ChatGPT <span class="sr-only">(opens in a new tab)</span><span aria-hidden="true">↗</span></button>
+    </div>
+
+    <div class="review" hidden>
+      <p id="review-note">Nubo wrote this question. If ChatGPT opens without it, copy and paste it there.</p>
+      <label for="compare-prompt">Comparison prompt</label>
+      <textarea id="compare-prompt" aria-describedby="review-note" readonly rows="7" autocomplete="off" spellcheck="false"></textarea>
+      <p class="copy-status" role="status"></p>
+      <div class="review-actions">
+        <a class="btn-primary open" target="_blank" rel="noopener noreferrer" data-chatgpt>Ask ChatGPT <span class="sr-only">(opens in a new tab)</span><span aria-hidden="true">↗</span></a>
+        <button type="button" class="text-link copy">Copy prompt</button>
+      </div>
+    </div>
+    <div class="sheet-links">
+      <a class="local text-link" href={initialHref}>{initialLabel}</a>
+      <button class="text-link back" type="button" hidden>Choose a different app</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  import { chatGPTComparisonURL, comparisonChoices, comparisonPrompt, resolveName, type ComparisonChoice } from '../data/comparisonChoices';
+  import { links } from '../data/destinations';
+
+  function mountComparison(bar: HTMLElement, sheet: HTMLDialogElement) {
+    const desktop = bar.querySelector<HTMLButtonElement>('#compare-desktop')!;
+    const picker = bar.querySelector<HTMLElement>('.app-choices')!;
+    const custom = sheet.querySelector<HTMLElement>('.custom')!;
+    const input = sheet.querySelector<HTMLInputElement>('#other-app')!;
+    const choose = sheet.querySelector<HTMLElement>('.choose')!;
+    const review = sheet.querySelector<HTMLElement>('.review')!;
+    const title = sheet.querySelector<HTMLElement>('#compare-title')!;
+    const prompt = sheet.querySelector<HTMLTextAreaElement>('#compare-prompt')!;
+    const message = sheet.querySelector<HTMLElement>('.copy-status')!;
+    const expand = bar.querySelector<HTMLButtonElement>('.expand')!;
+    const collapse = bar.querySelector<HTMLButtonElement>('.collapse')!;
+    const options = bar.querySelectorAll<HTMLAnchorElement>('.options');
+    const back = sheet.querySelector<HTMLButtonElement>('.back')!;
+    const self = sheet.querySelector<HTMLElement>('.self')!;
+    const ambiguous = sheet.querySelector<HTMLElement>('.ambiguous')!;
+    const askButton = sheet.querySelector<HTMLButtonElement>('.ask')!;
+    const sheetError = sheet.querySelector<HTMLElement>('#sheet-error')!;
+    const localLinks = [bar.querySelector<HTMLAnchorElement>('.local')!, sheet.querySelector<HTMLAnchorElement>('.local')!];
+    const open = sheet.querySelector<HTMLAnchorElement>('.open')!;
+    let focusAfter: HTMLElement;
+    let jump: { target: HTMLElement; origin: string; trigger: HTMLElement } | undefined;
+    // Only a listed app can remain in the bar once the dialog closes.
+    let selected = comparisonChoices.find(choice => choice.article === location.pathname);
+    let current = selected;
+    let copySequence = 0;
+    const visibleTrigger = (trigger?: HTMLElement) => {
+      if (trigger?.getClientRects().length) return trigger;
+      return desktop.getClientRects().length ? desktop : expand;
+    };
+
+    function report(action: string) {
+      document.dispatchEvent(new CustomEvent('nubo:interaction', {
+        detail: { action, placement: 'compare', choice: current?.code },
+      }));
+    }
+
+    function error(text: string) {
+      sheetError.textContent = text;
+      input.setAttribute('aria-invalid', 'true');
+      input.focus();
+    }
+
+    // The same ordinary links work in the static disclosure and in the dialog.
+    // Following a link keeps the new tab tied to a click or Enter, even on mobile.
+    choose.prepend(picker);
+
+    function updateBar() {
+      bar.querySelector<HTMLElement>('#selected-app')!.textContent = selected?.name || 'Choose an app';
+      bar.querySelector<HTMLElement>('.hint')!.hidden = Boolean(selected);
+      expand.querySelector<HTMLElement>('.with-chatgpt')!.hidden = Boolean(selected);
+      for (const link of options) {
+        link.hidden = !selected;
+        if (selected) {
+          link.href = chatGPTComparisonURL(selected.identity);
+          link.dataset.chatgpt = selected.code;
+          link.setAttribute('aria-label', `Ask ChatGPT about Nubo and ${selected.name} (opens in a new tab)`);
+        }
+      }
+    }
+
+    function updateLocalLinks() {
+      const onArticle = current?.article === location.pathname;
+      for (const link of localLinks) {
+        link.href = onArticle ? '#comparison-table' : current?.article || links.apps;
+        link.textContent = onArticle ? 'Jump to comparison' : current?.article ? `Read Nubo vs ${current.name}`
+          : current ? 'See our comparison guide' : 'Read our comparison';
+      }
+    }
+
+    function updateInput() {
+      sheetError.textContent = '';
+      input.removeAttribute('aria-invalid');
+      const result = resolveName(input.value);
+      current = result.kind === 'choice' ? result.choice : undefined;
+      updateLocalLinks();
+      self.hidden = result.kind !== 'self';
+      ambiguous.hidden = result.kind !== 'ambiguous';
+      askButton.hidden = !self.hidden || !ambiguous.hidden;
+    }
+
+    // Scroll only the dialog. Keep the introduction in view when space allows.
+    function reveal(field: HTMLElement) {
+      const frame = sheet.getBoundingClientRect();
+      const rect = field.getBoundingClientRect();
+      if (rect.top < frame.top || rect.bottom > frame.bottom) {
+        sheet.scrollTop += Math.min(rect.top - frame.top - 8, rect.bottom - frame.bottom + 8);
+      }
+    }
+
+    // A software keyboard can shrink only the visual viewport. Keep the
+    // custom field and the scrollable sheet in that space on mobile.
+    function fitSheet() {
+      const view = window.visualViewport;
+      if (!view || !sheet.open) return;
+      const keyboard = view.scale === 1 && view.height < innerHeight;
+      sheet.style.setProperty('--sheet-height', keyboard ? view.height + 'px' : '100dvh');
+      sheet.style.setProperty('--sheet-top', keyboard ? view.offsetTop + 'px' : '0px');
+      if (keyboard && document.activeElement === input) reveal(input);
+      if (keyboard && document.activeElement === prompt) reveal(prompt);
+    }
+
+    function show(stage: 'choose' | 'custom' | 'review') {
+      copySequence++;
+      message.textContent = '';
+      choose.hidden = stage !== 'choose';
+      custom.hidden = stage !== 'custom';
+      review.hidden = stage !== 'review';
+      back.hidden = stage === 'choose';
+      back.textContent = stage === 'review' ? 'Choose a different app' : 'Back to the app list';
+      sheet.setAttribute('aria-describedby', stage === 'review' ? 'review-note' : stage === 'custom' ? 'name-hint' : 'choice-hint');
+      if (stage !== 'review') title.textContent = 'Compare Nubo with';
+      if (stage === 'custom') {
+        input.value = '';
+        updateInput();
+      }
+      if (!sheet.open) {
+        focusAfter = visibleTrigger();
+        document.documentElement.dataset.compareOpen = 'true';
+        sheet.showModal();
+        fitSheet();
+        window.visualViewport?.addEventListener('resize', fitSheet);
+        window.visualViewport?.addEventListener('scroll', fitSheet);
+        report('compare-open');
+      }
+      sheet.scrollTop = 0;
+      const focus = stage === 'review' ? prompt : stage === 'custom' ? input : picker.querySelector('a')!;
+      focus.focus({ preventScroll: true });
+      reveal(focus);
+    }
+
+    function select(choice: ComparisonChoice) {
+      current = choice;
+      if (choice.code !== 'custom') {
+        selected = choice;
+        updateBar();
+      }
+      report('compare-select');
+      updateLocalLinks();
+      // Leave the exact question and a retry link available in the Nubo tab.
+      title.textContent = `Nubo vs ${choice.name}`;
+      prompt.value = comparisonPrompt(choice.identity);
+      prompt.scrollTop = 0;
+      open.href = chatGPTComparisonURL(choice.identity);
+      open.dataset.chatgpt = choice.code;
+      show('review');
+    }
+
+    for (const link of picker.querySelectorAll<HTMLAnchorElement>('a[data-chatgpt]')) {
+      link.addEventListener('click', () => {
+        const choice = comparisonChoices.find(item => item.code === link.dataset.chatgpt);
+        if (choice) select(choice);
+      });
+    }
+
+    function ask() {
+      const result = resolveName(input.value);
+      if (result.kind === 'invalid') return error(result.message);
+      if (result.kind === 'self') return self.querySelector('a')!.focus();
+      if (result.kind === 'ambiguous') return ambiguous.querySelector('button')!.focus();
+      select(result.choice);
+      open.click();
+    }
+
+    desktop.addEventListener('click', () => show('choose'));
+    sheet.querySelector('.other')!.addEventListener('click', () => show('custom'));
+    input.addEventListener('input', updateInput);
+    input.addEventListener('paste', event => {
+      // A single-line input would silently remove pasted line breaks.
+      if (/[\r\n\u2028\u2029]/u.test(event.clipboardData?.getData('text/plain') || '')) {
+        event.preventDefault();
+        input.value = '';
+        updateInput();
+        error('Enter one app name on a single line.');
+      }
+    });
+    input.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && !event.isComposing) {
+        event.preventDefault();
+        ask();
+      }
+    });
+    for (const button of sheet.querySelectorAll<HTMLButtonElement>('[data-disambiguate]')) {
+      button.addEventListener('click', () => {
+        picker.querySelector<HTMLAnchorElement>(`[data-chatgpt="${button.dataset.disambiguate}"]`)!.click();
+      });
+    }
+
+    collapse.addEventListener('click', () => {
+      bar.setAttribute('data-collapsed', '');
+      expand.removeAttribute('aria-haspopup');
+      expand.removeAttribute('aria-controls');
+      expand.focus({ preventScroll: true });
+    });
+    expand.addEventListener('click', () => {
+      bar.removeAttribute('data-collapsed');
+      expand.setAttribute('aria-haspopup', 'dialog');
+      expand.setAttribute('aria-controls', sheet.id);
+      if (desktop.getClientRects().length) desktop.focus({ preventScroll: true });
+      else show('choose');
+    });
+    askButton.addEventListener('click', ask);
+    for (const link of localLinks) {
+      link.addEventListener('click', () => {
+        report('compare-article');
+        if (link.pathname === location.pathname && link.hash) {
+          const target = document.getElementById(link.hash.slice(1));
+          if (target && link.hash !== location.hash) {
+            jump = { target, origin: location.href, trigger: sheet.open ? focusAfter : link };
+          }
+          if (target && sheet.open) focusAfter = target;
+        }
+        if (sheet.open) sheet.close();
+      });
+    }
+    // Browser Back restores the prior scroll position but can leave keyboard
+    // focus inside the now off-screen comparison table.
+    window.addEventListener('hashchange', event => {
+      if (!jump || event.newURL !== jump.origin || new URL(event.oldURL).hash !== '#' + jump.target.id) return;
+      const destination = jump.target.closest('section') || jump.target;
+      // Back can run before the dialog's queued close handler.
+      if (focusAfter === jump.target) focusAfter = jump.trigger;
+      if (document.activeElement === document.body || destination.contains(document.activeElement)) {
+        visibleTrigger(jump.trigger).focus({ preventScroll: true });
+      }
+      jump = undefined;
+    });
+
+    function clearDraft() {
+      current = selected;
+      input.value = '';
+      prompt.value = '';
+      open.removeAttribute('href');
+      updateLocalLinks();
+    }
+
+    back.addEventListener('click', () => {
+      clearDraft();
+      show('choose');
+    });
+    sheet.querySelector('.close')!.addEventListener('click', () => sheet.close());
+    sheet.addEventListener('click', event => {
+      if (event.target === sheet) sheet.close();
+    });
+    sheet.addEventListener('close', () => {
+      copySequence++;
+      window.visualViewport?.removeEventListener('resize', fitSheet);
+      window.visualViewport?.removeEventListener('scroll', fitSheet);
+      delete document.documentElement.dataset.compareOpen;
+      clearDraft();
+      title.textContent = 'Compare Nubo with';
+      visibleTrigger(focusAfter).focus({ preventScroll: true });
+    });
+    sheet.addEventListener('keydown', event => {
+      if (event.key !== 'Tab') return;
+      const controls = [...sheet.querySelectorAll<HTMLElement>('button, a[href], input, textarea')]
+        .filter(control => control.getClientRects().length);
+      const first = controls[0], last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+
+    sheet.querySelector('.copy')!.addEventListener('click', async () => {
+      const request = ++copySequence;
+      try {
+        await navigator.clipboard.writeText(prompt.value);
+      } catch {
+        if (!sheet.open || request !== copySequence) return;
+        prompt.focus();
+        prompt.select();
+        message.textContent = 'Copy the selected text and paste it into ChatGPT.';
+        message.scrollIntoView({ block: 'nearest' });
+        return;
+      }
+      if (!sheet.open || request !== copySequence) return;
+      report('compare-copy');
+      message.textContent = 'Prompt copied. Paste it into ChatGPT when you’re ready.';
+      message.scrollIntoView({ block: 'nearest' });
+    });
+
+    updateBar();
+    bar.querySelector<HTMLElement>('.fallback')!.hidden = true;
+    bar.querySelector<HTMLElement>('.interactive')!.hidden = false;
+    const mobileDownload = bar.querySelector('.download');
+    const header = document.getElementById('site-header');
+    if (mobileDownload && header && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        bar.toggleAttribute('data-scrolled', entry.boundingClientRect.bottom <= 0);
+      }).observe(header);
+    }
+    const measure = () => {
+      const height = bar.offsetHeight;
+      const phone = mobileDownload && matchMedia('(width < 48rem)').matches;
+      const sticky = height < innerHeight / 5 && (innerHeight >= 560 || Boolean(phone));
+      bar.toggleAttribute('data-sticky', sticky);
+      document.documentElement.style.setProperty('--compare-row-height', height + 'px');
+      document.documentElement.style.setProperty('--compare-height', sticky ? `${height}px` : '0px');
+    };
+    measure();
+    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(bar);
+    window.addEventListener('resize', measure);
+  }
+
+  const bar = document.querySelector<HTMLElement>('[data-compare-bar]');
+  const sheet = document.querySelector<HTMLDialogElement>('.comparison-sheet');
+  if (bar && sheet && typeof sheet.showModal === 'function') mountComparison(bar, sheet);
+</script>
+
+<style>
+  [hidden] { display: none !important; }
+
+  .compare-bar {
+    color: var(--color-text);
+    background: var(--color-canvas);
+    border-bottom: 1px solid var(--color-border);
+    font-size: .9375rem;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .compare-bar .container { container: comparisons / inline-size; }
+  .compare-bar :focus-visible { outline-offset: -3px; box-shadow: none; }
+
+  .compare-bar[data-sticky] {
+    position: sticky;
+    top: 0;
+    z-index: 70;
+  }
+
+  .compare-bar button, .icon-button {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-weight: 700;
+  }
+
+  .compact, .desktop {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .desktop { display: none; }
+  .download { display: none; }
+  @media (width < 48rem) {
+    .compare-bar[data-scrolled] .container { padding-inline: 0; }
+    .compare-bar[data-scrolled] .compact {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: stretch;
+      gap: 0;
+      background: var(--color-brand-dark);
+      font: 700 clamp(.875rem, 4vw, 1.0625rem)/1.2 var(--font-display);
+    }
+    .compare-bar[data-scrolled] .compact::after {
+      content: '';
+      position: absolute;
+      inset: .625rem auto .625rem 50%;
+      width: 1px;
+      transform: translateX(-50%);
+      background: rgb(255 255 255 / 45%);
+      pointer-events: none;
+    }
+    .compare-bar[data-scrolled] .apps { text-transform: capitalize; }
+    .compare-bar[data-scrolled] .with-chatgpt,
+    .compare-bar[data-scrolled] .compact .options { display: none; }
+    .compare-bar[data-scrolled] :is(.expand, .download) {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      min-height: 44px;
+      padding: .375rem .25rem;
+      border-radius: 0;
+      font: inherit;
+      text-align: center;
+      color: white;
+      outline-color: white;
+    }
+    .compare-bar[data-scrolled] :is(.expand, .download):hover { background: var(--color-brand); }
+    .download[target="_blank"] .chevron {
+      margin-top: 0;
+      transform: rotate(-45deg);
+    }
+  }
+
+  .expand, .options, .icon-button, .desktop .local {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    border-radius: .25rem;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .expand { gap: .75rem; padding: .25rem; overflow-wrap: anywhere; }
+  .icon-button { flex: none; width: 44px; }
+  .expand, #compare-label { font-family: var(--font-display); font-size: 1rem; font-weight: 700; }
+  .compact .options, .desktop .options, .desktop .local, .fallback-links a, .fallback > a {
+    color: var(--color-brand);
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: .24em;
+    text-decoration-thickness: 1px;
+  }
+  .desktop .local { margin-left: auto; }
+  .hint { font-size: .875rem; color: var(--color-text-secondary); }
+  .compare-bar button:hover, .compare-bar a:hover { color: var(--color-brand-dark); text-decoration-thickness: 2px; }
+
+  .chevron {
+    display: block;
+    width: .55rem;
+    height: .55rem;
+    flex: none;
+    margin-top: -.25rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+  }
+  .collapse .chevron { transform: rotate(225deg); margin-top: .25rem; }
+
+  input, textarea {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    border-radius: .375rem;
+    border: 1px solid #76818a;
+    color: var(--color-text);
+    background: white;
+    padding: .625rem .875rem;
+    line-height: 1.4;
+    font-size: 1rem;
+  }
+
+  textarea { resize: vertical; font-weight: 400; line-height: 1.5; }
+  .error:not(:empty) { color: #8a331d; margin-top: .5rem; font-weight: 650; }
+  .fallback summary { width: fit-content; margin-inline: auto; min-height: 44px; padding: .625rem 0; font-weight: 650; }
+  .fallback[open] { width: 100%; padding-bottom: .75rem; }
+  .fallback textarea { margin-block: .5rem; }
+  .fallback-links { display: flex; flex-wrap: wrap; gap: 0 1rem; margin-block: .5rem .875rem; }
+  .fallback-links a, .fallback > a { display: inline-flex; align-items: center; min-height: 44px; gap: .25rem; }
+
+  @container comparisons (width < 17rem) {
+    .compact .options { display: none; }
+  }
+
+  @container comparisons (width < 12rem) {
+    .compact .expand { padding-inline: .1875rem; gap: .375rem; }
+  }
+
+  @container comparisons (min-width: 55rem) {
+    .compare-bar:not([data-collapsed]) .desktop { display: flex; min-height: 48px; gap: clamp(.875rem, 1.5vw, 1.625rem); }
+    .compare-bar:not([data-collapsed]) .compact { display: none; }
+    .compare-bar[data-collapsed] .compact .options { display: none; }
+    .desktop .picker {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .5rem;
+      min-height: 44px;
+      width: 15rem;
+      padding: .25rem 1rem;
+      font-weight: 600;
+      text-align: left;
+      border-inline: 1px solid var(--color-border);
+    }
+    .desktop .picker:hover { background: white; }
+    .desktop .collapse { margin-right: -.625rem; }
+    .desktop .options, .desktop .picker, #compare-label { flex: none; }
+  }
+
+  .comparison-sheet {
+    container: comparison-dialog / inline-size;
+    position: fixed;
+    inset: var(--sheet-top, 0px) 0 max(0px, 100% - var(--sheet-height, 100%) - var(--sheet-top, 0px));
+    margin: auto;
+    border: 0;
+    border-radius: var(--radius-xl);
+    width: min(39rem, 94vw);
+    max-width: 94vw;
+    max-height: 94vh;
+    max-height: calc(var(--sheet-height, 100dvh) - 1rem);
+    background: white;
+    color: var(--color-text);
+    overflow: auto;
+    overflow-wrap: anywhere;
+    overscroll-behavior: contain;
+  }
+
+  .comparison-sheet::backdrop { background: rgb(25 33 41 / 58%); }
+  .sheet-body { padding: clamp(1rem, 5vw, 1.875rem); }
+  .sheet-top { display: flex; align-items: center; justify-content: space-between; gap: .625rem; margin-bottom: .875rem; }
+  .sheet-top h2 { font-size: clamp(1.375rem, 3.5vw, 1.75rem); line-height: 1.2; letter-spacing: -.025em; }
+  .close { background: var(--color-canvas); }
+  .close:hover { background: var(--color-brand-light); }
+  .comparison-sheet p { font-size: .9375rem; line-height: 1.5; color: var(--color-text-secondary); }
+  .comparison-sheet label { display: block; font-weight: 700; margin: 1.125rem 0 .375rem; }
+  .comparison-sheet .text-link { background: transparent; border: 0; min-height: 44px; }
+  .comparison-sheet .btn-primary { gap: .4rem; }
+  #name-hint { margin-top: .5rem; font-size: .875rem; }
+  .app-choices { container: apps / inline-size; }
+  .app-choices ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem;
+    margin-top: 1rem;
+  }
+  .app-choices a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .375rem;
+    min-height: 46px;
+    height: 100%;
+    padding: .5rem .875rem;
+    background: var(--color-bg-soft);
+    border-radius: .5rem;
+    color: var(--color-brand-dark);
+    font-size: 1rem;
+    font-weight: 650;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  .app-choices a:hover, .app-choices a:focus-visible { background: var(--color-brand-light); }
+  @container apps (width < 23rem) {
+    .app-choices a { padding-inline: .625rem; font-size: .9375rem; gap: .25rem; }
+  }
+  @container apps (width < 17rem) {
+    .app-choices ul { grid-template-columns: 1fr; }
+  }
+  @container apps (width >= 44rem) {
+    .app-choices ul { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .app-choices a { padding-inline: .625rem; font-size: .9375rem; gap: .25rem; }
+  }
+  .choice-actions, .review-actions, .sheet-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+    margin-top: .625rem;
+  }
+  .sheet-links { border-top: 1px solid var(--color-border); padding-top: .375rem; text-align: center; }
+  .sheet-links .local { display: inline-flex; align-items: center; }
+  @container comparison-dialog (width < 23rem) {
+    .choice-actions { font-size: .9375rem; }
+  }
+  .self, .ambiguous { display: grid; text-align: center; gap: .5rem; margin-top: 1.25rem; }
+  .ask { width: 100%; margin-top: 1.25rem; }
+  .ambiguous button { padding: .375rem; border: 1px solid var(--color-border); border-radius: .375rem; }
+  .review textarea {
+    height: 12rem;
+    height: clamp(8rem, var(--sheet-height, 100dvh) - 29rem, 24rem);
+    background: var(--color-canvas);
+  }
+  .copy-status:not(:empty) { margin-top: .75rem; color: var(--color-brand-dark); font-weight: 650; }
+
+  @media (max-width: 36rem) {
+    .comparison-sheet { margin: auto auto 0; width: 100%; max-width: 100%; border-radius: 1rem 1rem 0 0; }
+    .sheet-body { padding-bottom: calc(1.25rem + env(safe-area-inset-bottom)); }
+  }
+
+  @media (max-height: 37rem) {
+    .sheet-top { margin-bottom: .5rem; }
+    .comparison-sheet label { margin-top: .5rem; }
+    .review-actions { margin-top: .75rem; }
+  }
+
+  @media (min-width: 42rem) and (max-height: 29rem) {
+    .comparison-sheet { width: min(52rem, 94vw); }
+    .sheet-body { padding: .5rem 1rem; }
+    .sheet-top { margin-bottom: .25rem; }
+    .sheet-top h2 { font-size: 1.375rem; }
+    .comparison-sheet label { margin-block: .25rem; }
+    .review textarea { height: clamp(6rem, 100dvh - 17rem, 12rem); }
+    .review-actions { margin-top: .5rem; }
+  }
+
+  @container comparison-dialog (width < 18rem) {
+    .sheet-body { padding: 16px 12px calc(16px + env(safe-area-inset-bottom)); }
+    .sheet-top { margin-bottom: .5rem; }
+    .sheet-top h2 { font-size: 1.125rem; }
+    .comparison-sheet .btn-primary { padding-inline: .25rem; }
+    .comparison-sheet .btn-primary [aria-hidden] { display: none; }
+  }
+</style>

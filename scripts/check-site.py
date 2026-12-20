@@ -1,0 +1,255 @@
+"""Check a local Astro build, without network requests or extra Python packages."""
+
+import argparse
+import json
+import sys
+from collections import Counter
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import parse_qs, unquote, urljoin, urlsplit
+from xml.etree import ElementTree
+
+ORIGIN = "https://www.nubotracker.com"
+TEMPORARY_CHAT_URL = "https://chatgpt.com/?temporary-chat=true"
+REDIRECTS = {"/support/": "/contact/", "/how-it-works/": "/"}
+COMPARISON_ARTICLES = {
+    "/blog/tracking/free-huckleberry-alternative/": "huckleberry",
+    "/blog/tracking/free-nara-baby-alternative/": "nara",
+    "/blog/tracking/free-nighp-baby-tracker-alternative/": "nighp",
+}
+COMPARISON_PAGES = {"/", "/app/", "/pricing/", "/compare/", *COMPARISON_ARTICLES}
+COMPARISON_APPS = {
+    "huckleberry": "1169136078", "nara": "1444639029", "nighp": "779656557",
+    "robin": "6762530883", "nappi": "6758960996", "pebbi": "6756668942",
+    "baby-connect": "326574411", "glow": "1077177456", "baby-plus": "1093774002",
+    "my-baby": "1439575933",
+}
+STORES = {
+    "ios": ("apps.apple.com", "id1667461158"),
+    "android": ("play.google.com", "com.clicksie.nuboapp"),
+}
+
+
+class Page(HTMLParser):
+    def __init__(self, html):
+        super().__init__()
+        self.ids = Counter()
+        self.targets = set()
+        self.meta = {}
+        self.badges = []
+        self.unprotected = []
+        self.headings = 0
+        self.comparisons = 0
+        self.drafts = []
+        self.title = ""
+        self.schemas = []
+        self.capture = None
+        self.in_head = False
+        self.mentions_imprints = False
+        self.feed(html)
+        self.close()
+
+    def handle_starttag(self, tag, attributes):
+        attrs = dict(attributes)
+        if attrs.get("id"):
+            self.ids[attrs["id"]] += 1
+        if "data-compare-bar" in attrs:
+            self.comparisons += 1
+        if tag == "h1":
+            self.headings += 1
+        if tag == "head":
+            self.in_head = True
+        if tag == "title" and self.in_head:
+            self.capture = tag
+        if tag == "script" and attrs.get("type") == "application/ld+json":
+            self.capture = tag
+            self.schemas.append("")
+        for key in ("href", "src", "poster"):
+            if attrs.get(key):
+                self.targets.add(attrs[key])
+        srcset = attrs.get("srcset", "")
+        if srcset and "data:" not in srcset:
+            for source in srcset.split(","):
+                if source.strip():
+                    self.targets.add(source.split()[0])
+        if tag == "meta":
+            name = attrs.get("property") or attrs.get("name") or attrs.get("http-equiv")
+            self.meta[name] = attrs.get("content") or ""
+        if tag == "link" and attrs.get("rel") == "canonical":
+            self.meta["canonical"] = attrs.get("href")
+        if tag == "a" and attrs.get("target") == "_blank":
+            if not {"noopener", "noreferrer"} <= set(attrs.get("rel", "").split()):
+                self.unprotected.append(attrs.get("href"))
+        if tag == "a" and attrs.get("data-store"):
+            self.badges.append(attrs)
+        if tag == "a" and attrs.get("data-chatgpt") and attrs.get("href"):
+            self.drafts.append(attrs)
+
+    def handle_data(self, data):
+        if "Nubo Imprints" in data:
+            self.mentions_imprints = True
+        if self.capture == "title":
+            self.title += data
+        elif self.capture == "script":
+            self.schemas[-1] += data
+
+    def handle_endtag(self, tag):
+        if tag == "head":
+            self.in_head = False
+        if tag == self.capture:
+            self.capture = None
+
+
+def check(root, imprints):
+    errors = []
+    files = {f.relative_to(root).as_posix(): f for f in root.rglob("*") if f.is_file()}
+    pages = {"/" + name.removesuffix("index.html"): Page(f.read_text(encoding="utf-8"))
+             for name, f in files.items() if name.endswith(".html")}
+    if not pages:
+        sys.exit(f"No built HTML in {root}. Run npm run build first.")
+
+    def expect(condition, route, message):
+        if not condition:
+            errors.append(f"{route}  {message}")
+
+    for path in ["/contact/", "/faq/", "/privacy-policy/", "/device/", "/compare/talli/",
+                 "/404.html", *COMPARISON_PAGES, *REDIRECTS]:
+        expect(path in pages, path, "missing page")
+    seen = {}
+    for page_path, page in pages.items():
+        canonical = ORIGIN + REDIRECTS.get(page_path, page_path)
+        expect(page.meta.get("canonical") == canonical, page_path, "incorrect canonical")
+        if page_path in REDIRECTS:
+            expected = "0; url=" + REDIRECTS[page_path]
+            expect(page.meta.get("refresh") == expected, page_path, "incorrect redirect")
+        else:
+            expect(page.headings == 1, page_path, "expected one h1")
+            noindex = "noindex" in page.meta.get("robots", "").lower()
+            expect(noindex == (page_path == "/404.html"), page_path, "incorrect noindex setting")
+            expect(page.comparisons == int(page_path in COMPARISON_PAGES), page_path,
+                   "incorrect comparison bar placement")
+            if page.comparisons:
+                expect("static-prompt" in page.ids and TEMPORARY_CHAT_URL in page.targets,
+                       page_path, "missing manual comparison")
+                choices = list(COMPARISON_APPS)
+                if page_path in COMPARISON_ARTICLES:
+                    choices.append(COMPARISON_ARTICLES[page_path])
+                expect(Counter(a["data-chatgpt"] for a in page.drafts) == Counter(choices),
+                       page_path, "incorrect app choices or article comparison link")
+                expect(len({a["href"] for a in page.drafts}) == len(COMPARISON_APPS),
+                       page_path, "article and picker prompts differ")
+            for key, value in (("title", page.title), ("description", page.meta.get("description"))):
+                previous = seen.setdefault((key, value), page_path)
+                expect(previous == page_path, page_path, f"same {key} as {previous}")
+                expect(value and page.meta.get(f"og:{key}") == page.meta.get(f"twitter:{key}") == value,
+                       page_path, f"missing or inconsistent {key}")
+            expect(page.schemas, page_path, "missing JSON-LD")
+            for schema in page.schemas:
+                try:
+                    json.loads(schema)
+                except ValueError as exc:
+                    errors.append(f"{page_path}  invalid JSON-LD: {exc}")
+            expect(page.meta.get("og:url") == canonical, page_path, "incorrect Open Graph URL")
+            expect(page.meta.get("twitter:card"), page_path, "missing twitter:card")
+            for key in ("image", "image:alt"):
+                value = page.meta.get(f"og:{key}")
+                expect(value and page.meta.get(f"twitter:{key}") == value,
+                       page_path, f"missing or inconsistent social {key}")
+            page.targets.update(page.meta.get(key, "") for key in ("og:image", "twitter:image"))
+        for element, count in page.ids.items():
+            expect(count == 1, page_path, f"duplicate #{element}")
+        for href in page.unprotected:
+            errors.append(f"{page_path}  unprotected new tab {href}")
+        for badge in page.badges:
+            url = urlsplit(badge.get("href", ""))
+            store = badge["data-store"]
+            host, app_id = STORES.get(store, ("", ""))
+            key = url.path.split("/")[-1] if store == "ios" else parse_qs(url.query).get("id", [""])[0]
+            expect(url.scheme == "https" and url.hostname == host and key == app_id
+                   and badge.get("target") == "_blank", page_path, f"incorrect {store} badge")
+        allowed_chats = {TEMPORARY_CHAT_URL}
+        for link in page.drafts:
+            code, href = link["data-chatgpt"], link["href"]
+            url = urlsplit(href)
+            query = parse_qs(url.query, keep_blank_values=True)
+            prompt = query.get("prompt", [""])[0]
+            expect(page_path in COMPARISON_PAGES and link.get("target") == "_blank"
+                   and href.startswith("https://chatgpt.com/?") and not url.fragment
+                   and len(href) < 2000 and query == {"temporary-chat": ["true"], "prompt": [prompt]}
+                   and "Apple ID 1667461158" in prompt
+                   and f"Apple ID {COMPARISON_APPS.get(code)}" in prompt,
+                   page_path, f"invalid ChatGPT draft for {code}")
+            allowed_chats.add(href)
+        for href in page.targets:
+            url = urlsplit(urljoin(ORIGIN + page_path, href))
+            if url.hostname == "chatgpt.com":
+                expect(href in allowed_chats, page_path, "unexpected ChatGPT URL")
+            if url.hostname != "www.nubotracker.com":
+                continue
+            dest = unquote(url.path)
+            expect(dest in pages or dest.lstrip("/") in files, page_path, f"missing {href}")
+            if url.fragment and dest in pages:
+                expect(unquote(url.fragment) in pages[dest].ids, page_path, f"missing {href}")
+
+    # Protect shared article URLs, including retired headings with no internal links.
+    data = Path(__file__).resolve().parents[1] / "src/data/articleBookmarks.json"
+    for slug, mapping in json.loads(data.read_text(encoding="utf-8")).items():
+        matches = [p for p in pages if p.endswith(f"/{slug}/")]
+        expect(len(matches) == 1, slug, "expected one article")
+        for route in matches:
+            for heading, ids in mapping.items():
+                for anchor in [heading, *ids]:
+                    if anchor:
+                        expect(anchor in pages[route].ids, route, f"missing bookmark #{anchor}")
+
+    canonical_pages = set(pages) - set(REDIRECTS) - {"/404.html"}
+    index = ElementTree.parse(root / "sitemap-index.xml")
+    urls = []
+    for loc in index.iterfind(".//{*}loc"):
+        sitemap = ElementTree.parse(root / urlsplit(loc.text).path.lstrip("/"))
+        urls.extend(item.text for item in sitemap.iterfind(".//{*}loc"))
+    expect(Counter(urls) == Counter(ORIGIN + p for p in canonical_pages),
+           "sitemap", "expected one URL per canonical page")
+
+    art = "/imprints/" in pages
+    for name in ("llms.txt", "llms-full.txt"):
+        text = (root / name).read_text(encoding="utf-8")
+        expect(("Nubo Imprints" in text) == art, name, "availability differs from the site")
+    if not art:
+        expect(not any(name.startswith("images/discovery/imprints/") for name in files),
+               "images", "unavailable examples were published")
+        for name, file in files.items():
+            if name.startswith("_astro/") and name.endswith((".js", ".css")):
+                expect(not name.startswith("_astro/_imprints_.")
+                       and "#print-dialog" not in file.read_text(encoding="utf-8"),
+                       name, "unavailable Imprints bundle")
+        for route, page in pages.items():
+            expect("imprints" not in page.ids and not page.mentions_imprints
+                   and not any("Nubo Imprints" in (value or "") for value in page.meta.values()),
+                   route, "unavailable Imprints content")
+    else:
+        for path in ("/", "/app/", "/imprints/"):
+            if path not in pages:
+                continue
+            for sample in ("sleep-mandala", "we-just-changed-you"):
+                expect(sample in pages[path].ids, path, f"missing #{sample}")
+                expect(f"/images/discovery/imprints/{sample}-1280.webp" in pages[path].targets,
+                       path, f"missing full artwork for {sample}")
+    if imprints:
+        expected = {"both": set(STORES), "off": set(), "ios": {"ios"}, "android": {"android"}}[imprints]
+        expect(art == bool(expected), "/imprints/", f"expected {imprints}")
+        if art:
+            actual = {a["data-store"] for a in pages["/imprints/"].badges}
+            expect(actual == expected, "/imprints/", f"expected {imprints}, got {sorted(actual)}")
+
+    if errors:
+        sys.exit("\n".join(sorted(set(errors))))
+    print(f"{len(pages)} HTML pages, {len(urls)} sitemap URLs, {len(REDIRECTS)} redirects. Checks passed.")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", nargs="?", type=Path, default=Path("dist"))
+    parser.add_argument("--imprints", choices=("off", "ios", "android", "both"))
+    args = parser.parse_args()
+    check(args.root, args.imprints)

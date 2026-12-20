@@ -1,0 +1,25 @@
+---
+import { sources, type Source } from '../data/competitorFacts';
+
+interface Props {
+  source: Source;
+  label?: string;
+}
+
+const { source, label } = Astro.props;
+const href = sources[source];
+const external = href.startsWith('https://');
+---
+<style>
+  a {
+    color: var(--color-brand-dark);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: .16em;
+    text-decoration-thickness: .07em;
+    text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+  }
+  a:hover { text-decoration-color: currentColor; }
+</style>
+<a class="citation" href={href} aria-label={label} target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}><slot /></a>

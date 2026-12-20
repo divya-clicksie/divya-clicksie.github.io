@@ -1,0 +1,120 @@
+---
+import { media } from '../data/discoveryMedia';
+import { comparisons } from '../data/competitorFacts';
+import { platformsFor } from '../data/productFacts';
+
+interface Props {
+  example: 'huckleberry' | 'nara' | 'handoff' | 'voice' | 'pump';
+}
+
+const { example } = Astro.props;
+const from = example === 'huckleberry' || example === 'nara' ? comparisons[example].name : null;
+const android = example === 'huckleberry' && platformsFor('huckleberryImport').includes('android');
+const start = example === 'nara' ? media['nara-review']
+  : android ? media['huckleberry-review'] : media['huckleberry-iphone'];
+const result = media['import-logs'];
+const illustrations = {
+  handoff: [
+    { image: media['handoff-owner'], label: 'Formula on iPhone' },
+    { image: media['handoff-partner'], label: 'Formula synced to Android' },
+  ],
+  voice: [{ image: media['voice-review'], label: 'Before saving on iPhone' }],
+  pump: [
+    { image: media['private-pump'], label: 'Private pump session' },
+    { image: media['shared-milk'], label: 'Shared bottle of pumped milk' },
+  ],
+};
+const cards = example === 'huckleberry' || example === 'nara' ? [] : illustrations[example];
+---
+
+{from ? (
+  <figure class="proof transfer">
+    <figcaption>
+      <strong>Two nights, four entries</strong>
+      We imported a fictional {from} CSV into Nubo on iPhone. The first import added four logs.
+      Repeating it on the same profile added zero.
+      <img {...result} sizes="(min-width: 40rem) 350px, (min-width: 26rem) 384px, 90vw" loading="lazy" decoding="async" />
+      Each night had a 3 oz bottle at 2:14 AM and a wet diaper at 2:30 AM.
+      {android && ' The import preview shown here is from Android.'}
+      <details>
+        <summary>How we checked</summary>
+        We ran Nubo’s free import on December 19, 2026 in a signed-out iPhone 17 simulator
+        (iOS 27.2, US English, Nubo 3.5.2 development build) with a new local profile.
+        {example === 'huckleberry' && ' We supplied the name and birth date separately.'}
+        {android && ' In a separate Android import test, a sleep from 11:15 PM to 1:45 AM came through as 150 minutes.'}
+        We tested Nubo’s importer using a sample file. We didn’t test the other app or a live account.
+      </details>
+    </figcaption>
+    <img class="review" {...start} sizes="(max-width: 17rem) 90vw, 248px" loading="lazy" decoding="async" />
+  </figure>
+) : (
+  <figure class:list={['proof', 'example', { single: example === 'voice' }]}>
+    {cards.map(({ image, label }) => (
+      <div>
+        <strong>{label}</strong>
+        <img {...image} sizes={example === 'voice' ? '(min-width: 26rem) 384px, 90vw' : '(min-width: 40rem) 328px, (min-width: 26rem) 384px, 90vw'} loading="lazy" decoding="async" />
+      </div>
+    ))}
+    <figcaption><slot /></figcaption>
+  </figure>
+)}
+
+<style>
+  .proof {
+    display: grid;
+    gap: .85rem;
+    border-block: 1px solid var(--color-border);
+    margin-block: 1.75rem;
+    padding-block: 1.25rem;
+    color: var(--color-text-secondary);
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  .proof strong {
+    display: block;
+    color: var(--color-text);
+    margin-bottom: .35rem;
+    line-height: 1.35;
+    font-size: 1.0625rem;
+  }
+  .proof img {
+    margin: 0 auto;
+    width: 100%;
+    max-width: 24rem;
+  }
+  .proof img:not(.review) { background: var(--color-canvas); }
+  .transfer .review {
+    width: min(100%, 15.5rem);
+    border: 1px solid var(--color-border);
+  }
+  .transfer strong { font: 700 1.5rem/1.2 var(--font-display); letter-spacing: -.03em; margin-bottom: .75rem; }
+  .transfer figcaption img { margin-block: .875rem; }
+  .transfer details { margin-top: .625rem; }
+  .transfer summary {
+    cursor: pointer;
+    min-height: 2.75rem;
+    padding-block: .75rem;
+    color: var(--color-brand-dark);
+    text-decoration: underline;
+    text-underline-offset: .18em;
+    font-weight: 700;
+  }
+  .single > div { max-width: 24rem; margin-inline: auto; }
+  .example figcaption { grid-column: 1 / -1; max-width: 60ch; }
+  @container page (min-width: 40rem) {
+    .example { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .single { grid-template-columns: 1.6fr 1fr; align-items: center; gap: 1.25rem; }
+    .single figcaption { grid-column: auto; }
+    .transfer { grid-template-columns: minmax(0, 15.5rem) minmax(0, 1fr); gap: 1.625rem; align-items: center; }
+    .transfer .review { grid-area: 1 / 1; }
+  }
+  @media print {
+    .example:not(.single) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .transfer { grid-template-columns: 10rem minmax(0, 1fr); }
+    .transfer details::details-content { content-visibility: visible; display: block; }
+    .transfer summary { display: block; padding: 0; text-decoration: none; min-height: 0; }
+    .transfer figcaption img { max-width: 15rem; }
+    .transfer .review { max-width: 10rem; }
+    .proof { font-size: 10pt; line-height: 1.4; margin-block: .75rem; padding-block: .75rem; }
+  }
+</style>

@@ -1,0 +1,46 @@
+---
+import { media } from '../../data/discoveryMedia';
+
+type ImageKey = Exclude<keyof typeof media, 'remote-nap'>;
+interface Props {
+  image: ImageKey;
+  second?: ImageKey;
+}
+const { image, second } = Astro.props;
+const images = second ? [media[image], media[second]] : [media[image]];
+---
+
+<figure class="example">
+  <div class="screens">
+    {images.map(screen => (
+      <img src={screen.src} width={screen.width} height={screen.height} alt={screen.alt}
+        srcset={screen.srcset} sizes="(min-width: 540px) 432px, 83vw" loading="lazy" decoding="async" />
+    ))}
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+
+<style>
+  .example { margin-block: 1.5rem 2rem; }
+  .screens {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    padding: clamp(.625rem, 3vw, 1.75rem);
+    background: var(--color-bg-warm);
+  }
+  .screens img { width: min(100%, 27rem); }
+  figcaption {
+    margin-top: .75rem;
+    color: var(--color-text-secondary);
+    font-size: .9375rem;
+    line-height: 1.55;
+    text-align: left;
+    text-wrap: pretty;
+  }
+  @media print {
+    .screens { padding: 0; gap: .5rem; background: none; }
+    .screens img { width: auto; max-height: 4.5in; }
+    figcaption { font-size: 10pt; }
+  }
+</style>

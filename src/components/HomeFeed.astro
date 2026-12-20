@@ -1,0 +1,28 @@
+---
+import HomePost from './HomePost.astro';
+import type { HomePost as Post } from '../data/homePosts';
+
+interface Props { posts: Post[] }
+const { posts } = Astro.props;
+---
+
+<section class="feed" id="features" aria-label="Nubo features">
+  {posts.map(post => <HomePost {...post} />)}
+</section>
+
+<style>
+  .feed {
+    display: flex;
+    flex-wrap: wrap;
+    --columns: 1;
+  }
+  @container page (min-width: 40rem) {
+    .feed { --columns: 2; }
+  }
+  @container page (min-width: 60rem) {
+    .feed { --columns: 3; }
+  }
+  @media print {
+    .feed { display: none; }
+  }
+</style>

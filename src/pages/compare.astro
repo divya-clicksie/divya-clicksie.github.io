@@ -2,510 +2,262 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import StoreLinks from '../components/StoreLinks.astro';
+import ComparisonLink from '../components/ComparisonLink.astro';
+import ComparisonTable from '../components/ComparisonTable.astro';
+import ComparisonKeepsakes from '../components/ComparisonKeepsakes.astro';
+import { checked, comparisons, offers, rivals } from '../data/competitorFacts';
+import { onDevice, hasForecasts, forecastsQualifier, hasHuckleberryImport, huckleberryQualifier, hasPlusSharing } from '../data/productFacts';
+import { links } from '../data/destinations';
 
-const title = 'Compare Baby Tracker App, Device, Plus, and Paper Logs | Nubo';
-const description = 'Compare baby tracker options: free app, Nubo Plus, physical device, paper logs, shared notes, and caregiver tracking. Choose the right Nubo setup.';
-const amazonURL = 'https://www.amazon.com/nubo-Newborn-Activity-Tracker-Color/dp/B0CJLNBG4P?maas=maas_adg_465D5CB69C73F660B7AD38831E2D680B_afap_abs&ref_=aa_maas&tag=maas';
-const appStoreURL = 'https://apps.apple.com/us/app/nubo-baby-tracker/id1667461158';
-const playStoreURL = 'https://play.google.com/store/apps/details?id=com.clicksie.nuboapp';
-
-const setupOptions = [
-  {
-    label: 'Start here',
-    title: 'Free app',
-    body: 'Best if your phone is usually nearby and you want baby tracking for feeds, sleep, diapers, voice catch-up, and caregivers on iPhone and Android.',
-    href: '/app/',
-    cta: 'Explore the free app'
+const title = 'Compare Nubo, Huckleberry, Nara Baby and Baby Tracker';
+const description = 'Compare free logging, family prices, sleep tools, Apple Watch and CSV transfers across Nubo, Huckleberry, Nara Baby and Baby Tracker by Nighp.';
+const site = 'https://www.nubotracker.com';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: title,
+  description,
+  url: site + '/compare/',
+  dateModified: checked,
+  publisher: { '@id': site + '/#organization' },
+  about: { '@id': site + '/app/#app' },
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: rivals.map((id, index) => ({
+      '@type': 'ListItem', position: index + 1, name: comparisons[id].name + ' vs Nubo',
+      url: site + comparisons[id].url,
+    })),
   },
-  {
-    label: 'App upgrade',
-    title: 'Nubo Plus',
-    body: 'Best if you already like app tracking and want advanced app tools. The pricing page lists the full Nubo Plus feature set.',
-    href: '/pricing/#plans',
-    cta: 'Compare pricing'
-  },
-  {
-    label: 'Physical tracker',
-    title: 'Nubo Device',
-    body: 'Best if night care, hands-full moments, grandparents, nannies, or partner handoffs make phone logging unreliable.',
-    href: '/device/',
-    cta: 'See the device'
-  }
-];
-
-const decisionRows = [
-  ['Phone usually in hand', 'Free app'],
-  ['Want advanced app tools', 'Nubo Plus'],
-  ['Want less phone around the baby', 'Device'],
-  ['Two parents sharing care', 'Free app or Device'],
-  ['Nanny, sitter, or grandparent helps', 'Buttons are easier'],
-  ['Exclusively pumping or tracking milk output', 'Nubo Plus'],
-  ['Want exports for handoffs or appointments', 'Nubo Plus'],
-  ['Want paper as a backup', 'Paper log plus app']
-];
-
-const alternatives = [
-  {
-    title: 'Paper baby log',
-    body: 'Simple and private, but hard to share, search, total, export, or keep current when care moves between people.',
-    best: 'Best as a backup or hospital habit.'
-  },
-  {
-    title: 'Shared notes',
-    body: 'Flexible, but feeds, diapers, naps, and medicine quickly become messy text instead of a structured baby timeline.',
-    best: 'Best for loose notes, not routine tracking.'
-  },
-  {
-    title: 'Free baby tracker apps',
-    body: 'A good fit when caregivers are comfortable using phones. Nubo starts here with a free iPhone and Android app.',
-    best: 'Best first step for most families.'
-  },
-  {
-    title: 'Sleep-focused apps',
-    body: 'Useful if sleep coaching is the main job. Nubo is broader routine tracking for feeds, sleep, diapers, care handoffs, and caregivers.',
-    best: 'Best when sleep is the only decision.'
-  },
-  {
-    title: 'Physical baby tracker devices',
-    body: 'Useful when the phone is not in hand. Nubo adds a free app-first path, Bluetooth sync, and physical buttons for common care events.',
-    best: 'Best for screen-free logging and helpers.'
-  },
-  {
-    title: 'Nubo vs Talli',
-    body: 'If you were looking at Talli hardware, compare Nubo as an available physical baby tracker with Bluetooth sync, caregiver sharing, and iPhone and Android apps.',
-    best: 'Best if you want a Talli alternative with physical buttons.',
-    href: '/compare/talli/',
-    cta: 'Compare Nubo as a Talli alternative'
-  }
-];
-
-const faqItems = [
-  {
-    q: 'What is the best baby tracker for most families?',
-    a: 'For most families, the best first step is a free baby tracker app that works on iPhone and Android. Nubo starts there, then lets families add Nubo Plus or the physical tracker device if their routine needs more.'
-  },
-  {
-    q: 'Is a physical baby tracker worth it?',
-    a: 'A physical baby tracker is most useful when phone logging breaks down: night feeds, hands-full changes, contact naps, partner handoffs, grandparents, nannies, or sitters. If your phone is always nearby, start with the free app.'
-  },
-  {
-    q: 'Should I use a baby tracker app or paper log?',
-    a: 'Paper can work for short-term notes, but an app is easier to share, search, total, and review later. Nubo keeps routine baby care in one timeline across caregivers.'
-  },
-  {
-    q: 'Can two parents use the same baby tracker?',
-    a: 'Yes. Nubo supports shared baby tracking across caregivers, including parents on iPhone and Android.'
-  },
-  {
-    q: 'What should I choose if grandparents or a nanny help?',
-    a: 'Start with the free app if helpers are comfortable logging from a phone. Add the physical device when simple buttons would be easier than teaching everyone an app workflow.'
-  },
-  {
-    q: 'Does Nubo predict sleep or replace medical advice?',
-    a: 'No. Nubo helps families track and share baby care information. It is not a medical device, and it does not diagnose, treat, cure, prevent, or clinically monitor any condition.'
-  }
-];
-
-const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: title,
-    description,
-    url: 'https://www.nubotracker.com/compare/',
-    about: [
-      { '@type': 'MobileApplication', name: 'Nubo Baby Tracker App' },
-      { '@type': 'Product', name: 'Nubo Baby Tracker Device' }
-    ]
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqItems.map((faq) => ({
-      '@type': 'Question',
-      name: faq.q,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.a
-      }
-    }))
-  }
-];
+};
+const reasons = {
+  huckleberry: 'You use a paid sleep plan.',
+  nara: 'You keep pregnancy and postpartum notes together.',
+  nighp: 'You use paid feed and diaper cues.',
+};
+const reviewed = new Date(checked).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 ---
 
-<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+<BaseLayout {title} {description} {jsonLd} ogImage="/images/compare-social.jpg">
   <Header />
-  <main>
-    <section class="page-hero compare-hero">
-      <div class="container">
-        <p class="overline">Compare baby tracker options</p>
-        <h1>Compare baby tracker app, caregiver, and screen-free device options.</h1>
-        <p class="page-hero-sub">Compare the free Nubo app, Nubo Plus, the physical tracker device, paper logs, shared notes, and caregiver tracking so the next step is obvious.</p>
-        <div class="hero-actions-inline">
-          <a href="/pricing/" class="btn-primary">See pricing</a>
-          <a href={appStoreURL} class="btn-ghost" target="_blank" rel="noopener noreferrer">Download free app</a>
-          <a href={amazonURL} class="btn-ghost" target="_blank" rel="noopener noreferrer">Buy device</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="setup-section">
-      <div class="container">
-        <div class="setup-grid">
-          {setupOptions.map((option) => (
-            <article class="setup-card">
-              <p class="card-label">{option.label}</p>
-              <h2>{option.title}</h2>
-              <p>{option.body}</p>
-              <a href={option.href} class="btn-primary" target={option.external ? '_blank' : undefined} rel={option.external ? 'noopener noreferrer' : undefined}>{option.cta}</a>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="decision-section">
-      <div class="container decision-inner">
+  <main id="main-content" data-placement="compare">
+    <section class="intro">
+      <div class="container opening">
         <div>
-          <p class="overline">Fast decision</p>
-          <h2>Match the baby tracker app or device to the care problem.</h2>
-          <p>The best baby tracker is not the one with the longest feature list. It is the one your family can keep using when everyone is tired, switching shifts, or holding the baby. For app-first families, start with the <a href="/app/" class="text-link">free baby tracker app</a>. For phone-free moments, compare the <a href="/device/" class="text-link">screen-free baby tracker device</a>.</p>
+          <p class="edition">US guide by Nubo <span aria-hidden="true">/</span> <time datetime={checked}>{reviewed}</time></p>
+          <h1>Is it worth switching baby trackers?</h1>
+          <p class="lead">If your partner can check the last bottle without waking you, keep what works.
+            Need a separate sign-in for a sitter? Nubo Baby Tracker offers free sharing with unlimited caregivers on iPhone and Android.</p>
         </div>
-        <div class="decision-list" aria-label="Baby tracker setup recommendations">
-          {decisionRows.map(([need, recommendation]) => (
-            <div>
-              <span>{need}</span>
-              <strong>{recommendation}</strong>
-            </div>
+        <nav class="guides" aria-label="Compare one app with Nubo">
+          <h2>Reasons to stay</h2>
+          {rivals.map(id => (
+            <a href={comparisons[id].url}>
+              <strong>{comparisons[id].name} vs Nubo</strong>
+              <span>{reasons[id]}</span>
+              <span aria-hidden="true">→</span>
+            </a>
           ))}
-        </div>
+        </nav>
+        <StoreLinks placement="compare" />
       </div>
     </section>
 
-    <section class="alternatives-section">
+    <section class="container block" aria-labelledby="apps">
+      <h2 id="apps" tabindex="-1">Compare the apps by task</h2>
+      <nav id="scroll-hint" class="jump" aria-label="Find an answer">
+        <a href="#free">Free tracking</a>
+        <a href="#sharing">Caregivers</a>
+        <a href="#timing">Naps</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#watch">Watch and voice</a>
+        <a href="#moving">Moving logs</a>
+        <a href="#pairs">Family cost</a>
+        <a href="#hardware">Buttons or paper</a>
+      </nav>
+      <ComparisonTable />
+      <p class="fine">If privacy matters for a particular entry, check a sample on both phones before sharing.
+        An unverified feature may still be available.</p>
+    </section>
+
+    <section class="decisions block" aria-labelledby="pairs">
       <div class="container">
-        <div class="section-intro">
-          <p class="overline">Compare by option</p>
-          <h2>Baby tracker apps, devices, notes, and paper each solve a different problem.</h2>
-          <p class="section-sub">Use this page to choose the simplest setup that still covers your real household.</p>
+        <h2 id="pairs">What would two parents and a sitter pay?</h2>
+        <p class="fine">US prices checked <time datetime={checked}>{reviewed}</time>. Check your own store for the current offer.</p>
+        <div class="decision">
+          <h3>Sharing a newborn log</h3>
+          <div>
+            <p><strong>$0 for all three.</strong> With <a href={links.free}>Nubo Free</a>, each person signs in separately to log feeds, sleep and diapers.
+              Huckleberry also syncs for free with <ComparisonLink source="hshare">one shared login</ComparisonLink>.</p>
+            <p>Eligible families can preview <a href={links.plus}>Nubo Plus</a> for 14 days. It ends without a charge.
+              Reminders and CSV export need Plus. The <ComparisonLink source="nuboStore">US App Store</ComparisonLink> lists it as Premium
+              at {offers.nubo.monthly} a month or {offers.nubo.yearly} a year. Check Google Play for Android pricing.</p>
+            {hasPlusSharing && <p>After sync, one verified subscription can <a href={links.familyPlus}>cover approved caregivers</a> on the same baby’s profile. The buyer manages billing.</p>}
+          </div>
         </div>
-        <div class="alternative-grid">
-          {alternatives.map((item) => (
-            <article>
-              <h3>{item.title}</h3>
-              <p>{item.body}</p>
-              <p class="best-fit">{item.best}</p>
-              {item.href && <a href={item.href} class="text-link">{item.cta} &rarr;</a>}
-            </article>
-          ))}
+        <div class="decision">
+          <h3>Planning the next nap</h3>
+          <div>
+            <p>Huckleberry includes reminders for free. Its paid SweetSpot predictions start at
+              <ComparisonLink source="hadj">two months adjusted age</ComparisonLink>.
+              <ComparisonLink source="hprice">Huckleberry’s US pricing page</ComparisonLink> lists Plus with SweetSpot and Schedule Creator
+              at {offers.huckleberry.plus} a month and Premium with personalized sleep plans at {offers.huckleberry.premium} a month.
+              <strong>Both bill yearly.</strong></p>
+            {hasForecasts
+              ? <p>For a six-month-old, <a href={links.sleep}>Nubo’s free wind-down estimate</a>{onDevice(forecastsQualifier)} may be enough. It needs similar recent sleep logs and a recent wake on this phone.</p>
+              : <p>If the question is “When did she wake up?” check <a href={links.sleep}>Nubo’s free sleep history</a>.</p>}
+            <a class="read" href={links.huckleberry}>Huckleberry vs Nubo <span aria-hidden="true">→</span></a>
+          </div>
         </div>
-      </div>
-    </section>
-
-    <section class="caregiver-section">
-      <div class="container caregiver-inner">
-        <div>
-          <p class="overline">Caregiver households</p>
-          <h2>If more than one person helps, compare baby trackers for caregivers.</h2>
+        <div class="decision">
+          <h3>Keeping a family diary</h3>
+          <div>
+            <p>Nara Baby includes pregnancy and postpartum logs.
+              Its <ComparisonLink source="nfaq">US family plan</ComparisonLink> costs {offers.nara.monthly} a month ({offers.nara.twelvePayments} for 12 payments) or {offers.nara.lifetime} once for the life of the app.
+              If your family already has lifetime access, <strong>switching may save you nothing.</strong></p>
+            <p>When the trial ends you can still export your records. Nubo imports supported Nara entries for free.</p>
+            <a class="read" href={links.nara}>Nara Baby vs Nubo <span aria-hidden="true">→</span></a>
+          </div>
         </div>
-        <div>
-          <p>For one phone-first caregiver, a free app may be enough. For a partner, grandparent, nanny, sitter, or overnight helper, the question becomes simpler: can everyone log the same baby timeline without extra explaining? The <a href="/caregivers/" class="text-link">caregiver baby tracker page</a> walks through shared care in more detail.</p>
-          <div class="caregiver-actions">
-            <a href="/caregivers/" class="btn-primary">Compare caregiver tracking</a>
-            <a href="/pricing/" class="btn-ghost">Compare plans</a>
+        <div class="decision">
+          <h3>Timing feeds and diaper checks</h3>
+          <div>
+            <p>Baby Tracker by Nighp includes What’s Next cues with Plus. Group Plus covers your sync group.
+              The <ComparisonLink source="bapp">US App Store</ComparisonLink> lists Plus at {offers.nighp.monthly} a month or
+              {offers.nighp.yearly} a year. <ComparisonLink source="bplay">Google Play</ComparisonLink> also lists Group Plus.
+              Check coverage on both phones if you use different stores.</p>
+            <p>If you just want an ad-free log, try Nubo for free before you switch. We haven’t verified a direct import from Nighp.</p>
+            <a class="read" href={links.nighp}>Baby Tracker by Nighp vs Nubo <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="faq-section">
+    <div class="container">
+      <ComparisonKeepsakes />
+      <section class="block hardware" aria-labelledby="hardware">
+        <h2 id="hardware">Prefer buttons or a paper log?</h2>
+        <div>
+          <p><strong>A notebook</strong> works when everyone passes the same changing table. Agree on one line per feed,
+            like “2:14 am, drank 3 oz of formula.” A <a href="/blog/tracking/physical-baby-tracker-vs-app/">shared note or app</a> can travel between homes.</p>
+          <p><strong>A bedside button</strong> lets you start a nap with your phone in another room.
+            The optional <a href="/device/">Nubo Remote</a> saves the time and syncs by Bluetooth near a paired phone.</p>
+          <a class="read" href="/compare/talli/">Explore Nubo Remote as a Talli Baby alternative <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </div>
+
+    <section class="closing block">
       <div class="container">
-        <div class="section-intro">
-          <p class="overline">Comparison FAQ</p>
-          <h2>Quick answers about choosing a baby tracker app or device.</h2>
+        <div>
+          <h2>Try one handoff for free</h2>
+          <p><a href="/caregivers/">Invite your partner</a> and check the same bottle on both phones after sync.
+            Before moving your history, <a href={links.migration}>review a Nara Baby CSV{hasHuckleberryImport && <> or a Huckleberry CSV{onDevice(huckleberryQualifier)}</>}</a>.</p>
         </div>
-        <div class="faq-grid">
-          {faqItems.map((faq) => (
-            <article>
-              <h3>{faq.q}</h3>
-              <p>{faq.a}</p>
-            </article>
-          ))}
-        </div>
+        <StoreLinks placement="closing" />
       </div>
     </section>
   </main>
-  <Footer />
+  <Footer showStores={false} />
 </BaseLayout>
 
 <style>
-  .compare-hero .container {
-    max-width: 980px;
-  }
-
-  .compare-hero h1,
-  .compare-hero .page-hero-sub {
-    overflow-wrap: anywhere;
-  }
-
-  .hero-actions-inline {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+  .intro { background: var(--color-brand); color: white; }
+  .opening {
+    display: grid;
     gap: 1rem;
-    margin-top: 2rem;
+    padding-block: clamp(1.375rem, 4vw, 3.5rem);
   }
-
-  .setup-section,
-  .decision-section,
-  .alternatives-section,
-  .caregiver-section,
-  .faq-section {
-    padding: 6rem 0;
+  .opening > *, .decision > *, .hardware > * { min-width: 0; }
+  .edition { font-weight: 600; font-size: .9375rem; }
+  .edition time { white-space: nowrap; }
+  .edition span { margin-inline: .4rem; opacity: .7; }
+  h1 {
+    font-size: clamp(2.05rem, 10vw, 4.25rem);
+    line-height: 1.05;
+    letter-spacing: -.045em;
+    max-width: 17ch;
+    margin-block: .65rem 1rem;
   }
-
-  .setup-section,
-  .faq-section {
-    background: #fff;
-  }
-
-  .decision-section,
-  .caregiver-section {
-    background: var(--color-bg-warm);
-  }
-
-  .alternatives-section {
-    background: var(--color-bg-soft);
-  }
-
-  .setup-grid,
-  .alternative-grid,
-  .faq-grid {
+  .lead { font-size: clamp(1.0625rem, 1.65vw, 1.25rem); max-width: 44ch; line-height: 1.48; text-wrap: pretty; }
+  .guides h2 { font-size: clamp(1.25rem, 2vw, 1.6rem); margin-bottom: .6rem; }
+  .guides a {
     display: grid;
-    gap: 1.5rem;
-  }
-
-  .setup-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .alternative-grid,
-  .faq-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .setup-card,
-  .alternative-grid article,
-  .faq-grid article {
-    min-width: 0;
-    border: 1px solid #e8e8e8;
-    border-radius: var(--radius-xl);
-    background: #fff;
-    padding: 1.75rem;
-    overflow: hidden;
-  }
-
-  .setup-card {
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 16px 38px rgba(31, 41, 55, 0.06);
-  }
-
-  .card-label {
-    margin-bottom: 0.6rem;
-    color: var(--color-brand-dark);
-    font-size: 0.78rem;
-    font-weight: 800;
-    line-height: 1.2;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-  }
-
-  .setup-card h2,
-  .alternative-grid h3,
-  .faq-grid h3 {
-    margin-bottom: 0.75rem;
-    color: var(--color-text);
-    font-size: 1.25rem;
-    line-height: 1.2;
-    overflow-wrap: anywhere;
-  }
-
-  .setup-card p:not(.card-label),
-  .alternative-grid p,
-  .caregiver-inner p,
-  .faq-grid p,
-  .decision-inner p {
-    color: var(--color-text-secondary);
-    line-height: 1.7;
-    overflow-wrap: anywhere;
-  }
-
-  .setup-card .btn-primary {
-    width: 100%;
-    margin-top: auto;
-  }
-
-  .setup-card p + .btn-primary {
-    margin-top: 1.5rem;
-  }
-
-  .decision-inner,
-  .caregiver-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-    gap: 4rem;
-    align-items: start;
-  }
-
-  .decision-inner > *,
-  .caregiver-inner > * {
-    min-width: 0;
-  }
-
-  .decision-inner h2,
-  .caregiver-inner h2 {
-    max-width: 560px;
-    font-size: clamp(1.9rem, 4vw, 3.2rem);
-    line-height: 1.1;
-    overflow-wrap: anywhere;
-  }
-
-  .decision-inner > div > p,
-  .caregiver-inner > div > p {
-    margin-top: 1rem;
-    font-size: 1.05rem;
-  }
-
-  .decision-list {
-    display: grid;
-    gap: 0.75rem;
-  }
-
-  .decision-list div {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 1rem;
+    grid-template-columns: 1fr auto;
+    column-gap: .5rem;
     align-items: center;
-    border: 1px solid #e8e8e8;
-    border-radius: 18px;
-    background: #fff;
-    padding: 1rem;
+    padding-block: .75rem;
+    font-size: clamp(.98rem, 1.3vw, 1.125rem);
+    line-height: 1.4;
+    border-top: 1px solid #ffffff70;
   }
-
-  .decision-list span {
-    color: var(--color-text-secondary);
-    line-height: 1.35;
+  .guides strong { font-size: 1.08em; text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: .06em; }
+  .guides a span:first-of-type { margin-top: .25rem; text-wrap: pretty; }
+  .guides a span:last-child { grid-row: 1 / 3; grid-column: 2; font-size: 1.4rem; }
+  .guides a:hover strong { text-decoration-thickness: .12em; }
+  .guides a:last-child { border-bottom: 1px solid #ffffff70; }
+  h2 { font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.1; letter-spacing: -.035em; }
+  h3 { font-size: clamp(1.35rem, 2.3vw, 1.8rem); line-height: 1.2; }
+  .block { padding-block: var(--section-space); }
+  .jump { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-block: 1rem; }
+  .jump a, .read { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  p a, .jump a, .read {
+    color: var(--color-brand);
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: .18em;
+    text-decoration-thickness: .07em;
   }
-
-  .decision-list strong {
-    color: var(--color-text);
-    line-height: 1.35;
+  p a:hover, .jump a:hover, .read:hover { color: var(--color-brand-dark); }
+  .fine { color: var(--color-text-secondary); font-size: .975rem; max-width: 75ch; margin-top: 1rem; }
+  .decisions, .closing { background: var(--color-canvas); }
+  .decisions h2 { max-width: 29ch; }
+  .decisions .fine { margin-bottom: 1.625rem; }
+  .decision, .hardware, .closing .container { display: grid; gap: .625rem; }
+  .decision { padding-block: 1.625rem; border-top: 1px solid var(--color-border); }
+  .decision:last-child { padding-bottom: 0; }
+  .decision p, .hardware p, .closing p { max-width: 61ch; text-wrap: pretty; }
+  p + p, .closing p { margin-top: .75rem; }
+  .read { margin-top: .45rem; padding-block: .25rem; }
+  .read span { margin-left: .375rem; }
+  @media (max-width: 22rem) {
+    .edition { font-size: .875rem; }
+    .edition span { margin-inline: .125rem; }
+    h1 { font-size: 2rem; }
   }
-
-  .best-fit {
-    margin-top: 1rem;
-    color: var(--color-text) !important;
-    font-weight: 800;
+  @container page (min-width: 48rem) {
+    .opening, .closing .container { grid-template-columns: 1.12fr 1fr; column-gap: clamp(2rem, 6vw, 6rem); }
+    .opening { align-content: center; }
+    .opening > div:first-child { align-self: end; }
+    .guides { grid-column: 2; grid-row: 1 / 3; align-self: center; }
+    .guides a { padding-block: 1rem; }
+    h1 { font-size: clamp(2.5rem, 4.4vw, 4.125rem); }
+    .decision, .hardware { grid-template-columns: 1fr 2fr; gap: clamp(2rem, 5vw, 4rem); }
+    .decision { padding-block: 2rem; }
+    .closing .container { align-items: center; }
+    .closing :global(.store-links) { justify-content: center; }
   }
-
-  .alternative-grid .text-link {
-    display: inline-flex;
-    margin-top: 1rem;
+  @media (min-width: 48rem) and (max-height: 30rem) {
+    .opening { gap: .5rem 2rem; padding-block: .75rem; }
+    h1 { font-size: 2.125rem; margin-block: .375rem; }
+    .lead { line-height: 1.35; font-size: 1rem; }
+    .guides a { padding-block: .5rem; }
   }
-
-  .caregiver-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-top: 1.5rem;
-  }
-
-  @media (max-width: 1080px) {
-    .setup-grid,
-    .alternative-grid,
-    .faq-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .decision-inner,
-    .caregiver-inner {
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
-    }
-  }
-
-  @media (max-width: 680px) {
-    .setup-section,
-    .decision-section,
-    .alternatives-section,
-    .caregiver-section,
-    .faq-section {
-      padding: 4rem 0;
-    }
-
-    .compare-hero h1,
-    .section-intro h2,
-    .decision-inner h2,
-    .caregiver-inner h2 {
-      max-width: 340px;
-      margin-right: auto;
-      margin-left: auto;
-      font-size: clamp(2rem, 9vw, 2.45rem);
-    }
-
-    .compare-hero .page-hero-sub,
-    .section-intro .section-sub {
-      max-width: 340px;
-    }
-
-    .hero-actions-inline,
-    .caregiver-actions {
-      width: 100%;
-      max-width: 340px;
-      margin-right: auto;
-      margin-left: auto;
-    }
-
-    .hero-actions-inline .btn-primary,
-    .hero-actions-inline .btn-ghost,
-    .caregiver-actions .btn-primary,
-    .caregiver-actions .btn-ghost {
-      width: 100%;
-      max-width: 340px;
-      padding-right: 1rem;
-      padding-left: 1rem;
-      white-space: normal;
-    }
-
-    .setup-grid,
-    .alternative-grid,
-    .faq-grid {
-      grid-template-columns: 1fr;
-      max-width: 340px;
-      margin-right: auto;
-      margin-left: auto;
-    }
-
-    .setup-card,
-    .alternative-grid article,
-    .faq-grid article {
-      width: 100%;
-      max-width: 340px;
-      padding: 1.35rem;
-    }
-
-    .setup-card .btn-primary {
-      width: 100%;
-      max-width: 100%;
-      padding-right: 1rem;
-      padding-left: 1rem;
-      white-space: normal;
-    }
-
-    .decision-list div {
-      grid-template-columns: 1fr;
-      gap: 0.35rem;
-    }
+  @media print {
+    .intro, .decisions, .closing { background: white; color: black; }
+    .container { padding-inline: 0; font-size: 11pt; line-height: 1.45; }
+    .opening, .decision, .hardware { display: block; }
+    h1 { font-size: 24pt; margin-block: .4rem; }
+    h2 { font-size: 18pt; }
+    h3 { font-size: 14pt; margin-bottom: .3rem; }
+    h1, .lead, .decision p, .hardware p, .decisions h2, .fine { max-width: none; }
+    .lead { font-size: 11.5pt; }
+    .fine, .edition { font-size: 10pt; }
+    .block, .opening, .decision { padding-block: .625rem; }
+    .read { min-height: 0; padding: 0; }
+    .decisions { break-before: page; }
+    .decisions .fine { margin-block: .5rem .75rem; }
+    .guides, .jump, .closing { display: none; }
+    .decision, .hardware { break-inside: avoid; }
   }
 </style>

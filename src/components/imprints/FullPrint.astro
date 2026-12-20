@@ -1,0 +1,99 @@
+<dialog aria-labelledby="print-title" id="print-dialog">
+  <header>
+    <p id="print-title" aria-live="polite"></p>
+    <button type="button" data-switch>Next print</button>
+    <button type="button" data-zoom aria-pressed="false">Zoom in</button>
+    <form method="dialog"><button type="submit" autofocus>Close</button></form>
+  </header>
+  <div class="paper" role="region" tabindex="0" aria-label="Full print">
+    <img width="1280" height="1600" alt="" />
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#print-dialog');
+  if (dialog && typeof dialog.showModal === 'function') {
+    const title = dialog.querySelector<HTMLElement>('#print-title')!;
+    const paper = dialog.querySelector<HTMLElement>('.paper')!;
+    const image = paper.querySelector('img')!;
+    const zoom = dialog.querySelector<HTMLButtonElement>('[data-zoom]')!;
+    const applyZoom = (large: boolean) => {
+      zoom.setAttribute('aria-pressed', String(large));
+      zoom.textContent = large ? 'Zoom out' : 'Zoom in';
+      paper.classList.toggle('large', large);
+      paper.scrollLeft = (paper.scrollWidth - paper.clientWidth) / 2;
+      paper.scrollTop = 0;
+    };
+    zoom.addEventListener('click', () => applyZoom(!paper.classList.contains('large')));
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+    let prints: HTMLAnchorElement[] = [];
+    let current = 0;
+    const show = (index: number) => {
+      current = index;
+      const link = prints[index];
+      title.textContent = link.dataset.full!;
+      image.alt = link.dataset.alt || title.textContent;
+      image.src = link.href;
+      applyZoom(false);
+    };
+    const switchPrint = (step: number) => {
+      show((current + step + prints.length) % prints.length);
+      document.dispatchEvent(new CustomEvent('nubo:interaction', {
+        detail: { action: 'imprint-design', placement: 'imprints' },
+      }));
+    };
+    dialog.querySelector('[data-switch]')!.addEventListener('click', () => switchPrint(1));
+    dialog.addEventListener('keydown', event => {
+      if (paper.classList.contains('large') || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        switchPrint(event.key === 'ArrowLeft' ? -1 : 1);
+      }
+    });
+    // The feed mounts its prints only after the card flips.
+    document.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      const link = event.target instanceof Element && event.target.closest('[data-gallery] [data-full]');
+      if (!(link instanceof HTMLAnchorElement)) return;
+      event.preventDefault();
+      prints = Array.from(link.closest('[data-gallery]')!.querySelectorAll<HTMLAnchorElement>('a[data-full]'));
+      show(prints.indexOf(link));
+      link.focus({ preventScroll: true });
+      dialog.showModal();
+      document.dispatchEvent(new CustomEvent('nubo:interaction', {
+        detail: { action: 'imprint-full', placement: 'imprints' },
+      }));
+    });
+  }
+</script>
+
+<style>
+  dialog { margin: auto; padding: 0; border: 0; width: min(96vw, 65rem); max-width: none; height: 96vh; height: 96dvh; max-height: none; background: var(--color-ink); color: var(--color-canvas); }
+  dialog[open] { display: flex; flex-direction: column; }
+  dialog::backdrop { background: #11181cf2; }
+  header { padding: .75rem 1.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; color: var(--color-ink); background: var(--color-canvas); }
+  p { margin-right: auto; font: 700 clamp(1.2rem, 3vw, 1.625rem)/1.2 var(--font-display); letter-spacing: -.02em; }
+  button { border-radius: .5rem; border: 1px solid var(--color-brand); font-size: 1rem; font-weight: 650; min-height: 44px; padding-inline: 1rem; background: transparent; color: var(--color-brand-dark); }
+  button:hover { background: var(--color-brand-light); }
+  form button { background: var(--color-brand); color: white; }
+  form button:hover { background: var(--color-brand-dark); }
+  .paper { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; display: flex; }
+  .paper:focus-visible { outline-color: var(--color-canvas); outline-offset: -4px; }
+  img { margin: auto; width: 100%; height: 100%; object-fit: contain; }
+  .large img { width: max(185%, 42rem); max-width: 1280px; flex: none; height: auto; align-self: start; }
+  @media (max-width: 40rem) {
+    header { padding: .65rem; }
+    header p { width: 100%; }
+    form { margin-inline-start: auto; }
+    button { padding-inline: .625rem; font-size: .92rem; }
+  }
+  @media (max-width: 22rem) {
+    header { gap: .375rem; }
+    button { padding-inline: .45rem; }
+  }
+  @media print {
+    dialog[open] { display: none; }
+  }
+</style>

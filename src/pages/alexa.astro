@@ -1,113 +1,87 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import EditorialPicture from '../components/EditorialPicture.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import StoreLinks from '../components/StoreLinks.astro';
+import { alexaURL, links } from '../data/destinations';
 
-const title = 'Nubo Alexa Skill | Hands-Free Baby Logging';
-const description = 'Use the Nubo Alexa skill to log feeds, sleep, diapers, and caregiver updates by voice from across the room, with events flowing into the same Nubo baby timeline.';
-const alexaURL = 'https://www.amazon.com/Clicksie-LLC-Nubo-Baby-Tracker/dp/B0FJ2N8XKB';
-
+const title = 'Nubo Baby Tracker Alexa Skill | Setup and Voice Commands';
+const description = 'Enable the Nubo Baby Tracker skill, link your account and say “Alexa, open Newborn Tracker.” See what needs Plus and how to log by voice free on your phone.';
 const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: 'Nubo Alexa Skill',
-  applicationCategory: 'LifestyleApplication',
-  operatingSystem: 'Amazon Alexa',
-  description,
-  image: 'https://www.nubotracker.com/images/nubo-alexa-echo-show.webp',
-  publisher: {
-    '@type': 'Organization',
-    name: 'Nubo',
-    url: 'https://www.nubotracker.com/'
-  },
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'USD',
-    url: alexaURL
-  }
+  '@type': 'SoftwareApplication', name: 'Nubo Baby Tracker Alexa skill',
+  applicationCategory: 'LifestyleApplication', operatingSystem: 'Amazon Alexa',
+  url: 'https://www.nubotracker.com/alexa/', sameAs: alexaURL,
+  publisher: { '@id': 'https://www.nubotracker.com/#organization' }, description,
 };
 ---
 
-<BaseLayout title={title} description={description} ogImage="/images/nubo-alexa-echo-show.webp" jsonLd={jsonLd}>
+<BaseLayout title={title} description={description} jsonLd={jsonLd} ogImage="/images/alexa-social.jpg" stickyCtaVariant="none">
   <Header />
-  <main>
-    <section class="alexa-hero">
-      <div class="container alexa-hero-inner">
-        <div>
-          <p class="overline">Nubo Alexa Skill</p>
-          <h1>Hands-free baby logging when both hands are busy.</h1>
-          <p class="hero-sub">Ask Alexa to log a bottle, nursing session, diaper, or nap from across the room. The event flows into the same Nubo timeline your app, device, and caregivers already use.</p>
-          <p class="plus-note">Alexa logging is available with Nubo Plus. If you already have Nubo Plus, open the skill on Amazon. If you are choosing a setup, compare Nubo Plus and device options first.</p>
-          <div class="hero-actions-inline">
-            <a href="/pricing/" class="btn-primary">Compare Nubo Plus options</a>
-            <a href={alexaURL} class="btn-ghost" target="_blank" rel="noopener noreferrer">Open the Alexa skill</a>
-          </div>
-        </div>
-        <div class="alexa-media">
-          <img src="/images/nubo-alexa-echo-show.webp" srcset="/images/nubo-alexa-echo-show-720.webp 720w, /images/nubo-alexa-echo-show.webp 1280w" sizes="(max-width: 900px) 92vw, 42vw" alt="Nubo baby tracker dashboard displayed on an Amazon Echo Show" width="1280" height="800" loading="eager" decoding="async" />
-          <img class="alexa-badge" src="/images/just-ask-alexa-badge.webp" alt="Just Ask Alexa" width="250" height="122" loading="lazy" decoding="async" />
+  <main id="main-content">
+    <section class="hero">
+      <div class="portrait">
+        <EditorialPicture art="alexa-hands" sizes="(min-width: 94rem) 750px, (min-width: 64rem) 50vw, (min-width: 48rem) 500px, 100vw" priority />
+      </div>
+      <div class="opening">
+        <p class="overline">Nubo Baby Tracker for Alexa</p>
+        <h1>“Alexa, open Newborn Tracker.”</h1>
+        <p>A baby on one shoulder, clean towels on the other. Ask about the last feed or log a diaper change hands-free.</p>
+        <p>The skill needs Amazon’s voice service, internet access, a linked Nubo account and <a class="text-link" href={links.plus}>Nubo Plus</a>.</p>
+        <div class="actions" data-placement="hero">
+          <a href={alexaURL} class="btn-primary" target="_blank" rel="noopener noreferrer">Get the Alexa skill</a>
+          <a class="text-link" href="#setup">See setup <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </section>
 
-    <section class="moments-section">
-      <div class="container">
-        <div class="section-intro">
-          <p class="overline">Where it helps</p>
-          <h2>For the moments tapping is not the easiest option.</h2>
+    <section class="container split" id="setup">
+      <div>
+        <p class="overline">Connect Alexa</p>
+        <h2>Search for Nubo. Say Newborn Tracker.</h2>
+        <p>The name you search for in the Alexa app is different from the name you say aloud.</p>
+        <p>Amazon processes Alexa requests. Linking lets the skill record entries and share your child’s name and recent activity with Alexa devices. Consider who can hear or see updates in a shared room.</p>
+        <a class="text-link" href="/privacy/">Read about privacy <span aria-hidden="true">→</span></a>
+      </div>
+      <ol>
+        <li>
+          <h3>Open Alexa setup in Nubo</h3>
+          <p>Sign in to Nubo Baby Tracker, check that Plus is active and review the sharing request.</p>
+        </li>
+        <li>
+          <h3>Enable the skill</h3>
+          <p>Find <a class="text-link" href={alexaURL} target="_blank" rel="noopener noreferrer">Nubo Baby Tracker</a> in Alexa Skills or say “Alexa, enable Nubo Baby Tracker.”</p>
+        </li>
+        <li>
+          <h3>Link your account</h3>
+          <p>Say “Alexa, open Newborn Tracker.” When prompted, say “Register” followed by the code your Nubo app shows. Check for confirmation in the app.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="example">
+      <div class="container split">
+        <div>
+          <h2>Try logging a bottle</h2>
+          <blockquote>“Alexa, tell Newborn Tracker that my child had two ounces of formula half an hour ago.”</blockquote>
+          <p>Log one event at a time. Check the saved time and amount on your baby’s timeline.</p>
+          <a class="text-link" href="/contact/">Get setup help <span aria-hidden="true">→</span></a>
         </div>
-        <div class="moment-grid">
-          <article><h3>Bottle prep</h3><p>Log a bottle while your hands are on the warmer, sink, or formula scoop.</p></article>
-          <article><h3>Contact naps</h3><p>Start or end a sleep log without reaching for the phone under the baby.</p></article>
-          <article><h3>Grandparent care</h3><p>Give Echo-comfortable caregivers a familiar way to add the basics.</p></article>
-          <article><h3>Shared rooms</h3><p>Keep logs moving in kitchens, nurseries, and play areas where a speaker is already nearby.</p></article>
-        </div>
+        <figure>
+          <img src="/images/remote/echo-960.webp" srcset="/images/remote/echo-480.webp 480w, /images/remote/echo-960.webp 960w" sizes="(min-width: 68rem) 480px, (min-width: 48rem) 42vw, (min-width: 34rem) 480px, 89vw" width="960" height="644" alt="An Echo Show illustrating recent sleep, diaper and feeding updates from Nubo." loading="lazy" />
+          <figcaption>Example on an Echo Show. Your display may vary.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="example-section">
-      <div class="container example-inner">
-        <div>
-          <p class="overline">Example commands</p>
-          <h2>Say the event the way you remember it.</h2>
-          <p>Nubo is built for ordinary caregiver language, not rigid command templates. Include times the way people actually say them, then review the structured timeline in the app later.</p>
-        </div>
-        <div class="command-list" aria-label="Example Alexa commands">
-          <p>&ldquo;Alexa, tell Newborn Tracker baby had four ounces of formula.&rdquo;</p>
-          <p>&ldquo;Alexa, tell Newborn Tracker Sam started nursing five minutes ago.&rdquo;</p>
-          <p>&ldquo;Alexa, tell Newborn Tracker baby slept at 1 and woke up 10 minutes ago.&rdquo;</p>
-          <p>&ldquo;Alexa, tell Newborn Tracker that Ella had a dirty diaper.&rdquo;</p>
-        </div>
+    <section class="container split end">
+      <div>
+        <h2>Prefer to speak into your phone?</h2>
+        <p>English voice logging in the Nubo app is free on iPhone and Android. It works offline and you review each entry before saving. No Alexa device or subscription needed.</p>
       </div>
-    </section>
-
-    <section class="timeline-section">
-      <div class="container timeline-inner">
-        <div class="timeline-copy">
-          <p class="overline">One timeline</p>
-          <h2>Alexa is another way in, not another place to check.</h2>
-          <p>Alexa logs feed into the same baby timeline as the Nubo device and app. Your partner, nanny, grandparent, and pediatrician-visit summary all work from one record.</p>
-          <div class="hero-actions-inline"><a href="/app/" class="btn-primary">Explore the app</a><a href="/caregivers/" class="btn-ghost">See caregiver sync</a></div>
-        </div>
-        <ol class="flow-list">
-          <li><strong>Ask Alexa.</strong><span>Say what happened, including clock times or phrases like 10 minutes ago.</span></li>
-          <li><strong>Nubo structures the event.</strong><span>The log is filed as feeding, sleep, diaper, or a related baby-care update.</span></li>
-          <li><strong>The app timeline updates.</strong><span>Caregivers see the same record in Nubo instead of piecing together texts.</span></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="privacy-note-section">
-      <div class="container privacy-note-inner">
-        <div>
-          <p class="overline">Privacy note</p>
-          <h2>Alexa voice requests use Amazon's Alexa systems.</h2>
-        </div>
-        <div>
-          <p>In-app Nubo voice logging runs on your phone. Alexa logging is different: Alexa voice requests are processed through Amazon's Alexa systems, the same way other Alexa skills work.</p>
-          <p>For the full privacy picture, read Nubo's plain-English <a href="/privacy/">privacy overview</a>.</p>
-        </div>
+      <div>
+        <StoreLinks placement="closing" />
+        <a href={links.voice} class="text-link">See how in-app voice logging works <span aria-hidden="true">→</span></a>
       </div>
     </section>
   </main>
@@ -115,30 +89,44 @@ const jsonLd = {
 </BaseLayout>
 
 <style>
-  .alexa-hero { padding: 9rem 0 5rem; background: linear-gradient(170deg, #f0fafa 0%, #fff 62%); }
-  .alexa-hero-inner, .example-inner, .timeline-inner, .privacy-note-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
-  .alexa-hero h1 { font-size: clamp(2.35rem, 5vw, 4.25rem); line-height: 1.05; margin-bottom: 1rem; }
-  .hero-sub, .plus-note, .moment-grid p, .example-inner p, .timeline-copy p, .flow-list span, .privacy-note-inner p { color: var(--color-text-secondary); line-height: 1.7; }
-  .plus-note { margin-top: 1rem; padding: 1rem; border: 1px solid rgba(61, 179, 173, 0.24); border-radius: 16px; background: #fff; font-weight: 700; color: var(--color-text) !important; }
-  .hero-actions-inline { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
-  .alexa-media { display: grid; gap: 1.25rem; justify-items: center; }
-  .alexa-media > img:first-child { width: 100%; height: auto; border-radius: var(--radius-xl); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.1); }
-  .alexa-badge { width: min(100%, 180px); height: auto; }
-  .moments-section, .example-section, .timeline-section, .privacy-note-section { padding: 6rem 0; }
-  .moments-section, .timeline-section { background: #fff; }
-  .example-section, .privacy-note-section { background: var(--color-bg-soft); }
-  .moment-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
-  .moment-grid article, .command-list, .flow-list li { background: #fff; border: 1px solid #e8e8e8; border-radius: var(--radius-xl); padding: 1.5rem; }
-  .moments-section .moment-grid article { background: var(--color-bg-soft); }
-  .moment-grid h3 { font-size: 1.125rem; margin-bottom: 0.6rem; }
-  .example-inner h2, .timeline-inner h2, .privacy-note-inner h2 { font-size: clamp(1.75rem, 4vw, 3rem); line-height: 1.12; margin-bottom: 1rem; }
-  .command-list { display: grid; gap: 0.85rem; }
-  .command-list p { margin: 0; color: var(--color-text); font-weight: 800; }
-  .flow-list { list-style: none; display: grid; gap: 1rem; }
-  .flow-list li { display: grid; gap: 0.35rem; background: var(--color-bg-soft); }
-  .flow-list strong { color: var(--color-text); }
-  .privacy-note-inner { align-items: start; }
-  .privacy-note-inner a { color: var(--color-brand-dark); font-weight: 800; }
-  @media (max-width: 980px) { .alexa-hero-inner, .example-inner, .timeline-inner, .privacy-note-inner { grid-template-columns: 1fr; } .moment-grid { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 640px) { .alexa-hero { padding: 8rem 0 4rem; } .moments-section, .example-section, .timeline-section, .privacy-note-section { padding: 4rem 0; } .moment-grid { grid-template-columns: 1fr; } }
+  h1, h2 { line-height: 1.08; letter-spacing: -.04em; }
+  h1 { font-size: clamp(2.4rem, 5.3vw, 4.75rem); }
+  h2 { font-size: clamp(1.95rem, 3.6vw, 3.15rem); }
+  h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
+  p:not(.overline) { margin-top: 1rem; max-width: 46ch; text-wrap: pretty; }
+  p + a, .end a { display: inline-block; margin-top: 1rem; }
+  .hero { background: var(--color-canvas); display: grid; }
+  .portrait { aspect-ratio: 1.24; overflow: hidden; }
+  .opening { padding: clamp(1.5rem, 4vw, 3.75rem) var(--gutter) clamp(2.25rem, 4.75vw, 4.25rem); }
+  .opening h1 + p { font-size: clamp(1.125rem, 1.7vw, 1.4rem); line-height: 1.5; }
+  .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .875rem 1.4rem; margin-top: 1.5rem; }
+  .split { display: grid; gap: 2rem; align-items: center; padding-block: var(--section-space); max-width: 73rem; }
+  #setup { align-items: start; }
+  ol { list-style: decimal-leading-zero; margin-left: 2.5rem; }
+  li { padding-left: .75rem; }
+  li::marker { font: 700 1.5rem var(--font-display); color: var(--color-brand); }
+  li + li { margin-top: 1.4rem; border-top: 1px solid var(--color-border); padding-top: 1.4rem; }
+  li p:not(.overline) { margin-top: .5rem; color: var(--color-text-secondary); }
+  .example { background: var(--color-bg-soft); }
+  blockquote { font: italic clamp(1.6rem, 2.9vw, 2.55rem)/1.25 var(--font-speech); color: var(--color-formula-ink); margin-block: 1.5rem; text-wrap: pretty; }
+  figure { max-width: 30rem; margin-inline: auto; }
+  figcaption { margin-top: 1rem; color: var(--color-text-secondary); font-size: .94rem; text-align: center; }
+  @media (max-width: 64rem) {
+    .actions { gap: .75rem 1rem; }
+    .actions a { display: inline-flex; align-items: center; min-height: 44px; gap: .2rem; }
+    .actions .btn-primary { padding-inline: 1rem; }
+  }
+  @container page (min-width: 48rem) {
+    .hero { grid-template-columns: 1fr 1fr; }
+    .portrait { grid-column: 2; grid-row: 1; aspect-ratio: auto; min-height: min(50vw, 47rem); position: relative; }
+    .portrait :global(img) { position: absolute; inset: 0; }
+    .opening { grid-column: 1; grid-row: 1; align-self: center; max-width: 40rem; margin-left: auto; }
+    .split { grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 5.5rem); }
+  }
+  @media print {
+    .portrait { max-width: 14rem; }
+    .hero, .split { grid-template-columns: 1fr 1fr; padding-block: 1.5rem; break-inside: avoid; }
+    .actions { display: none; }
+    .opening { padding: 0; }
+  }
 </style>

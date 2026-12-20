@@ -1,0 +1,127 @@
+/* Shared by the Nubo privacy policy and terms of use. */
+.legal .container {
+  max-width: 70rem;
+}
+
+.legal .opening {
+  padding-block: clamp(1.65rem, 4vw, 3.75rem);
+  background: var(--color-canvas);
+}
+
+.legal .credit, .legal .date {
+  color: var(--color-brand-dark);
+  font: 700 1rem/1.4 var(--font-display);
+}
+
+.legal h1 {
+  margin-block: .65rem .875rem;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+
+.legal .lead {
+  max-width: 62ch;
+  font-size: clamp(1.0625rem, 1.65vw, 1.3rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.legal .text-link, .legal nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding-block: .5rem;
+  line-height: 1.35;
+  font-size: 1rem;
+}
+
+.legal .text-link { margin-top: .45rem; }
+
+.legal .document {
+  display: grid;
+  gap: 1.75rem;
+  padding-block: 1.5rem var(--section-space);
+}
+
+.legal .index { align-self: start; }
+
+.legal nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin-top: .5rem;
+  padding-bottom: .6rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.legal .document a {
+  color: var(--color-brand);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  font-weight: 650;
+}
+
+.legal .document a:hover {
+  color: var(--color-brand-dark);
+  text-decoration-thickness: .125em;
+}
+
+.legal .provisions {
+  min-width: 0;
+  max-width: var(--reading-width);
+}
+
+.legal h2 {
+  font-size: clamp(1.45rem, 2.25vw, 1.925rem);
+  line-height: 1.2;
+}
+
+.legal h2:not(:first-child) { margin-top: 2.45rem; }
+.legal .provisions p:not(:first-child), .legal ul { margin-top: 1rem; }
+.legal ul { padding-left: 1.35rem; }
+.legal li { padding-left: .2rem; }
+.legal li + li { margin-top: .85rem; }
+.legal li::marker { color: var(--color-brand); }
+.legal .notice { border-left: 3px solid var(--color-brand); padding-left: 1rem; }
+.legal .provisions p.company {
+  border-top: 1px solid var(--color-border);
+  font-size: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+}
+
+@media (max-width: 53.124rem) {
+  .legal .container { max-width: calc(var(--reading-width) + 2 * var(--gutter)); }
+}
+
+@media (min-width: 53.125rem) {
+  .legal .document {
+    grid-template-columns: minmax(13rem, 1fr) minmax(0, var(--reading-width));
+    column-gap: clamp(3rem, 6vw, 5rem);
+    padding-top: clamp(2.5rem, 4vw, 4rem);
+  }
+  .legal nav { display: grid; margin-top: 1.25rem; padding-bottom: 0; border-top: 1px solid var(--color-ink); }
+  .legal nav a { min-height: 50px; }
+  .legal nav a + a { border-top: 1px solid var(--color-border); }
+}
+
+@media screen and (min-width: 53.125rem) and (min-height: 40rem) {
+  .legal .index { position: sticky; top: 1.5rem; }
+}
+
+@media print {
+  .legal .text-link, .legal nav { display: none; }
+  .legal .container, .legal .provisions, .legal .lead { max-width: none; }
+  .legal .opening { padding-block: 0 .5rem; background: transparent; }
+  .legal .document, .legal .container { display: block; padding: 0; }
+  .legal .provisions, .legal .lead { font-size: 11pt; line-height: 1.4; }
+  .legal .date { margin-bottom: 1rem; }
+  .legal h1 { font-size: 24pt; }
+  .legal h2 { break-after: avoid; font-size: 16pt; }
+  .legal h2:not(:first-child) { margin-top: 1.125rem; }
+  .legal .provisions p:not(:first-child), .legal ul { margin-top: .7rem; }
+  .legal .provisions p.company { margin-top: .8rem; padding-top: .5rem; break-inside: avoid; break-before: avoid; }
+  .legal p, .legal li { orphans: 3; widows: 3; }
+}

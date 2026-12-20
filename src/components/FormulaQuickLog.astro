@@ -1,0 +1,170 @@
+---
+import QuickActionHistory from './QuickActionHistory.astro';
+
+const feeds = [
+  { range: '2:30 pm', ounces: 1 },
+  { range: '1:30 pm', ounces: 2.5 },
+  { range: '11:30 am', ounces: 2 },
+  { range: '8:00 am', ounces: 3 },
+  { range: '5:30 am', ounces: 3 },
+  { range: '8:31 pm', ounces: 1.5, yesterday: true },
+];
+const today = feeds.filter(feed => !feed.yesterday);
+const total = today.reduce((sum, feed) => sum + feed.ounces, 0);
+---
+
+<formula-quick-log data-total={total} data-count={today.length}>
+  <div class="heading">
+    <h3>One ounce per tap</h3>
+    <button class="replay" type="button" aria-label="Replay three taps" title="Replay three taps">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 11a9 9 0 1 1 2 7M3 4v7h7" />
+      </svg>
+    </button>
+  </div>
+  <div class="summary">
+    <div>
+      Formula feed
+      <div aria-live="polite" aria-atomic="true">
+        <b>2h 10m ago · 1 oz</b>
+        <span>Today · {total} oz · {today.length} feeds</span>
+      </div>
+    </div>
+    <button class="log" type="button" aria-label="Add 1 oz of formula to the 4:41 pm feed"></button>
+  </div>
+  <QuickActionHistory activity="formula" rows={[
+    { range: '4:41 pm', detail: '1 oz', hidden: true },
+    ...feeds.map(({ range, ounces, yesterday }) => ({ range, detail: `${ounces} oz`, yesterday })),
+  ]} />
+</formula-quick-log>
+
+<script>
+  class FormulaQuickLog extends HTMLElement {
+    private timer?: number;
+    private observer?: MutationObserver;
+
+    connectedCallback() {
+      const back = this.closest<HTMLElement>('.back')!;
+      const replay = this.querySelector<HTMLButtonElement>('.replay')!;
+      const log = this.querySelector<HTMLButtonElement>('.log')!;
+      const latest = this.querySelector('b')!;
+      const daily = this.querySelector<HTMLElement>('.summary span')!;
+      const row = this.querySelector('li')!;
+      const amount = row.querySelector<HTMLElement>('.duration')!;
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      const total = Number(this.dataset.total);
+      const count = Number(this.dataset.count);
+      let ounces = 0;
+
+      const render = () => {
+        row.hidden = ounces === 0;
+        amount.textContent = `${ounces} oz`;
+        latest.textContent = ounces ? `Just now · ${ounces} oz` : '2h 10m ago · 1 oz';
+        daily.textContent = `Today · ${total + ounces} oz · ${count + (ounces ? 1 : 0)} feeds`;
+        log.setAttribute('aria-disabled', String(ounces === 3));
+      };
+
+      const tap = () => {
+        if (ounces === 3) return;
+        ounces++;
+        render();
+        if (reducedMotion.matches) return;
+        log.animate([
+          { transform: 'scale(.86)', boxShadow: '0 0 0 0 #ffffffcc' },
+          { transform: 'scale(1)', boxShadow: '0 0 0 .75em #ffffff00' },
+        ], { duration: 520, easing: 'ease-out' });
+        row.animate([{ background: '#f9ddd7' }, { background: 'transparent' }], 800);
+        amount.animate([{ color: '#a63f39', transform: 'scale(1.16)' }, { transform: 'scale(1)' }], 520);
+      };
+
+      const play = () => {
+        clearTimeout(this.timer);
+        if (back.inert) return;
+        ounces = 0;
+        render();
+        const step = () => {
+          tap();
+          if (ounces < 3) this.timer = window.setTimeout(step, 1050);
+        };
+        this.timer = window.setTimeout(step, 1650);
+      };
+      // A visitor can take over the sequence without an automatic tap adding another ounce.
+      log.onclick = () => {
+        clearTimeout(this.timer);
+        tap();
+      };
+      replay.onclick = play;
+      this.observer = new MutationObserver(play);
+      this.observer.observe(back, { attributes: true, attributeFilter: ['inert'] });
+      play();
+    }
+
+    disconnectedCallback() {
+      clearTimeout(this.timer);
+      this.observer?.disconnect();
+    }
+  }
+  customElements.define('formula-quick-log', FormulaQuickLog);
+</script>
+
+<style>
+  formula-quick-log { display: grid; }
+  .heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--accent);
+    margin-bottom: .45rem;
+  }
+  h3 {
+    font: italic 400 clamp(1.375rem, 7cqw, 2.25rem)/1.1 var(--font-speech);
+    letter-spacing: -.035em;
+  }
+  button {
+    color: inherit;
+    background: transparent;
+    border: none;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+  }
+  button:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+  .replay { margin-block: -.4rem; }
+  .replay:hover { background: #ffffff17; }
+  .summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3.4% 4.5%;
+    background: var(--color-formula);
+    border-radius: 1.1em 1.1em 0 0;
+    font: 500 clamp(.875rem, 3.9cqw, 1.2rem)/1.25 var(--font-body);
+    color: white;
+  }
+  b {
+    display: block;
+    font-size: 1.3em;
+    font-weight: 650;
+    line-height: 1.2;
+    margin: .22em 0;
+  }
+  .summary span { font-size: .9em; font-weight: 400; }
+  .log {
+    width: max(44px, 3.7em);
+    height: auto;
+    aspect-ratio: 1;
+    margin-right: 4.5%;
+    background: white;
+  }
+  .log[aria-disabled="true"] { cursor: default; }
+  .log::before {
+    content: "";
+    width: 66%;
+    height: 66%;
+    background: var(--color-formula);
+    mask: url('/images/handoff/bottle.svg') center / contain no-repeat;
+  }
+</style>

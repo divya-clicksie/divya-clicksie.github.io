@@ -1,45 +1,40 @@
-<section class="caregiver-economics-section">
-  <div class="container caregiver-economics-inner">
-    <div>
-      <p class="overline">Caregiver economics</p>
-      <h2>Nubo Plus follows the use, not the store account.</h2>
-      <p>Nubo Plus subscriptions are managed by the App Store or Google Play account that buys them. Caregivers on separate store accounts, such as nannies, grandparents, postpartum doulas, or daycare staff, usually need their own Nubo Plus subscription unless the household buys the device once.</p>
-    </div>
-    <div class="economics-table-wrap">
-      <table class="economics-table">
-        <caption>Caregiver Nubo Plus cost and device payback comparison</caption>
-        <thead>
-          <tr>
-            <th scope="col">Household with non-family caregivers</th>
-            <th scope="col">Annual Nubo Plus without device</th>
-            <th scope="col">Device payback</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">Two parents + nanny</th><td>$79.98</td><td>About 13 months</td></tr>
-          <tr><th scope="row">Two parents + nanny + 1 grandparent</th><td>$119.97</td><td>About 9 months</td></tr>
-          <tr><th scope="row">Two parents + nanny + 2 grandparents</th><td>$159.96</td><td>About 7 months</td></tr>
-          <tr><th scope="row">Two parents + daycare staff logging on their own devices</th><td>$79.98+</td><td>About 13 months+</td></tr>
-        </tbody>
-      </table>
-      <p class="economics-note">Method: $89 device cost divided by the annual Nubo Plus cost the household would otherwise pay across separate store accounts.</p>
-    </div>
+---
+import { hasPlusSharing } from '../data/productFacts';
+import { links } from '../data/destinations';
+---
+
+<section class="household" id="family">
+  <div>
+    <h2>What does it cost to add a sitter?</h2>
+    <p>Nothing. Say you use an iPhone and your partner and sitter use Android. Each of you signs in separately. After they accept your invitations and sync, all three of you can check the last bottle.</p>
+  </div>
+  <div>
+    <h3>Who pays for Nubo Plus?</h3>
+    {hasPlusSharing ? (
+      <>
+        <p>One active subscription can cover all three of you. Any approved caregiver, including your sitter, can subscribe. Once Nubo verifies the subscription on their account, the others on this baby’s profile get Plus after sync, across iPhone and Android.</p>
+        <p>Only the buyer manages that subscription. Existing plans keep renewing until their owners cancel. Sharing Plus leaves each person’s access to private details unchanged.</p>
+      </>
+    ) : (
+      <p>Everyone can keep using the shared timeline for free. If you want Plus tools like reminders, check your access in the app before subscribing. The person who buys Plus manages renewal in their store.</p>
+    )}
+    <a href={links.familyPlus} class="text-link">See what each caregiver can do <span aria-hidden="true">→</span></a>
   </div>
 </section>
 
 <style>
-  .caregiver-economics-section { padding: 6rem 0; background: #fff; }
-  .caregiver-economics-inner { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 3rem; align-items: center; }
-  .caregiver-economics-inner h2 { font-size: clamp(1.75rem, 4vw, 3rem); line-height: 1.12; margin-bottom: 1rem; }
-  .caregiver-economics-inner p { color: var(--color-text-secondary); line-height: 1.7; }
-  .economics-table-wrap { overflow-x: auto; }
-  .economics-table { width: 100%; min-width: 680px; border-collapse: collapse; background: var(--color-bg-soft); border-radius: var(--radius-xl); overflow: hidden; }
-  .economics-table caption { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-  .economics-table th, .economics-table td { padding: 1rem; text-align: left; border-bottom: 1px solid #e1e1e1; vertical-align: top; }
-  .economics-table thead th { color: var(--color-text-secondary); font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.04em; }
-  .economics-table tbody th { font-size: 0.9375rem; }
-  .economics-table td:last-child { color: var(--color-brand-dark); font-weight: 700; }
-  .economics-note { margin-top: 1rem; font-size: 0.875rem; }
-  @media (max-width: 900px) { .caregiver-economics-inner { grid-template-columns: 1fr; } }
-  @media (max-width: 640px) { .caregiver-economics-section { padding: 4rem 0; } }
+  .household { display: grid; gap: 1.5rem; padding-block: clamp(2.25rem, 4.5vw, 4rem); border-block: 1px solid var(--color-border); }
+  h2 { font-size: clamp(1.875rem, 3.6vw, 3rem); letter-spacing: -.04em; line-height: 1.1; }
+  h3 { font-size: clamp(1.25rem, 1.8vw, 1.5rem); line-height: 1.25; }
+  p { margin-top: .9rem; text-wrap: pretty; max-width: 60ch; }
+  .text-link { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-size: 1rem; margin-top: .65rem; }
+  @media (min-width: 48rem) {
+    .household { grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: clamp(2rem, 5vw, 4.75rem); }
+  }
+  @media print {
+    .household { padding-block: 1rem; gap: 1rem; break-inside: avoid; }
+    h2 { font-size: 18pt; }
+    h3 { font-size: 13pt; }
+    .text-link { display: none; }
+  }
 </style>

@@ -1,5 +1,7 @@
 # Nubo Site Rearchitecture — Implementation Plan
 
+> **December 19, 2026** · This phased architecture plan is historical. The current app-first routes, artwork and evidence gates are documented in the site reference. See the [current site reference](nubo_static_site_implementation_brief.md).
+
 *Single working document for the design and engineering team. Phased rollout with task-level acceptance criteria, page specs, asset plan, and measurement.*
 
 ---

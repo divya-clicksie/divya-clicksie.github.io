@@ -1,0 +1,63 @@
+<section id="blank-handoff" class="sheet" data-blank-handoff aria-label="Blank handoff sheet">
+  <h3>Today’s handoff</h3>
+  <button type="button" class="text-link" hidden>Print the blank sheet</button>
+  <div class="fields"><span>Day</span><span>Caregiver</span></div>
+  <table>
+    <caption class="sr-only">Blank log for feeds, naps and diapers</caption>
+    <thead>
+      <tr><th scope="col">Time</th><th scope="col">Event</th><th scope="col">Details</th></tr>
+    </thead>
+    <tbody>
+      {Array.from({ length: 12 }, () => <tr><td></td><td></td><td></td></tr>)}
+    </tbody>
+  </table>
+  <div class="fields"><span>For the next shift</span></div>
+</section>
+
+<script>
+  const printButton = document.querySelector<HTMLButtonElement>('[data-blank-handoff] button');
+  if (printButton && typeof window.print === 'function' && CSS.supports('selector(:has(*))')) {
+    printButton.hidden = false;
+    printButton.addEventListener('click', () => {
+      const root = document.documentElement;
+      root.setAttribute('data-print-sheet', '');
+      window.addEventListener('afterprint', () => root.removeAttribute('data-print-sheet'), { once: true });
+      window.print();
+    });
+  }
+</script>
+
+<style>
+  .sheet {
+    padding: clamp(.875rem, 3vw, 1.5rem);
+    margin-block: 1.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    line-height: 1.4;
+    font-size: 1rem;
+  }
+  h3 { font-size: 1.375rem; letter-spacing: -.03em; }
+  button { margin-top: .5rem; min-height: 44px; background: none; border: 0; text-decoration: underline; }
+  .fields { display: flex; margin-top: 1rem; gap: 1rem; }
+  .fields span { border-bottom: 1px solid currentColor; padding-bottom: 1rem; flex: 1; }
+  table { width: 100%; border-collapse: collapse; margin-block: 1.25rem; }
+  th, td { border: 1px solid var(--color-border); text-align: left; padding: .5rem; }
+  th { background: var(--color-bg-soft); }
+  th:nth-child(1) { width: 20%; }
+  th:nth-child(2) { width: 30%; }
+  td { height: 2rem; }
+  @media screen {
+    tbody tr:nth-child(n+4) { display: none; }
+  }
+  @media print {
+    button { display: none; }
+    .sheet { break-inside: avoid; break-before: page; break-after: page; color: black; }
+    th, td { border-color: #555; }
+    td { height: .45in; }
+    .fields:last-child span { padding-bottom: .7in; }
+    :global(html[data-print-sheet] body *:not(:has([data-blank-handoff]), [data-blank-handoff], [data-blank-handoff] *)) {
+      display: none !important;
+    }
+    :global(html[data-print-sheet]) .sheet { break-before: auto; break-after: auto; margin: 0; }
+  }
+</style>

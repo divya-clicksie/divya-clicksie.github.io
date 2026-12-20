@@ -1,0 +1,119 @@
+---
+import { featuredImprints } from '../../data/discoveryMedia';
+import PrintImage from './PrintImage.astro';
+---
+
+<imprint-carousel role="region" aria-label="Nubo Imprints designs" data-gallery>
+  <h3>{featuredImprints[0].caption}</h3>
+  <button type="button" aria-label="Previous design">
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7" /></svg>
+  </button>
+  <div class="track">
+    {featuredImprints.map(({ title, caption, image }) => (
+      <a href={image.src} data-full={title} data-caption={caption} data-alt={image.alt} aria-label={`Open ${title} at full size`}>
+        <PrintImage print={image} sizes="auto, (min-width: 60rem) 21vw, (min-width: 40rem) 32vw, 63vw" />
+      </a>
+    ))}
+  </div>
+  <button type="button" aria-label="Next design">
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7" /></svg>
+  </button>
+  <div class="dots" aria-hidden="true">
+    {featuredImprints.map((_, i) => <span class:list={{ active: i === 0 }}></span>)}
+  </div>
+  <span class="sr-only" aria-live="polite"></span>
+</imprint-carousel>
+<p>Create your artwork for free. Customize it with <strong>Nubo Plus</strong>.</p>
+
+<script>
+  class ImprintCarousel extends HTMLElement {
+    connectedCallback() {
+      const track = this.querySelector<HTMLElement>('.track')!;
+      const slides = Array.from(track.querySelectorAll('a'));
+      const dots = this.querySelectorAll('.dots span');
+      const heading = this.querySelector('h3')!;
+      const status = this.querySelector<HTMLElement>('[aria-live]')!;
+      let current = -1;
+      const update = () => {
+        const index = Math.round(track.scrollLeft / track.clientWidth) || 0;
+        if (current === index || !slides[index]) return;
+        current = index;
+        heading.textContent = slides[current].dataset.caption!;
+        slides.forEach((item, i) => {
+          item.tabIndex = i === current ? 0 : -1;
+          dots[i].classList.toggle('active', i === current);
+        });
+        status.textContent = `${heading.textContent}, ${current + 1} of ${slides.length}`;
+      };
+      const move = (delta: number) => {
+        const next = (current + delta + slides.length) % slides.length;
+        track.scrollTo({ left: next * track.clientWidth });
+        if (track.contains(document.activeElement)) slides[next].focus({ preventScroll: true });
+      };
+      const [prev, next] = this.querySelectorAll('button');
+      prev.onclick = () => move(-1);
+      next.onclick = () => move(1);
+      this.onkeydown = event => {
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          move(event.key === 'ArrowLeft' ? -1 : 1);
+        }
+      };
+      track.onscroll = update;
+      update();
+    }
+  }
+  customElements.define('imprint-carousel', ImprintCarousel);
+</script>
+
+<style>
+  imprint-carousel {
+    display: grid;
+    grid-template-columns: 1fr min(60cqw, 17.5rem) 1fr;
+    align-items: center;
+    row-gap: .75rem;
+  }
+  h3 {
+    grid-column: 1 / -1;
+    font: italic 400 clamp(1.4rem, 7cqw, 2.25rem)/1.1 var(--font-speech);
+    letter-spacing: -.035em;
+    color: var(--accent);
+  }
+  .track {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    box-shadow: 0 .5rem 1.5rem #04172255;
+  }
+  a {
+    flex: none;
+    width: 100%;
+    scroll-snap-align: center;
+    background: #fff9ec;
+    padding: 1.8%;
+    cursor: zoom-in;
+  }
+  a :global(img) { width: 100%; height: auto; }
+  button {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    background: transparent;
+    color: inherit;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+  }
+  button:hover, strong { color: var(--accent); }
+  button:focus-visible { outline-color: white; }
+  a:focus-visible { outline: 3px solid var(--color-ink); outline-offset: -4px; }
+  .dots { grid-column: 1 / -1; display: flex; justify-content: center; gap: .45rem; }
+  .dots span { width: .45rem; height: .45rem; border-radius: 50%; background: #fff8e872; }
+  .dots .active { background: var(--accent); }
+  p { font-size: clamp(.95rem, 4.2cqw, 1.2rem); line-height: 1.4; margin-top: .85rem; text-wrap: balance; }
+  @media (prefers-reduced-motion: no-preference) {
+    .track { scroll-behavior: smooth; }
+  }
+</style>

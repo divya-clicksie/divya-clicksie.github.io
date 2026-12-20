@@ -1,6 +1,8 @@
 # Nubo Tools Strategy and Execution Tracker
 
-> **IMPORTANT:** This document is the single source of truth for Nubo's public calculators and practical tools. Read it in full before creating, changing, or retiring a tool. The public product position in [Why Nubo does not predict your baby](/blog/product/why-nubo-does-not-predict-your-baby/) takes precedence over search-volume opportunity.
+> **December 19, 2026** · This research predates the optional Sleep Forecasts feature. Keep the existing education URL and follow the verified release rules for sleep copy and eligibility. See the [current site reference](nubo_static_site_implementation_brief.md).
+
+> **Historical direction** This document is the single source of truth for Nubo's public calculators and practical tools. Read it in full before creating, changing, or retiring a tool. The public product position in [Why Nubo does not predict your baby](/blog/product/why-nubo-does-not-predict-your-baby/) takes precedence over search-volume opportunity.
 
 ---
 

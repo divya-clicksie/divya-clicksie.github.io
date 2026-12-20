@@ -1,208 +1,136 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import EditorialPicture from '../components/EditorialPicture.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import PlusFollowsDevice from '../components/PlusFollowsDevice.astro';
-import SpeedComparison from '../components/SpeedComparison.astro';
-import AttentionLine from '../components/AttentionLine.astro';
+import RemoteBuyButton from '../components/RemoteBuyButton.astro';
+import { amazonURL, prices, productNames } from '../data/destinations';
+import { hasPlusSharing } from '../data/productFacts';
 
-const title = 'Physical Baby Tracker Device for Night Feeds | Nubo';
-const description = 'A physical baby tracker device for night feeds and screen-free logging. Tap dedicated buttons for bottles, nursing, sleep, and diapers.';
-
-const amazonURL = 'https://www.amazon.com/nubo-Newborn-Activity-Tracker-Color/dp/B0CJLNBG4P?maas=maas_adg_465D5CB69C73F660B7AD38831E2D680B_afap_abs&ref_=aa_maas&tag=maas';
-
-const faqItems = [
-  {
-    q: 'What is a physical baby tracker?',
-    a: 'A physical baby tracker is a dedicated device for logging baby events without opening your phone. With Nubo, you tap buttons for bottles, nursing, sleep, and diapers, then the events sync to the free app.'
-  },
-  {
-    q: 'Does the device work for grandparents or nannies?',
-    a: 'Yes. The buttons are designed to be simple for parents, grandparents, nannies, and other caregivers, even when they do not want to learn an app workflow in the moment.'
-  },
-  {
-    q: 'What happens when my phone is out of range?',
-    a: 'The device stores the timestamped event. When a caregiver phone with the Nubo app is nearby again, Bluetooth sync sends the event into the shared baby timeline.'
-  },
-  {
-    q: 'Does the device require a Nubo Plus subscription?',
-    a: 'No. The device works with the free app, and device sync refreshes a 30-day Nubo Plus access window for active phones.'
-  }
+const title = 'Nubo Remote | Physical Baby Tracker for Feeds, Sleep and Diapers';
+const description = 'Press a button to log a nap, bottle or diaper change. Nubo Remote saves the time, then syncs over Bluetooth with the free Nubo Baby Tracker app.';
+const features = [
+  { photo: 'nursery', caption: 'No charging required', alt: 'Nubo Remote on a nursery wall beside a crib mobile.' },
+  { photo: 'splash', caption: 'Splash resistant', alt: 'Water droplets on the buttons of a Nubo Remote.' },
+  { photo: 'fridge', caption: 'Built-in magnet', alt: 'Nubo Remote attached magnetically to a stainless steel fridge door.' },
+];
+const faq = [
+  { q: 'Does the Remote need Wi-Fi?', a: 'No. It sends events to a paired phone over Bluetooth. That phone needs an internet connection to share the updates with other caregivers.' },
+  { q: 'What if my phone is out of range?', a: 'The Remote stores the event and its time. Bring a paired phone nearby and open the app to sync. Leave Nubo available in the background so it can reconnect between visits.' },
+  { q: 'Can pairing more phones help my logs sync sooner?', a: 'Yes. If your phone is out of range, the Remote can sync with another caregiver’s paired phone nearby.' },
+  { q: 'Which phones work with it?', a: 'Use the free Nubo Baby Tracker app on a compatible iPhone or Android phone with Bluetooth. Check the current system requirements in your phone’s store before buying.' },
+  { q: 'Can a grandparent press a button without a phone?', a: 'Yes. Once you’ve set up the Remote, anyone can use its buttons. Invite caregivers who want to see the timeline. Each can pair their own phone with the same Remote.' },
+  { q: 'Do I need to pay for the app?', a: 'No. Logging and syncing are free, and your Remote includes Nubo Plus on each phone that connects to it. If you already pay for Plus, your subscription renews separately until you cancel it.' },
+  ...(hasPlusSharing ? [{ q: 'Can caregivers get Plus without pairing their phones?', a: 'Yes. An eligible subscription can share Plus with approved caregivers on the same baby profile. The Remote gives Plus to each phone that pairs and connects to it.' }] : []),
+  { q: 'What if I’m away from my Remote for more than 30 days?', a: 'Plus from your Remote pauses on that phone until it reconnects over Bluetooth. Your logs, free tracking and any other Plus access stay available.' },
 ];
 
-const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: 'Nubo Baby Tracker Device',
-    alternateName: ['One-tap baby tracker', 'Physical baby tracker device', 'Screen-free baby tracker'],
-    image: [
-      'https://www.nubotracker.com/images/nubo-instant-tracker.webp',
-      'https://www.nubotracker.com/images/nubo-oneclick.webp'
-    ],
-    description,
-    sku: 'B0CJLNBG4P',
-    category: 'Baby activity tracker',
-    brand: { '@type': 'Brand', name: 'Nubo' },
-    url: 'https://www.nubotracker.com/device/',
-    featureList: [
-      'Dedicated event buttons for bottle feeds, nursing, sleep, and diapers',
-      'Screen-free logging during night feeds and hands-full moments',
-      'Bluetooth sync with the free Nubo app',
-      'Nubo Plus access refresh for phones that sync with the device',
-      'Magnetic mount, lanyard, and battery included'
-    ],
-    offers: {
-      '@type': 'Offer',
-      price: '89.00',
-      priceCurrency: 'USD',
-      availability: 'https://schema.org/InStock',
-      itemCondition: 'https://schema.org/NewCondition',
-      url: amazonURL
-    }
+const site = 'https://www.nubotracker.com';
+const jsonLd = [{
+  '@type': 'Product', '@id': site + '/device/#remote', name: productNames.remote,
+  description, category: 'Baby activity tracker', brand: { '@type': 'Brand', name: 'Nubo' },
+  url: site + '/device/', sameAs: amazonURL,
+  offers: {
+    '@type': 'Offer', url: amazonURL,
+    price: prices.remote.amazon, priceCurrency: prices.remote.currency,
   },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqItems.map((faq) => ({
-      '@type': 'Question',
-      name: faq.q,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.a
-      }
-    }))
-  }
-];
+  image: [site + '/images/remote/remote-angle.webp', site + '/images/remote/remote-in-hand-920.webp'],
+  additionalProperty: [
+    { '@type': 'PropertyValue', name: 'Connection to a paired phone', value: 'Bluetooth' },
+    { '@type': 'PropertyValue', name: 'Compatible app', value: productNames.app + ' for iPhone and Android' },
+  ],
+}, {
+  '@type': 'FAQPage', mainEntity: faq.map(({ q, a }) => ({
+    '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+}];
 ---
 
-<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+<BaseLayout title={title} description={description} jsonLd={jsonLd} ogImage="/images/remote/social.jpg">
   <Header ctaHref={amazonURL} ctaLabel="Buy on Amazon" ctaExternal />
-  <main>
-    <section class="device-hero">
-      <div class="container device-hero-grid">
+  <main id="main-content">
+    <section class="hero" id="remote">
+      <div class="night-feed">
+        <div><EditorialPicture art="night-feed-hero" sizes="(min-width: 117.5rem) 1053px, (min-width: 35rem) 57vw, 85vw" priority /></div>
+        <div><EditorialPicture art="morning-handoff" sizes="(min-width: 117.5rem) 830px, (min-width: 35rem) 46vw, 71vw" /></div>
+      </div>
+      <div class="container spread">
         <div>
-          <p class="overline">Screen-free baby tracker</p>
-          <h1>It doesn't get simpler than this.</h1>
-          <p class="hero-sub">Just tap buttons for bottle feeds, nursing, sleep, and diapers without opening your phone. Data automatically syncs with the app over Bluetooth.</p>
-          <div class="hero-actions-inline"><a href={amazonURL} class="btn-primary" target="_blank" rel="noopener noreferrer">Buy on Amazon · <span class="retail-price">$109</span> $89</a></div>
+          <p class="overline">Nubo Remote</p>
+          <h1>Log a bottle without unlocking your phone</h1>
         </div>
-        <img src="/images/nubo-instant-tracker-1400.webp" srcset="/images/nubo-instant-tracker-900.webp 900w, /images/nubo-instant-tracker-1400.webp 1400w" sizes="(max-width: 900px) 92vw, 48vw" alt="Hand pressing the Nubo instant tracker beside a sleeping baby" width="1400" height="1400" loading="eager" decoding="async" />
+        <div class="story">
+          <p>At <strong>2:14&nbsp;AM,</strong> tap Formula on your Remote and get back to bed.</p>
+          <p>When your partner takes over, they can see the last feed on your shared timeline without waking you.</p>
+          <div class="actions" data-placement="hero">
+            <RemoteBuyButton />
+          </div>
+        </div>
       </div>
     </section>
 
-    <AttentionLine lead="Like a light switch for baby care tracking." variant="plain" />
+    <section class="container spread buttons" id="device-logs">
+      <div class="hand">
+        <img src="/images/remote/remote-in-hand-640.webp" srcset="/images/remote/remote-in-hand-400.webp 400w, /images/remote/remote-in-hand-640.webp 640w, /images/remote/remote-in-hand-920.webp 920w" sizes="(min-width: 71rem) 460px, (min-width: 48rem) 40vw, (min-width: 30rem) 360px, 80vw" width="640" height="1124" loading="lazy" alt="A parent holds Nubo Remote in one hand with their thumb on the Sleep button." />
+      </div>
+      <div>
+        <h2>Baby tracking doesn’t get easier than this</h2>
+        <dl>
+          <dt>Sleep</dt>
+          <dd>Press Sleep on the right when your baby falls asleep. Press Awake on the left when they wake up.</dd>
+          <dt>Nursing</dt>
+          <dd>Tap left or right to start. Tap the other side to switch. Double-tap either button to stop.</dd>
+          <dt>Bottles</dt>
+          <dd>Tap Formula or Pumped milk once per ounce or whatever amount you’ve set per tap.</dd>
+          <dt>Diapers</dt>
+          <dd>Tap Wet or Dirty, or tap both for a mixed diaper.</dd>
+          <dt><span aria-hidden="true">+</span><span class="sr-only">Plus button</span></dt>
+          <dd>Customize this button to log tummy time, play time, or a walk.</dd>
+        </dl>
+      </div>
+    </section>
 
-    <!--section class="light-switch-section">
-      <div class="container light-switch-inner">
-        <div class="light-switch-image">
+    <section class="container features" aria-labelledby="remote-features">
+      <h2 class="overline" id="remote-features">Remote features</h2>
+      {features.map(({ photo, caption, alt }) => (
+        <figure>
           <img
-            src="/images/nubo-oneclick.webp"
-            alt="Close-up of a finger pressing the sleep button on Nubo"
-            width="740"
-            height="554"
-            loading="lazy"
-            decoding="async"
+            src={`/images/remote/remote-${photo}-720.webp`}
+            srcset={[360, 720, 1080].map(width => `/images/remote/remote-${photo}-${width}.webp ${width}w`).join(', ')}
+            sizes="(min-width: 80rem) 380px, (min-width: 40rem) 30vw, 49vw"
+            width="720" height="480" loading="lazy" alt={alt}
           />
-        </div>
-        <div class="light-switch-text">
-          <p class="overline">The physical tracker</p>
-          <h2>
-            Like a light switch<br/>
-            for newborn feeding and diaper tracking.
-          </h2>
-          <p class="light-switch-lead">
-            A simple tap. Done.
-          </p>
-          <p>
-            Nubo is a physical baby tracker built for the moments your phone can't reach.
-            Tap the matching event button to log feeds, sleep, pee, and poop. It stores everything and syncs to the app when your phone is nearby.
-          </p>
-          <p>
-            Use it one-handed, half-asleep, in the dark. Get back to your baby.
-          </p>
-          <p>
-            A button needs no translation. Whoever is helping with the baby, a partner, a grandparent, a nanny, can log the same way you do. No app to learn, no language to read. For shared routines, the <a href="/caregivers/" class="text-link">caregiver tracker page</a> explains how every helper stays on the same timeline.
-          </p>
-          <a href={amazonURL} class="text-link" target="_blank" rel="noopener noreferrer">Buy Nubo on Amazon &rarr;</a>
-        </div>
-      </div>
-
-      <div class="container device-videos">
-        <div class="video-grid">
-          <a href="https://www.youtube.com/watch?v=NH5-ECtIpzw" target="_blank" rel="noopener noreferrer" class="video-thumb">
-            <img src="/images/nubo-instant-tracker-900.webp" alt="Unboxing the Nubo baby tracker" width="480" height="270" loading="lazy" decoding="async" />
-            <span class="video-play" aria-hidden="true"></span>
-            <span class="video-label">Watch Nubo unboxing</span>
-          </a>
-          <a href="https://www.youtube.com/watch?v=2XT00mDc2-U" target="_blank" rel="noopener noreferrer" class="video-thumb">
-            <img src="/images/nubo-oneclick.webp" alt="Setting up the Nubo baby tracker" width="480" height="270" loading="lazy" decoding="async" />
-            <span class="video-play" aria-hidden="true"></span>
-            <span class="video-label">Watch Nubo setup</span>
-          </a>
-          <a href="https://www.youtube.com/watch?v=RyiNBesv804" target="_blank" rel="noopener noreferrer" class="video-thumb">
-            <img src="/images/nubo-app-screens-720.webp" alt="Using Nubo to track baby activities and review in the app" width="480" height="270" loading="lazy" decoding="async" />
-            <span class="video-play" aria-hidden="true"></span>
-            <span class="video-label">Watch tracking demo</span>
-          </a>
-        </div>
-      </div>
-    </section-->
-
-    <SpeedComparison compact />
-
-    <AttentionLine lead="Use it one-handed, half-asleep, in the dark." />
-
-    <section class="logs-section" id="device-logs">
-      <div class="container">
-        <div class="section-intro"><p class="overline">What the device logs</p><h2>Dedicated buttons for newborn feeding, sleep, and diaper logs.</h2></div>
-        <div class="logs-grid" aria-label="Nubo device log types">
-          <article><span>Bottle feeds</span><p>Log formula or pumped milk bottles with quick volume taps.</p></article>
-          <article><span>Nursing</span><p>Track left and right nursing sessions without opening your phone.</p></article>
-          <article><span>Sleep</span><p>Start or end sleep when naps and nights happen.</p></article>
-          <article><span>Diapers</span><p>Separate wet and dirty diaper buttons keep changes simple.</p></article>
-        </div>
-      </div>
+          <figcaption>{caption}</figcaption>
+        </figure>
+      ))}
     </section>
-
-    <section class="competitor-section">
-      <div class="container competitor-inner">
-        <div>
-          <p class="overline">Comparing device trackers?</p>
-          <h2>Looking for a Talli alternative?</h2>
-          <p>If you were looking at Talli hardware and still want physical baby tracker buttons, Nubo gives you Bluetooth sync, simple dedicated buttons, and a Nubo Plus access window that refreshes when caregiver phones sync with the device.</p>
-        </div>
-        <a href="/compare/talli/" class="btn-ghost">Compare Nubo as a Talli alternative</a>
-      </div>
-    </section>
-
-    <!--section class="mechanics-section">
-      <div class="container mechanics-grid">
-        <div>
-          <p class="overline">How the device works</p>
-          <h2>Event buttons simple enough for 3 a.m.</h2>
-          <ol>
-            <li><strong>Tap:</strong> Log bottle feeds, nursing, sleep, or diapers with the matching event button.</li>
-            <li><strong>Store:</strong> The device keeps the timestamp even before a phone connects.</li>
-            <li><strong>Sync:</strong> Bluetooth sends logs to the app when a caregiver phone is nearby. <a href="/blog/product/nubo-bluetooth-sync/" class="text-link">How Bluetooth sync works &rarr;</a></li>
-            <li><strong>Review:</strong> The app shows history, charts, exports, reminders, and caregiver notes.</li>
-          </ol>
-        </div>
-      </div>
-    </section-->
 
     <PlusFollowsDevice />
 
-    <section class="faq-band">
+    <div class="container more">
+      <section class="alternative" aria-labelledby="talli-alternative">
+        <h2 id="talli-alternative">Looking for a Talli alternative?</h2>
+        <a class="btn-ghost" href="/compare/talli/"><span>Compare Nubo&nbsp;Remote and Talli&nbsp;Baby</span> <span aria-hidden="true">→</span></a>
+      </section>
+
+      <section class="faq">
+        <h2>Before you buy</h2>
+        {faq.map(({ q, a }) => <details><summary>{q}</summary><p>{a}</p></details>)}
+        <div class="actions">
+          <a href="/faq/#remote" class="text-link">Remote setup help <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </div>
+    <section class="end" data-placement="closing">
       <div class="container">
-        <div class="section-intro"><p class="overline">Device FAQ</p><h2>Quick answers about screen-free baby tracking.</h2></div>
-        <div class="faq-grid">
-          {faqItems.map((faq) => (
-            <article>
-              <h3>{faq.q}</h3>
-              <p>{faq.a}</p>
-            </article>
-          ))}
+        <div>
+          <p class="overline">Nubo Remote</p>
+          <h2>Use it <span>one-handed,</span> <span>half-asleep,</span> in the dark.</h2>
+        </div>
+        <div class="actions">
+          <RemoteBuyButton />
+          <a class="text-link" href="/app/">Or use the free app on its own <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -211,63 +139,98 @@ const jsonLd = [
 </BaseLayout>
 
 <style>
-  .device-hero { padding: 8rem 0 5rem; background: var(--color-bg-ivory); }
-  .device-hero-grid, .mechanics-grid, .gift-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
-  .device-hero-grid { align-items: start; }
-  .device-hero-grid > *, .light-switch-inner > *, .mechanics-grid > *, .faq-grid article { min-width: 0; }
-  .device-hero h1 { font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1; letter-spacing: 0; max-width: 760px; overflow-wrap: break-word; }
-  .hero-sub { font-size: 1.25rem; font-weight: 500; line-height: 1.7; color: var(--color-text-secondary); margin: 1.5rem 0 0; max-width: 640px; overflow-wrap: break-word; }
-  .hero-actions-inline { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
-  .retail-price { display: inline-block; margin-right: 0.35em; opacity: 0.8; text-decoration: line-through; text-decoration-thickness: 1.5px; }
-  .device-hero img, .gift-grid img { width: 100%; height: auto; border-radius: var(--radius-xl); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.1); }
-  :global(.device-hero + .attention-line) { padding-top: 0; padding-bottom: 3.5rem; background: var(--color-bg-ivory); }
-  @media (min-width: 981px) { .device-hero-grid > img { margin-top: calc(0.8125rem * 1.6 + 0.75rem); } }
-  .trust-strip { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
-  .trust-strip span { max-width: 100%; background: #fff; border-radius: 999px; padding: 0.625rem 0.875rem; font-size: 0.8125rem; font-weight: 700; overflow-wrap: break-word; white-space: normal; }
-  .light-switch-section { padding: 6rem 0; background: var(--color-bg-soft); }
-  .light-switch-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
-  .light-switch-image img { width: 100%; max-width: 640px; height: auto; object-fit: contain; border-radius: var(--radius-2xl); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.06); }
-  .light-switch-text h2 { font-size: clamp(1.75rem, 4vw, 3rem); line-height: 1.12; margin-bottom: 1.5rem; }
-  .light-switch-text p { max-width: 500px; color: var(--color-text-secondary); line-height: 1.7; font-size: 1.0625rem; }
-  .light-switch-text p + p { margin-top: 1rem; }
-  .light-switch-lead { font-size: 1.25rem !important; font-weight: 700; color: var(--color-text) !important; }
-  .light-switch-text .text-link { display: inline-block; margin-top: 1.25rem; }
-  .device-videos { margin-top: 4rem; }
-  .video-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-  .video-thumb { position: relative; display: block; border-radius: var(--radius-xl); overflow: hidden; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08); transition: transform 0.25s ease, box-shadow 0.25s ease; }
-  .video-thumb:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0, 0, 0, 0.14); }
-  .video-thumb img { width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; display: block; }
-  .video-play { position: absolute; inset: 50% auto auto 50%; width: 56px; height: 56px; border-radius: 50%; background: rgba(255, 255, 255, 0.94); transform: translate(-50%, -50%); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16); }
-  .video-play::after { content: ""; position: absolute; left: 22px; top: 17px; width: 0; height: 0; border-top: 11px solid transparent; border-bottom: 11px solid transparent; border-left: 16px solid var(--color-brand); }
-  .video-label { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; color: #fff; font-size: 0.875rem; font-weight: 700; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45); }
-  .logs-section, .three-speeds-section, .moments-section, .competitor-section, .mechanics-section, .gift-section, .second-baby-section, .faq-band { padding: 6rem 0; }
-  .logs-section, .three-speeds-section, .mechanics-section, .second-baby-section, .faq-band { background: #fff; }
-  .moments-section, .gift-section { background: var(--color-bg-soft); }
-  .competitor-section { background: var(--color-bg-warm); }
-  .philosophy-section { padding: 5rem 0; background: var(--color-bg-warm); }
-  .philosophy-inner { max-width: 680px; margin: 0 auto; text-align: center; }
-  .philosophy-inner h2 { font-size: clamp(1.5rem, 3.5vw, 2.25rem); line-height: 1.2; margin: 0.75rem 0 1.25rem; }
-  .philosophy-inner p { color: var(--color-text-secondary); line-height: 1.75; margin-bottom: 1.25rem; }
-  .philosophy-inner .text-link { font-size: 0.9375rem; font-weight: 600; }
-  .logs-grid, .speed-card-grid, .moment-grid, .second-baby-grid, .faq-grid { display: grid; gap: 1.5rem; }
-  .logs-grid { grid-template-columns: repeat(4, 1fr); }
-  .speed-card-grid { grid-template-columns: repeat(3, 1fr); }
-  .moment-grid, .faq-grid { grid-template-columns: repeat(2, 1fr); }
-  .second-baby-grid { grid-template-columns: repeat(3, 1fr); }
-  .logs-grid article, .speed-card-grid article, .moment-grid article, .second-baby-grid article, .spec-card, .faq-grid article { background: #fff; border: 1px solid #e8e8e8; border-radius: var(--radius-xl); padding: 1.75rem; }
-  .three-speeds-section .speed-card-grid article { background: var(--color-bg-soft); }
-  .speed-card-grid span, .logs-grid span { display: inline-flex; margin-bottom: 1rem; color: var(--color-brand-dark); font-size: 2.5rem; font-weight: 700; line-height: 1; }
-  .logs-grid span { font-size: 1.5rem; }
-  .speed-card-grid h3, .moment-grid h3, .second-baby-grid h3, .spec-card h3, .faq-grid h3 { font-size: 1.125rem; line-height: 1.25; margin-bottom: 0.75rem; }
-  .logs-grid p, .speed-card-grid p, .moment-grid p, .mechanics-grid li, .gift-grid p, .second-baby-inner p, .faq-grid p { color: var(--color-text-secondary); line-height: 1.7; }
-  .mechanics-grid h2, .gift-grid h2, .second-baby-inner h2 { font-size: clamp(1.75rem, 4vw, 3rem); line-height: 1.12; margin-bottom: 1rem; }
-  .second-baby-inner { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 4rem; align-items: start; }
-  .mechanics-grid ol, .spec-card ul { display: grid; gap: 0.875rem; padding-left: 1.25rem; }
-  .competitor-inner { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; }
-  .competitor-inner h2 { font-size: clamp(1.5rem, 3.5vw, 2.5rem); line-height: 1.15; margin-bottom: 0.75rem; }
-  .competitor-inner p { color: var(--color-text-secondary); line-height: 1.7; max-width: 760px; }
-  .gift-grid .btn-primary { margin-top: 1.5rem; }
-  @media (max-width: 980px) { .device-hero-grid, .light-switch-inner, .mechanics-grid, .gift-grid, .second-baby-inner, .competitor-inner { grid-template-columns: 1fr; gap: 2.5rem; } .device-hero { padding-top: 6rem; } .light-switch-image { display: flex; justify-content: center; order: -1; } .video-grid { grid-template-columns: 1fr; } }
-  @media (max-width: 980px) { .logs-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 760px) { .device-hero h1 { font-size: clamp(2.35rem, 11vw, 3rem); overflow-wrap: anywhere; } .device-hero .overline { font-size: 0.72rem; letter-spacing: 0.04em; overflow-wrap: anywhere; } .hero-sub, .section-intro h2, .section-sub { overflow-wrap: anywhere; } .logs-grid, .speed-card-grid, .moment-grid, .second-baby-grid, .faq-grid { grid-template-columns: 1fr; } .light-switch-section, .logs-section, .three-speeds-section, .moments-section, .competitor-section, .mechanics-section, .gift-section, .second-baby-section, .faq-band { padding: 4rem 0; } }
+  h1, h2:not(.overline) { line-height: 1.07; letter-spacing: -.04em; }
+  h1 { font-size: clamp(2.3rem, 4.75vw, 4.5rem); }
+  h2:not(.overline) { font-size: clamp(2rem, 3.7vw, 3.25rem); }
+  .spread { display: grid; gap: clamp(1.75rem, 5vw, 4.5rem); align-items: center; padding-block: var(--section-space); }
+  .actions { display: flex; gap: .8rem 1.5rem; flex-wrap: wrap; align-items: center; margin-top: 1.5rem; }
+  .hero { background: var(--color-ink); color: var(--color-canvas); }
+  .night-feed { display: grid; grid-template-columns: 56% 44%; aspect-ratio: 2.1; max-width: 117.5rem; margin-inline: auto; }
+  .night-feed > div { min-width: 0; min-height: 0; }
+  .hero .spread { align-items: start; padding-block: clamp(1.6rem, 3.3vw, 3rem) clamp(2rem, 4.2vw, 4rem); }
+  .hero .overline { color: inherit; }
+  .hero .actions :global(a:focus-visible) { outline-color: var(--color-canvas); box-shadow: none; }
+  .story { max-width: 48ch; }
+  .story p { text-wrap: pretty; }
+  .story strong { font: 700 1.18em var(--font-display); }
+  .story p + p { margin-top: .75rem; }
+  .hand { background: var(--color-brand); overflow: hidden; align-self: stretch; position: relative; min-height: min(93vw, 26rem); }
+  .hand img { width: min(84%, 22.5rem); position: absolute; left: 50%; top: 0; transform: translateX(-50%); }
+  dl { margin-top: 1.75rem; }
+  dt, figcaption { font: 700 clamp(1.25rem, 2vw, 1.6rem)/1.3 var(--font-display); letter-spacing: -.02em; }
+  dd { margin-top: .3rem; color: var(--color-text-secondary); }
+  dd + dt { padding-top: 1rem; border-top: 1px solid var(--color-border); margin-top: 1rem; }
+  .features, figure { display: grid; gap: 1rem; }
+  .features { padding-bottom: var(--section-space); }
+  .features h2 { grid-column: 1 / -1; display: flex; align-items: center; gap: 1rem; margin: 0; font: 700 1rem/1.4 var(--font-body); }
+  .features h2::after { content: ''; flex: 1; border-top: 1px solid var(--color-border); }
+  figure { grid-template-columns: 48% 1fr; align-items: center; }
+  figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  figure:last-child img { object-position: right; }
+  figcaption { text-wrap: balance; }
+  @container page (min-width: 40rem) {
+    .features { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.75rem); }
+    figure { display: block; }
+    figcaption { margin-top: .875rem; text-align: center; }
+  }
+  .more { padding-bottom: var(--section-space); }
+  .alternative { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-block: clamp(2rem, 3.5vw, 3.5rem); border-bottom: 1px solid var(--color-border); }
+  .alternative h2 { font-size: clamp(1.5rem, 2.5vw, 2rem); }
+  .alternative a { gap: .625rem; padding-inline: 1rem; text-wrap: balance; }
+  @container page (width < 52rem) {
+    .alternative { flex-direction: column; text-align: center; }
+    .alternative a { padding-inline: .75rem; }
+    .alternative a [aria-hidden] { display: none; }
+  }
+  .faq { max-width: var(--reading-width); margin: var(--section-space) auto 0; }
+  .faq h2 { margin-bottom: .75rem; }
+  details { border-bottom: 1px solid var(--color-border); }
+  summary { padding-block: 1.1rem; font-weight: 650; }
+  details p { padding-bottom: 1.25rem; color: var(--color-text-secondary); }
+  .end { padding-block: clamp(2.5rem, 5vw, 4rem); background: var(--color-canvas); }
+  .end .container { display: grid; align-items: center; gap: 1.5rem; }
+  .end h2 { max-width: 20ch; }
+  .end h2 span { white-space: nowrap; }
+  .end .actions { margin-top: 0; }
+
+  @container page (width < 48rem) {
+    h1 { font-size: clamp(2.125rem, 10.6vw, 2.65rem); }
+    .hero .spread { gap: 1rem; }
+    .hero .actions { margin-top: 1rem; }
+    .buttons { padding-inline: 0; }
+    .buttons > div + div { padding-inline: var(--gutter); }
+  }
+  @media (min-width: 35rem) {
+    .night-feed { aspect-ratio: 3.15; }
+  }
+  @container page (min-width: 48rem) {
+    .spread, .end .container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .end .actions { justify-self: end; flex-direction: column; }
+    .hand { min-height: auto; align-self: center; aspect-ratio: 4 / 5; }
+    .hand img { width: min(95%, 28.75rem); top: 2%; }
+  }
+  @media print {
+    main { font-size: 11pt; line-height: 1.4; }
+    .hero { background: none; color: inherit; }
+    h1 { font-size: 22pt; }
+    h2:not(.overline) { font-size: 17pt; }
+    figcaption, dt { font-size: 13pt; }
+    .night-feed { max-width: 36rem; }
+    .hero .spread, .spread, .more, .end { padding-block: .8rem; gap: 1rem; }
+    .story { max-width: none; }
+    .spread { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .features { grid-template-columns: repeat(3, 1fr); break-inside: avoid; padding-bottom: 1rem; }
+    figure { display: block; }
+    .alternative { padding-block: 1rem; }
+    .buttons, .faq { margin: 0 auto; }
+    dl, .faq { margin-top: 1rem; }
+    dd + dt { padding-top: .5rem; margin-top: .5rem; }
+    details { break-inside: avoid; }
+    summary { padding-block: .55rem; list-style: none; }
+    details p { padding-bottom: .625rem; }
+    .actions, .hand { display: none; }
+    .buttons { grid-template-columns: auto; }
+    .spread, .end, .hero, .faq { break-inside: avoid; }
+    details::details-content { content-visibility: visible; }
+  }
 </style>

@@ -1,0 +1,76 @@
+---
+import PrintGallery from './imprints/PrintGallery.astro';
+import FullPrint from './imprints/FullPrint.astro';
+import StoreLinks from './StoreLinks.astro';
+import { onDevice, imprintsPlatforms, imprintsQualifier } from '../data/productFacts';
+
+interface Props { hero?: boolean }
+const { hero = false } = Astro.props;
+const Heading = hero ? 'h1' : 'h2';
+---
+
+<section class:list={['keepsake', { hero }]} id="imprints" aria-labelledby="keepsake-heading" data-placement="imprints">
+  <div class="container">
+    <div class="intro">
+      <p class="overline">Nubo Imprints{onDevice(imprintsQualifier)}</p>
+      <Heading id="keepsake-heading">{hero ? 'Turn your baby’s logs into artwork' : 'Keepsakes from everyday care'}</Heading>
+      <p class="description">{hero
+        ? 'Choose from dozens of designs for sleep, feeds, diaper changes and growth. New designs arrive regularly.'
+        : 'Turn a month of naps into a colorful mandala or a week of diaper changes into a print that makes you laugh. Choose from dozens of designs, with new ones added regularly.'}</p>
+      {!hero && <p class="description">Save a free PNG of your latest eligible week or month. Nubo Plus adds personalization and print-ready PDFs.</p>}
+    </div>
+    {!hero && <PrintGallery hero={false} />}
+    <div class="action">
+      {hero ? (
+        <>
+          <StoreLinks placement="hero" platforms={imprintsPlatforms} />
+          <p>Save your latest eligible original free in the app.</p>
+        </>
+      ) : (
+        <a href="/imprints/" class="text-link">Explore Imprints <span aria-hidden="true">→</span></a>
+      )}
+    </div>
+    {hero && <PrintGallery hero />}
+  </div>
+</section>
+<!-- The feed also opens this viewer when the bookmarked gallery is hidden. -->
+<FullPrint />
+
+<style>
+  .keepsake { background: var(--color-brand-dark); color: var(--color-canvas); }
+  .hero { background: var(--color-ink); }
+  .container { display: grid; grid-template-areas: "intro" "prints" "action"; gap: 1.5rem; padding-block: var(--section-space); }
+  .hero .container { grid-template-areas: "intro" "action" "prints"; padding-top: clamp(1.75rem, 5vw, 4.5rem); }
+  .intro { grid-area: intro; }
+  .action { grid-area: action; }
+  .container > :global([data-gallery]) { grid-area: prints; }
+  .overline, .text-link { color: inherit; }
+  #keepsake-heading { font-size: clamp(2.1rem, 4.15vw, 3.5rem); line-height: 1.07; letter-spacing: -.04em; }
+  .hero #keepsake-heading { font-size: clamp(2.35rem, 5vw, 4.4rem); }
+  .description { max-width: 49ch; margin-top: 1rem; text-wrap: pretty; }
+  .action p { font-size: .94rem; line-height: 1.45; margin-top: .75rem; max-width: 35ch; text-wrap: pretty; }
+  .keepsake a:focus-visible { outline-color: var(--color-canvas); box-shadow: none; }
+  @media (max-width: 47.99rem) {
+    .hero .container { gap: 1rem; padding-top: 1.5rem; }
+    .hero .action p { margin-top: .25rem; }
+    .hero .description { margin-top: .75rem; }
+  }
+  @media (min-width: 48rem) {
+    .container { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-areas: "prints intro" "prints action"; column-gap: clamp(2.5rem, 5vw, 4.5rem); }
+    .intro { align-self: end; }
+    .hero .container { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); grid-template-areas: "intro action" "prints prints"; row-gap: clamp(2rem, 4vw, 3.5rem); }
+    .hero .action { align-self: end; justify-self: end; }
+    .hero .description { font-size: clamp(1.1rem, 1.7vw, 1.3rem); }
+  }
+  @media print {
+    .keepsake { background: none; color: inherit; break-inside: avoid; }
+    .container { padding-block: 1rem; }
+    .keepsake:not(.hero) .container {
+      grid-template-columns: 1fr 1fr;
+      grid-template-areas: "prints intro" "prints action";
+      gap: .5rem 1.5rem;
+      padding-inline: 0;
+    }
+    .keepsake:not(.hero) #keepsake-heading { font-size: 16pt; }
+  }
+</style>

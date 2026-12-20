@@ -1,0 +1,61 @@
+---
+import PrintImage from './imprints/PrintImage.astro';
+import { comparisons, type Rival } from '../data/competitorFacts';
+import { onDevice, hasImprints, imprintsQualifier } from '../data/productFacts';
+import { media } from '../data/discoveryMedia';
+import ComparisonLink from './ComparisonLink.astro';
+
+interface Props {
+  pair?: Rival;
+}
+
+const { pair } = Astro.props;
+const other = pair ? comparisons[pair].name : 'the other three apps';
+---
+
+{hasImprints && (
+  <section class:list={['keepsakes', { compact: pair }]}>
+    <a class="art" href="/imprints/" aria-label="Explore art made from baby logs in Nubo Imprints">
+      <PrintImage print={media['sleep-mandala']} sizes={pair ? '(min-width: 40rem) 216px, (min-width: 27rem) 280px, 64vw' : '(min-width: 60rem) 280px, (min-width: 40rem) 29vw, (min-width: 27rem) 280px, 64vw'} />
+    </a>
+    <div>
+      <h2>Can I keep a picture of our month?</h2>
+      <p>
+        <a href="/imprints/">Nubo Imprints</a>{onDevice(imprintsQualifier)} turns qualifying logs from a completed period into art.
+        Save the original PNG for your latest eligible period free. Samples like this fictional month are for viewing only.
+        Custom dates, personalization and print-ready PDFs need <a href="/pricing/#imprints">Plus</a>.
+      </p>
+      <p>
+        {pair === 'nara' ? <ComparisonLink source="napp">Nara supports photos and journal entries.</ComparisonLink>
+          : pair === 'nighp' ? <ComparisonLink source="bapp">Nighp offers milestone photos and PDF reports on iPhone.</ComparisonLink>
+          : pair === 'huckleberry' ? <ComparisonLink source="hfree">Huckleberry offers sleep reports.</ComparisonLink>
+          : 'Charts, photo journals and CSV files are other ways to keep a record.'}
+        {' '}We couldn’t verify a similar way to make art in {other}.
+      </p>
+    </div>
+  </section>
+)}
+
+<style>
+  .keepsakes {
+    display: grid;
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    padding-block: 1.75rem;
+    margin-block: 2rem;
+    border-block: 1px solid var(--color-border);
+  }
+  .keepsakes .art { width: min(70%, 17.5rem); justify-self: center; }
+  .keepsakes :global(img) {
+    width: 100%;
+    margin: 0;
+  }
+  .keepsakes h2 { margin: 0; font-size: clamp(1.75rem, 3.5vw, 2.75rem); line-height: 1.1; }
+  .keepsakes.compact h2 { font-size: 1.5rem; }
+  .keepsakes p { margin: .7rem 0 0; color: var(--color-text-secondary); line-height: 1.6; max-width: 57ch; }
+  .keepsakes p a { color: var(--color-brand-dark); text-decoration: underline; text-underline-offset: .16em; font-weight: 700; }
+  @media (min-width: 40rem) {
+    .keepsakes { grid-template-columns: 1fr 2fr; }
+    .keepsakes .art { width: min(100%, 17.5rem); }
+  }
+</style>
