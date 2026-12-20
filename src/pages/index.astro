@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import StoreLinks from '../components/StoreLinks.astro';
+import IntelligenceTag from '../components/IntelligenceTag.astro';
 import HomeFeed from '../components/HomeFeed.astro';
 import NightShiftDemo from '../components/NightShiftDemo.astro';
 import { lineup } from '../data/homeLineup';
@@ -10,7 +11,7 @@ import OptionalImprints from '../components/imprints/OptionalImprints.astro';
 import EditorialPicture from '../components/EditorialPicture.astro';
 import { appSchema } from '../data/appSchema';
 import { media } from '../data/discoveryMedia';
-import { links } from '../data/destinations';
+import { appStoreURL, links } from '../data/destinations';
 import { onDevice, pumpingQualifier } from '../data/productFacts';
 
 const title = 'Nubo Baby Tracker | Free Feed, Sleep & Diaper Tracking';
@@ -59,15 +60,25 @@ const portraits = ['embrace', 'embrace-02', 'embrace-03', 'embrace-04'].map(name
       </noscript>
       <div class="opening">
         <h1>A free baby log <span>you can share</span></h1>
-        <p class="lead">Keep track of feeds, naps and diaper changes on iPhone and Android. Invite as many caregivers as you like.</p>
+        <p class="lead">Keep track of feeds, naps and diaper changes on iPhone and Android.</p>
+        <a class="rating" href={appStoreURL} target="_blank" rel="noopener noreferrer">
+          <span aria-hidden="true">★★★★★</span>
+          <strong>4.9/5</strong> on the US App Store
+        </a>
         <StoreLinks placement="hero" />
         <p class="optional">No subscription or extra device needed.</p>
+        <ul class="trust" aria-label="App highlights" role="list">
+          <li class="checked">Unlimited caregivers</li>
+          <li class="checked">Works offline</li>
+          <li><IntelligenceTag /></li>
+          <li class="checked">No ads</li>
+        </ul>
       </div>
     </section>
 
     <NightShiftDemo />
 
-    <HomeFeed posts={lineup} />
+    <HomeFeed posts={lineup} initialCount={12} />
     <script>
       import '../scripts/homeCards';
     </script>
@@ -114,7 +125,13 @@ const portraits = ['embrace', 'embrace-02', 'embrace-03', 'embrace-04'].map(name
         <h2>Start with the next feed</h2>
         <p>You can log it on your phone without an account. Sign in when you’re ready to invite someone.</p>
         <a href="/tools/baby-log-totalizer/" class="text-link">Print a blank baby log →</a>
-        <StoreLinks placement="closing" />
+        <div class="downloads">
+          <figure>
+            <blockquote cite={appStoreURL}>“i log a diaper and my wife sees it right away.”</blockquote>
+            <figcaption><a href={appStoreURL} target="_blank" rel="noopener noreferrer">yolo12246, App Store review</a></figcaption>
+          </figure>
+          <StoreLinks placement="closing" />
+        </div>
       </div>
     </section>
   </main>
@@ -163,6 +180,7 @@ const portraits = ['embrace', 'embrace-02', 'embrace-03', 'embrace-04'].map(name
   }
   .opening {
     display: grid;
+    container-type: inline-size;
     align-content: center;
     gap: 1rem;
     padding: 83vw var(--gutter) 1.5rem;
@@ -183,10 +201,63 @@ const portraits = ['embrace', 'embrace-02', 'embrace-03', 'embrace-04'].map(name
     max-width: 43ch;
     text-wrap: balance;
   }
-  .opening :global(.store-links a:focus-visible) { outline-color: white; box-shadow: none; }
+  .rating {
+    display: flex;
+    align-items: center;
+    gap: .32em;
+    width: fit-content;
+    min-height: 44px;
+    margin-block: -.625rem;
+    font-size: clamp(.9375rem, 1.2vw, 1.25rem);
+    line-height: 1.3;
+  }
+  .rating span, .rating strong { white-space: nowrap; }
+  .rating span { color: #ffda8d; font-size: 1.18em; letter-spacing: .06em; }
+  .rating:hover strong { text-decoration: underline; text-underline-offset: .2em; }
+  .trust {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, max-content));
+    gap: .5em;
+    list-style: none;
+    font-size: clamp(.875rem, 1.1vw, 1.125rem);
+    font-weight: 550;
+    line-height: 1.3;
+  }
+  .trust li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45em;
+    padding: .45em .8em;
+    border: 1px solid #faf4e838;
+    border-radius: 2rem;
+    background: #faf4e811;
+  }
+  .trust .checked::before {
+    content: "";
+    width: .65em;
+    height: .35em;
+    border: solid #ffda8d;
+    border-width: 0 0 2px 2px;
+    transform: translateY(-.08em) rotate(-45deg);
+    flex: none;
+  }
+  .trust :global(.intelligence) {
+    margin: 0;
+    font-size: inherit;
+    letter-spacing: inherit;
+    text-shadow: none;
+  }
+  .opening :global(a:focus-visible) { outline-color: white; box-shadow: none; }
+  @container (width < 21rem) {
+    .rating { font-size: .875rem; }
+    .rating span { font-size: 1em; letter-spacing: 0; }
+    .trust { font-size: .8125rem; }
+    .trust li { padding: .45em; gap: .3em; }
+  }
   @media (width < 35.5rem) {
     .opening { text-align: center; }
-    .opening .lead { justify-self: center; }
+    .opening .lead, .rating, .trust { justify-self: center; }
     .opening :global(.store-links) { justify-content: center; }
   }
   @media (min-width: 35.5rem) {
@@ -272,6 +343,11 @@ const portraits = ['embrace', 'embrace-02', 'embrace-03', 'embrace-04'].map(name
   .closing a { width: fit-content; padding-block: .5rem; }
   .closing h2 { text-wrap: balance; }
   .closing p { margin-block: .75rem 1.25rem; }
+  .downloads { display: grid; gap: .75rem; margin-top: 1.5rem; }
+  .downloads blockquote { margin: 0; font-size: clamp(1.375rem, 1.9vw, 1.875rem); text-wrap: balance; }
+  .downloads blockquote::first-letter { text-transform: uppercase; }
+  .downloads figcaption { margin: .25rem 0 0; font: 500 .9375rem/1.4 var(--font-body); }
+  .downloads a { text-decoration: underline; text-underline-offset: .2em; }
   @container page (width < 48rem) {
     .spread, .closing .container { max-width: 40rem; }
     .story .spread { padding-top: 1.5rem; gap: 1.25rem; }
@@ -284,9 +360,9 @@ const portraits = ['embrace', 'embrace-02', 'embrace-03', 'embrace-04'].map(name
     }
     .portrait { aspect-ratio: 1.15; }
     .records { justify-self: center; }
-    .closing .container { grid-template-columns: 1fr auto; column-gap: 2rem; }
+    .closing .container { grid-template-columns: 1fr min(42%, 28rem); column-gap: 2rem; }
     .closing p { margin-bottom: 0; }
-    .closing :global(.store-links) { grid-area: 1/2/4; align-self: center; }
+    .downloads { grid-area: 1/2/4; align-self: center; margin-top: 0; }
   }
   @media print {
     main { font-size: 10.5pt; line-height: 1.4; }
