@@ -201,13 +201,16 @@ const screens = [...scenes.filter(scene => scene.id !== 'journal'), ...journalVi
   function playTimer(container: HTMLElement) {
     if (activeScreen.dataset.screen !== 'quick' || reducedMotion.matches) return;
     if (nursing.parentElement !== container) container.append(nursing);
-    timer.currentTime = 0;
+    // Skip the idle lead-in so the first tap lands 0.75s after playback starts.
+    timer.currentTime = 2.25;
     timer.muted = true;
     timer.play().catch(() => {});
   }
 
   timer.addEventListener('playing', () => {
-    if (!timer.paused) nursing.classList.add('playing');
+    if (timer.paused) return;
+    nursing.style.setProperty('--video-start', `${timer.currentTime}s`);
+    nursing.classList.add('playing');
   });
   timer.addEventListener('ended', stopTimer);
   timer.addEventListener('error', stopTimer);
@@ -477,9 +480,9 @@ const screens = [...scenes.filter(scene => scene.id !== 'journal'), ...journalVi
       border: 3px solid #ffcc69;
       box-shadow: 0 0 0 1px #82421b66;
       opacity: 0;
-      animation: nursing-tap 1.5s ease-out 2.55s;
+      animation: nursing-tap 1.5s ease-out calc(2.55s - var(--video-start));
     }
-    .nursing.playing::after { left: 84.8%; animation-delay: 8.55s; }
+    .nursing.playing::after { left: 84.8%; animation-delay: calc(8.55s - var(--video-start)); }
     @keyframes nursing-tap {
       0% { transform: translate(-50%, -50%) scale(1.2); opacity: 0; }
       30% { transform: translate(-50%, -50%) scale(.82); opacity: 1; }

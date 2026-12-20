@@ -3,8 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import StoreLinks from '../components/StoreLinks.astro';
-import IntelligenceTag from '../components/IntelligenceTag.astro';
-import IntelligencePanel from '../components/IntelligencePanel.astro';
 import HomeFeed from '../components/HomeFeed.astro';
 import NightShiftDemo from '../components/NightShiftDemo.astro';
 import VoiceLoggingDemo from '../components/VoiceLoggingDemo.astro';
@@ -73,8 +71,12 @@ const portraits = ['embrace', 'embrace-02', 'embrace-03', 'embrace-04'].map(name
           <li class="checked">Unlimited caregivers</li>
           <li class="checked">Works offline</li>
           <li class="learn">
-            <a id="intelligence-link" href={links.intelligenceGuide}>
-              <IntelligenceTag />
+            <a href="#voice-logging">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <rect x="9" y="2" width="6" height="13" rx="3" />
+                <path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3" />
+              </svg>
+              Free voice logging
               <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="m6 3 5 5-5 5" />
               </svg>
@@ -85,7 +87,6 @@ const portraits = ['embrace', 'embrace-02', 'embrace-03', 'embrace-04'].map(name
       </div>
     </section>
 
-    <IntelligencePanel />
     <NightShiftDemo />
 
     <section class="after-demo" aria-labelledby="after-demo-title">
@@ -269,12 +270,6 @@ const portraits = ['embrace', 'embrace-02', 'embrace-03', 'embrace-04'].map(name
     border-width: 0 0 2px 2px;
     transform: translateY(-.08em) rotate(-45deg);
     flex: none;
-  }
-  .trust :global(.intelligence) {
-    margin: 0;
-    font-size: inherit;
-    letter-spacing: inherit;
-    text-shadow: none;
   }
   .opening :global(a:focus-visible) { outline-color: white; box-shadow: none; }
   @container (width < 21rem) {
