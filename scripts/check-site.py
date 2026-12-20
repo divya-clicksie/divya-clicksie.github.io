@@ -37,6 +37,7 @@ class Page(HTMLParser):
         self.targets = set()
         self.meta = {}
         self.badges = []
+        self.placements = set()
         self.unprotected = []
         self.headings = 0
         self.comparisons = 0
@@ -53,6 +54,8 @@ class Page(HTMLParser):
         attrs = dict(attributes)
         if attrs.get("id"):
             self.ids[attrs["id"]] += 1
+        if "data-placement" in attrs:
+            self.placements.add(attrs["data-placement"])
         if "data-compare-bar" in attrs:
             self.comparisons += 1
         if tag == "h1":
@@ -104,6 +107,8 @@ class Page(HTMLParser):
 
 def check(root, imprints):
     errors = []
+    visibility = Path(__file__).resolve().parents[1] / "src/data/visibility.json"
+    show_compare_bar = json.loads(visibility.read_text(encoding="utf-8"))["showCompareBar"]
     files = {f.relative_to(root).as_posix(): f for f in root.rglob("*") if f.is_file()}
     pages = {"/" + name.removesuffix("index.html"): Page(f.read_text(encoding="utf-8"))
              for name, f in files.items() if name.endswith(".html")}
@@ -128,7 +133,7 @@ def check(root, imprints):
             expect(page.headings == 1, page_path, "expected one h1")
             noindex = "noindex" in page.meta.get("robots", "").lower()
             expect(noindex == (page_path == "/404.html"), page_path, "incorrect noindex setting")
-            expect(page.comparisons == int(page_path in COMPARISON_BAR_PAGES), page_path,
+            expect(page.comparisons == int(show_compare_bar and page_path in COMPARISON_BAR_PAGES), page_path,
                    "incorrect comparison bar placement")
             if page.comparisons:
                 expect("static-prompt" in page.ids and TEMPORARY_CHAT_URL in page.targets,
@@ -140,6 +145,12 @@ def check(root, imprints):
                        page_path, "incorrect app choices or article comparison link")
                 expect(len({a["href"] for a in page.drafts}) == len(COMPARISON_APPS),
                        page_path, "article and picker prompts differ")
+            else:
+                expect("compare-dialog" not in page.ids and "static-prompt" not in page.ids,
+                       page_path, "unexpected comparison dialog or prompt")
+                expected = [COMPARISON_ARTICLES[page_path]] if page_path in COMPARISON_ARTICLES else []
+                expect([a["data-chatgpt"] for a in page.drafts] == expected,
+                       page_path, "incorrect article comparison link")
             for key, value in (("title", page.title), ("description", page.meta.get("description"))):
                 previous = seen.setdefault((key, value), page_path)
                 expect(previous == page_path, page_path, f"same {key} as {previous}")
@@ -192,6 +203,30 @@ def check(root, imprints):
             expect(dest in pages or dest.lstrip("/") in files, page_path, f"missing {href}")
             if url.fragment and dest in pages:
                 expect(unquote(url.fragment) in pages[dest].ids, page_path, f"missing {href}")
+
+    # Confirm that the public pages lead to usable tools and precise switching steps.
+    tools = {
+        "/tools/baby-age-calculator/": "/blog/product/what-to-expect-age-specific-guidance/",
+        "/tools/baby-log-totalizer/": "/guides/track-feeding-sleep-diapers-first-12-weeks/",
+        "/tools/caregiver-handoff-builder/": "/blog/caregiver/grandma-baby-handoff-checklist/",
+    }
+    for route, article in tools.items():
+        for source in ("/tools/", "/resources/", article):
+            expect(source in pages and route in pages[source].targets, source, f"missing link to {route}")
+        if route not in pages:
+            errors.append(f"{route}  missing tool")
+            continue
+        page = pages[route]
+        expect("/tools/methodology/" in page.targets, route, "missing method link")
+        expect("tool" in page.placements and {"ios", "android"} <= {b["data-store"] for b in page.badges},
+               route, "missing tool placement or store destination")
+        expect(any('"WebApplication"' in schema for schema in page.schemas), route, "missing tool schema")
+    for path, name in COMPARISON_ARTICLES.items():
+        expect(path in pages and "migration" in pages[path].placements, path, "missing switching action")
+        if name in ("nara", "huckleberry"):
+            heading = "import-from-nara-baby" if name == "nara" else "import-from-huckleberry"
+            expect("/app/" in pages and f"{path}#{heading}" in pages["/app/"].targets,
+                   "/app/", f"missing direct {name} instructions")
 
     # Protect shared article URLs, including retired headings with no internal links.
     data = Path(__file__).resolve().parents[1] / "src/data/articleBookmarks.json"

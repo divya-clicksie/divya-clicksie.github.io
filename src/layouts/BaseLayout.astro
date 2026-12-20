@@ -179,14 +179,17 @@ const graph = {
     </script>
     <script is:inline async src="https://plausible.io/js/pa-JoZ6LWPbsMH48HXPxzh_Z.js"></script>
     <script>
+      import { sendGoal } from '../scripts/plausible';
+
       const placements = new Set([
         'hero', 'demo', 'pricing', 'article', 'app', 'imprints', 'compare', 'closing',
-        'footer', 'sticky', 'header', 'support', 'remote', 'resources', 'content',
+        'footer', 'sticky', 'header', 'support', 'remote', 'resources', 'tool', 'migration', 'content',
       ]);
       const actions = new Set([
         'demo-start', 'demo-taps', 'demo-setup', 'demo-connected', 'demo-partner', 'demo-reset', 'imprint-open', 'imprint-design',
         'imprint-full', 'compare-open', 'compare-select', 'compare-article',
         'compare-copy', 'compare-external',
+        'tool-start', 'tool-complete', 'tool-copy', 'tool-print',
       ]);
       const choices = new Set([
         'custom', 'huckleberry', 'nara', 'nighp',
@@ -198,10 +201,7 @@ const graph = {
           placement: placements.has(placement) ? placement : 'content',
           ...(choice && choices.has(choice) ? { choice } : {}),
         };
-        const analytics = (window as Window & {
-          plausible?: (event: string, options: { props: Record<string, string> }) => void;
-        }).plausible;
-        analytics?.(action, { props });
+        sendGoal(action, props);
       }
 
       document.addEventListener('nubo:interaction', event => {
@@ -287,6 +287,9 @@ const graph = {
     --color-brand: #2e6073;
     --color-brand-dark: #1d4556;
     --color-brand-light: #e2edf1;
+    /* Nubo Colorful mode, shared by the iOS and Android event palettes. */
+    --color-diaper: #684c32;
+    --color-pee: #ad9200;
     --color-sleep: #7654b3;
     --color-formula: #bd514b;
     --color-nursing: #ac497a;

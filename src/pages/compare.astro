@@ -2,11 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import StoreLinks from '../components/StoreLinks.astro';
 import ComparisonTable from '../components/ComparisonTable.astro';
 import { checked, comparisons, rivals } from '../data/competitorFacts';
 
-const title = 'Compare Nubo, Huckleberry, Nara Baby and Baby Tracker';
-const description = 'Compare baby tracker apps by task, including Nubo, Huckleberry, Nara Baby and Baby Tracker by NIGHP. See how a diary, the Nubo app and Nubo Remote handle a nap.';
+const title = 'Free baby tracker apps compared | Nubo, Huckleberry & more';
+const description = 'Which baby tracker can your family keep using for free? Compare caregiver access, nap estimates and switching between Nubo, Huckleberry, Nara Baby and Baby Tracker.';
 const site = 'https://www.nubotracker.com';
 const guides = rivals.map(id => ({
   label: `${comparisons[id].name} versus Nubo`,
@@ -36,9 +37,9 @@ const jsonLd = {
     <section class="intro">
       <div class="container opening">
         <div>
-          <h1>Compare baby tracker apps</h1>
-          <p class="lead">Among the many baby tracker apps available, Huckleberry, Nara Baby and Baby Tracker by NIGHP are popular choices.
-            See how the modern Nubo Baby Tracker compares with each of these legacy apps.</p>
+          <h1>Which baby trackers stay free?</h1>
+          <p class="lead">You can keep logging feeds, naps and diapers for free in Nubo, Huckleberry and Baby Tracker by NIGHP. Nara Baby charges for new entries after a seven-day trial.</p>
+          <a class="jump" href="#sharing">Compare caregiver access ↓</a>
         </div>
         <nav class="guides" aria-label="Compare one app with Nubo">
           {guides.map(({ label, url }) => (
@@ -52,8 +53,24 @@ const jsonLd = {
     </section>
 
     <section class="container tasks" aria-labelledby="apps">
-      <h2 id="apps" tabindex="-1">Compare apps by task</h2>
+      <h2 id="apps" tabindex="-1">What each app gives you</h2>
+      <div class="shortlist">
+        <p><strong>Nubo</strong> lets you, your partner and your sitter share one log for free. Everyone gets their own login.</p>
+        <p><strong>Huckleberry</strong> lets you share timers and reports for free by signing in to the same account. SweetSpot nap predictions cost extra.</p>
+        <p><strong>Nara Baby</strong> offers a lifetime family purchase if you prefer paying once. You can still read and export your records for free after the trial.</p>
+        <p><strong>Baby Tracker by NIGHP</strong> supports free logging with ads. Group Plus removes ads for everyone in your sync group.</p>
+      </div>
+      <nav class="jump" aria-label="Jump to a comparison">
+        <a href="#free">Free plans</a><a href="#timing">Nap estimates</a><a href="#privacy">Pumping privacy</a><a href="#moving">Moving records</a>
+      </nav>
       <ComparisonTable />
+      <div class="download">
+        <div>
+          <h3>Try a shared log in Nubo</h3>
+          <p>Free on iPhone and Android. <a class="text-link" href="/caregivers/#invite">See how to invite someone</a> after you install.</p>
+        </div>
+        <StoreLinks placement="compare" />
+      </div>
     </section>
 
     <section class="methods" id="hardware" aria-labelledby="methods-title">
@@ -63,7 +80,7 @@ const jsonLd = {
         <div class="options">
           <div>
             <h3>A diary</h3>
-            <p>Write “Nap, 9:14 to 9:55 a.m.” in a notebook or a diary app. Leave the notebook on the kitchen counter or send the entry to your partner.</p>
+            <p>Write “Nap, 9:14 to 9:55 a.m.” on a <a class="text-link" href="/tools/baby-log-totalizer/">printable baby log</a> or in a diary app. Leave the sheet on the kitchen counter or send the entry to your partner.</p>
           </div>
           <div>
             <h3><a class="text-link" href="/app/">Nubo Baby Tracker app</a></h3>
@@ -95,6 +112,18 @@ const jsonLd = {
     text-wrap: balance;
   }
   .lead { font-size: clamp(1.0625rem, 1.65vw, 1.25rem); max-width: 46ch; line-height: 1.48; text-wrap: pretty; }
+  .jump { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1rem; color: var(--color-brand); font-weight: 650; font-size: 1rem; }
+  .jump a, a.jump { text-decoration: underline; text-underline-offset: .2em; padding-block: .55rem; }
+  a.jump { color: white; }
+  .shortlist, .download { display: grid; gap: 1.25rem 2.5rem; margin-top: 1.5rem; }
+  .shortlist p { border-top: 1px solid var(--color-border); padding-top: .875rem; text-wrap: pretty; }
+  .download { align-items: center; padding: clamp(1rem, 3vw, 2rem); background: var(--color-bg-soft); }
+  .download h3 { font-size: 1.6rem; margin-bottom: .5rem; }
+  @container page (min-width: 48rem) {
+    .shortlist { grid-template-columns: 1fr 1fr; }
+    .download { grid-template-columns: 1fr auto; }
+  }
+  @media print { .jump, .download { display: none; } }
   .guides a {
     display: flex;
     justify-content: space-between;

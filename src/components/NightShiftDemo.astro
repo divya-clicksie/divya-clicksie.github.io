@@ -1,0 +1,507 @@
+---
+// Full iOS simulator captures with a fictional family and an inert QR code.
+// The Lock Screen is a SwiftUI preview using Nubo's Live Activity layout.
+const charts = [
+  { id: 'rhythm', label: 'Daily Rhythm', alt: 'Daily Rhythm combines Ella’s sleep, feeds and diaper changes on one weekly timeline with Nubo Plus.' },
+  { id: 'awake', label: 'Wake windows', alt: 'Wake windows shows how long Ella stayed awake between naps each day.' },
+  { id: 'growth', label: 'Growth', alt: 'Ella’s recorded height rises from the 45th to the 55th percentile. A dotted line connects her last measurement of 20.6 inches to today’s estimate of 21.6 inches, 18 days later.' },
+];
+
+const scenes = [
+  { id: 'welcome', parent: 'Mom', label: 'Free download', quote: 'I got Nubo so Dad and I can care for Ella as a team.', alt: 'Nubo’s welcome screen with Get started at the bottom.' },
+  { id: 'name', parent: 'Mom', label: 'Baby profile', quote: 'I’ll set up a profile for Ella.', alt: 'Mom enters Ella’s name in step two of setup.' },
+  { id: 'invite', parent: 'Mom', label: 'Free sharing', quote: 'Dad, scan this QR code and you’ll see Ella’s Journal in seconds.', alt: 'The Invite caregiver screen shows a sample QR code for Dad to scan in Nubo.' },
+  { id: 'quick', parent: 'Mom', label: 'Colorful mode · Plus', quote: 'I tap Left to start nursing, then Right when we switch sides.', alt: 'The nursing timer runs on the left, then on the right. Ella nurses for 8 minutes on the left and 6 on the right, 14 minutes in all.' },
+  { id: 'lock', parent: 'Dad', label: 'Live Activities preview · Plus', quote: 'My turn. My Lock Screen shows when she ate, got changed and fell asleep.', alt: 'At 3 AM, Dad’s Lock Screen shows that Ella finished nursing at 2:14 AM, had a diaper change at 2:30 AM and has been asleep for 15 minutes since 2:45 AM.' },
+  { id: 'logs', parent: 'Dad', label: 'Shared Journal', quote: 'I can see every feed, nap and change Mom logs in our Journal.', alt: 'Ella slept from 12:34 to 1:56 AM, nursed from 2:00 to 2:14 AM and had a diaper change at 2:30 AM. Her current sleep started at 2:45 AM.' },
+  { id: 'reply', parent: 'Dad', label: 'Messages · Plus', quote: 'I’ve got it.', alt: 'Mom writes, “She’s asleep. That little song you made up helped.” Dad replies, “I’ve got it,” with a heart.' },
+  { id: 'pump', parent: 'Mom', label: 'Private pumping', quote: 'I’ll pump for a few minutes. Only I can see the details.', alt: 'The private Pumping Tracker has Combined selected. Each bar shows both pumped and collected milk.' },
+  { id: 'sitter', parent: 'Mom', label: 'Free temporary access', quote: 'I can invite my mom for the weekend or a sitter for a few hours.', alt: 'Mom chooses Temporary access for four hours and shares the last 24 hours of logs. After four hours, she opens Nubo online to remove the sitter.' },
+  { id: 'charts', parent: 'Mom', label: 'Shared Journal', quote: 'Everyone I invite can see Ella’s shared logs and charts.' },
+];
+
+const screens = [...scenes.filter(scene => scene.id !== 'charts'), ...charts];
+---
+
+<section id="caregivers" class="shift" aria-labelledby="shift-title" data-parent="Mom">
+  <h2 id="shift-title" class="sr-only">How Mom and Dad use Nubo to care for Ella together</h2>
+  <div class="story">
+    <div class="copy">
+      <svg class="portrait mom" aria-hidden="true" viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="32" fill="#ffd1b2"/>
+        <g fill="#462938">
+          <circle cx="35" cy="12" r="10"/>
+          <path d="M10 46Q15 41 14 30C12 3 51 6 51 30Q50 42 55 46Q34 56 10 46"/>
+        </g>
+        <path fill="#ad4663" d="M12 57Q31 39 52 57Q32 71 12 57"/>
+        <path fill="#ca7759" d="M27 43H37V51Q32 59 27 51Z"/>
+        <g fill="#efaa7d">
+          <circle cx="17" cy="34" r="4"/><circle cx="47" cy="34" r="4"/>
+          <path d="M17 30Q27 30 36 18Q40 26 47 28V33C47 55 17 55 17 33Z"/>
+        </g>
+        <g fill="#432435">
+          <circle cx="25" cy="33" r="1.6"/><circle cx="39" cy="33" r="1.6"/>
+        </g>
+        <path d="M28 40q4 4 8 0M22 29q3-2 6-1m8 0q3-1 6 1" fill="none" stroke="#572f38" stroke-width="1.6" stroke-linecap="round"/>
+        <g fill="#ffdc86"><circle cx="16" cy="39" r="2"/><circle cx="48" cy="39" r="2"/></g>
+      </svg>
+      <svg class="portrait dad" aria-hidden="true" viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="32" fill="#b9ebde"/>
+        <path fill="#276578" d="M11 56Q32 38 53 56Q32 72 11 56"/>
+        <path fill="#ae6348" d="M26 43H38V51Q32 59 26 51Z"/>
+        <g fill="#db8d61">
+          <circle cx="16" cy="33" r="4"/><circle cx="48" cy="33" r="4"/>
+          <rect x="16" y="13" width="32" height="36" rx="15"/>
+        </g>
+        <g fill="#372830">
+          <path d="M16 33Q10 16 19 14Q24 5 34 9Q44 6 46 15Q54 17 48 33L44 22Q36 25 24 20Q17 22 16 33M16 33Q20 41 25 39Q32 36 39 39Q44 41 48 33C48 58 16 58 16 33"/>
+          <circle cx="25" cy="32" r="1.5"/><circle cx="39" cy="32" r="1.5"/>
+        </g>
+        <g fill="none" stroke="#372830" stroke-width="1.6">
+          <circle cx="24" cy="32" r="6"/><circle cx="40" cy="32" r="6"/><path d="M30 31h4"/>
+          <path d="M28 41q4 4 8 0" stroke="#ffd1ad" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <div class="words" aria-live="polite" aria-atomic="true">
+        {scenes.map(({ id, parent, label, quote }, index) => (
+          <div data-step={id} data-speaker={parent} class:list={{ current: id === 'welcome' }}>
+            <span class="sr-only">Step {index + 1} of {scenes.length}.</span>
+            <p class="label"><strong>{parent}</strong> <span>{label}</span></p>
+            <p class="quote">“{quote}”</p>
+          </div>
+        ))}
+      </div>
+      <noscript>
+        Mom logs a nursing session. When they’re online, the feed automatically appears in Dad’s Journal.
+        <a href="/caregivers/#invite">How to invite a caregiver</a>
+      </noscript>
+    </div>
+    <div class="stage">
+      <svg aria-hidden="true" class="sky" viewBox="0 0 540 420" fill="#ffe2a3">
+        <path d="M77 35a28 28 0 1 0 26 43 33 33 0 0 1-26-43Z"/>
+        <defs><path id="glint" d="M0 -12Q1 0 9 0Q1 0 0 12Q-1 0-9 0Q-1 0 0-12"/></defs>
+        <use href="#glint" x="86" y="26"/><use href="#glint" x="56" y="152"/>
+        <use href="#glint" x="481" y="98"/><use href="#glint" x="493" y="74"/>
+        <g stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none">
+          <path d="M449 51c-40-32-8-45 0-22 17-26 35-7 0 22Z" transform="rotate(12 449 51)"/>
+          <path d="M477 52c-10-21 5-22 5-10 13-10 18 3-5 10Z"/>
+        </g>
+      </svg>
+      <button class="phone" type="button" disabled aria-label="Enlarge the current screen">
+        {screens.map(({ id, alt }) => (
+          <img data-screen={id} class:list={{current: id === 'welcome'}} alt={alt}
+            src={`/images/night-shift/${id}-640.webp`}
+            srcset={`/images/night-shift/${id}-640.webp 640w, /images/night-shift/${id}-960.webp 960w`}
+            sizes="(min-width: 48rem) 320px, min(70vw, 300px)" width="1206" height="2622" loading="lazy" />
+        ))}
+        <span class="nursing" aria-hidden="true">
+          <video muted playsinline preload="none" src="/images/night-shift/nursing.mp4"></video>
+        </span>
+        <span class="zoom" aria-hidden="true">
+          <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/>
+          </svg>
+        </span>
+      </button>
+      <div class="chart-choices" role="group" aria-label="Journal charts" hidden>
+        {charts.map(({ id, label }) => (
+          <button type="button" data-chart={id} data-label={label} aria-label={label} aria-pressed="false">
+            <span aria-hidden="true"></span>
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="controls" role="group" aria-label="Shared care walkthrough" hidden>
+      <button type="button" class="back" disabled>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 10H3m6-6-6 6 6 6"/>
+        </svg>
+        Back
+      </button>
+      <span class="count" aria-hidden="true"><b>1</b> of {scenes.length}</span>
+      <button type="button" class="next">
+        <span>Next</span>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path class="arrow" d="M3 10h14m-6-6 6 6-6 6"/>
+          <path class="restart" d="M3 9a7 7 0 1 1 1 5M3 4v5h5"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <dialog aria-label="Enlarged Nubo screen">
+    <form method="dialog"><button type="submit">Close ×</button></form>
+    <div class="enlarged">
+      <img alt="" width="1206" height="2622" />
+    </div>
+  </dialog>
+</section>
+
+<script>
+  const demo = document.querySelector<HTMLElement>('#caregivers.shift')!;
+  const controls = demo.querySelector<HTMLElement>('.controls')!;
+  const back = controls.querySelector<HTMLButtonElement>('.back')!;
+  const next = controls.querySelector<HTMLButtonElement>('.next')!;
+  const count = controls.querySelector('b')!;
+  const steps = demo.querySelectorAll<HTMLElement>('[data-step]');
+  const phone = demo.querySelector<HTMLButtonElement>('.phone')!;
+  const dialog = demo.querySelector('dialog')!;
+  const enlarged = dialog.querySelector<HTMLImageElement>('.enlarged > img')!;
+  const nursing = phone.querySelector<HTMLElement>('.nursing')!;
+  const timer = nursing.querySelector('video')!;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const chartChoices = demo.querySelector<HTMLElement>('.chart-choices')!;
+  const chartButtons = chartChoices.querySelectorAll<HTMLButtonElement>('[data-chart]');
+  let current = 0;
+  let activeScreen = phone.querySelector<HTMLImageElement>('img.current')!;
+  let chartIndex = 0;
+
+  function showScreen(id: string) {
+    activeScreen.classList.remove('current');
+    activeScreen = phone.querySelector<HTMLImageElement>(`[data-screen="${id}"]`)!;
+    activeScreen.classList.add('current');
+    phone.setAttribute('aria-label', activeScreen.alt + ' Enlarge screen');
+  }
+
+  function showChart(index: number, play: boolean) {
+    chartIndex = index;
+    const cycling = play && !reducedMotion.matches;
+    chartChoices.classList.toggle('cycling', cycling);
+    showScreen(chartButtons[index].dataset.chart!);
+    chartButtons.forEach((button, i) => {
+      const active = i === index;
+      const action = !active || reducedMotion.matches ? 'Show' : cycling ? 'Pause on' : 'Resume from';
+      button.setAttribute('aria-pressed', String(active));
+      button.setAttribute('aria-label', `${action} ${button.dataset.label}`);
+    });
+  }
+
+  // The progress animation is the clock, so each new chart starts with a fresh bar.
+  chartChoices.addEventListener('animationend', event => {
+    if (!chartChoices.hidden && chartChoices.classList.contains('cycling') &&
+        chartButtons[chartIndex].contains(event.target as Node)) {
+      showChart((chartIndex + 1) % chartButtons.length, true);
+    }
+  });
+  chartButtons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      const resume = index === chartIndex && !chartChoices.classList.contains('cycling');
+      showChart(index, resume);
+    });
+  });
+  reducedMotion.addEventListener('change', () => {
+    if (!chartChoices.hidden) showChart(chartIndex, false);
+  });
+
+  // Use the completed session still whenever motion is off or playback is unavailable.
+  function stopTimer() {
+    timer.pause();
+    nursing.classList.remove('playing');
+  }
+
+  function playTimer(container: HTMLElement) {
+    if (activeScreen.dataset.screen !== 'quick' || reducedMotion.matches) return;
+    if (nursing.parentElement !== container) container.append(nursing);
+    timer.currentTime = 0;
+    timer.muted = true;
+    timer.play().catch(() => {});
+  }
+
+  timer.addEventListener('playing', () => {
+    if (!timer.paused) nursing.classList.add('playing');
+  });
+  timer.addEventListener('ended', stopTimer);
+  timer.addEventListener('error', stopTimer);
+  reducedMotion.addEventListener('change', stopTimer);
+
+  function show(index: number) {
+    current = index;
+    const last = index === steps.length - 1;
+    stopTimer();
+    const { step, speaker } = steps[index].dataset;
+    if (step === 'invite' && !reducedMotion.matches) timer.preload = 'auto';
+    demo.dataset.parent = speaker;
+    steps.forEach((item, i) => item.classList.toggle('current', i === index));
+    chartChoices.hidden = step !== 'charts';
+    if (step === 'charts') showChart(0, true);
+    else showScreen(step!);
+    playTimer(phone);
+    count.textContent = String(index + 1);
+    if (!index && document.activeElement === back) next.focus({ preventScroll: true });
+    back.disabled = index === 0;
+    next.classList.toggle('last', last);
+    next.querySelector('span')!.textContent = last ? 'Restart' : 'Next';
+  }
+
+  show(0);
+  controls.hidden = false;
+  phone.disabled = false;
+  back.addEventListener('click', () => show(current - 1));
+  next.addEventListener('click', () => show((current + 1) % steps.length));
+  demo.addEventListener('keydown', event => {
+    if (dialog.open || event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
+    if (event.key === 'ArrowLeft' && current > 0) show(current - 1);
+    if (event.key === 'ArrowRight' && current < steps.length - 1) show(current + 1);
+  });
+
+  phone.addEventListener('click', () => {
+    stopTimer();
+    enlarged.src = '/images/night-shift/' + activeScreen.dataset.screen + '-960.webp';
+    enlarged.alt = activeScreen.alt;
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    playTimer(enlarged.parentElement!);
+  });
+  dialog.addEventListener('close', stopTimer);
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+</script>
+
+<style>
+  .shift {
+    --accent: #ffcfaa;
+    background: radial-gradient(ellipse at 74% 108%, #be7b76, #764561 40%, transparent 75%), #35233f;
+    color: var(--color-canvas);
+    overflow: clip;
+  }
+  .shift[data-parent="Dad"] {
+    --accent: #b9ebde;
+    background: radial-gradient(ellipse at 74% 108%, #589698, #39516b 40%, transparent 75%), #292640;
+  }
+  .story {
+    display: grid;
+    max-width: 72rem;
+    margin: auto;
+    padding: 1.1rem 4vw 1.25rem;
+    gap: 1.35rem;
+    align-items: center;
+    justify-items: center;
+  }
+  .copy {
+    display: grid;
+    align-items: start;
+    gap: .75rem;
+    grid-template-columns: auto 1fr;
+    width: min(100%, 28rem);
+  }
+  .portrait { width: clamp(2.65rem, 12vw, 3.5rem); }
+  [data-parent="Dad"] .mom, [data-parent="Mom"] .dad { display: none; }
+  .words { display: grid; }
+  .words > div { grid-area: 1/1; visibility: hidden; }
+  .words > .current { visibility: visible; }
+  .label { display: flex; align-items: center; gap: .65em; font-size: .83rem; line-height: 1.25; }
+  .label strong { font: 700 1.15rem/1.25 var(--font-display); color: var(--accent); }
+  .label span { border-left: 1px solid #ffffff70; padding-left: .65em; }
+  .quote {
+    font: 400 clamp(1.2rem, 5.55vw, 1.63rem)/1.12 var(--font-speech);
+    letter-spacing: -.025em;
+    margin-top: .3rem;
+    text-wrap: pretty;
+  }
+  noscript { grid-column: 1 / -1; }
+  noscript a { color: inherit; }
+  .shift [hidden] { display: none; }
+  .chart-choices {
+    position: absolute;
+    top: calc(100% + 7px);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+  }
+  .chart-choices button {
+    height: 36px;
+    padding-inline: 9px;
+    border-radius: 1rem;
+  }
+  .chart-choices span {
+    width: 8px;
+    height: 8px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #ffffff85;
+    transition: width .22s ease;
+  }
+  .chart-choices [aria-pressed="true"] span {
+    width: 44px;
+    background: var(--accent);
+  }
+  .chart-choices.cycling [aria-pressed="true"] span { background: #ffffff54; }
+  .chart-choices.cycling [aria-pressed="true"] span::after {
+    content: "";
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--accent);
+    animation: chart-progress 1.5s linear forwards;
+  }
+  @keyframes chart-progress {
+    from { width: 8px; }
+    to { width: 100%; }
+  }
+  .shift:has(dialog[open]) .chart-choices span::after { animation-play-state: paused; }
+  .controls {
+    width: min(100%, 22rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .4rem;
+  }
+  button {
+    padding: 0;
+    border: none;
+    color: inherit;
+    background: none;
+    display: grid;
+    place-items: center;
+    height: 44px;
+  }
+  .shift :focus-visible { outline: 3px solid white; outline-offset: 3px; }
+  .controls button {
+    display: flex;
+    gap: .4rem;
+    min-width: min(31vw, 7.5rem);
+    justify-content: center;
+    border-radius: 2rem;
+    height: 46px;
+    font: 700 1rem/1 var(--font-display);
+  }
+  .back { border: 1px solid #fffa; }
+  .back:disabled { opacity: .5; cursor: default; }
+  .back:enabled:hover { background: #ffffff1a; }
+  .next { color: #302338; background: var(--accent); }
+  .next:hover { background: white; }
+  .next:not(.last) .restart, .next.last .arrow { display: none; }
+  .count { font: 600 .9rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
+  .stage {
+    position: relative;
+    margin-inline: auto;
+    --phone-width: clamp(9rem, min(69vw, 46svh - 7.3rem), 18.75rem);
+    width: var(--phone-width);
+  }
+  .phone {
+    position: relative;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1206/2622;
+    border-radius: 14.5% / 6.67%;
+    background: #171419;
+    box-shadow: 0 0 0 5px #161317, 0 0 0 7px #b7abb8, 0 0 0 8px #28242b, 0 1.5rem 3rem #210d285c;
+    cursor: zoom-in;
+    outline-offset: 10px;
+  }
+  .phone > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    opacity: 0;
+    visibility: hidden;
+  }
+  .phone > img.current { opacity: 1; visibility: visible; }
+  .phone::before {
+    content: "";
+    position: absolute;
+    top: 1.25%;
+    width: 30%;
+    height: 4.1%;
+    border-radius: 100px;
+    background: black;
+    z-index: 1;
+  }
+  .sky {
+    position: absolute;
+    width: 172%;
+    max-width: none;
+    top: 5%;
+    left: -36%;
+    color: var(--accent);
+    pointer-events: none;
+  }
+  .phone:disabled .zoom { display: none; }
+  .zoom {
+    display: grid;
+    place-items: center;
+    height: 44px;
+    position: absolute;
+    bottom: 0;
+    left: calc(100% + 8px);
+    width: 44px;
+    border-radius: 50%;
+    background: #35233f99;
+  }
+  .phone:hover .zoom { background: #35233f; }
+  dialog {
+    position: fixed;
+    margin: auto;
+    max-width: 100vw;
+    max-height: 100dvh;
+    width: 30rem;
+    padding: 0;
+    background: #171419;
+    border: 0;
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop { background: #140a1ce8; }
+  .enlarged { position: relative; }
+  .enlarged > img { display: block; width: 100%; height: auto; }
+  .nursing {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .nursing video { display: block; width: 100%; height: 100%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .nursing.playing { opacity: 1; }
+    /* The tap peaks at 30% of the animation, at 3s and 9s in the video. */
+    .nursing.playing::before, .nursing.playing::after {
+      content: "";
+      position: absolute;
+      top: 40.45%;
+      left: 66.35%;
+      width: 14.4%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #ffe7b599;
+      border: 3px solid #ffcc69;
+      box-shadow: 0 0 0 1px #82421b66;
+      opacity: 0;
+      animation: nursing-tap 1.5s ease-out 2.55s;
+    }
+    .nursing.playing::after { left: 84.8%; animation-delay: 8.55s; }
+    @keyframes nursing-tap {
+      0% { transform: translate(-50%, -50%) scale(1.2); opacity: 0; }
+      30% { transform: translate(-50%, -50%) scale(.82); opacity: 1; }
+      80%, 100% { transform: translate(-50%, -50%) scale(1.55); opacity: 0; }
+    }
+  }
+  form { position: sticky; top: 0; z-index: 1; display: flex; justify-content: flex-end; background: #171419; }
+  form button { padding: 0 1rem; color: #fff; }
+  @media (min-width: 48rem) {
+    .story {
+      grid-template-columns: 1.15fr 1fr;
+      grid-template-rows: 1fr auto 1fr;
+      justify-items: start;
+      padding: 3rem 5vw;
+      row-gap: 0;
+    }
+    .stage { grid-area: 1 / 2 / 4; width: min(31vw, max(14rem, 46svh - 3.4rem), 20rem); }
+    .copy { grid-area: 2 / 1; grid-template-columns: 1fr; gap: 1.15rem; width: 100%; }
+    .portrait { width: clamp(4rem, 6vw, 5rem); }
+    .label { font-size: 1rem; }
+    .label strong { font-size: 1.4rem; }
+    .quote { margin-top: .75rem; font-size: clamp(2rem, 3.45vw, 3.1rem); }
+    .controls { grid-area: 3 / 1; align-self: start; margin-top: 1.6rem; }
+  }
+  @media (max-width: 47.99rem) {
+    /* Keep the story controls in place when the chart picker appears. */
+    .stage:has(.chart-choices:not([hidden])) {
+      margin-bottom: 34px;
+      width: calc(var(--phone-width) - 34px * 1206 / 2622);
+    }
+  }
+  @media print { .shift { display: none; } }
+</style>

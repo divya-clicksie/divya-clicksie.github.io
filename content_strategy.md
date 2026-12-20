@@ -68,7 +68,7 @@ Blog and guide layouts provide article metadata and store links. Keep the public
 | --- | --- | --- |
 | Start a newborn log | `/guides/track-feeding-sleep-diapers-first-12-weeks/` | `/app/`, `/faq/`, `/caregivers/` |
 | Recover a missed bottle | `/blog/tracking/catch-up-baby-logging-after-the-fact/` | `/app/#voice` |
-| Choose an app or switch | `/compare/` | Existing tracking articles for Huckleberry, Nara Baby and Baby Tracker by Nighp, then `/app/#switch` |
+| Choose an app or switch | `/compare/` | Existing tracking articles for Huckleberry, Nara Baby and Baby Tracker by Nighp, with import steps linked from `/app/#switch` |
 | Check free access | `/blog/tracking/free-baby-tracker-no-paywalls/` | `/pricing/#free`, `/pricing/#plus` |
 | Share a shift | `/blog/caregiver/how-to-share-baby-tracking-with-nanny/` | `/caregivers/#invite`, `/privacy/` |
 | Print a handoff | `/blog/caregiver/returning-to-work-baby-caregiver-handoff/` | `/blog/caregiver/grandma-baby-handoff-checklist/` |
@@ -1541,6 +1541,10 @@ These are natural minis (500-700 words). Interleave between full posts for publi
 [2026-12-20] REVISED. Updated the Sleep Forecasts article at its original URL. Explained how a wind-down estimate helps parents prepare, why Nubo leaves the next feed time open and how parent-set reminders work. Checked hunger cues and individual feeding plans against American Academy of Pediatrics guidance. Local revision only.
 
 [2026-12-20] REVISED. Adapted homepage demos for 38 blog posts and the first 12 weeks guide, including the exclusive pumping pilot. Matched the examples to each article and retained app screenshots for specific steps. Checked the local build, mobile and desktop layouts, keyboard controls and homepage cards. No deployment.
+
+[2026-12-20] REVISED. Restored detailed CSV instructions in the Nara Baby and Huckleberry articles, linked the app directory directly to the steps and explained how to keep NIGHP records when starting fresh. Used release source and official export guidance. A fresh device import is still outstanding. Connected the daily log, age calculator, shift sheet, caregiver checklist and comparison hub to relevant articles and the first 12 weeks guide. Local changes only.
+
+[2026-12-20] REVISED. After independent editorial reviews, clarified trial costs, sleep estimate eligibility and export steps in the Huckleberry, Nara Baby and NIGHP comparisons. Made the return-to-work handoff example more specific and moved the age calculator to the checkup section of the first 12 weeks guide. Kept article URLs and section links. Local changes only.
 
 ---
 

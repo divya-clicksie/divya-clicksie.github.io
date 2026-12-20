@@ -39,7 +39,7 @@ function feature(
 }
 
 export const productFacts = {
-  intelligence: feature('Nubo Intelligence', 'Nubo Intelligence is not a chatbot. It provides proactive AI and predictive assistance right where you log and review your baby’s care.', 'Mixed',
+  intelligence: feature('Nubo Intelligence', 'When you log a bottle, Nubo suggests an amount based on recent feeds of the same kind. You can change it to match what your baby drank.', 'Mixed',
     'Nubo Noticed needs enough recent and earlier logs. Access to Nubo Noticed depends on the plan and day of the week.', 'Voice logging, feed entry, growth charts and Nubo Noticed on iPhone and Android', released),
   logging: feature('Daily tracking', 'Log feeds, sleep, diapers, medicine, growth and notes.', 'Free',
     'Start on one phone without an account. Use a separate profile for each child.', 'US store descriptions and Free plan', both),
@@ -225,7 +225,7 @@ export const intelligenceFeatures = [
   },
   {
     name: 'Nubo Noticed',
-    detail: 'With enough history, Nubo proactively highlights changing trends in Quick Actions and Journal. You might see that daily bottle totals have gone up.',
+    detail: 'Once you’ve logged enough feeds, you might see a note in Quick Actions or Journal that your baby is drinking more per day than last week.',
   },
 ];
 export const hasHuckleberryImport = available('huckleberryImport');

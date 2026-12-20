@@ -1,5 +1,6 @@
 ---
 import { links } from '../data/destinations';
+import { showCompareBar } from '../data/visibility.json';
 import { imprintsPlatforms, imprintsQualifier } from '../data/productFacts';
 import StoreLinks from './StoreLinks.astro';
 import CompareBar from './CompareBar.astro';
@@ -21,6 +22,7 @@ const navLinks = [
   ['Compare', '/compare/'],
   ['Nubo Remote', '/device/'],
   ['Resources', '/resources/'],
+  ['Free tools', '/tools/'],
 ];
 const mobileLinks = [...navLinks, ['FAQ', '/faq/'], ['Contact', '/contact/']];
 ---
@@ -61,7 +63,7 @@ const mobileLinks = [...navLinks, ['FAQ', '/faq/'], ['Contact', '/contact/']];
   </div>
 </header>
 
-{comparePage && <CompareBar />}
+{showCompareBar && comparePage && <CompareBar />}
 
 {showStorePicker && (
   <dialog class="store-picker" id="store-picker" aria-labelledby="store-picker-title">
@@ -73,7 +75,7 @@ const mobileLinks = [...navLinks, ['FAQ', '/faq/'], ['Contact', '/contact/']];
       </button>
       <img src="/apple-touch-icon.png" alt="" width="64" height="64" loading="lazy" />
       <h2 id="store-picker-title">Nubo Baby Tracker</h2>
-      <p>{imprintPage && imprintsQualifier ? `Get Nubo Imprints ${imprintsQualifier}.` : 'Free on iPhone and Android. Nubo Remote is optional.'}</p>
+      <p>{imprintPage && imprintsQualifier ? `Get Nubo Imprints ${imprintsQualifier}.` : 'The app is free on iPhone and Android. All you need is your phone.'}</p>
       <StoreLinks placement="header" align="center" platforms={imprintPage ? imprintsPlatforms : undefined} />
       {!(imprintPage && imprintsQualifier) && (
         <figure class="scan">
@@ -304,7 +306,7 @@ const mobileLinks = [...navLinks, ['FAQ', '/faq/'], ['Contact', '/contact/']];
     .menu-panel { max-height: calc(100dvh - var(--masthead-height) - 7rem); }
   }
 
-  @container header (min-width: 56rem) {
+  @container header (min-width: 64rem) {
     .header-inner { display: flex; min-height: 4.5rem; gap: 1.5rem; }
     .logo img { width: 124px; }
     .mobile-menu { display: none; }
@@ -312,7 +314,7 @@ const mobileLinks = [...navLinks, ['FAQ', '/faq/'], ['Contact', '/contact/']];
     .nav-links {
       display: flex;
       align-items: center;
-      gap: clamp(1rem, 2.6vw, 2.4rem);
+      gap: clamp(.75rem, 2vw, 2rem);
       font-size: 1.0625rem;
     }
 

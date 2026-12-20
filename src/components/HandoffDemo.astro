@@ -9,8 +9,8 @@ const reviewScreen = voice ? media['voice-review'] : media['voice-result'];
 const screenSize = '(min-width: 64rem) 432px, (min-width: 48rem) 43vw, (min-width: 30rem) 432px, 90vw';
 const steps = [media['quick-formula-empty'], media['quick-formula-one'], media['quick-formula-two'], media['quick-formula-tapped']];
 const views = [
-  { key: 'you', name: 'Your phone', status: 'Formula saved on iPhone', screen: media['handoff-owner'] },
-  { key: 'partner', name: 'Partner’s phone', status: 'Formula synced to Android', screen: media['handoff-partner'] },
+  { key: 'you', name: 'Your phone', status: 'Saved on your iPhone', screen: media['handoff-owner'] },
+  { key: 'partner', name: 'Partner’s phone', status: 'The same bottle on Android', screen: media['handoff-partner'] },
 ];
 const phrase = '“She had three ounces of formula at 2:14 AM.”';
 // Two minutes per minor tick. The dial spans 0.39 degrees per minute.
@@ -61,14 +61,14 @@ const dialAngle = (minute: number) => (minute - feedMinute) * degreesPerMinute;
           {key === 'you' ? (
             <div class="modes" data-modes hidden>
               <button type="button" data-go="taps">Try Quick Log</button>
-              <button type="button" data-go={voice ? 'review' : 'phrase'}>Try voice</button>
+              <button type="button" data-go={voice ? 'review' : 'phrase'}>See voice example</button>
             </div>
           ) : (
             <button type="button" data-go="reset" hidden>Start again</button>
           )}
         </div>
         {key === 'partner' && <div class="links">
-          <a href="/caregivers/#invite">Connect both phones <span aria-hidden="true">→</span></a>
+          <a href="/caregivers/#invite">How to invite your partner <span aria-hidden="true">→</span></a>
           <a href={appStoreURL} target="_blank" rel="noopener noreferrer">App Store</a>
           <a href={playStoreURL} target="_blank" rel="noopener noreferrer">Google Play</a>
         </div>}
@@ -88,7 +88,7 @@ const dialAngle = (minute: number) => (minute - feedMinute) * degreesPerMinute;
       </div>
     </div>
     {!voice && <div data-view="phrase" hidden>
-      <p class="step">Voice example · No microphone needed</p>
+      <p class="step">Sample voice entry in English · No microphone needed</p>
       <blockquote>{phrase}</blockquote>
       <div class="actions">
         <button type="button" data-go="reset">Start again</button>
@@ -113,7 +113,7 @@ const dialAngle = (minute: number) => (minute - feedMinute) * degreesPerMinute;
       </div>
     </div>
   </div>
-  <p class="record-note" hidden={voice}>Example with fictional records</p>
+  <p class="record-note" hidden={voice}>Sample feed</p>
   <span class="sr-only" role="status" data-announcement></span>
 
   <script is:inline>

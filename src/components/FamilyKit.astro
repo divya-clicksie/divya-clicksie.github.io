@@ -1,0 +1,88 @@
+---
+const setup = 'https://www.nubotracker.com/caregivers/#invite';
+---
+<section id="professionals" aria-labelledby="kit-title">
+  <div class="container kit">
+    <div>
+      <p class="overline">For nannies, night nurses and doulas</p>
+      <h2 id="kit-title">Your first shift with a family</h2>
+      <p>Ask the family what they’d like you to write down. You can print a fresh sheet for each family or share a log in the free Nubo app.</p>
+      <div class="sheets">
+        <a class="text-link" href="/tools/caregiver-handoff-builder/?blank=1">Blank handoff sheet →</a>
+        <a class="text-link" href="/tools/baby-log-totalizer/?blank=1">Blank daily log →</a>
+      </div>
+      <p class="note">These links open empty sheets without loading a previous family’s entries.</p>
+    </div>
+    <div>
+      <h3>A checklist for your first day</h3>
+      <ol>
+        <li>Ask when the baby last ate and woke up, and who to call. If a feed is underway when you arrive, decide who’ll log it.</li>
+        <li>Using Nubo? Sign in separately. Have the parent <a href="#invite">invite you to the baby’s profile</a>. Review which past entries and notes you can see.</li>
+        <li>Once your phones sync, check that you can both see the latest feed. Agree on an end date and have the parent <a href="/privacy/#sharing">remove access</a> when care ends.</li>
+      </ol>
+      <div class="share">
+        <img src="/images/caregiver-setup.svg" alt="QR code for the public caregiver setup guide" width="112" height="112" loading="lazy" />
+        <div>
+          <strong>Share the setup guide</strong>
+          <p class="note">Scan for instructions. The family still needs to invite you in the app.</p>
+          <a class="text-link" href={setup}>nubotracker.com/caregivers/#invite</a>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn-primary" id="share-guide" hidden>Copy guide link</button>
+        <button type="button" class="text-link" id="print-guide" hidden>Print checklist</button>
+        <span role="status"></span>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const kit = document.getElementById('professionals')!;
+  const copy = kit.querySelector<HTMLButtonElement>('#share-guide')!;
+  const print = kit.querySelector<HTMLButtonElement>('#print-guide')!;
+  const link = kit.querySelector<HTMLAnchorElement>('.share a')!;
+  copy.hidden = print.hidden = false;
+  copy.onclick = async () => {
+    const status = kit.querySelector('[role=status]')!;
+    try {
+      await navigator.clipboard.writeText(link.href);
+      status.textContent = 'Guide link copied.';
+    } catch {
+      window.getSelection()?.selectAllChildren(link);
+      status.textContent = 'Copy the selected link above.';
+    }
+  };
+  print.onclick = () => {
+    kit.classList.add('printing');
+    window.print();
+  };
+  window.addEventListener('afterprint', () => kit.classList.remove('printing'));
+</script>
+<style>
+  section { background: var(--color-bg-soft); }
+  .kit { display: grid; gap: 2rem; padding-block: var(--section-space); }
+  h2 { font-size: clamp(2rem, 3.6vw, 3rem); margin-block: .5rem 1rem; }
+  h3 { font-size: 1.5rem; }
+  ol { margin-block: 1rem; padding-left: 1.35rem; }
+  li + li { margin-top: .6rem; }
+  li a { text-decoration: underline; color: var(--color-brand-dark); }
+  .sheets { display: grid; margin-block: .875rem; }
+  .sheets a { padding-block: .6rem; border-bottom: 1px solid var(--color-border); }
+  .note { font-size: .975rem; }
+  .share { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+  .share div { flex: 1 1 16rem; }
+  .share a { font-size: .9375rem; }
+  .actions { display: flex; gap: .625rem 1rem; flex-wrap: wrap; align-items: center; margin-top: 1rem; }
+  button.text-link { background: transparent; border: 0; min-height: 44px; font-size: 1rem; }
+  button[hidden] { display: none; }
+  @container page (min-width: 48rem) {
+    .kit { grid-template-columns: 1fr 1.2fr; gap: 5vw; }
+  }
+  @media print {
+    :global(main:has(#professionals.printing) > :not(#professionals)) { display: none !important; }
+    section { background: white; }
+    .kit { padding-block: 0; }
+    .sheets, .sheets + p, .actions { display: none; }
+    .share { break-inside: avoid; }
+  }
+</style>

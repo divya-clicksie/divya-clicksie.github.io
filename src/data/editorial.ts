@@ -81,7 +81,7 @@ export function postData(post: Post): Post['data'] {
   if (hasForecasts && post.slug === 'free-huckleberry-alternative') {
     return {
       ...post.data,
-      excerpt: `Huckleberry’s paid SweetSpot predicts naps and bedtime from two months adjusted age. Nubo is a free Huckleberry alternative for nap estimates ${forecastsQualifier || 'on iPhone and Android'} from 3 through 18 months with enough sleep history. Both apps offer free caregiver sync.`,
+      excerpt: `Both apps let you share a log for free. Huckleberry’s paid SweetSpot starts at two months adjusted age. Nubo offers free nap estimates ${forecastsQualifier || 'on iPhone and Android'} from 3 through 18 months with enough sleep history.`,
     };
   }
   if (post.slug === 'pumping-tracker-private-data') {
@@ -164,7 +164,7 @@ const thumbnails: Partial<Record<string, ArticleCover>> = {
   'smart-averages-baby-tracking': feedThumbnail('average-missing'),
   'vaccine-tracker-immunization-record': feedThumbnail('shot-date'),
   'what-data-does-baby-tracking-app-collect': { art: 'privacy-hands' },
-  'what-to-bring-newborn-pediatrician-visit': { src: '/images/audience-doctors-720.webp' },
+  'what-to-bring-newborn-pediatrician-visit': { src: '/images/editorial/first-checkup-400.webp' },
   'why-nubo-does-not-predict-your-baby': feedThumbnail('rhythm'),
 };
 

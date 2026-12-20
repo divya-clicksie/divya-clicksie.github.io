@@ -46,12 +46,12 @@ export const homeDemos = {
   'voice-newborn': demo('“Ella had three ounces of formula at 2... 10 minutes later she had a wet diaper.”',
     { kind: 'entry', label: 'Formula', icon: 'bottle', time: '2:00', amount: '3 oz' },
     { kind: 'entry', label: 'Wet diaper', icon: 'pee', time: '2:10' }),
-  'why-life-signature': demo('What Nubo Intelligence powers', { kind: 'checklist', items: [
+  'why-life-signature': demo('What Nubo can pick up from your logs', { kind: 'checklist', items: [
     ...(hasForecasts ? [`Sleep forecasting${onDevice(forecastsQualifier)} based on past naps and nights.`] : []),
     'On-device voice logging, even offline.',
     'Feed volume predictions as you enter a bottle.',
     'Growth projections from your baby’s last measurement to today.',
-    'Nubo Noticed, which highlights changing trends before you ask.',
+    'Nubo Noticed can compare this week’s bottle totals with last week’s.',
   ] }),
   'pump-sides': demo('Two separate records',
     { kind: 'pumping', label: 'Only you', sessions: [
@@ -84,14 +84,16 @@ export const homeDemos = {
   'notice-look': demo('Daily bottle totals', example('Nubo Noticed', ['Last week', '20 oz', 'Daily average'], ['This week', '24 oz', 'Daily average'])),
   'alexa-hands': demo('“Alexa, tell Newborn Tracker that my child had three ounces of formula.”', bottle),
   'night-feed-hero': demo('Press the bottle button', screen(media['remote-angle']), screen(media['handoff-owner'], 'On your phone after sync')),
+  'remote-nap': demo('Tap Sleep, then Awake', screen(media['remote-angle']), screen(media['sleep-history'], 'On your shared timeline after sync')),
   'plus-team': demo('One subscription for Mia’s caregivers',
     example('Mia’s profile after sync', ['Alex', 'Plus', 'Subscriber'], ['Sam', 'Plus', 'Approved caregiver'], ['Grandma', 'Plus', 'Approved caregiver'])),
   'privacy-hands': demo('', { kind: 'checklist', items: [
+    'Your baby’s logs live on your phones. We don’t keep a copy on our servers.',
+    'No Nubo account required to get started, even with Nubo Plus.',
     'No ads, even in the free app.',
-    'We never sell or rent your baby’s data.',
-    'When you track without an account, we don’t store your baby’s logs on our servers.',
-    'Optional encrypted backups go to your own iCloud or Google Drive.',
-    'Our servers temporarily hold encrypted entries for delivery to caregivers you approve.',
+    'We never sell or rent your baby’s data. Period.',
+    'Optional backups are encrypted and stored in your own iCloud or Google Drive.',
+    'When you share with caregivers, our servers may temporarily hold encrypted entries until they’re delivered to the people you approve.',
   ] }),
 
   nap: demo('Between naps', nap, example('Next nap starts at 11:55 AM', ['Time awake', '2 hr', '9:55 AM to 11:55 AM'])),

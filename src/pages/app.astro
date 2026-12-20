@@ -11,7 +11,7 @@ import { directory } from '../data/featureDirectory';
 const FullPrint = import.meta.env.NUBO_HAS_IMPRINTS
   ? (await import('../components/imprints/FullPrint.astro')).default
   : null;
-const title = 'Baby Tracker App Features for iPhone and Android | Nubo';
+const title = 'Free Baby Tracker App for iPhone and Android | Nubo';
 const description = 'Browse Nubo Baby Tracker features by phone and plan. See what’s free and what Plus adds for feeding, sleep, caregiver sharing, growth, imports and more.';
 const displayDate = (date: string) => new Date(date + 'T00:00:00Z').toLocaleDateString('en-US', {
   month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC',
@@ -28,7 +28,8 @@ const prints = [
     <div class="container">
       <header class="intro" id="features">
         <h1>Nubo app features</h1>
-        <p>See what’s free on your phone and what Nubo Plus adds.</p>
+        <p>Logging feeds, naps and diapers is free, no matter how many people help. Choose your phone below to see which features you can use.</p>
+        <StoreLinks placement="app" />
         <a class="text-link" id="app-feature-comparison-title" href="/pricing/#compare-plans">Compare plans and prices <span aria-hidden="true">→</span></a>
       </header>
 
@@ -338,8 +339,9 @@ const prints = [
     .versions { grid-template-columns: 1fr 1fr; }
   }
   @media (min-width: 56rem) {
-    .intro { grid-template-columns: 1fr auto; align-items: baseline; }
-    h1 { grid-column: 1 / -1; }
+    .intro { grid-template-columns: 1fr 21rem; column-gap: 2rem; }
+    .intro :global(.store-links) { grid-area: 1 / 2 / 4; align-self: center; }
+    .intro p { max-width: 55ch; }
     .directory { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); padding-block: 2.75rem; }
     #topics { align-self: start; position: sticky; top: calc(var(--compare-height, 0px) + 1rem); max-height: calc(100dvh - var(--compare-height, 0px) - 2rem); overflow: auto; padding: .25rem; }
     summary { display: none; }

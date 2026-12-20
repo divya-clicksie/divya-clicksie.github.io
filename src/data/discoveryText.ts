@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { tools } from './tools';
 import { comparisonRows } from './appFeatureComparison';
 import { alexaURL, amazonURL, appStoreURL, links, playStoreURL, prices, productNames, releases, reviewedOn } from './destinations';
 import { articleLink, latestFirst, postData, topics } from './editorial';
@@ -194,6 +195,9 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
       '## Parenting resources',
       '',
       entry('Resources for parents and caregivers', '/resources/'),
+      entry('Free baby tools', '/tools/', 'No account needed. Entries stay separate from the app.'),
+      ...tools.map(tool => entry(tool.title, tool.href, full ? tool.detail : '')),
+      entry('How the tools work and save entries', '/tools/methodology/'),
       entry('Gift ideas', '/gift/'),
       entry('Nubo blog', '/blog/'),
       entry('Newborn guides', '/guides/'),

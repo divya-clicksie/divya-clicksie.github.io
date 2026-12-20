@@ -9,11 +9,12 @@ import ReadingList from '../components/editorial/ReadingList.astro';
 import StoryPicture from '../components/editorial/StoryPicture.astro';
 import TopicLinks from '../components/editorial/TopicLinks.astro';
 import { articlePreview, collectionSchema, readingItem, selectArticles } from '../data/editorial';
+import { tools } from '../data/tools';
 import { links } from '../data/destinations';
 import { onDevice, hasImprints, imprintsQualifier } from '../data/productFacts';
 import { media } from '../data/discoveryMedia';
 
-const title = 'Baby tracking guides and app comparisons | Nubo';
+const title = 'Baby tracking tools, guides and app comparisons | Nubo';
 const description = 'Start a newborn log, choose a baby tracker, move your history or set up a handoff with a caregiver. Find Nubo setup help and answers about privacy.';
 const entry = await getEntry('guides', 'track-feeding-sleep-diapers-first-12-weeks');
 if (!entry) throw new Error('Missing first 12 weeks guide in Resources');
@@ -26,8 +27,9 @@ const related = selectArticles(await getCollection('blog'), [
   'what-to-bring-newborn-pediatrician-visit',
 ]);
 const questions = [
+  { title: 'What should I ask on my first day with a family?', href: '/caregivers/#professionals' },
   { title: 'What stays free in Nubo?', href: links.free },
-  { title: 'How do I invite a caregiver?', href: '/caregivers/' },
+  { title: 'How do I invite a caregiver?', href: '/caregivers/#invite' },
   { title: 'Can I bring my old logs?', href: links.migration },
   { title: 'How does private pumping work?', href: '/exclusive-pumping/' },
   { title: 'Who can see my data?', href: '/privacy/' },
@@ -38,7 +40,7 @@ const comparisons = [
   { title: 'Baby Tracker by Nighp vs Nubo', href: links.nighp, detail: 'Nighp’s Group Plus, voice and switching' },
 ];
 const jsonLd = collectionSchema('/resources/', title, description, [
-  guide, ...related, ...questions, ...comparisons,
+  guide, ...tools, ...related, ...questions, ...comparisons,
   ...(hasImprints ? [{ title: `Nubo Imprints${onDevice(imprintsQualifier)}`, href: '/imprints/' }] : []),
 ]);
 ---
@@ -52,7 +54,7 @@ const jsonLd = collectionSchema('/resources/', title, description, [
           <p class="label">Nubo resources</p>
           <h1>What should I write down for the next shift?</h1>
           <p>Start with the last feed. If it was a bottle, note the time and how much your baby drank. A single line can be enough.</p>
-          <blockquote>“2:14 a.m., drank 3 oz of formula.”</blockquote>
+          <blockquote>“7:30 a.m. Drank 2 oz, then fell asleep.”</blockquote>
           <a class="text-link" href={guide.href}>Read the guide to the first 12 weeks&nbsp;<span aria-hidden="true">→</span></a>
         </div>
         {guide.cover && (
@@ -64,11 +66,30 @@ const jsonLd = collectionSchema('/resources/', title, description, [
     </section>
 
     <nav class="container shortcuts" aria-label="On this page">
+      <a href="#tools">Free tools</a>
       <a href="#guides">Care articles</a>
       <a href="#app-help">Using Nubo</a>
       <a href="#compare">Compare apps</a>
       <a href="/faq/">FAQ</a>
     </nav>
+
+    <section class="help" id="tools">
+      <div class="container split compare">
+        <div>
+          <h2>Free baby logs and tools</h2>
+          <p>Print a sheet for the kitchen or fill it in on your phone. No account needed.</p>
+          <a class="text-link" href="/tools/">Explore all free tools →</a>
+        </div>
+        <ul>
+          {tools.map(({title, href, detail}) => (
+            <li>
+              <h3><a href={href}>{title} <span aria-hidden="true">→</span></a></h3>
+              <p>{detail}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
 
     <section id="guides" class="container split reading">
       <div>
@@ -119,7 +140,7 @@ const jsonLd = collectionSchema('/resources/', title, description, [
             <p class="label">Nubo Imprints{onDevice(imprintsQualifier)}</p>
             <h2>How do I turn my logs into art?</h2>
             <p>On your baby’s tab, open <strong>Imprints</strong>. Explore the samples or look under <strong>Your keepsakes</strong> for art made from your own logs.</p>
-            <p>Personal artwork needs enough logs and a completed period. Save the original PNG for your latest eligible period free in the app.</p>
+            <p>Some designs use a week of logs, others a month. Once you’ve logged enough and that week or month ends, you can save the latest print as a PNG for free.</p>
             <a class="text-link" href="/imprints/">Explore Imprints{onDevice(imprintsQualifier)}&nbsp;<span aria-hidden="true">→</span></a>
           </div>
         </div>

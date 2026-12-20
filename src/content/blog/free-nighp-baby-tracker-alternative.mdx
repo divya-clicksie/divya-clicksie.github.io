@@ -5,13 +5,14 @@ datePublished: "2026-09-20"
 dateModified: "2026-12-20"
 author: "Nubo Team"
 category: "tracking"
-primaryKeyword: "Baby Tracker by NIGHP alternative"
+primaryKeyword: "Baby Tracker by NIGHP"
 hideNextStep: true
 excerpt: "Baby Tracker by NIGHP and Nubo both let you log feeds, sleep and diapers for free. Nubo is ad-free from the start. NIGHP’s paid What’s Next feature may be worth keeping if you use its feed and diaper cues."
 tags: ["Baby Tracker by NIGHP vs Nubo", "Baby Tracker by NIGHP alternative", "Group Plus", "ad-free baby tracker"]
 ---
 
 import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
+import StoreLinks from '../../components/StoreLinks.astro';
 import ComparisonTable from '../../components/ComparisonTable.astro';
 import ComparisonLink from '../../components/ComparisonLink.astro';
 import { offers } from '../../data/competitorFacts';
@@ -19,11 +20,23 @@ import { onDevice, hasPlusSharing, hasForecasts, forecastsQualifier } from '../.
 
 ## Does Baby Tracker require a subscription to remove ads?
 
-**If you already bought Remove Ads, you can keep using it without a subscription.** NIGHP’s <ComparisonLink source="bapp">US App Store listing</ComparisonLink> shows a separate {offers.nighp.removeAds} Remove Ads purchase. NIGHP also confirms <ComparisonLink source="bplay">existing purchases on Android</ComparisonLink>. Check whether your store still offers the one-time option.
+**If you bought Remove Ads in Baby Tracker by NIGHP, you can keep using it without a subscription.** NIGHP’s <ComparisonLink source="bapp">US App Store listing</ComparisonLink> shows a separate {offers.nighp.removeAds} Remove Ads purchase. NIGHP also confirms <ComparisonLink source="bplay">existing purchases on Android</ComparisonLink>. If ads are your only concern, check whether your store still offers the one-time purchase before you switch.
 
-If you want an ad-free **Baby Tracker by NIGHP alternative**, Nubo Baby Tracker includes ad-free tracking, caregiver sharing and in-app voice logging for $0. All three stay free after an optional Plus Preview.
+Nubo has no ads on iPhone or Android. You can share a log and record feeds by voice for free, even after the optional Plus Preview. Before switching, [check what happens to your old logs](#can-i-transfer-baby-tracker-records-to-nubo).
 
 <ComparisonTable pair="nighp" />
+
+## Can I transfer Baby Tracker records to Nubo?
+
+**We couldn’t confirm a direct import into Nubo.** Baby Tracker’s backup restores your records in Baby Tracker. If you want your entire history in one place, staying put may be easier.
+
+1. **Back up your history.** Keep Baby Tracker on your phone so you can look up older entries. On <ComparisonLink source="bfaq">iPhone</ComparisonLink> or <ComparisonLink source="bafaq">Android</ComparisonLink>, look in Settings for **Export Data Clone** to save a copy for Baby Tracker. For a readable report, NIGHP also lists <ComparisonLink source="bapp">PDF export on iPhone</ComparisonLink>.
+2. **Agree on when to switch.** “I put the 2:14 bottle in Baby Tracker. Let’s use Nubo from the next feed on.”
+3. **Check both phones.** Create one baby profile in Nubo and [invite your partner](/caregivers/#invite). After you log the next bottle, check that the time and amount match on both phones once they sync.
+
+You can keep reading and adding entries for free. If you want a spreadsheet of your new logs, [Nubo CSV export requires Plus](/pricing/#plus).
+
+<StoreLinks placement="migration" />
 
 ## What does Baby Tracker Plus include?
 
@@ -43,7 +56,7 @@ In Baby Tracker, create a sync group on the phone that holds your records. Join 
 
 In Nubo, [invite your partner and sitter](/caregivers/#invite) for free. Each caregiver signs in separately. Everyone can see a shared feed once their phones connect and sync.
 
-{hasPlusSharing && <p>For paid features, a verified, account-linked <a href="/caregivers/#plus">Nubo Plus subscription</a> can cover approved caregivers on the same baby profile after sync. The buyer manages billing.</p>}
+{hasPlusSharing && <p>For paid features, one <a href="/caregivers/#plus">Nubo Plus subscription</a> can cover approved caregivers on the same baby’s profile. Link the subscription to your account and let everyone’s phones sync after Nubo verifies it. Whoever bought Plus manages billing.</p>}
 
 <FeatureDemo art="share-shift" title="A shared bottle in Nubo" caption="In this fictional example, one caregiver logs 3 oz on iPhone. The other sees the same 2:14 a.m. feed on Android after sync." />
 
@@ -52,11 +65,3 @@ In Nubo, [invite your partner and sitter](/caregivers/#invite) for free. Each ca
 <ComparisonLink source="bapp">NIGHP supports Siri Shortcuts</ComparisonLink>. Its conversational Quick Log requires iOS 26 with Apple Intelligence enabled. Check which plan includes it on your phone.
 
 [Nubo’s in-app microphone](/app/#voice) works offline in English on iPhone and Android. Say the amount and time, review the entry and save it. Saved transcripts can sync with the feed.
-
-## Can I transfer Baby Tracker records to Nubo?
-
-**We couldn’t verify a direct import from NIGHP into Nubo.** Keep your backup for restoring Baby Tracker. Use a report if you want a copy you can read outside the app.
-
-1. Keep the original app and your records accessible. Check your report options, including <ComparisonLink source="bapp">PDF export on iPhone</ComparisonLink>.
-2. Start a fresh day in Nubo and check that both caregivers can find the same feed.
-3. If you need a spreadsheet going forward, [Nubo CSV export requires Plus](/pricing/#plus).

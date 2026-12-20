@@ -168,7 +168,7 @@ These first tools establish the program's philosophy. Build only after the share
 | ID | Tool | Route | Level | Status | Related Nubo content | Definition of done |
 |---|---|---|---|---|---|---|
 | TOOL-001 | Estimated due date calculator | `/tools/due-date-calculator/` | A | `[ ] PENDING` | Pregnancy acquisition, App page | Calculates estimated due date, pregnancy week, and trimester from visible inputs. Labels result as an estimate. |
-| TOOL-002 | Baby age calculator | `/tools/baby-age-calculator/` | A | `[ ] PENDING` | What To Expect, first 12 weeks guide | Shows chronological age in days, weeks, months, and years. |
+| TOOL-002 | Baby age calculator | `/tools/baby-age-calculator/` | A | `[x] DONE` | What To Expect, first 12 weeks guide | Shows chronological age in days, weeks, months, and years. |
 | TOOL-003 | Preemie corrected-age calculator | `/tools/corrected-age-calculator/` | B | `[ ] PENDING` | Fenton preemie growth charts | Shows corrected age and PMA, explains the inputs, and links to the Fenton article. |
 | TOOL-004 | Sleep ranges by age | `/tools/baby-sleep-ranges-by-age/` | B | `[ ] PENDING` | Newborn sleep hours | Age selector returns broad sourced total-sleep ranges and observation prompts. No next-sleep output. |
 | TOOL-005 | Wake windows by age reference | `/tools/wake-windows-by-age/` | B | `[ ] PENDING` | Newborn wake windows | Age selector returns a broad reference range and sleepy cues. No last-wake-time input, countdown, or nap prediction. |
@@ -180,11 +180,11 @@ These first tools establish the program's philosophy. Build only after the share
 
 | ID | Tool | Route | Level | Status | Related Nubo content | Definition of done |
 |---|---|---|---|---|---|---|
-| TOOL-009 | Daily baby log totalizer | `/tools/baby-log-totalizer/` | A | `[ ] PENDING` | Why track, first 12 weeks guide | Totals parent-entered sleep, feeds, diapers, or pumping entries. Describes only what was entered. |
+| TOOL-009 | Daily baby log totalizer | `/tools/baby-log-totalizer/` | A | `[x] DONE` | Why track, first 12 weeks guide | Totals parent-entered sleep, feeds, diapers, or pumping entries. Describes only what was entered. |
 | TOOL-010 | Daily diaper record | `/tools/daily-diaper-record/` | B | `[ ] PENDING` | Diaper output guide | Provides a one-day count record and educational reference link. No adequacy determination. |
 | TOOL-011 | Breast-milk storage time helper | `/tools/breast-milk-storage-time-helper/` | C | `[ ] PENDING` | Exclusive pumping tracker | Displays source-backed handling information for the parent-selected storage context, exact source version, and no safety guarantee. |
 | TOOL-012 | Pediatrician visit prep builder | `/tools/pediatrician-visit-prep/` | B | `[ ] PENDING` | Pediatrician visit article | Produces an editable checklist for questions, logs, measurements, and records. It does not interpret the data. |
-| TOOL-013 | Caregiver handoff builder | `/tools/caregiver-handoff-builder/` | B | `[ ] PENDING` | Nanny, grandparent, and return-to-work posts | Produces a parent-controlled handoff summary with routine, contact, and note fields. |
+| TOOL-013 | Caregiver handoff builder | `/tools/caregiver-handoff-builder/` | B | `[x] DONE` | Nanny, grandparent, and return-to-work posts | Produces a parent-controlled handoff summary with routine, contact, and note fields. |
 | TOOL-014 | Tummy-time planner and totalizer | `/tools/tummy-time-planner/` | B | `[ ] PENDING` | What To Expect | Helps parents record sessions and see an editable daily plan. It is not a developmental assessment. |
 | TOOL-015 | Milestones by age navigator | `/tools/baby-milestones-by-age/` | C | `[ ] PENDING` | CDC milestones bonus post | Shows official age-group checklists with "learn and discuss" framing, never a pass/fail outcome. |
 | TOOL-016 | First 12 weeks routine builder | `/tools/first-12-weeks-routine-builder/` | B | `[ ] PENDING` | First 12 weeks guide | Lets a family select what it wants to remember and coordinate. Outputs a flexible tracking checklist, not a baby schedule. |
@@ -303,7 +303,11 @@ Success is not maximum tool engagement. A successful tool gives a parent a bound
 
 > Append new entries here as tools are completed. Format: `[YYYY-MM-DD] TOOL-NNN - Status - Notes`
 
-*(No entries yet.)*
+[2026-12-20] TOOL-002 · Implemented locally. Calendar dates, completed weeks and months, leap-day tests, date restoration and clearing. See [implementation and checks](docs/customer-acquisition/IMPLEMENTATION.md#tool-verification).
+
+[2026-12-20] TOOL-009 · Implemented locally. Printable daily record and editable totals with separate units, pumping, sleep at midnight and overlapping minutes. See [implementation and checks](docs/customer-acquisition/IMPLEMENTATION.md#tool-verification).
+
+[2026-12-20] TOOL-013 · Implemented locally. Printable and copyable handoff with optional contact storage and a blank link for the next family. See [implementation and checks](docs/customer-acquisition/IMPLEMENTATION.md#tool-verification).
 
 ---
 

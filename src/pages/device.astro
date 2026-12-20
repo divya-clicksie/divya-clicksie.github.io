@@ -5,22 +5,36 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import PlusFollowsDevice from '../components/PlusFollowsDevice.astro';
 import RemoteBuyButton from '../components/RemoteBuyButton.astro';
+import RemoteNapDemo from '../components/RemoteNapDemo.astro';
 import { amazonURL, prices, productNames } from '../data/destinations';
 import { hasPlusSharing } from '../data/productFacts';
 
-const title = 'Nubo Remote | Physical Baby Tracker for Feeds, Sleep and Diapers';
-const description = 'Press a button to log a nap, bottle or diaper change. Nubo Remote saves the time, then syncs over Bluetooth with the free Nubo Baby Tracker app.';
+const title = 'Nubo Remote | Screen-Free Baby Tracker for Feeds, Sleep and Diapers';
+const description = 'Log feeds, naps and diaper changes without picking up your phone. Nubo Remote saves each tap and syncs over Bluetooth with the free Nubo Baby Tracker app.';
+const remoteFront = {
+  src: '/images/remote/remote-front-320.webp',
+  srcset: '/images/remote/remote-front-320.webp 320w, /images/remote/remote-front-640.webp 640w',
+  width: 320, height: 663,
+};
+// Button centers as percentages of the front photo, from top to bottom.
+const buttons = [
+  { name: 'Custom', top: 16, detail: 'Set the + button to log tummy time, play time or a walk.' },
+  { name: 'Sleep', top: 32.5, detail: 'Press Sleep on the right when your baby falls asleep. Press Awake on the left when they wake up.' },
+  { name: 'Nursing', top: 46, detail: 'Tap left or right to start. Tap the other side to switch. Double-tap either button to stop.' },
+  { name: 'Bottles', top: 61, detail: 'Tap Formula or Pumped milk once per ounce or whatever amount you’ve set per tap.' },
+  { name: 'Diapers', top: 78, detail: 'Tap Wet or Dirty, or tap both for a mixed diaper.' },
+];
 const features = [
   { photo: 'nursery', caption: 'No charging required', alt: 'Nubo Remote on a nursery wall beside a crib mobile.' },
   { photo: 'splash', caption: 'Splash resistant', alt: 'Water droplets on the buttons of a Nubo Remote.' },
   { photo: 'fridge', caption: 'Built-in magnet', alt: 'Nubo Remote attached magnetically to a stainless steel fridge door.' },
 ];
 const faq = [
+  { q: 'Can a grandparent press a button without a phone?', a: 'Yes. Once you’ve set up the Remote, anyone can use its buttons. Invite caregivers who want to see the timeline. Each can pair their own phone with the same Remote.' },
   { q: 'Does the Remote need Wi-Fi?', a: 'No. It sends events to a paired phone over Bluetooth. That phone needs an internet connection to share the updates with other caregivers.' },
   { q: 'What if my phone is out of range?', a: 'The Remote stores the event and its time. Bring a paired phone nearby and open the app to sync. Leave Nubo available in the background so it can reconnect between visits.' },
   { q: 'Can pairing more phones help my logs sync sooner?', a: 'Yes. If your phone is out of range, the Remote can sync with another caregiver’s paired phone nearby.' },
   { q: 'Which phones work with it?', a: 'Use the free Nubo Baby Tracker app on a compatible iPhone or Android phone with Bluetooth. Check the current system requirements in your phone’s store before buying.' },
-  { q: 'Can a grandparent press a button without a phone?', a: 'Yes. Once you’ve set up the Remote, anyone can use its buttons. Invite caregivers who want to see the timeline. Each can pair their own phone with the same Remote.' },
   { q: 'Do I need to pay for the app?', a: 'No. Logging and syncing are free, and your Remote includes Nubo Plus on each phone that connects to it. If you already pay for Plus, your subscription renews separately until you cancel it.' },
   ...(hasPlusSharing ? [{ q: 'Can caregivers get Plus without pairing their phones?', a: 'Yes. An eligible subscription can share Plus with approved caregivers on the same baby profile. The Remote gives Plus to each phone that pairs and connects to it.' }] : []),
   { q: 'What if I’m away from my Remote for more than 30 days?', a: 'Plus from your Remote pauses on that phone until it reconnects over Bluetooth. Your logs, free tracking and any other Plus access stay available.' },
@@ -53,16 +67,21 @@ const jsonLd = [{
     <section class="hero" id="remote">
       <div class="night-feed">
         <div><EditorialPicture art="night-feed-hero" sizes="(min-width: 117.5rem) 1053px, (min-width: 35rem) 57vw, 85vw" priority /></div>
-        <div><EditorialPicture art="morning-handoff" sizes="(min-width: 117.5rem) 830px, (min-width: 35rem) 46vw, 71vw" /></div>
+        <div>
+          <img class="daytime" src="/images/feed/remote-nap-720.webp"
+            srcset="/images/feed/remote-nap-400.webp 400w, /images/feed/remote-nap-720.webp 720w, /images/feed/remote-nap-940.webp 940w"
+            sizes="(min-width: 117.5rem) 830px, (min-width: 35rem) 44vw, 48vw" width="720" height="720"
+            alt="A father cradles his sleeping baby with Nubo Remote mounted beside the chair." />
+        </div>
       </div>
       <div class="container spread">
         <div>
-          <p class="overline">Nubo Remote</p>
-          <h1>Log a bottle without unlocking your phone</h1>
+          <p class="overline">Nubo Remote · <span>Screen-free</span> baby tracker</p>
+          <h1>More time with baby. <span>Less time on your phone.</span></h1>
         </div>
         <div class="story">
-          <p>At <strong>2:14&nbsp;AM,</strong> tap Formula on your Remote and get back to bed.</p>
-          <p>When your partner takes over, they can see the last feed on your shared timeline without waking you.</p>
+          <p>Log feeds, naps and diaper changes with dedicated buttons. No unlocking, no notifications, no getting pulled into something else.</p>
+          <p>Nubo Remote remembers the time and syncs with the free Nubo app when your paired phone is nearby.</p>
           <div class="actions" data-placement="hero">
             <RemoteBuyButton />
           </div>
@@ -70,25 +89,66 @@ const jsonLd = [{
       </div>
     </section>
 
-    <section class="container spread buttons" id="device-logs">
-      <div class="hand">
-        <img src="/images/remote/remote-in-hand-640.webp" srcset="/images/remote/remote-in-hand-400.webp 400w, /images/remote/remote-in-hand-640.webp 640w, /images/remote/remote-in-hand-920.webp 920w" sizes="(min-width: 71rem) 460px, (min-width: 48rem) 40vw, (min-width: 30rem) 360px, 80vw" width="640" height="1124" loading="lazy" alt="A parent holds Nubo Remote in one hand with their thumb on the Sleep button." />
+    <RemoteNapDemo />
+
+    <section class="night" id="night-feeds" aria-labelledby="night-title">
+      <div class="container spread">
+        <div class="story">
+          <h2 id="night-title">Log the feed. <span>Skip the scroll.</span></h2>
+          <p>It’s <strong>2:14&nbsp;AM.</strong> You just meant to log a bottle. But there’s a message, a notification, something you meant to check.</p>
+          <p>With Nubo Remote, tap the bottle button and get back to bed. Your phone can stay asleep, too.</p>
+          <p>Once the Remote syncs, your partner can check the last feed in the app without waking you.</p>
+        </div>
+        <div class="comparison">
+          <div>
+            <h3>Your phone</h3>
+            <div class="device" aria-hidden="true">
+              <div class="phone">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="5" y="10" width="14" height="11" rx="2" />
+                  <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3" />
+                </svg>
+                2:14 AM
+                <div class="alerts">
+                  <span>New posts <b>12</b></span>
+                  <span>Messages <b>5</b></span>
+                  <span>Emails <b>24</b></span>
+                </div>
+              </div>
+            </div>
+            <p>Unlock. Open. Log.</p>
+            <strong>A quick scroll?</strong>
+          </div>
+          <div>
+            <h3>Nubo Remote</h3>
+            <div class="device">
+              <div class="bottle">
+                <img {...remoteFront} sizes="(min-width: 80rem) 148px, (min-width: 48rem) 12vw, 25vw"
+                  loading="lazy" alt="The Formula bottle button highlighted on Nubo Remote." />
+              </div>
+            </div>
+            <p>Tap to log.</p>
+            <strong>Back to bed.</strong>
+          </div>
+        </div>
       </div>
+    </section>
+
+    <section class="container spread buttons" id="device-logs" aria-labelledby="buttons-title">
       <div>
-        <h2>Baby tracking doesn’t get easier than this</h2>
-        <dl>
-          <dt>Sleep</dt>
-          <dd>Press Sleep on the right when your baby falls asleep. Press Awake on the left when they wake up.</dd>
-          <dt>Nursing</dt>
-          <dd>Tap left or right to start. Tap the other side to switch. Double-tap either button to stop.</dd>
-          <dt>Bottles</dt>
-          <dd>Tap Formula or Pumped milk once per ounce or whatever amount you’ve set per tap.</dd>
-          <dt>Diapers</dt>
-          <dd>Tap Wet or Dirty, or tap both for a mixed diaper.</dd>
-          <dt><span aria-hidden="true">+</span><span class="sr-only">Plus button</span></dt>
-          <dd>Customize this button to log tummy time, play time, or a walk.</dd>
-        </dl>
+        <h2 id="buttons-title">A button for the little things.</h2>
+        <p>Your baby just fell asleep in your arms. Tap the sleeping face and keep rocking. Nubo remembers when the nap started.</p>
       </div>
+      <div class="guide">
+        <div class="diagram">
+          <img {...remoteFront} sizes="(min-width: 80rem) 258px, (min-width: 48rem) 21vw, (min-width: 32rem) 220px, 42vw"
+            loading="lazy" alt="Nubo Remote, from top to bottom, has a custom button and pairs of buttons for sleep, nursing, bottles and diapers." />
+          {buttons.map(({ name, top }) => <span aria-hidden="true" style={{ top: top + '%' }}>{name}</span>)}
+        </div>
+      </div>
+      <dl>
+        {buttons.map(({ name, detail }) => <><dt>{name}</dt><dd>{detail}</dd></>)}
+      </dl>
     </section>
 
     <section class="container features" aria-labelledby="remote-features">
@@ -104,6 +164,23 @@ const jsonLd = [{
           <figcaption>{caption}</figcaption>
         </figure>
       ))}
+    </section>
+
+    <section class="container spread family" id="caregivers" aria-labelledby="family-title">
+      <img
+        src="/images/remote/remote-caregivers-800.webp"
+        srcset="/images/remote/remote-caregivers-480.webp 480w, /images/remote/remote-caregivers-800.webp 800w, /images/remote/remote-caregivers-1200.webp 1200w"
+        sizes="(min-width: 80rem) 580px, (min-width: 48rem) 45vw, 92vw"
+        width="800" height="800" loading="lazy"
+        alt="A mother and grandmother with a sleeping baby beside a close-up of the Sleep button on Nubo Remote."
+      />
+      <div class="story">
+        <h2 id="family-title">Nap. Siesta. Same button.</h2>
+        <p>Grandma calls it a siesta. You call it a nap. You both know which button to press.</p>
+        <p>Once you’ve set up the Remote, grandparents, babysitters and partners can use the picture buttons without learning an app or reaching for their own phone.</p>
+        <p>When a paired phone syncs with the Remote and connects to the internet, those moments appear on your shared timeline.</p>
+        <a class="text-link" href="/caregivers/">See how caregiver sharing works <span aria-hidden="true">→</span></a>
+      </div>
     </section>
 
     <PlusFollowsDevice />
@@ -127,6 +204,7 @@ const jsonLd = [{
         <div>
           <p class="overline">Nubo Remote</p>
           <h2>Use it <span>one-handed,</span> <span>half-asleep,</span> in the dark.</h2>
+          <p>Because sometimes the best thing about a baby tracker is how little it asks of you.</p>
         </div>
         <div class="actions">
           <RemoteBuyButton />
@@ -140,23 +218,92 @@ const jsonLd = [{
 
 <style>
   h1, h2:not(.overline) { line-height: 1.07; letter-spacing: -.04em; }
-  h1 { font-size: clamp(2.3rem, 4.75vw, 4.5rem); }
+  h1 { font-size: clamp(1.75rem, 3.65vw, 3rem); }
+  h1 span, .night h2 span { display: block; color: #a4ebe1; }
   h2:not(.overline) { font-size: clamp(2rem, 3.7vw, 3.25rem); }
   .spread { display: grid; gap: clamp(1.75rem, 5vw, 4.5rem); align-items: center; padding-block: var(--section-space); }
   .actions { display: flex; gap: .8rem 1.5rem; flex-wrap: wrap; align-items: center; margin-top: 1.5rem; }
   .hero { background: var(--color-ink); color: var(--color-canvas); }
   .night-feed { display: grid; grid-template-columns: 56% 44%; aspect-ratio: 2.1; max-width: 117.5rem; margin-inline: auto; }
   .night-feed > div { min-width: 0; min-height: 0; }
+  .daytime { width: 100%; height: 100%; object-fit: cover; object-position: center 32%; }
   .hero .spread { align-items: start; padding-block: clamp(1.6rem, 3.3vw, 3rem) clamp(2rem, 4.2vw, 4rem); }
-  .hero .overline { color: inherit; }
+  .hero .overline { color: inherit; text-wrap: balance; }
+  .hero .overline span { white-space: nowrap; }
   .hero .actions :global(a:focus-visible) { outline-color: var(--color-canvas); box-shadow: none; }
   .story { max-width: 48ch; }
   .story p { text-wrap: pretty; }
   .story strong { font: 700 1.18em var(--font-display); }
   .story p + p { margin-top: .75rem; }
-  .hand { background: var(--color-brand); overflow: hidden; align-self: stretch; position: relative; min-height: min(93vw, 26rem); }
-  .hand img { width: min(84%, 22.5rem); position: absolute; left: 50%; top: 0; transform: translateX(-50%); }
-  dl { margin-top: 1.75rem; }
+  h2 + p { margin-top: 1.25rem; text-wrap: pretty; }
+  .night {
+    background: radial-gradient(ellipse at 75% 75%, #173654, transparent 65%), #0c192b;
+    color: var(--color-canvas);
+    border-top: 1px solid #ffffff30;
+  }
+  .comparison {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    text-align: center;
+    line-height: 1.35;
+    width: min(100%, 36rem);
+    justify-self: center;
+  }
+  .comparison > div + div { border-left: 1px solid #ffffff38; color: #a4ebe1; }
+  .comparison h3, .comparison strong { font: 700 clamp(1rem, 4.8cqw, 1.625rem)/1.25 var(--font-display); }
+  .comparison p { font-size: clamp(.875rem, 3.95cqw, 1.125rem); color: var(--color-canvas); margin-bottom: .3rem; }
+  .device { display: grid; place-items: center; margin-block: 4cqw; }
+  .bottle, .phone { width: 54%; aspect-ratio: 320 / 663; position: relative; }
+  .bottle img { width: 100%; }
+  .bottle::after {
+    content: '';
+    position: absolute;
+    inset: 51.5% 52% 29.5% 14.5%;
+    background: #29d6ba3d;
+    border: max(2px, .65cqw) solid #007467;
+    border-radius: 50% / 42%;
+    box-shadow: 0 0 2cqw #27dac1a6;
+  }
+  .phone {
+    background: linear-gradient(#172331, #49687d);
+    border: 1.15cqw solid #0b0f15;
+    box-shadow: 0 0 0 1px #ffffff42;
+    border-radius: 4cqw;
+    color: white;
+    font: 700 4.8cqw/1.2 var(--font-display);
+  }
+  .phone svg { display: block; width: 4.5cqw; margin: 5cqw auto 1cqw; }
+  .alerts { position: absolute; inset: 37% -23% auto; display: grid; gap: 1.4cqw; }
+  .alerts span {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.15cqw 2.25cqw;
+    border-radius: 1.8cqw;
+    background: #fff;
+    color: var(--color-ink);
+    font-size: 3.6cqw;
+    box-shadow: 0 .6cqw 2cqw #0003;
+  }
+  .alerts b { background: #ba3442; color: white; border-radius: 50%; width: 5.4cqw; line-height: 5.4cqw; font-size: 3cqw; }
+
+  .buttons { row-gap: 1.75rem; }
+  .guide { background: var(--color-canvas); padding-block: 2rem; border-radius: var(--radius-2xl); }
+  .diagram { position: relative; width: min(46%, 16rem); margin-left: 8%; }
+  .diagram img { width: 100%; }
+  .diagram span {
+    position: absolute;
+    left: 91%;
+    width: max-content;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    color: var(--color-brand-dark);
+    font: 700 clamp(1rem, 4.75vw, 1.625rem)/1.2 var(--font-display);
+  }
+  .diagram span::before { content: ''; order: -2; width: .32em; height: .32em; border-radius: 50%; background: currentColor; }
+  .diagram span::after { content: ''; order: -1; width: clamp(1.5rem, 6vw, 4rem); height: 2px; background: currentColor; margin-right: .45em; }
   dt, figcaption { font: 700 clamp(1.25rem, 2vw, 1.6rem)/1.3 var(--font-display); letter-spacing: -.02em; }
   dd { margin-top: .3rem; color: var(--color-text-secondary); }
   dd + dt { padding-top: 1rem; border-top: 1px solid var(--color-border); margin-top: 1rem; }
@@ -173,6 +320,15 @@ const jsonLd = [{
     figure { display: block; }
     figcaption { margin-top: .875rem; text-align: center; }
   }
+  .family { border-top: 1px solid var(--color-border); }
+  .family img {
+    width: 100%;
+    aspect-ratio: 1.8;
+    object-fit: cover;
+    object-position: center 61%;
+    border-radius: var(--radius-xl);
+  }
+  .family .text-link { display: inline-block; margin-top: 1rem; }
   .more { padding-bottom: var(--section-space); }
   .alternative { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-block: clamp(2rem, 3.5vw, 3.5rem); border-bottom: 1px solid var(--color-border); }
   .alternative h2 { font-size: clamp(1.5rem, 2.5vw, 2rem); }
@@ -194,24 +350,36 @@ const jsonLd = [{
   .end .actions { margin-top: 0; }
 
   @container page (width < 48rem) {
-    h1 { font-size: clamp(2.125rem, 10.6vw, 2.65rem); }
+    h1 { font-size: clamp(1.5rem, 7.6vw, 2.65rem); }
     .hero .spread { gap: 1rem; }
     .hero .actions { margin-top: 1rem; }
-    .buttons { padding-inline: 0; }
-    .buttons > div + div { padding-inline: var(--gutter); }
+    .guide { width: min(100%, 30rem); justify-self: center; }
   }
   @media (min-width: 35rem) {
     .night-feed { aspect-ratio: 3.15; }
   }
+  @media (min-width: 64rem) and (max-height: 48rem) {
+    .hero .spread { padding-block: 1.5rem; }
+    .hero .actions { margin-top: 1rem; }
+  }
   @container page (min-width: 48rem) {
     .spread, .end .container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .end .actions { justify-self: end; flex-direction: column; }
-    .hand { min-height: auto; align-self: center; aspect-ratio: 4 / 5; }
-    .hand img { width: min(95%, 28.75rem); top: 2%; }
+    .diagram span { font-size: clamp(1rem, 2vw, 1.625rem); }
+    .diagram span::after { width: 4.5vw; max-width: 4rem; }
+    .family img { grid-column: 2; grid-row: 1; }
+  }
+  @container page (48rem <= width < 64rem) {
+    .buttons > div:first-child { grid-column: 1 / -1; }
+    .diagram { width: 52%; margin-left: 4%; }
+  }
+  @container page (min-width: 64rem) {
+    .guide { grid-column: 1; grid-row: 1 / 3; align-self: stretch; display: grid; align-items: center; }
   }
   @media print {
     main { font-size: 11pt; line-height: 1.4; }
-    .hero { background: none; color: inherit; }
+    .hero, .night { background: none; color: inherit; }
+    h1 span, .night h2 span { color: inherit; }
     h1 { font-size: 22pt; }
     h2:not(.overline) { font-size: 17pt; }
     figcaption, dt { font-size: 13pt; }
@@ -228,7 +396,8 @@ const jsonLd = [{
     details { break-inside: avoid; }
     summary { padding-block: .55rem; list-style: none; }
     details p { padding-bottom: .625rem; }
-    .actions, .hand { display: none; }
+    .actions, .guide, .comparison { display: none; }
+    .night .spread { grid-template-columns: auto; }
     .buttons { grid-template-columns: auto; }
     .spread, .end, .hero, .faq { break-inside: avoid; }
     details::details-content { content-visibility: visible; }

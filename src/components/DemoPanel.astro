@@ -9,6 +9,26 @@ interface Props {
   article?: boolean;
 }
 const { art, panel, article = false } = Astro.props;
+// Event colors apply to the illustrated logs as well as the native captures.
+const eventColors: Record<string, string> = {
+  nap: 'var(--color-sleep)', diapers: 'var(--color-diaper)', onehand: 'var(--color-formula)',
+  'milk-stats': 'var(--color-formula)', 'notice-look': 'var(--color-formula)',
+  'average-missing': 'var(--color-formula)', reminders: 'var(--color-formula)',
+  'food-face': '#6d7c2d', 'shot-date': '#713e75', tummy: '#3b8154', reading: '#a157a1',
+  bath: '#087dab', 'safe-wait': '#9a6b2b', medicine: '#c13c58', 'expect-grin': '#8954a4',
+  bag: '#546e9e', journal: '#627680', advanced: '#31836f',
+};
+const quickActions = art === 'colors' || art === 'preferences';
+function rowColor(name: string) {
+  if (quickActions || ['export', 'children-more', 'twins-pair'].includes(art)) {
+    return ({ Sleep: 'var(--color-sleep)', Formula: 'var(--color-formula)',
+      Diaper: 'var(--color-diaper)', Bath: eventColors.bath } as Record<string, string>)[name];
+  }
+  if (art === 'diapers' && name === 'Wet') return 'var(--color-pee)';
+  if (art === 'journal' && 'label' in panel && panel.label === 'Nursing log') return 'var(--color-nursing)';
+  if (art === 'advanced' && name === 'Weight') return '#ad7969';
+  return eventColors[art];
+}
 const sizes = article
   ? '(min-width: 36rem) 440px, 83vw'
   : '(min-width: 90rem) 440px, (min-width: 60rem) 30vw, (min-width: 40rem) 44vw, 88vw';
@@ -33,11 +53,11 @@ const sizes = article
 ) : panel.kind === 'pumping' || panel.kind === 'feeds' ? (
   <PumpingLog {panel} />
 ) : (
-  <div class="example">
+  <div class:list={['example', { quickActions }]}>
     <strong>{panel.label}</strong>
     <div class="records">
       {panel.rows.map(([name, value, note], index) => (
-        <div class="row" style={`--row: ${index}`}>
+        <div class="row" style={{ '--row': index, '--event': rowColor(name) }}>
           {art === 'onehand' && <img class="bottle" src="/images/handoff/bottle.svg" alt="" width="44" height="44" />}
           <span>{name}</span>
           {value && <b>{value}</b>}
@@ -83,14 +103,15 @@ const sizes = article
     font-weight: 550;
   }
   .row + .row { border-top: 1px solid #80808033; }
-  .row b { font-weight: 600; color: var(--color-brand); }
+  .row { border-inline-start: .3rem solid var(--event, transparent); }
+  .row b { font-weight: 600; color: color-mix(in srgb, var(--event, var(--color-brand)) 80%, black); }
   .note, .bar { flex-basis: 100%; }
   .note { font-weight: 400; color: var(--color-text-secondary); }
   .bar {
     margin-block: .4em;
     height: .5rem;
     border-radius: 1rem;
-    background: var(--color-brand-light);
+    background: color-mix(in srgb, var(--color-formula) 16%, white);
   }
   .bar::after {
     content: "";
@@ -98,7 +119,7 @@ const sizes = article
     width: var(--amount);
     height: 100%;
     border-radius: inherit;
-    background: var(--color-brand);
+    background: var(--color-formula);
     transform-origin: left;
   }
   .bottle { width: 2.5rem; padding: .5rem; background: var(--color-formula); border-radius: 50%; }
@@ -114,16 +135,15 @@ const sizes = article
     font-size: clamp(.9375rem, 4cqw, 1.125rem);
   }
   .log-entry img { width: 2.75rem; height: 2.75rem; flex: none; border-radius: 50%; }
-  .log-entry .pee { background: var(--color-brand); padding: .25rem; }
+  .log-entry .pee { background: var(--color-pee); padding: .25rem; }
   .log-entry .sleep { background: var(--color-sleep); padding: .35rem; }
   .log-entry strong { margin: 0 0 .125rem; }
   .log-entry span { color: var(--color-text-secondary); }
   .log-entry b { margin-left: auto; color: var(--color-formula-ink); font-size: 1.2em; white-space: nowrap; }
   .log-entry .sleep ~ b { color: var(--color-sleep); }
-  :global(.colors) .row { background: var(--color-sleep); color: white; }
-  :global(.colors) .row:nth-child(2) { background: var(--color-formula-ink); }
-  :global(.colors) .row:nth-child(3) { background: #805939; }
-  :global(.colors) .row b { color: white; }
+  .quickActions .records { background: transparent; display: grid; gap: .5em; }
+  .quickActions .row { background: var(--event); border: 0; border-radius: .875rem; color: white; }
+  .quickActions .row b { color: inherit; }
 
   @media (prefers-reduced-motion: no-preference) {
     :global(.back:not([inert])) .row {

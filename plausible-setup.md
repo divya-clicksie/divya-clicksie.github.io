@@ -1,8 +1,44 @@
 # Nubo conversion measurement
 
-Current implementation, December 19, 2026. [BaseLayout](src/layouts/BaseLayout.astro) loads the approved cookieless Plausible script. It disables automatic outbound, file and form measurements. The dashboard configuration is separate and requires account access. Check the event names in the dashboard before interpreting a missing count.
+Current local implementation, December 20, 2026. [BaseLayout](src/layouts/BaseLayout.astro) loads the approved cookieless Plausible script. It disables automatic outbound, file and form measurements. The dashboard configuration is separate and requires account access. Check the event names in the dashboard before interpreting a missing count.
 
-## Events
+## Homepage cards on Plausible Business
+
+1. In **Site Settings → Goals → Add goal → Custom event**, add the four names below exactly. Keep their default display names. Check for existing `App Store Click`, `Google Play Click` and `Amazon Device Click` goals before adding any missing ones. Leave automatic outbound, file and form tracking off. [Custom event setup](https://plausible.io/docs/custom-event-goals)
+2. In **Site Settings → Custom Properties**, add `card`, `position`, `sampled` and `placement`. Include `choice` for the comparison bar when enabled. [Property setup](https://plausible.io/docs/custom-props/props-dashboard)
+3. After deployment, open a card on the live site. On the dashboard, select **Goals → card-open → Properties → card**. Look for the matching ID and check the position. Repeat with an interactive example and a details link. Impressions only appear on sampled loads.
+4. Annotate the deployment date. Keep the lineup steady for the first 28 complete days. Check usage after the first week. [Each impression and action counts toward usage](https://plausible.io/docs/content-impressions-tracking).
+
+| Custom event | What counts |
+| --- | --- |
+| `card-impression` | On a random 20% of homepage loads, the first time at least half of the card heading enters the visible viewport or the visitor opens the card, whichever comes first. This passive event leaves bounce tracking intact. |
+| `card-open` | First tap, click or keyboard opening of each card per page load. |
+| `card-interact` | First use of a demo control per card per page load. Examples include changing a widget, adjusting a slider or moving the print carousel. Closing, automatic animations and opening alone do not count. |
+| `card-cta` | Each activation of the details link on the back of a card, including keyboard and middle clicks. An existing destination goal such as `imprint-open` can also fire. Keep those counts separate. |
+
+[Card tracking](src/scripts/homeCards.ts) uses the artwork ID as `card`, the actual one-based feed order as `position`, and `home-feed` as `placement`. The `sampled` value is `yes` or `no` for that page load. No identifiers persist between loads. The [lineup](src/data/homeLineup.json) and [card definitions](src/data/homePosts.ts) map IDs to features. A platform-specific build may fill an omitted slot with another card.
+
+### Compare cards
+
+For popularity, use all `card-open` events grouped by `card`. For the **open rate**, filter both goals to `sampled=yes` and divide total `card-open` events by total `card-impression` events for the same card, position and dates. Show the sample size alongside the rate. A missing denominator means the rate is unknown. A visible heading measures an opportunity to read. It cannot prove attention.
+
+Use all loads for demo usage per open. In the current lineup the eight cards with controls are `voice-review` (Quick Log), `widget-home`, `ember-night`, `vault`, `watch`, `milestones`, `sounds` and `sleep-mandala` (Imprints). The voice example is `voice-newborn`. It and `handoff` are view-only examples.
+
+Only compare link clicks among cards with a details link. The current 15 are `nursing-clock`, `widget-home`, `privacy-hands`, `ember-night`, `nursing-secret`, `live-glance`, `growth-door`, `preview-days`, `night-feed-hero`, `backup`, `plus-team`, `alexa-hands`, `why-life-signature`, `safe-wait` and `sleep-mandala`. Repeat clicks can exceed opens.
+
+### Measure store interest
+
+In **Site Settings → Funnels**, create a sequential funnel from `/` to `card-open` to `App Store Click`. Create a second ending in `Google Play Click`. Also compare the direct path from `/` to each store without requiring a card open. For a single feature, add a separate [property-filtered goal](https://plausible.io/docs/custom-props/for-custom-events) for `card-open` with `card=voice-newborn` or `card=handoff` and use that goal for the middle step. The store events do not carry a card ID. Applying a card filter to every step could exclude the store clicks.
+
+Other useful [sequential funnels](https://plausible.io/docs/funnel-analysis) include a blog entry → `/app/` → store, `tool-complete` → store, a comparison article → a store click with `placement=migration`, and `/` → `/device/` → `Amazon Device Click`. Use the dashboard's journeys view to explore other paths. A sequence shows an association with a store click. It proves neither causation nor installation.
+
+### Optional local report
+
+The [report](scripts/home-card-report.mjs) reads aggregate counts from the [Stats API](https://plausible.io/docs/stats-api). Use a Stats API key in the local environment variable `PLAUSIBLE_API_KEY` only for the report process. Keep it out of source, public environment variables, chat and builds. The default site ID is `nubotracker.com`. Override `PLAUSIBLE_SITE_ID` if the portal uses a different ID.
+
+Run `node scripts/home-card-report.mjs` for the last 28 days or pass two dates in YYYY-MM-DD format for a fixed baseline. The report groups cards by position and separates sampled open rates from all opens, demo interactions and link clicks. Homepage store counts include all placements. The report runs on demand and writes only to the terminal.
+
+## Other events
 
 | Question | Event names |
 | --- | --- |
@@ -11,10 +47,10 @@ Current implementation, December 19, 2026. [BaseLayout](src/layouts/BaseLayout.a
 | Did they choose voice or taps and check the other phone? | `demo-start` (voice), `demo-taps`, `demo-partner`, `demo-reset` |
 | Did they open setup or approve the fictional example? | `demo-setup`, `demo-connected` (website simulation only) |
 | Did they explore the keepsake? | `imprint-open`, `imprint-design`, `imprint-full` |
-| How did they use the comparison bar? | `compare-open`, `compare-select`, `compare-article`, `compare-review`, `compare-copy`, `compare-external` |
+| How did they use the comparison bar when enabled? | `compare-open`, `compare-select`, `compare-article`, `compare-copy`, `compare-external` |
 | Did they choose the Remote? | `Amazon Device Click` |
 
-Use the allowed placement and choice codes only. A typed app name that is not a known match has the single bucket `custom`. Never use element text, raw input, a destination URL, a prompt, a child identifier or a care record as a property. The site retains only [the approved Instagram campaign](https://www.nubotracker.com/app/?utm_source=instagram&utm_medium=organic_social&utm_campaign=profile) and canonical page paths. Choosing an app opens ChatGPT with a draft in the external link. Count `compare-external` as a link activation. It cannot tell us whether anyone submitted the prompt.
+Use only the fixed codes documented for each event. A typed app name that is not a known match has the single bucket `custom`. Never use element text, raw input, a destination URL, a prompt, a child identifier or a care record as a property. The site retains only [the approved Instagram campaign](https://www.nubotracker.com/app/?utm_source=instagram&utm_medium=organic_social&utm_campaign=profile) and canonical page paths. Choosing an app opens ChatGPT with a draft in the external link. Count `compare-external` as a link activation. It cannot tell us whether anyone submitted the prompt.
 
 Verify the actual requests in an isolated browser with delivery intercepted. Check that an image-only badge and a keyboard activation each produce one correctly named event. Try a Unicode name, a rejected URL, an unrecognized tag, a hash, a 404 path and a blocked clipboard. Verify that none of the arbitrary values appears in the request or referrer.
 
@@ -23,6 +59,21 @@ Verify the actual requests in an isolated browser with delivery intercepted. Che
 Use the share of eligible landing visits with a store click, segmented by first page, source and operating system when available. If only event counts are available, report taps per 100 visits. The installation picker, artwork and comparison actions are supporting measures. Check whether visitors who reach the store also make a first download using separately authorized, aggregate store reports. Activation and return visits belong in product reporting. Keep identities separate across systems.
 
 Where traffic allows, compare equivalent 28-day periods. Change one important thing at a time. Start with the saved bottle versus voice-first introduction. Set a minimum useful effect and sample size from actual traffic before judging a winner. If the audience is small, have parents walk through the first five seconds, explain what is free, find the last bottle and choose a store. Check whether anyone believes hardware is required. Do not interpret an external prompt click as a recommendation.
+
+## Tools and switching
+
+Register the exact custom goals below in Plausible when dashboard access is available. Use the canonical page path to distinguish tools. The only event property needed here is the fixed placement `tool`. The browser never sends a chosen date, entry, contact, note, file, amount, result or clipboard text to analytics.
+
+| Event | Meaning |
+|---|---|
+| `tool-start` | First deliberate edit or entry action. Automatic restoration does not count. |
+| `tool-complete` | First successful age calculation, saved daily row or handoff detail beyond a date. |
+| `tool-copy` | The browser successfully copied the output. Manual copies are unmeasured. |
+| `tool-print` | A print request, including blank sheets. The browser cannot confirm printing. |
+
+Start and completion count once until a fresh form or page load. A blank print can happen before either. Separate print requests from completion rates. Filter existing store events by placement `migration` for links next to the switching steps, `app` for the feature directory introduction, `compare` for the comparison hub and `tool` for the three tools. The general article footer retains `article`.
+
+Browser verification on December 20 intercepted the configured Plausible script’s requests locally. Tool actions, homepage partner view and both store destinations produced the expected events. This confirms browser behavior only. Dashboard goals, production delivery, first downloads and retention remain unverified.
 
 ## Archived setup notes
 

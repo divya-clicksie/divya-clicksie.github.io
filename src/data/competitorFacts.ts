@@ -115,12 +115,12 @@ export const rows: Row[] = [
           ? 'Sign in separately. A verified subscription can cover approved caregivers on that profile after sync.'
           : 'Sign in separately. Connect to sync.'),
       huckleberry: cell('Free', 'Both', 'hshare',
-        'Free sync.', 'Use one account across connected phones.'),
+        'Free sharing.', 'Everyone signs in to the same account.'),
       nara: cell('Paid', 'Both', 'nfaq',
-        'Family invites.', `US plans cost ${offers.nara.monthly} a month or ${offers.nara.lifetime} once per app family.`),
+        'Family invites.', `US plans cost ${offers.nara.monthly} a month or ${offers.nara.lifetime} once for the whole family.`),
       nighp: cell('Mixed', 'Both', 'bapp',
         'Group Plus.', 'One subscription covers the sync group.',
-        'Billing across stores untested.'),
+        'Using iPhone and Android together? Check both phones before paying twice.'),
     },
   },
   {
@@ -128,7 +128,7 @@ export const rows: Row[] = [
     values: {
       nubo: hasForecasts
         ? cell(productFacts.forecasts.access, forecast ? 'Varies' : 'Both', 'nuboSleep',
-          `Free estimate${forecast}.`, '3 through 18 months with enough history. Later start if born early.')
+          `Free estimate${forecast}.`, 'Ages 3 through 18 months with enough sleep logs. Estimates start later for babies born early.')
         : cell(productFacts.sleepHistory.access, 'Both', 'nuboSleep',
           'Free sleep history.', 'Check the last wake and time between naps.'),
       huckleberry: { ...cell('Plus or Premium', 'Both', 'hprice',
@@ -137,7 +137,7 @@ export const rows: Row[] = [
         'Set an interval.', 'Reminders adjust to the last wake.'),
       nighp: cell('Plus', 'Both', 'bapp',
         'Paid What’s Next.', 'Sleep, feed and diaper cues.',
-        'Age threshold unverified.'),
+        'We couldn’t confirm a minimum age.'),
     },
   },
   {
@@ -145,14 +145,14 @@ export const rows: Row[] = [
     values: {
       nubo: cell(productFacts.pumping.access, pumpingQualifier || nursing ? 'Varies' : 'Both', 'nuboPrivacy',
         `Free private pumping with sign-in ${pump}.`, hasNursingControls
-          ? `Owners can hide nursing sides logged by others${nursing}. Total time stays visible. Records can still sync.`
+          ? `Profile owners can hide time per side for sessions others log${nursing}. Total time stays visible. Records can still sync.`
           : 'Nursing and separately logged bottles are shared after sync.'),
       huckleberry: cell('Free', 'Both', 'hfree',
-        'Shared account.', 'Free timers.', 'Individual visibility settings unclear.'),
+        'Shared account.', 'Try a sample entry and see what appears on the other phone.', 'We couldn’t confirm what you can hide.'),
       nara: cell('Paid', 'Both', 'nfaq',
-        'Full family access.', 'Invitees can share logs.', 'Specific exceptions unclear.'),
+        'Full family access.', 'Check a sample pumping entry together.', 'We couldn’t confirm what you can hide.'),
       nighp: cell('Mixed', 'Both', 'bapp',
-        'Group sync.', 'Logs output and nursing sides.', 'Individual visibility settings unclear.'),
+        'Group sync.', 'Tracks pumping amounts and nursing time per side.', 'Check which details appear on a second phone.'),
     },
   },
   {
@@ -165,7 +165,7 @@ export const rows: Row[] = [
       nara: cell('Paid', 'iOS', 'nfaq',
         'Both in the plan.', 'Apple Watch and Siri. Siri needs internet.'),
       nighp: cell('Unknown', 'iOS', 'bapp',
-        'Apple Watch and Siri.', 'Spoken Quick Log needs iOS 26 with Apple Intelligence.', 'Check tier.'),
+        'Apple Watch and Siri.', 'Spoken Quick Log needs iOS 26 with Apple Intelligence.', 'Check which plan includes Quick Log on your iPhone.'),
     },
   },
   {
@@ -178,9 +178,9 @@ export const rows: Row[] = [
       huckleberry: { ...cell('Mixed', 'Both', 'hexport',
         'CSV by email.', 'Imports selected Nara records.'), detailSource: 'himport' },
       nara: cell('Mixed', 'Both', 'nfaq',
-        'CSV export.', 'Even after the trial.', 'Outside imports unverified.'),
+        'CSV export.', 'Even after the trial.', 'We couldn’t confirm whether you can import another app’s records.'),
       nighp: cell('Unknown', 'iOS', 'bapp',
-        'PDF reports on iOS.', '', 'CSV and direct transfer unverified.'),
+        'PDF reports on iOS.', '', 'We couldn’t confirm CSV export or a direct transfer to Nubo.'),
     },
   },
 ];
@@ -227,7 +227,7 @@ const transfers = {
       `Free Huckleberry CSV import ${huckleberryQualifier || 'on iPhone and Android'}.`, 'CSV export needs Plus.')
     : cell('Unknown', 'Varies', 'nuboMigration', 'Check supported imports.', 'CSV export needs Plus.'),
   nara: cell('Mixed', 'Both', 'nuboMigration', 'Free Nara CSV import.', 'iPhone and Android. CSV export needs Plus.'),
-  nighp: cell('Unknown', 'Varies', 'nuboMigration', 'No verified NIGHP import.', 'CSV export needs Plus.'),
+  nighp: cell('Unknown', 'Varies', 'nuboMigration', 'Keep your Baby Tracker backup.', 'We couldn’t confirm a direct import. You’ll need Plus to export new Nubo logs.'),
 };
 
 const labels = {

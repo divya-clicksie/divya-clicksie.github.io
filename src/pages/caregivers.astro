@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import EditorialPicture from '../components/EditorialPicture.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import FamilyKit from '../components/FamilyKit.astro';
 import SharingDemo from '../components/SharingDemo.astro';
 import StoreLinks from '../components/StoreLinks.astro';
 import { media } from '../data/discoveryMedia';
@@ -10,7 +11,7 @@ import {
   onDevice, hasNursingControls, nursingPlatforms, nursingQualifier, hasPlusSharing, pumpingQualifier,
 } from '../data/productFacts';
 
-const title = 'Free Baby Tracker for Parents, Nannies and Caregivers | Nubo';
+const title = 'Free Shared Baby Tracker for Both Parents and Caregivers | Nubo';
 const description = 'Invite unlimited caregivers for free on iPhone and Android. Give a sitter temporary access and choose whether to share recent feeds, naps and diaper changes.';
 const jsonLd = {
   '@type': 'WebPage', name: title, description, url: 'https://www.nubotracker.com/caregivers/',
@@ -30,19 +31,19 @@ const syncedBottle = { ...media['handoff-partner'], alt: 'On Grandma’s Android
       </div>
       <div class="intro">
         <h1>Can we both log feeds on different phones?</h1>
-        <p class="lead">Yes, for free. Say you log <strong>3&nbsp;oz of formula at 2:14&nbsp;AM</strong> on your iPhone. After sync, Grandma sees it on Android and can log the next feed while you sleep.</p>
+        <p class="lead">Yes. You can share a log for free, even if you have an iPhone and Grandma has an Android phone. Once your phones sync, she’ll see the bottle you logged at <strong>2:14&nbsp;AM</strong> and can take the next feed while you sleep.</p>
         <div class="bottles">
           <figure>
-            <figcaption>Formula on iPhone</figcaption>
+            <figcaption>Your iPhone</figcaption>
             <img {...media['handoff-owner']} sizes={entrySize} loading="lazy" />
           </figure>
           <figure>
-            <figcaption>Formula synced to Android</figcaption>
+            <figcaption>Grandma’s Android phone</figcaption>
             <img {...syncedBottle} sizes={entrySize} loading="lazy" />
           </figure>
         </div>
-        <p class="setup">Sign in separately and invite as many caregivers as you like to your baby’s profile. Both phones need an internet connection to sync.</p>
-        <p class="free">Get Nubo Baby Tracker. Nubo Remote is optional.</p>
+        <p class="setup">Invite as many caregivers as you like. Everyone signs in separately and needs an internet connection to sync.</p>
+        <p class="free">All you need is the free Nubo app.</p>
         <StoreLinks placement="hero" />
       </div>
     </section>
@@ -52,6 +53,8 @@ const syncedBottle = { ...media['handoff-partner'], alt: 'On Grandma’s Android
       <a class="text-link" href="#temporary-caregiver-access">Temporary access</a>
       <a class="text-link" href="#nursing">What’s shared</a>
       <a class="text-link" href="#plus">Who pays</a>
+      <a class="text-link" href="#remote">Log without a phone</a>
+      <a class="text-link" href="#professionals">First shift checklist</a>
     </nav>
 
     <SharingDemo />
@@ -74,13 +77,13 @@ const syncedBottle = { ...media['handoff-partner'], alt: 'On Grandma’s Android
           <p class="kicker">What a sitter can see</p>
           {hasNursingControls ? (
             <>
-              <h2>14 minutes of nursing. How much detail?</h2>
-              <p>The profile owner can show a sitter the total without the time on each side. It’s free{onDevice(nursingQualifier)} for nursing logged by others.</p>
+              <h2>Can I hide how long I nursed on each side?</h2>
+              <p>Yes. The profile owner can let a sitter see just the total for sessions other people log. This setting is free{onDevice(nursingQualifier)}.</p>
               <details>
                 <summary>Choose what a caregiver sees</summary>
                 <p>In <strong>Caregivers</strong>, select the person and open <strong>Sharing and access</strong>. Under <strong>Nursing logged by others</strong>, choose <strong>Hide details</strong> or <strong>Show details</strong>.</p>
-                <p>This changes the view in Nubo. The records can still sync to their phone.</p>
               </details>
+              <p>This setting changes what the sitter sees in Nubo. The full record can still sync to their phone.</p>
             </>
           ) : (
             <>
@@ -113,18 +116,35 @@ const syncedBottle = { ...media['handoff-partner'], alt: 'On Grandma’s Android
 
     <section class="container pair plans" id="plus">
       <div class="story">
-        <h2>Who pays when three people help?</h2>
-        <p>Nobody needs a subscription to track feeds, sleep or diapers. You, your partner and a sitter can all use the free app.</p>
+        <h2>Does each caregiver need a subscription?</h2>
+        <p>No. You, your partner and a sitter can all track feeds, sleep and diapers for free.</p>
       </div>
       <div class="story">
         {hasPlusSharing && (
-          <p>Want Plus? Once Nubo verifies one active subscription, approved caregivers on this baby’s profile share Plus after sync, across iPhone and Android.</p>
+          <p>If you buy Plus, link the subscription to your account. Once Nubo verifies it and everyone’s phones sync, all approved caregivers on that baby’s profile get Plus on iPhone and Android.</p>
         )}
-        <p>With Nubo Plus, the purchaser manages billing in their app store. Plus doesn’t change who can see your daily logs.</p>
+        <p>Whoever buys Plus manages billing through their app store. Plus doesn’t change who can see your daily logs.</p>
         <a class="text-link" href="/pricing/#family">Compare Free and Plus <span aria-hidden="true">→</span></a>
         <a class="text-link" href="/faq/#sharing">Caregiver questions <span aria-hidden="true">→</span></a>
       </div>
     </section>
+    <section class="container pair remote" id="remote" aria-labelledby="remote-title">
+      <img
+        src="/images/remote/remote-caregivers-800.webp"
+        srcset="/images/remote/remote-caregivers-480.webp 480w, /images/remote/remote-caregivers-800.webp 800w, /images/remote/remote-caregivers-1200.webp 1200w"
+        sizes="(min-width: 80rem) 580px, (min-width: 48rem) 45vw, (min-width: 40rem) 600px, 92vw"
+        width="800" height="800" loading="lazy"
+        alt="A mother and grandmother with a sleeping baby beside a close-up of the Sleep button on Nubo Remote."
+      />
+      <div class="story">
+        <p class="kicker">Nubo Remote · Sold separately</p>
+        <h2 id="remote-title">Nap. Siesta. Same button.</h2>
+        <p>Whatever you call a nap at home, Grandma can tap the sleeping face when your baby dozes off and the smiling face when they wake up.</p>
+        <p>Picture buttons let anyone caring for your baby log feeds, naps and diaper changes without learning the app. Nubo Remote saves each tap and syncs over Bluetooth when a paired phone is nearby.</p>
+        <a class="text-link" href="/device/">Explore Nubo Remote <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+    <FamilyKit />
   </main>
   <Footer />
 </BaseLayout>
@@ -180,7 +200,18 @@ const syncedBottle = { ...media['handoff-partner'], alt: 'On Grandma’s Android
   .kicker { margin-bottom: .75rem; }
   .story > * + :is(p, details), .story details p { margin-top: 1rem; }
   .plans .text-link { display: flex; width: fit-content; }
-  .plans p + .text-link { margin-top: .75rem; }
+  .plans p + .text-link, .remote .text-link { margin-top: .75rem; }
+  .remote { border-top: 1px solid var(--color-border); }
+  .remote img {
+    /* Frame the photo between the two text bands in the square artwork. */
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.8;
+    object-fit: cover;
+    object-position: center 61%;
+    border-radius: 1.25rem;
+  }
+  .remote h2 { text-wrap: balance; }
   p a { color: var(--color-brand); font-weight: 650; text-decoration: underline; text-underline-offset: .2em; }
   details { border-block: 1px solid var(--color-border); }
   details[open] { padding-bottom: 1rem; }
@@ -230,7 +261,7 @@ const syncedBottle = { ...media['handoff-partner'], alt: 'On Grandma’s Android
     .opening, .pair { max-width: none; padding-block: .75rem; font-size: 11pt; line-height: 1.45; }
     .opening, .intro, .plans { display: block; }
     .visibility .pair { grid-template-columns: 1.45fr 1fr; gap: 1rem; }
-    .visibility, .plans { break-inside: avoid; }
+    .visibility, .plans, .remote { break-inside: avoid; }
     .intro { padding-bottom: 0; }
     .bottles { margin-block: .875rem; }
     .free, .story > * + :is(p, details), .story details p { margin-top: .5rem; }

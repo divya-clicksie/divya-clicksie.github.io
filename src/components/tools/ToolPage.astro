@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../Header.astro';
+import Footer from '../Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  intro: string;
+  ogImage: string;
+  ogImageAlt: string;
+}
+
+const { title, description, heading, intro, ogImage, ogImageAlt } = Astro.props;
+const jsonLd = {
+  '@type': 'WebApplication',
+  name: heading,
+  description,
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  publisher: { '@id': 'https://www.nubotracker.com/#organization' },
+  applicationCategory: 'LifestyleApplication',
+  operatingSystem: 'Any',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+};
+---
+
+<BaseLayout {title} {description} {ogImage} {ogImageAlt} {jsonLd} stickyCtaVariant="none">
+  <Header />
+  <main id="main-content" data-placement="tool">
+    <header class="container intro">
+      <a class="text-link" href="/tools/"><span aria-hidden="true">←</span> All free tools</a>
+      <h1>{heading}</h1>
+      <p>{intro}</p>
+    </header>
+    <slot />
+  </main>
+  <Footer showStores={false} />
+</BaseLayout>
+
+<style>
+  .intro { padding-block: clamp(1.25rem, 3vw, 2.5rem); }
+  .intro a { font-size: 1rem; }
+  h1 { font-size: clamp(2.25rem, 5vw, 4rem); margin-block: .625rem; }
+  .intro p { max-width: 66ch; text-wrap: pretty; color: var(--color-text-secondary); }
+  @media print { .intro { display: none; } }
+</style>

@@ -7,7 +7,7 @@ const { posts } = Astro.props;
 ---
 
 <section class="feed" id="features" aria-label="Nubo features">
-  {posts.map(post => <HomePost {...post} />)}
+  {posts.map((post, index) => <HomePost {...post} first={index === 0} />)}
 </section>
 
 <style>

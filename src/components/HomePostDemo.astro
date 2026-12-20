@@ -20,7 +20,16 @@ const { art, demo, intelligence } = Astro.props;
 ---
 
 <figure id={`${art}-demo`} class:list={{ 'forecast-demo': art === 'yawn' && !!intelligence }}>
-  {demo.title && <figcaption>{demo.title}</figcaption>}
+  {demo.title && (
+    <figcaption>
+      {art === 'voice-newborn' && (
+        <svg class="voice-wave" aria-hidden="true" width="52" height="32" viewBox="0 0 52 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+          <path d="M2 15v2 M10 12v8 M18 7v18 M26 2v28 M34 5v22 M42 10v12 M50 14v4" />
+        </svg>
+      )}
+      {demo.title}
+    </figcaption>
+  )}
   {demo.panels.map((panel, i) => (
     <div class="panel" style={`--step: ${i}`}>
       {panel.kind === 'nursing' ? (
@@ -125,12 +134,18 @@ const { art, demo, intelligence } = Astro.props;
   .forecast-demo figcaption, :global(.handoff) figcaption, :global(.ember-night) figcaption {
     font-size: clamp(1.375rem, 7cqw, 2.25rem);
   }
-  :global(.night-feed-hero) .panel:first-of-type {
+  :global(:is(.night-feed-hero, .remote-nap)) .panel:first-of-type {
     width: 78%;
     margin-inline: auto;
     position: relative;
   }
   :global(.voice-newborn) figcaption { font-size: clamp(1.45rem, 7.2cqw, 2.35rem); line-height: 1.18; }
+  .voice-wave {
+    display: block;
+    width: 1.85em;
+    height: auto;
+    margin-bottom: .4em;
+  }
   :global(.offline-flight) figure { gap: min(2.4cqw, 1rem); }
   :global(.offline-flight) figcaption { font-size: clamp(1.5rem, 8cqw, 2.5rem); }
   .backup h3 {
@@ -172,19 +187,35 @@ const { art, demo, intelligence } = Astro.props;
       animation: reveal .32s ease-out backwards;
       animation-delay: calc(var(--reveal-delay) + var(--step) * var(--panel-interval) + var(--row, 0) * .26s);
     }
-    :global(.night-feed-hero) .panel:first-of-type::after {
+    :global(.remote-nap) figure { --panel-interval: 1.7s; }
+    :global(.remote-nap) .panel:first-of-type::before,
+    :global(:is(.night-feed-hero, .remote-nap)) .panel:first-of-type::after {
       content: "";
       position: absolute;
       width: 16%;
       aspect-ratio: 1;
-      top: 52%;
-      left: 36%;
+      top: 43%;
+      left: 37%;
       border: 3px solid var(--color-formula);
       border-radius: 50%;
       opacity: 0;
     }
+    :global(.remote-nap) .panel:first-of-type::before {
+      top: 37%;
+      left: 70%;
+      border-color: var(--color-sleep);
+    }
+    :global(.remote-nap) .panel:first-of-type::after {
+      top: 25%;
+      left: 60%;
+      border-color: var(--color-sleep);
+    }
+    :global(.remote-nap .back:not([inert])) .panel:first-of-type::before,
     :global(.night-feed-hero .back:not([inert])) .panel:first-of-type::after {
       animation: tap .65s .55s;
+    }
+    :global(.remote-nap .back:not([inert])) .panel:first-of-type::after {
+      animation: tap .65s 1.3s;
     }
   }
   @keyframes tap {

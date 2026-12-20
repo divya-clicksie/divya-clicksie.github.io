@@ -4,8 +4,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import StoreLinks from '../components/StoreLinks.astro';
 import HomeFeed from '../components/HomeFeed.astro';
+import NightShiftDemo from '../components/NightShiftDemo.astro';
 import { lineup } from '../data/homeLineup';
-import HandoffDemo from '../components/HandoffDemo.astro';
 import OptionalImprints from '../components/imprints/OptionalImprints.astro';
 import EditorialPicture from '../components/EditorialPicture.astro';
 import { appSchema } from '../data/appSchema';
@@ -58,26 +58,19 @@ const portraits = ['embrace', 'embrace-02', 'embrace-03', 'embrace-04'].map(name
         </picture>
       </noscript>
       <div class="opening">
-        <h1>Baby tracking. <span>Reimagined.</span></h1>
-        <p class="promises"><span>Beautifully simple.</span> <span>Remarkably intelligent.</span> <span>Private by design.</span></p>
-        <p class="lead">Log feeds, sleep and diaper changes on one timeline. Invite unlimited caregivers for free on iPhone and Android.</p>
+        <h1>A free baby log <span>you can share</span></h1>
+        <p class="lead">Keep track of feeds, naps and diaper changes on iPhone and Android. Invite as many caregivers as you like.</p>
         <StoreLinks placement="hero" />
+        <p class="optional">No subscription or extra device needed.</p>
       </div>
     </section>
+
+    <NightShiftDemo />
 
     <HomeFeed posts={lineup} />
-
-    <section id="caregivers" class="overnight">
-      <div class="container spread">
-        <div>
-          <h2>When was the last bottle?</h2>
-          <p>Overnight feeds can blur together. Check your iPhone for the last bottle you logged. In this example, it’s <strong>3&nbsp;oz of formula at 2:14&nbsp;AM.</strong></p>
-          <p>Taking turns? Invite your partner to your baby’s profile. Once you’ve each signed in and synced online, they’ll see the same bottle on Android.</p>
-          <a class="text-link" href="/caregivers/">See how to share a timeline <span aria-hidden="true">→</span></a>
-        </div>
-        <HandoffDemo />
-      </div>
-    </section>
+    <script>
+      import '../scripts/homeCards';
+    </script>
 
     <section class="story" id="three-ways">
       <div class="container spread">
@@ -86,7 +79,7 @@ const portraits = ['embrace', 'embrace-02', 'embrace-03', 'embrace-04'].map(name
         </div>
         <div>
           <h2>Log a bottle by voice</h2>
-          <p>Baby holding on to your thumb? Tell Nubo about the feed later.</p>
+          <p>Forgot to log a bottle? Tell Nubo when it happened and how much your baby drank.</p>
           <blockquote>“She had three ounces of formula at 2:14 AM.”</blockquote>
           <img class="review" {...media['voice-review']} sizes={screenSizes} loading="lazy" />
           <p>Check the time, amount and feed type before saving. Voice logging in the app is free in English and works offline. Your saved entry and transcript can sync with caregivers when you reconnect.</p>
@@ -98,8 +91,8 @@ const portraits = ['embrace', 'embrace-02', 'embrace-03', 'embrace-04'].map(name
     <section class="container spread privacy" id="privacy">
       <div>
         <h2>Can my partner see how much I pumped?</h2>
-        <p>No. Sign in{onDevice(pumpingQualifier)} to track pumping for free. Caregivers using their own sign-ins can’t see your pump sessions.</p>
-        <p>On another night, you pump <strong>4&nbsp;oz</strong> and your baby drinks <strong>3&nbsp;oz</strong> of that milk. Log the bottle separately. After sync, caregivers see what your baby drank.</p>
+        <p>Your pumping sessions stay private when you each use your own account. Sign in{onDevice(pumpingQualifier)} to track pumping for free.</p>
+        <p>If you pump <strong>4&nbsp;oz</strong> and your baby drinks <strong>3&nbsp;oz</strong>, log the bottle separately. After your phones sync, your partner sees the 3&nbsp;oz bottle.</p>
         <a href="/privacy/" class="text-link">Check what caregivers can see <span aria-hidden="true">→</span></a>
       </div>
       <div class="records">
@@ -118,8 +111,9 @@ const portraits = ['embrace', 'embrace-02', 'embrace-03', 'embrace-04'].map(name
 
     <section class="closing" id="buy">
       <div class="container">
-        <h2>You’ve found your baby tracker.</h2>
-        <p>Download Nubo for free on iPhone and Android.</p>
+        <h2>Start with the next feed</h2>
+        <p>You can log it on your phone without an account. Sign in when you’re ready to invite someone.</p>
+        <a href="/tools/baby-log-totalizer/" class="text-link">Print a blank baby log →</a>
         <StoreLinks placement="closing" />
       </div>
     </section>
@@ -138,7 +132,7 @@ const portraits = ['embrace', 'embrace-02', 'embrace-03', 'embrace-04'].map(name
 
   /* Keep the original demos reachable through bookmarks without repeating the feed. */
   @media screen {
-    .overnight:not(:target), .story:not(:target), .privacy:not(:target),
+    .story:not(:target), .privacy:not(:target),
     main > :global(.keepsake:not(:target):not(:has(:target))) { display: none; }
   }
   .container > * { min-width: 0; }
@@ -175,17 +169,13 @@ const portraits = ['embrace', 'embrace-02', 'embrace-03', 'embrace-04'].map(name
     --store-badge-width: 10.5rem;
   }
   h1 {
-    font-size: clamp(2rem, 11.25vw, 3.5rem);
+    font-size: clamp(1.875rem, 10.7vw, 3.5rem);
     line-height: 1.06;
     letter-spacing: -.05em;
     text-wrap: pretty;
   }
   h1 span { display: block; color: #ffda8d; }
-  .promises {
-    font: 700 1.125rem/1.45 var(--font-display);
-    letter-spacing: -.015em;
-  }
-  .promises span { display: block; }
+  .optional { font-size: clamp(.9375rem, 1.2vw, 1.25rem); line-height: 1.4; margin-top: -.5rem; text-wrap: balance; }
   .lead {
     font-size: 1.0625rem;
     line-height: 1.45;
@@ -212,8 +202,7 @@ const portraits = ['embrace', 'embrace-02', 'embrace-03', 'embrace-04'].map(name
       gap: clamp(.875rem, 1.7vw, 2.625rem);
       --store-badge-width: clamp(10.5rem, 12.5vw, 15rem);
     }
-    .opening h1 { font-size: clamp(2.125rem, 5.5vw, 7.25rem); }
-    .promises { font-size: clamp(1.25rem, 2vw, 2.625rem); line-height: 1.35; letter-spacing: -.025em; }
+    .opening h1 { font-size: clamp(2rem, 5.2vw, 7.25rem); }
     .opening .lead { font-size: clamp(1.0625rem, 1.5vw, 1.8125rem); max-width: 44ch; }
     /* Account for the transparent edges of the store badge artwork. */
     .opening :global(.store-links) { margin-inline-start: calc(var(--store-badge-width) * -.05); }
@@ -227,20 +216,18 @@ const portraits = ['embrace', 'embrace-02', 'embrace-03', 'embrace-04'].map(name
   @media (35.5rem <= width < 48rem) {
     .opening { padding: 1rem 2.75vw; gap: .75rem; }
     .opening h1 { font-size: 5.5vw; }
-    .promises { font-size: 1.125rem; }
     .opening .lead { font-size: 1rem; line-height: 1.4; }
   }
   @media (width < 35.5rem) and (max-height: 45rem) {
-    .opening { gap: .75rem; padding-bottom: 1rem; }
-    .opening .lead { grid-row: 4; }
+    .opening { gap: .75rem; padding-block: clamp(66vw, 44vh, 79vw) 1rem; }
+    .family::after { background: linear-gradient(transparent 53vw, #35233fdf 67vw, #35233f); }
   }
   @media (width < 35.5rem) and (max-height: 37rem) {
-    .opening { gap: .625rem; padding-top: 79vw; }
-    .promises { font-size: 1rem; line-height: 1.3; }
+    .opening { gap: .625rem; padding-top: 70vw; }
   }
   @media (35.5rem <= width < 60rem) and (max-height: 31rem) {
     .opening { gap: .5rem; padding-block: .75rem; }
-    .opening .lead { grid-row: 4; }
+    .optional { margin-top: 0; }
   }
 
   h2 { font-size: clamp(1.875rem, 3.6vw, 3.15rem); line-height: 1.1; letter-spacing: -.04em; }
@@ -262,10 +249,6 @@ const portraits = ['embrace', 'embrace-02', 'embrace-03', 'embrace-04'].map(name
   }
   .text-link span { text-decoration: none; font-size: 1.2em; }
   .records img, .review { width: min(100%, 28rem); }
-  .overnight { background: var(--color-ink); color: var(--color-canvas); }
-  .overnight .text-link { color: #ffca9e; }
-  .overnight p { color: #e3e9ea; }
-  .overnight strong { color: #fff; }
   .portrait { aspect-ratio: 1.65; overflow: hidden; }
   .story h2 { font-size: clamp(1.75rem, 3.4vw, 2.85rem); }
   blockquote {
@@ -286,6 +269,7 @@ const portraits = ['embrace', 'embrace-02', 'embrace-03', 'embrace-04'].map(name
   figcaption strong { flex: none; }
   figure:last-child strong { color: var(--color-pumped-ink); }
   .closing .container { display: grid; padding-block: var(--section-space); }
+  .closing a { width: fit-content; padding-block: .5rem; }
   .closing h2 { text-wrap: balance; }
   .closing p { margin-block: .75rem 1.25rem; }
   @container page (width < 48rem) {
@@ -302,7 +286,7 @@ const portraits = ['embrace', 'embrace-02', 'embrace-03', 'embrace-04'].map(name
     .records { justify-self: center; }
     .closing .container { grid-template-columns: 1fr auto; column-gap: 2rem; }
     .closing p { margin-bottom: 0; }
-    .closing :global(.store-links) { grid-area: 1/2/3; align-self: center; }
+    .closing :global(.store-links) { grid-area: 1/2/4; align-self: center; }
   }
   @media print {
     main { font-size: 10.5pt; line-height: 1.4; }
@@ -325,8 +309,7 @@ const portraits = ['embrace', 'embrace-02', 'embrace-03', 'embrace-04'].map(name
     h2, .story h2 { font-size: 16pt; }
     .spread p, .closing p { margin-block: .4rem 0; }
     .spread a:not(p a) { min-height: 0; font-size: 10pt; padding-block: .2rem; }
-    .overnight, .overnight p, .overnight strong, .overnight .text-link { color: var(--color-ink); background: none; }
-    .promises, blockquote { font-size: 13pt; margin-block: .5rem; }
+    blockquote { font-size: 13pt; margin-block: .5rem; }
     .portrait { aspect-ratio: 1.65; }
     .records { gap: .5rem; }
     .closing .container { padding: 1rem 0; break-inside: avoid; }

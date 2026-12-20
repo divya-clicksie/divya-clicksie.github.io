@@ -25,8 +25,8 @@ const topics: Topic[] = [
     id: 'nubo-intelligence', title: productFacts.intelligence.name, thumbnail: '/images/editorial/why-life-signature-224.webp',
     entries: [
       {
-        key: 'intelligence', title: 'What Nubo Intelligence powers',
-        intro: productFacts.intelligence.benefit,
+        key: 'intelligence', title: 'How Nubo uses your logs',
+        intro: 'Nubo uses what you’ve already logged to help with the next entry. You can always change a suggestion before saving.',
         highlights: intelligenceFeatures,
         split: {
           Free: `Voice logging, observation titles and tags, feed volume predictions and growth projections are included.${hasForecasts ? ' Sleep Forecasts are free for eligible babies ages 3 through 18 months.' : ''}${hasMondayNoticed ? ' Check Nubo Noticed for changes in your baby’s routine on Mondays.' : ''}`,
@@ -49,8 +49,8 @@ const topics: Topic[] = [
         link: ['Log a missed feed or nap', links.voiceGuide],
       },
       {
-        key: 'logging', id: 'feeding-tracking', title: 'Feeding tracking',
-        description: 'Track nursing by duration on each side. Even if you pause to burp your baby or switch from left to right and back again, Nubo keeps the whole feed together as one nursing session. For bottles, log the volume of formula or pumped milk your baby drank.',
+        key: 'logging', id: 'feeding-tracking', title: 'Nursing and bottles',
+        description: 'Time each side as you nurse. You can pause to burp your baby or switch sides and still count it as one feed. For bottles, enter how much your baby drank.',
         link: ['Use the nursing timer', '/blog/feeding/how-to-track-breastfeeding-without-phone/'],
       },
       {
@@ -60,7 +60,7 @@ const topics: Topic[] = [
       },
       {
         key: 'sleepHistory', id: 'sleep-tracking', title: 'Sleep tracking',
-        description: 'Track naps and nighttime sleep, including the duration of each. Nubo detects wake windows from your logs and shows how long your baby was awake between sleeps. Nubo Intelligence automatically identifies and tracks sleep interruptions. It groups the sleep before and after a brief wake-up into one sleep session.',
+        description: 'See how long your baby slept and how much time they spent awake between naps. If they wake briefly and settle again, Nubo can keep both stretches of sleep together and show the break.',
         link: ['Explore sleep and naps', '#sleep'],
       },
       {
@@ -151,24 +151,24 @@ const topics: Topic[] = [
       },
       {
         key: 'messages', id: 'handoff',
-        intro: 'Share handoff notes and updates that don’t fit in your baby’s regular logs. Let the next caregiver know how your baby’s feeling and what’s helped.',
+        intro: 'Leave a note for the next person, like “She’s been falling asleep more easily if we read first.”',
         split: {
-          Free: 'Read group updates from other caregivers. All messages auto-delete after 7 days.',
+          Free: 'You can read messages from other caregivers for seven days. Then Nubo deletes them.',
           Plus: 'Everyone on the profile can send messages when the profile owner has Plus.',
         },
       },
       {
         key: 'careVault', id: 'care-vault',
         split: {
-          Free: 'Read care instructions and emergency contacts when invited. A signed-out owner can also use Care Vault locally.',
+          Free: 'Read care instructions and emergency contacts when invited. If you created the profile and haven’t signed in, you can use Care Vault on this phone.',
           Plus: 'A signed-in profile owner can edit details and choose who can read them.',
         },
         link: ['Plan a caregiver handoff', '/blog/caregiver/grandma-baby-handoff-checklist/'],
       },
       {
         key: 'plusSharing',
-        description: 'One baby. One subscription. After sync, all approved caregivers on your baby’s profile share Nubo Plus. No one else needs to subscribe, and everyone’s privacy settings stay the same.',
-        link: ['Who gets shared Plus access', links.familyPlus],
+        description: 'One verified Plus subscription covers everyone approved for the same baby once their phones sync. Your privacy settings stay the same.',
+        link: ['Who can use your subscription', links.familyPlus],
       },
     ],
   },
@@ -272,11 +272,11 @@ const topics: Topic[] = [
     entries: [
       {
         key: 'naraImport', description: 'Preview dates, new entries and duplicates before saving. Sign in to include private pumping records.',
-        link: ['Import from Nara Baby', links.nara],
+        link: ['How to import from Nara Baby', `${links.nara}#import-from-nara-baby`],
       },
       {
         key: 'huckleberryImport', description: 'Review supported records before importing. Nubo uses your phone’s current time zone, so check times around travel.',
-        link: ['Import from Huckleberry', links.huckleberry],
+        link: ['How to import from Huckleberry', `${links.huckleberry}#import-from-huckleberry`],
       },
       { key: 'nuboImport', description: 'Bring supported Nubo records into a profile you own. Check the child and duplicate count before saving.' },
       { key: 'backup', description: 'Save an optional encrypted backup in your own iCloud on iPhone or Google Drive on Android. Backups are separate from caregiver sync.' },
