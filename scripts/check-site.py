@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 import sys
 from collections import Counter
 from html.parser import HTMLParser
@@ -76,6 +77,8 @@ class Page(HTMLParser):
             self.meta[name] = attrs.get("content") or ""
         if tag == "link" and attrs.get("rel") == "canonical":
             self.meta["canonical"] = attrs.get("href")
+        if tag == "link" and attrs.get("rel") == "describedby":
+            self.meta["describedby"] = attrs.get("href")
         if tag == "a" and attrs.get("target") == "_blank":
             if not {"noopener", "noreferrer"} <= set(attrs.get("rel", "").split()):
                 self.unprotected.append(attrs.get("href"))
@@ -202,6 +205,14 @@ def check(root, imprints):
                         expect(anchor in pages[route].ids, route, f"missing bookmark #{anchor}")
 
     canonical_pages = set(pages) - set(REDIRECTS) - {"/404.html"}
+    for route in canonical_pages:
+        expect(pages[route].meta.get("describedby") == "/llms.txt", route, "missing llms.txt link")
+    robots = (root / "robots.txt").read_text(encoding="utf-8")
+    rules = [line.split("#", 1)[0].strip() for line in robots.splitlines()]
+    expect("User-agent: *" in rules and "Allow: /" in rules, "robots.txt", "missing wildcard access")
+    expect(not any(re.match(r"disallow:\s*\S", rule, re.I) for rule in rules),
+           "robots.txt", "unexpected crawler restriction")
+    expect(f"Sitemap: {ORIGIN}/sitemap-index.xml" in rules, "robots.txt", "missing sitemap index")
     index = ElementTree.parse(root / "sitemap-index.xml")
     urls = []
     for loc in index.iterfind(".//{*}loc"):
@@ -214,6 +225,21 @@ def check(root, imprints):
     for name in ("llms.txt", "llms-full.txt"):
         text = (root / name).read_text(encoding="utf-8")
         expect(("Nubo Imprints" in text) == art, name, "availability differs from the site")
+        links = set(re.findall(r"\]\(([^)]+)\)", text))
+        other = "llms-full.txt" if name == "llms.txt" else "llms.txt"
+        for target in (other, "sitemap-index.xml"):
+            expect(f"{ORIGIN}/{target}" in links, name, f"missing {target}")
+        for href in links:
+            url = urlsplit(href)
+            expect(url.scheme == "https" and url.netloc, name, f"expected absolute HTTPS link {href}")
+            if url.hostname != "www.nubotracker.com":
+                continue
+            expect(url.path in canonical_pages or url.path.lstrip("/") in files, name, f"invalid {href}")
+            if url.fragment and url.path in pages:
+                expect(unquote(url.fragment) in pages[url.path].ids, name, f"missing anchor {href}")
+        if name == "llms-full.txt":
+            for missing in set(urls) - links:
+                errors.append(f"{name}  missing canonical URL {missing}")
     if not art:
         expect(not any(name.startswith("images/discovery/imprints/") for name in files),
                "images", "unavailable examples were published")
