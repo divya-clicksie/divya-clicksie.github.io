@@ -2,10 +2,10 @@
 // Full iOS simulator captures with a fictional family and an inert QR code.
 // The Lock Screen is a SwiftUI preview using Nubo's Live Activity layout.
 const journalViews = [
-  { id: 'logs', label: 'Free shared logs', alt: 'Ella slept from 12:34 to 1:56 AM, nursed from 2:00 to 2:14 AM and had a diaper change at 2:30 AM. Her current sleep started at 2:45 AM.' },
   { id: 'rhythm', label: 'Daily Rhythm · Plus', alt: 'Daily Rhythm combines Ella’s sleep, feeds and diaper changes on one weekly timeline with Nubo Plus.' },
   { id: 'awake', label: 'Wake windows', alt: 'Wake windows shows how long Ella stayed awake between naps each day.' },
   { id: 'growth', label: 'Growth', alt: 'Ella’s recorded height rises from the 45th to the 55th percentile. A dotted line connects her last measurement of 20.6 inches to today’s estimate of 21.6 inches, 18 days later.' },
+  { id: 'logs', label: 'Free shared logs', alt: 'Ella slept from 12:34 to 1:56 AM, nursed from 2:00 to 2:14 AM and had a diaper change at 2:30 AM. Her current sleep started at 2:45 AM.' },
 ];
 
 const scenes = [
@@ -340,7 +340,7 @@ const screens = [...scenes.filter(scene => scene.id !== 'journal'), ...journalVi
     background: var(--accent);
     animation: chart-progress var(--view-duration, 3s) linear forwards;
   }
-  /* Give Dad’s first view enough time to read the nursing entry before the charts. */
+  /* Allow extra time to read the individual log entries. */
   .chart-choices [data-chart="logs"] { --view-duration: 5s; }
   @keyframes chart-progress {
     from { width: 8px; }

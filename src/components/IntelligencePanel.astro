@@ -1,0 +1,111 @@
+---
+import IntelligenceTag from './IntelligenceTag.astro';
+import { links } from '../data/destinations';
+import { forecastsQualifier, hasForecasts, hasMondayNoticed, onDevice } from '../data/productFacts';
+---
+
+<dialog id="intelligence-panel" aria-labelledby="intelligence-title">
+  <div class="heading">
+    <h2 id="intelligence-title"><IntelligenceTag /></h2>
+    <form method="dialog">
+      <button aria-label="Close" autofocus>
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="m5 5 14 14M19 5 5 19" />
+        </svg>
+      </button>
+    </form>
+  </div>
+  <div class="examples">
+    <dl>
+      <dt>Log by voice <span>Free</span></dt>
+      <dd>Say when your baby ate and mention a diaper change in the same breath. Review both entries before saving. English voice logging works offline on your phone.</dd>
+      {hasForecasts && (
+        <>
+          <dt>Plan the next nap <span>Free</span></dt>
+          <dd>For babies 3 to 18 months old, Sleep Forecasts{onDevice(forecastsQualifier)} use recent sleep and the last wake-up to suggest when to wind down.</dd>
+        </>
+      )}
+      <dt>Fill in a bottle amount <span>Free</span></dt>
+      <dd>Nubo suggests an amount based on recent bottles of the same kind. Adjust it to match what your baby drank.</dd>
+      <dt>Spot changes in routines</dt>
+      <dd>With enough logs, Nubo Noticed can show how daily bottle totals have changed. {hasMondayNoticed ? 'Read available observations free on Mondays or any day with Nubo Plus.' : 'Read available observations with Nubo Plus.'}</dd>
+    </dl>
+    <a class="text-link" href={links.intelligenceGuide}>How Nubo Intelligence works <span aria-hidden="true">→</span></a>
+  </div>
+</dialog>
+
+<script>
+  const link = document.querySelector<HTMLAnchorElement>('#intelligence-link');
+  const panel = document.querySelector<HTMLDialogElement>('#intelligence-panel');
+  if (link && panel && typeof panel.showModal === 'function') {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.setAttribute('aria-controls', panel.id);
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      panel.showModal();
+      panel.scrollTop = 0;
+    });
+    panel.addEventListener('click', event => {
+      if (event.target === panel) panel.close();
+    });
+    panel.addEventListener('close', () => link.focus({ preventScroll: true }));
+  }
+</script>
+
+<style>
+  dialog {
+    --inset: clamp(1rem, 4vw, 1.75rem);
+    margin: auto;
+    width: min(31rem, 94vw);
+    max-height: 90dvh;
+    border: 0;
+    border-radius: var(--radius-xl);
+    padding: 0;
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop { background: #21142dcc; }
+  .heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    padding: .75rem .75rem .75rem var(--inset);
+    background: #35233f;
+    color: var(--color-canvas);
+  }
+  h2 { font-size: clamp(1.125rem, 5vw, 1.5rem); }
+  h2 :global(.intelligence) { margin: 0; font-size: inherit; letter-spacing: inherit; }
+  button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: #ffffff18;
+    color: inherit;
+  }
+  button:hover { background: #ffffff30; }
+  button:focus-visible { outline-color: white; box-shadow: none; }
+  .examples { padding: 1.25rem var(--inset) .75rem; font-size: 1rem; line-height: 1.45; }
+  dt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    font: 700 1.125rem/1.25 var(--font-display);
+  }
+  dt span {
+    font-size: .8125rem;
+    padding: .15rem .55rem;
+    color: var(--color-brand-dark);
+    background: var(--color-brand-light);
+    border-radius: 1rem;
+  }
+  dd { color: var(--color-text-secondary); margin: .35rem 0 1rem; }
+  a { display: inline-block; padding-block: .65rem; }
+</style>

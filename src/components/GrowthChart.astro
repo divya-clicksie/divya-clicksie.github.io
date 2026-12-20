@@ -35,26 +35,30 @@ const last = measured[measured.length - 1];
 const estimate = [last, [182, 60.97], [189, 61.52], [196, 62.08], [203, 62.64],
   [210, 63.14], [217, 63.61], [224, 64.07], [231, 64.53]];
 const today = estimate[estimate.length - 1];
-const x = (day: number) => 26 + Math.round(day * 2540 / 236) / 10;
-const y = (cm: number) => Math.round((216 - (cm - 30) * 5) * 10) / 10;
+const timeline = [
+  { day: 0, label: 'Born', date: 'Jan 6' },
+  { day: dueDay, label: 'Due date', date: 'Mar 31' },
+  { day: last[0], label: 'Checkup', date: 'Jun 30' },
+  { day: today[0], label: 'Today', date: 'Aug 25' },
+];
+const x = (day: number) => 28 + Math.round(day * 2540 / 236) / 10;
+const y = (cm: number) => Math.round((172 - (cm - 30) * 4) * 10) / 10;
 const points = (rows: number[][], column = 1) =>
   rows.map(row => `${x(row[0])},${y(row[column])}`).join(' ');
 ---
 
 <div class="chart">
-  <div class="heading">
-    <h3>Length percentiles</h3>
-    <span>Example</span>
-  </div>
+  <h3>Length percentiles</h3>
+  <div class="context">Example for a baby born at 28 weeks</div>
   <div class="values">
     <div>Last measured<b>{last[1]} <small>cm</small></b></div>
     <div>Estimated today<b>{today[1].toFixed(1)} <small>cm</small></b></div>
   </div>
-  <svg viewBox="0 0 320 222" role="img" aria-label="A boy born January 6 at 28 weeks measured 35.5 cm at birth. Shading shows the 3rd to 97th percentiles, with a line at the median. Fenton starts at birth and WHO starts on his March 31 due date. The last measured length was at the 31st percentile on June 30. A dotted line leads to today’s estimated length.">
-    {[40, 50, 60, 70].map(cm => (
+  <svg viewBox="0 0 320 217" role="img" aria-label="The baby measured 35.5 cm at birth on January 6. Fenton shading starts at birth and WHO shading starts at the March 31 due date. Each band covers the 3rd to 97th percentiles, with a line at the median. His last measurement was 60.4 cm on June 30, at the 31st percentile. The dotted line leads to an estimated 64.5 cm on August 25.">
+    {[30, 40, 50, 60, 70].map(cm => (
       <g>
-        <text x="18" y={y(cm)+4} text-anchor="end">{cm}</text>
-        <path d={`M26 ${y(cm)}H280`} stroke="#e4e9ed" />
+        <text x="19" y={y(cm)+4} text-anchor="end">{cm}</text>
+        <path d={`M28 ${y(cm)}H282`} stroke="#e4e9ed" />
       </g>
     ))}
     {[fenton, who].map(rows => (
@@ -63,18 +67,20 @@ const points = (rows: number[][], column = 1) =>
         <polyline points={points(rows, 2)} stroke="currentColor" opacity=".7" stroke-width="1.3" fill="none" />
       </g>
     ))}
-    <text class="fenton" x="36" y="104">Fenton</text>
-    <text class="who" x="251" y="92">WHO</text>
     {['3rd', '50th', '97th'].map((label, i) => (
-      <text x="286" y={y(who[who.length - 1][i + 1]) + 4}>{label}</text>
+      <text x="288" y={y(who[who.length - 1][i + 1]) + 4}>{label}</text>
     ))}
-    <path d={`M${x(dueDay)} 66V${y(49.7)}`} stroke="#82919a" stroke-dasharray="3 4" />
-    <text x={x(dueDay)} y="55" text-anchor="middle">Due Mar 31</text>
-    <path d={`M${x(last[0])} ${y(last[1])}V119`} stroke="currentColor" />
-    <text class="callout" x={x(last[0])} y="136" text-anchor="middle">Jun 30</text>
-    <path d={`M26 ${y(measured[0][1])}L48 199H69`} stroke="currentColor" fill="none" />
-    <rect x="69" y="185" width="182" height="27" rx="13.5" fill="#e5f4f2" />
-    <text x="160" y="203" text-anchor="middle" class="callout">Born Jan 6 at 28 weeks</text>
+    {[measured[0], last, today].map(([day, cm]) => (
+      <path d={`M${x(day)} ${y(cm)}V${y(30)}`} stroke="#cbd6de" />
+    ))}
+    {timeline.map(({ day, label, date }) => (
+      <g transform={`translate(${x(day)} 0)`} text-anchor="middle" font-size="14">
+        {day === dueDay && <path d={`M0 ${y(70)}V${y(30)}`} stroke="#687b88" stroke-dasharray="4 3" />}
+        <path d={`M0 ${y(30)}v5`} stroke="#82919a" />
+        <text class="event" y="192">{label}</text>
+        <text y="209">{date}</text>
+      </g>
+    ))}
     <g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
       <polyline points={points(measured)} />
       {measured.map(([day, cm]) => (
@@ -86,6 +92,10 @@ const points = (rows: number[][], column = 1) =>
       </g>
     </g>
   </svg>
+  <div class="legend">
+    <span class="fenton">Fenton <small>(preemie)</small></span>
+    <span class="who">WHO <small>(regular)</small></span>
+  </div>
 </div>
 
 <style>
@@ -98,13 +108,18 @@ const points = (rows: number[][], column = 1) =>
     font: 700 clamp(.75rem, 3.6cqw, 1rem)/1.3 var(--font-body);
     box-shadow: 0 .75rem 2rem #0002;
   }
-  .heading, .values { display: flex; align-items: center; justify-content: space-between; }
-  h3 { font-size: clamp(1rem, 5.3cqw, 1.5rem); letter-spacing: -.035em; }
-  .heading span { border-radius: 2rem; background: #f0f2f5; padding: .25em .7em; }
-  .values { text-align: center; margin-block: .9em; }
+  h3 { font-size: clamp(1rem, 5.3cqw, 1.5rem); letter-spacing: -.035em; text-align: center; }
+  .context { color: #46576b; text-align: center; font-weight: 500; }
+  .values {
+    display: flex;
+    text-align: center;
+    margin-block: 1em .75em;
+    color: #46576b;
+    font-weight: 500;
+  }
   .values div { width: 50%; }
   .values div + div { border-left: 1px solid #dbe2e8; }
-  b { display: block; font-size: 2em; letter-spacing: -.04em; }
+  b { display: block; font-size: 1.4em; font-weight: 600; letter-spacing: -.025em; margin-top: .1em; }
   b::before {
     content: "";
     display: inline-block;
@@ -113,18 +128,28 @@ const points = (rows: number[][], column = 1) =>
     border-radius: 50%;
     background: currentColor;
     border: .1em solid currentColor;
-    margin-right: .2em;
+    margin-right: .3em;
     vertical-align: .1em;
   }
   .values div + div b::before { background: white; }
   b, svg { color: var(--teal); }
-  small { font-size: .6em; }
+  b small { font-size: .75em; font-weight: 500; }
   svg { width: 100%; display: block; font-size: 13px; }
   text { fill: #46576b; }
-  .callout { fill: currentColor; font-size: 14px; }
+  .event { fill: var(--color-ink); }
   .fenton { color: #b65312; }
   .who { color: #4168ac; }
-  text.fenton, text.who { fill: currentColor; font-size: 15px; }
+  .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: .5em 1.25em; margin-top: .75em; }
+  .legend span { display: flex; align-items: center; gap: .3em; }
+  .legend small { color: #46576b; font-size: 1em; font-weight: 400; }
+  .legend span::before {
+    content: "";
+    width: 1.25em;
+    height: .85em;
+    border-radius: .15em;
+    background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+      color-mix(in srgb, currentColor 17%, white);
+  }
   @media (prefers-reduced-motion: no-preference) {
     :global(.back:not([inert])) .projection { animation: extend .8s .65s ease-out backwards; }
   }

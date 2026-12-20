@@ -129,6 +129,7 @@ const portraits: Partial<Record<string, EditorialArt>> = {
   'phone-hand-mode-one-handed': 'onehand',
   'pumping-tracker-private-data': 'privacy-yours',
   'screen-free-baby-tracking-clinical-guidance': 'why-life-copilot',
+  'staying-connected-with-your-baby-in-the-nicu': 'privacy-yours',
   'track-feeding-sleep-diapers-first-12-weeks': 'growth-door',
   'what-to-expect-age-specific-guidance': 'expect-month',
   'why-track-baby-sleep-feeds-diapers': 'laugh-washer',

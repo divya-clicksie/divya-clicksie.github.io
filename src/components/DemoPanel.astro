@@ -25,6 +25,10 @@ function rowColor(name: string) {
       Diaper: 'var(--color-diaper)', Bath: eventColors.bath } as Record<string, string>)[name];
   }
   if (art === 'diapers' && name === 'Wet') return 'var(--color-pee)';
+  if (art === 'voice-whisper') {
+    if (name === 'Nursing') return 'var(--color-nursing)';
+    if (name === 'Wet diapers') return 'var(--color-pee)';
+  }
   if (art === 'journal' && 'label' in panel && panel.label === 'Nursing log') return 'var(--color-nursing)';
   if (art === 'advanced' && name === 'Weight') return '#ad7969';
   return eventColors[art];
@@ -66,6 +70,11 @@ const sizes = article
         </div>
       ))}
     </div>
+    {art === 'voice-whisper' && !article && (
+      <p class="guidance-source">
+        Source · <a href="https://www.healthychildren.org/English/ages-stages/baby/breastfeeding/Pages/How-to-Tell-if-Baby-is-Getting-Enough-Milk.aspx" target="_blank" rel="noopener noreferrer">HealthyChildren.org (AAP)</a>
+      </p>
+    )}
   </div>
 )}
 
@@ -88,6 +97,8 @@ const sizes = article
     box-shadow: 0 .75rem 2rem #0002;
   }
   .example strong { margin: 0 0 .75rem; }
+  .guidance-source { margin: .75rem 0 0; font-size: .875rem; }
+  .guidance-source a { color: var(--color-brand-dark); text-decoration: underline; text-underline-offset: .15em; }
   .records {
     border-radius: .875rem;
     background: white;

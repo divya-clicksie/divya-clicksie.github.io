@@ -71,6 +71,7 @@ Blog and guide layouts provide article metadata and store links. Keep the public
 | Choose an app or switch | `/compare/` | Existing tracking articles for Huckleberry, Nara Baby and Baby Tracker by Nighp, with import steps linked from `/app/#switch` |
 | Check free access | `/blog/tracking/free-baby-tracker-no-paywalls/` | `/pricing/#free`, `/pricing/#plus` |
 | Share a shift | `/blog/caregiver/how-to-share-baby-tracking-with-nanny/` | `/caregivers/#invite`, `/privacy/` |
+| Stay connected from outside the NICU | `/blog/caregiver/staying-connected-with-your-baby-in-the-nicu/` | `/caregivers/#invite`, `/blog/product/fenton-preemie-growth-charts/` |
 | Print a handoff | `/blog/caregiver/returning-to-work-baby-caregiver-handoff/` | `/blog/caregiver/grandma-baby-handoff-checklist/` |
 | Keep pumping private | `/blog/privacy/pumping-tracker-private-data/` | `/exclusive-pumping/`, `/blog/feeding/exclusive-pumping-tracker/` |
 | Understand a nap | `/blog/product/why-nubo-does-not-predict-your-baby/` | `/app/#sleep`, `/pricing/` |
@@ -1546,6 +1547,8 @@ These are natural minis (500-700 words). Interleave between full posts for publi
 
 [2026-12-20] REVISED. After independent editorial reviews, clarified trial costs, sleep estimate eligibility and export steps in the Huckleberry, Nara Baby and NIGHP comparisons. Made the return-to-work handoff example more specific and moved the age calculator to the checkup section of the first 12 weeks guide. Kept article URLs and section links. Local changes only.
 
+[2026-12-20] DONE. Added a caregiver article on staying connected with a baby in the NICU. Covered family calls, the timing of shared updates, Bluetooth restrictions, hospital approval for staff voice logging and a link to the Fenton chart guide. Checked parent guidance from Wolfson Children’s and London Health Sciences Centre. Local changes only.
+
 ---
 
 ## Summary Tracker
@@ -1585,3 +1588,4 @@ Original IDs, planned lengths and completion dates are retained. See the executi
 | BONUS | Nubo Bluetooth sync | 4 | Medium | 900-1,100 | `DONE` | 2026-06-01 |
 | BONUS | Free Home Screen widgets on iPhone | 4 | Mini | 500-800 | `DONE` | 2026-12-19 |
 | BONUS | How Nubo Intelligence helps before you ask | 4 | Mini | 500-800 | `DONE` | 2026-12-19 |
+| BONUS | How to stay connected with your baby in the NICU | 4 | Medium | 900-1,100 | `DONE` | 2026-12-20 |

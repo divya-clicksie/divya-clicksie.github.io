@@ -4,8 +4,10 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import StoreLinks from '../components/StoreLinks.astro';
 import IntelligenceTag from '../components/IntelligenceTag.astro';
+import IntelligencePanel from '../components/IntelligencePanel.astro';
 import HomeFeed from '../components/HomeFeed.astro';
 import NightShiftDemo from '../components/NightShiftDemo.astro';
+import VoiceLoggingDemo from '../components/VoiceLoggingDemo.astro';
 import { lineup } from '../data/homeLineup';
 import OptionalImprints from '../components/imprints/OptionalImprints.astro';
 import EditorialPicture from '../components/EditorialPicture.astro';
@@ -60,23 +62,41 @@ const portraits = ['embrace', 'embrace-02', 'embrace-03', 'embrace-04'].map(name
       </noscript>
       <div class="opening">
         <h1>A free baby log <span>you can share</span></h1>
-        <p class="lead">Keep track of feeds, naps and diaper changes on iPhone and Android.</p>
+        <p class="lead">Track feeds, naps and diapers with a tap or your voice. Everyone you invite stays in sync.</p>
         <a class="rating" href={appStoreURL} target="_blank" rel="noopener noreferrer">
           <span aria-hidden="true">★★★★★</span>
           <strong>4.9/5</strong> on the US App Store
         </a>
         <StoreLinks placement="hero" />
-        <p class="optional">No subscription or extra device needed.</p>
+        <p class="optional">Start without an account. Sign in to share.</p>
         <ul class="trust" aria-label="App highlights" role="list">
           <li class="checked">Unlimited caregivers</li>
           <li class="checked">Works offline</li>
-          <li><IntelligenceTag /></li>
+          <li class="learn">
+            <a id="intelligence-link" href={links.intelligenceGuide}>
+              <IntelligenceTag />
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 3 5 5-5 5" />
+              </svg>
+            </a>
+          </li>
           <li class="checked">No ads</li>
         </ul>
       </div>
     </section>
 
+    <IntelligencePanel />
     <NightShiftDemo />
+
+    <section class="after-demo" aria-labelledby="after-demo-title">
+      <div>
+        <h2 id="after-demo-title">Ready for the next feed?</h2>
+        <p>Start free. No subscription or extra device needed.</p>
+      </div>
+      <StoreLinks placement="demo" align="center" />
+    </section>
+
+    <VoiceLoggingDemo />
 
     <HomeFeed posts={lineup} initialCount={12} />
     <script>
@@ -223,7 +243,7 @@ const portraits = ['embrace', 'embrace-02', 'embrace-03', 'embrace-04'].map(name
     font-weight: 550;
     line-height: 1.3;
   }
-  .trust li {
+  .trust .checked, .learn a {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -233,6 +253,14 @@ const portraits = ['embrace', 'embrace-02', 'embrace-03', 'embrace-04'].map(name
     border-radius: 2rem;
     background: #faf4e811;
   }
+  .learn a {
+    height: 100%;
+    color: #ffda8d;
+    border-color: #ffda8d99;
+    background: #ffda8d14;
+  }
+  .learn a:hover { background: #ffda8d2b; }
+  .learn a > svg { flex: none; }
   .trust .checked::before {
     content: "";
     width: .65em;
@@ -253,7 +281,7 @@ const portraits = ['embrace', 'embrace-02', 'embrace-03', 'embrace-04'].map(name
     .rating { font-size: .875rem; }
     .rating span { font-size: 1em; letter-spacing: 0; }
     .trust { font-size: .8125rem; }
-    .trust li { padding: .45em; gap: .3em; }
+    .trust .checked, .learn a { padding: .45em; gap: .3em; }
   }
   @media (width < 35.5rem) {
     .opening { text-align: center; }
@@ -303,6 +331,24 @@ const portraits = ['embrace', 'embrace-02', 'embrace-03', 'embrace-04'].map(name
   }
 
   h2 { font-size: clamp(1.875rem, 3.6vw, 3.15rem); line-height: 1.1; letter-spacing: -.04em; }
+  .after-demo {
+    display: grid;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+    padding: clamp(1.5rem, 3vw, 2.5rem) var(--gutter);
+    background: var(--color-canvas);
+  }
+  .after-demo h2 { font-size: clamp(1.5rem, 2.5vw, 2.25rem); }
+  .after-demo p { margin-top: .375rem; font-size: 1rem; line-height: 1.4; text-wrap: balance; }
+  @media (min-width: 48rem) {
+    .after-demo {
+      grid-template-columns: minmax(0, max-content) 21rem;
+      justify-content: center;
+      text-align: left;
+      gap: clamp(2rem, 7vw, 8rem);
+    }
+  }
   .spread {
     display: grid;
     gap: 1.5rem;
@@ -366,6 +412,7 @@ const portraits = ['embrace', 'embrace-02', 'embrace-03', 'embrace-04'].map(name
     .downloads { grid-area: 1/2/4; align-self: center; margin-top: 0; }
   }
   @media print {
+    .after-demo { display: none; }
     main { font-size: 10.5pt; line-height: 1.4; }
     .welcome, .spread {
       grid-template-columns: repeat(2, minmax(0, 1fr));

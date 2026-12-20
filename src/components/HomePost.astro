@@ -16,10 +16,10 @@ const openLabels: Record<string, string> = {
   vault: 'Explore Care Vault',
   'sleep-mandala': 'Explore designs',
   'ember-night': 'Compare modes',
-  'night-feed-hero': 'See a bottle example',
+  'night-feed-hero': 'See how a bottle syncs',
   'remote-nap': 'See a nap example',
   sounds: 'Try Gentle Shush',
-  milestones: 'Try the milestone rings',
+  milestones: 'Watch the milestone rings',
   rhythm: 'See sleep and wake windows',
   'privacy-hands': 'How we protect your data',
 };
@@ -236,7 +236,7 @@ const sizes = 'auto, (min-width: 60rem) 34vw, (min-width: 40rem) 50vw, 100vw';
     padding: var(--inset) var(--inset) var(--bottom);
     background: radial-gradient(ellipse at top, #ffffff14, transparent 75%), var(--shade);
   }
-  .voice-review .back, .watch .back, .offline-flight .back { gap: .5rem; }
+  .night-feed-hero .back, .voice-review .back, .watch .back, .offline-flight .back { gap: .5rem; }
   .live-glance .front {
     min-height: min(calc(142cqw + 4.5rem), 50rem);
     --photo: min(92cqw, 32rem);
@@ -268,6 +268,10 @@ const sizes = 'auto, (min-width: 60rem) 34vw, (min-width: 40rem) 50vw, 100vw';
   }
   .controls .action { gap: .5rem; }
   .controls .close { color: inherit; }
+  @container (width < 23rem) {
+    .night-feed-hero .controls .action { gap: .25rem; font-size: .9375rem; }
+    .night-feed-hero .controls { column-gap: .5rem; }
+  }
   .action:focus-visible { outline-color: white; box-shadow: none; }
   .front .action::after {
     content: "";
@@ -348,6 +352,7 @@ const sizes = 'auto, (min-width: 60rem) 34vw, (min-width: 40rem) 50vw, 100vw';
   .vault .front { min-height: 34rem; }
   .milestones .front { min-height: 37rem; }
   .rhythm .front { min-height: 33.5rem; }
+  .growth-door .front { min-height: clamp(34rem, calc(110cqw + 11.5rem), 44rem); }
   .rhythm .feature-heading, .growth-door .feature-heading { text-wrap: balance; }
   .milestones .back, .rhythm .back { gap: .5rem; }
   .pump-sides .back, .handoff .back, .message-note .back, .vault .back { gap: .5rem; }
@@ -440,7 +445,7 @@ const sizes = 'auto, (min-width: 60rem) 34vw, (min-width: 40rem) 50vw, 100vw';
     font: 400 clamp(1.875rem, 10.5cqw, 3.625rem)/1.04 var(--font-speech);
     letter-spacing: -.05em;
   }
-  .remote-nap .caption h2 {
+  .remote-nap .caption h2, .diapers .caption h2 {
     font-size: clamp(1.5rem, 7.9cqw, 3rem);
     text-wrap: balance;
   }

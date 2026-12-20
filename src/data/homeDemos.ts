@@ -6,6 +6,7 @@ import { forecastsQualifier, hasForecasts, onDevice } from './productFacts';
 type Panel =
   | { kind: 'screen'; label: string; image: DiscoveryImage }
   | { kind: 'entry'; label: string; icon: 'bottle' | 'pee' | 'sleep'; time: string; amount?: string }
+  | { kind: 'remote-bottle' }
   | { kind: 'nap'; label: string; phone: 'iphone' | 'android' }
   | { kind: 'nursing' }
   | { kind: 'live-activities' }
@@ -75,15 +76,16 @@ export const homeDemos = {
     { kind: 'entry', label: 'Wet diaper', icon: 'pee', time: '9:02 AM' },
     { kind: 'entry', label: 'Sleep', icon: 'sleep', time: '9:14 AM – 9:55 AM', amount: '41m' }),
   'ember-night': demo('Same logs, different light.', { kind: 'appearance' }),
-  diapers: demo('Since breakfast', example('Journal · Today', ['Wet', '8:15 AM'], ['Dirty', '9:10 AM'], ['Wet', '10:30 AM'], ['Total', '3 changes'])),
+  diapers: demo('Yesterday’s diaper log', example('Logged by you, Dad and Grandma',
+    ['Wet', '7 diapers'], ['Dirty', '3 diapers'])),
   'twins-pair': profiles(['Sleep', 'Awake', 'Last nap ended at 9:55 AM']),
   'food-face': demo('The first spoonful', example('Food journal', ['Sweet potato', 'Dec 6', '12:15 PM'], ['Observation', '', 'Wrinkled her nose, then reached for the spoon.'])),
   rhythm: demo('', { kind: 'rhythm' }),
-  milestones: demo('', { kind: 'milestones' }),
+  milestones: demo('Watch the rings close as your baby grows.', { kind: 'milestones' }),
   'growth-door': demo('', { kind: 'growth' }),
   'notice-look': demo('Daily bottle totals', example('Nubo Noticed', ['Last week', '20 oz', 'Daily average'], ['This week', '24 oz', 'Daily average'])),
   'alexa-hands': demo('“Alexa, tell Newborn Tracker that my child had three ounces of formula.”', bottle),
-  'night-feed-hero': demo('Press the bottle button', screen(media['remote-angle']), screen(media['handoff-owner'], 'On your phone after sync')),
+  'night-feed-hero': demo('', { kind: 'remote-bottle' }),
   'remote-nap': demo('Tap Sleep, then Awake', screen(media['remote-angle']), screen(media['sleep-history'], 'On your shared timeline after sync')),
   'plus-team': demo('One subscription for Mia’s caregivers',
     example('Mia’s profile after sync', ['Alex', 'Plus', 'Subscriber'], ['Sam', 'Plus', 'Approved caregiver'], ['Grandma', 'Plus', 'Approved caregiver'])),
@@ -110,7 +112,10 @@ export const homeDemos = {
   sounds: demo('', { kind: 'sounds' }),
   'live-glance': demo('Without unlocking your phone.', { kind: 'live-activities' }),
   backup: demo('Before switching phones', example('iCloud backup', ['Last backup', 'Today', '8:15 AM'])),
-  'voice-whisper': demo('A week old', example('What To Expect', ['Feeding', '', 'How often do newborns eat?'], ['Diapers', '', 'What counts as a wet diaper?'])),
+  // Day 7 in the apps’ What To Expect dataset: bf_day5_14 and diapers_day4_7.
+  'voice-whisper': demo('At 7 days old', example('What To Expect',
+    ['Nursing', '8–12 times a day', 'Feeds often come close together in the evening. This is called cluster feeding.'],
+    ['Wet diapers', '6 or more a day', 'If you count fewer than six in 24 hours, call your baby’s doctor.'])),
   reminders: demo('Two hours after the feed', example('Formula · 2-hour reminder', ['Bottle logged', '10:10 AM'], ['Reminder', '12:10 PM'])),
   vault: demo('', { kind: 'vault' }),
   reading: demo('Three times before lunch', example('Reading', ['The Yellow Duck', '11:15 AM', 'Asked for the duck book again!'])),

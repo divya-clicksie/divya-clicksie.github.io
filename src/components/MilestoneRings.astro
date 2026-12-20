@@ -1,179 +1,95 @@
 ---
-// Six-month examples from Nubo's CDCMilestoneData. The checkmarks are fictional.
-// Ring order, colors and proportions follow MilestoneCategory and MilestoneRingsView on iOS.
-const groups = [
-  {
-    name: 'Physical', title: 'Physical development', color: '#4dc78c',
-    skills: ['Rolls from tummy onto back', 'Pushes up on straight arms during tummy time', 'Leans on hands while sitting'],
-    logged: 2,
-  },
-  {
-    name: 'Cognitive', title: 'Cognitive skills', color: '#fab840',
-    skills: ['Explores objects by mouthing them', 'Reaches to grab a toy', 'Closes lips to show they’ve had enough food'],
-    logged: 1,
-  },
-  {
-    name: 'Language', title: 'Language and communication', color: '#4dadeb',
-    skills: ['Takes turns making sounds with you', 'Blows raspberries', 'Squeals'],
-    logged: 3,
-  },
-  {
-    name: 'Social', title: 'Social and emotional skills', color: '#f56180',
-    skills: ['Recognizes familiar people', 'Enjoys looking in the mirror', 'Laughs'],
-    logged: 1,
-  },
-];
+// Outer to inner in Nubo: movement, thinking, language, social and emotional.
+const rings = ['#4dc78c', '#fab840', '#4dadeb', '#f56180'];
+const ages = ['2 months', '4 months', '6 months', '9 months', '1 year', '15 months'];
 ---
 
-<milestone-rings>
-  <div class="sample">
-    <div class="heading">
-      <h3>6 months</h3>
-      <span>Sample checklist</span>
-    </div>
-    <div class="summary">
-      <div class="chart">
-        <svg viewBox="-54 -54 108 108" fill="none" stroke-width="7" stroke-linecap="round" aria-hidden="true">
-          {groups.map(({ color }, i) => (
+<div class="story">
+  <ol role="list" aria-label="Example milestone log">
+    {ages.map((age, i) => (
+      <li style={`--index:${i}`} class:list={{ pause: age === '6 months' }}>
+        <svg viewBox="-55 -55 110 110" fill="none" stroke-width="7" stroke-linecap="round" aria-hidden="true">
+          {rings.map((color, j) => (
             <g stroke={color} transform="rotate(-90)">
-              <circle r={50 - i * 9} opacity=".15" />
-              <circle class="arc" r={50 - i * 9} pathLength="1" stroke-dasharray="1" />
+              <circle r={50 - j * 9} opacity=".2" />
+              <circle class="arc" r={50 - j * 9} pathLength="1" stroke-dasharray="1" style={`--ring:${j}`} />
             </g>
           ))}
         </svg>
-        <output aria-atomic="true"><b></b> logged</output>
-      </div>
-      <div role="group" aria-label="Choose a milestone category">
-        {groups.map(({ name, color, logged, skills }) => (
-          <button type="button" style={`--ring:${color}`} aria-pressed={name === 'Social' ? 'true' : 'false'}>
-            {name} <span>{logged}/{skills.length}</span>
-          </button>
-        ))}
-      </div>
-    </div>
-    {groups.map(({ name, title, color, skills, logged }) => (
-      <fieldset hidden={name !== 'Social'} style={`--ring:${color}`}>
-        <legend>{title}</legend>
-        {skills.map((skill, index) => (
-          <label>
-            <input type="checkbox" checked={index < logged} />
-            {skill}
-          </label>
-        ))}
-      </fieldset>
+        {age}
+      </li>
     ))}
+  </ol>
+  <div class="captions">
+    <p class="intro">
+      <strong>One baby’s story</strong>
+      Her family logs a smile, then a chuckle. The rings fill with each entry.
+    </p>
+    <p class="question">
+      <strong>At 6 months, they ask her doctor</strong>
+      “She chuckles, but we haven’t heard a full laugh yet. Should we do a developmental screening?”
+    </p>
+    <p class="laugh">Then one day, Dad sneezes. They log her first laugh.</p>
+    <p class="advice">
+      <strong>Act early</strong>
+      If your baby misses a milestone, loses a skill or you’re worried, talk to their doctor right away.
+    </p>
   </div>
-  <p>Choose a category and check what you’ve seen. There’s no score.</p>
-</milestone-rings>
-
-<script>
-  class MilestoneRings extends HTMLElement {
-    connectedCallback() {
-      const buttons = this.querySelectorAll('button');
-      const lists = this.querySelectorAll('fieldset');
-      const arcs = this.querySelectorAll<SVGCircleElement>('.arc');
-      const total = this.querySelector('output b')!;
-
-      const update = () => {
-        let logged = 0;
-        let count = 0;
-        lists.forEach((list, i) => {
-          const checked = list.querySelectorAll(':checked').length;
-          const size = list.elements.length;
-          buttons[i].querySelector('span')!.textContent = checked + '/' + size;
-          arcs[i].style.strokeDashoffset = String(1 - checked / size);
-          arcs[i].style.visibility = checked ? 'visible' : 'hidden';
-          logged += checked;
-          count += size;
-        });
-        total.textContent = logged + '/' + count;
-      };
-
-      buttons.forEach((button, index) => {
-        button.onclick = () => {
-          lists.forEach((list, i) => {
-            list.hidden = index !== i;
-            buttons[i].setAttribute('aria-pressed', String(index === i));
-          });
-        };
-      });
-      this.onchange = update;
-      update();
-    }
-  }
-  customElements.define('milestone-rings', MilestoneRings);
-</script>
+</div>
 
 <style>
-  milestone-rings {
-    display: block;
-    font: 500 clamp(.9375rem, 4cqw, 1.125rem)/1.3 var(--font-body);
-    font-variant-numeric: tabular-nums;
+  .story {
+    --start: .5s;
+    --interval: 1.5s;
+    --pause: 8s;
+    --question: calc(var(--start) + 3 * var(--interval));
+    --resume: calc(var(--question) + var(--pause));
+    --finish: calc(var(--resume) + 3 * var(--interval));
+    font: 500 clamp(1rem, 4.5cqw, 1.25rem)/1.38 var(--font-body);
   }
-  .sample {
-    padding: min(4cqw, 1.25rem);
-    color: var(--color-ink);
-    background: white;
-    border-radius: 1.4rem;
-    box-shadow: 0 .75rem 2rem #0002;
-  }
-  .heading, button, label { display: flex; align-items: center; gap: .5rem; }
-  .heading { justify-content: space-between; }
-  h3 { font-size: clamp(1.25rem, 6cqw, 1.75rem); }
-  .heading span { color: var(--color-text-secondary); font-size: .88em; }
-  .summary {
+  ol {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(max-content, 1.12fr);
-    align-items: center;
-    gap: min(3cqw, 1rem);
-    margin: .75rem 0 1rem;
-  }
-  .chart { position: relative; container-type: inline-size; }
-  svg { display: block; width: 100%; }
-  output {
-    display: grid;
-    align-content: center;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1em .4rem;
+    list-style: none;
     text-align: center;
-    position: absolute;
-    inset: 0;
-    font-size: clamp(.625rem, 8cqw, .875rem);
-    line-height: 1.2;
+    font-size: .93em;
+    font-weight: 650;
   }
-  output b { font-size: 1.25em; }
-  button {
-    cursor: pointer;
-    background: none;
-    color: inherit;
-    border: 0;
-    padding: 0 .55em;
-    width: 100%;
-    min-height: 40px;
-    border-radius: .75rem;
-    font-size: .94em;
+  li { --delay: calc(var(--start) + var(--interval) * var(--index)); }
+  .pause ~ li { --delay: calc(var(--start) + var(--interval) * var(--index) + var(--pause) + .9s); }
+  svg { display: block; width: 92%; max-width: 7.5rem; margin: 0 auto .4em; }
+  .captions { display: grid; gap: 1em; margin-top: 1.4em; text-wrap: pretty; }
+  strong { display: block; color: var(--accent); margin-bottom: .25em; }
+  .intro, .laugh { display: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pause g:last-child .arc { stroke-dashoffset: .3333; }
   }
-  button::before {
-    content: '';
-    width: .72em;
-    height: .72em;
-    border-radius: 50%;
-    background: var(--ring);
-  }
-  button span { margin-left: auto; }
-  button:hover { background: #f5f5f5; }
-  button[aria-pressed=true] {
-    font-weight: 700;
-    background: color-mix(in srgb, var(--ring) 15%, white);
-    box-shadow: inset 0 0 0 1.5px var(--ring);
-  }
-  fieldset { min-width: 0; border: 0; }
-  legend { font: 700 1.07em/1.3 var(--font-display); margin-bottom: .35rem; }
-  label { cursor: pointer; min-height: 44px; padding: .4em 0; gap: .7em; }
-  label + label { border-top: 1px solid #1921291a; }
-  input { flex: none; width: 1.35em; height: 1.35em; cursor: pointer; accent-color: var(--ring); }
-  p { margin-top: 1rem; line-height: 1.4; text-wrap: pretty; }
   @media (prefers-reduced-motion: no-preference) {
-    .arc { transition: stroke-dashoffset .5s ease-out; }
-    :global(.back:not([inert])) .arc { animation: fill-ring 1s ease-out .35s backwards; }
+    :global(.back:not([inert])) .arc {
+      animation: fill-ring .82s ease-in-out calc(var(--delay) + var(--ring) * .15s) backwards;
+    }
+    /* Hold at two of three social milestones until the example laugh is logged. */
+    :global(.back:not([inert])) .pause g:last-child .arc {
+      animation: partial-ring .82s ease-out calc(var(--delay) + .45s) both,
+                 close-ring .7s ease-in-out var(--resume) forwards;
+    }
+    .captions p { display: block; grid-area: 1/1; }
+    .intro { --in: 0s; --out: var(--question); }
+    .question { --in: var(--question); --out: var(--resume); }
+    .laugh { --in: var(--resume); --out: var(--finish); }
+    :global(.back:not([inert])) .captions p {
+      animation: appear .3s ease-out var(--in) backwards,
+                 disappear .25s ease-in calc(var(--out) - .25s) forwards;
+    }
+    :global(.back:not([inert])) .captions .advice {
+      animation: appear .35s ease-out var(--finish) backwards;
+    }
   }
-  @keyframes fill-ring { from { stroke-dashoffset: 1; } }
+  @keyframes fill-ring { from { stroke-dashoffset: 1; opacity: 0; } 10% { opacity: 1; } }
+  @keyframes partial-ring { from { stroke-dashoffset: 1; opacity: 0; } 10% { opacity: 1; } to { stroke-dashoffset: .3333; } }
+  @keyframes close-ring { from { stroke-dashoffset: .3333; } to { stroke-dashoffset: 0; } }
+  @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes disappear { to { opacity: 0; } }
 </style>
