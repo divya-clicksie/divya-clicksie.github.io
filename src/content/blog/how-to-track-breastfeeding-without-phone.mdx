@@ -2,7 +2,7 @@
 title: "How to track breastfeeding without reaching for your phone"
 description: "Keep a short nursing note, start and switch sides on Apple Watch, or use Nubo Remote. See how each records the end of a feed and what others can see."
 datePublished: "2026-01-29"
-dateModified: "2026-12-19"
+dateModified: "2026-12-20"
 author: "Nubo Team"
 category: "feeding"
 primaryKeyword: "how to track breastfeeding"
@@ -10,6 +10,8 @@ excerpt: "The phone is charging across the room. A paper note, a Watch timer or 
 tags: ["how to track breastfeeding", "nursing timer", "Apple Watch", "Nubo Remote", "nursing details"]
 ---
 
+import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
+import NursingTimerCard from '../../components/NursingTimerCard.astro';
 import Example from '../../components/editorial/Example.astro';
 import { onDevice, hasNursingControls, nursingQualifier, pumpingQualifier } from '../../data/productFacts';
 
@@ -24,6 +26,13 @@ Imagine a feed starts at 3:14 a.m. on the left. You switch at 3:22 and finish on
 > Tuesday, 3:14 to 3:28 a.m. Left 8 min, right 6 min. Tried a different chair.
 
 The time on each side adds up to 14 minutes. If you didn’t see the clock when you switched, write “left then right” and leave the split open. If the feed crosses midnight, include the date so it’s clear which night you mean.
+
+<FeatureDemo art="nursing-clock" caption="The most recent side appears first in the history. The two rows add up to one 14-minute feed.">
+  <NursingTimerCard sides={[
+    { name: 'Left', minutes: 8, range: '3:14 am to 3:22 am' },
+    { name: 'Right', minutes: 6, range: '3:22 am to 3:28 am' },
+  ]} />
+</FeatureDemo>
 
 A timer records time. It can’t tell you how much milk your baby drank. If you’re [worried about intake](/blog/feeding/is-my-newborn-eating-enough/) or feeding hurts, contact your baby’s clinician or a lactation professional. Ask what they’d like you to record.
 

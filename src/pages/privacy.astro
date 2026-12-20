@@ -10,7 +10,7 @@ import { onDevice, hasImprints, imprintsQualifier, hasNursingControls, nursingQu
 
 const preview = articlePreview('pumping-tracker-private-data');
 const title = 'Who Can See Your Baby Logs? | Nubo Privacy Overview';
-const description = `Sign in ${pumpingQualifier || 'on iPhone or Android'} to track pumping privately for free. See which baby logs, notes and voice transcripts caregivers can see after sync.`;
+const description = 'See what caregivers can view in Nubo, how to share recent logs with a temporary caregiver and which pumping records stay private.';
 const jsonLd = {
   '@type': 'WebPage', name: title, description, url: 'https://www.nubotracker.com/privacy/',
   about: { '@id': 'https://www.nubotracker.com/app/#app' },
@@ -40,6 +40,7 @@ const screenSizes = '(min-width: 64rem) 448px, (min-width: 48rem) 42vw, (min-wid
       <div class="container">
         <a href="/privacy-policy/" class="text-link">Read the privacy policy</a>
         <a href="#sharing" class="text-link">Caregiver access</a>
+        <a href="#temporary-caregiver-access" class="text-link">Temporary access</a>
         <a href="#deletion" class="text-link">Backups and deletion</a>
       </div>
     </nav>
@@ -58,8 +59,18 @@ const screenSizes = '(min-width: 64rem) 448px, (min-width: 48rem) 42vw, (min-wid
         <div id="sharing">
           <dt>Inviting a caregiver</dt>
           <dd>
-            <p>Each person signs in separately. Caregivers you <a href="/caregivers/#invite">approve</a> can see past and new shared logs, including notes and saved transcripts. They can add, edit and delete entries. The app encrypts shared entries before sending them through Nubo’s service. Both phones need an internet connection to sync.</p>
+            <p>Each person signs in separately. When you <a href="/caregivers/#invite">invite a caregiver</a>, choose <strong>Ongoing</strong> or <strong>Temporary</strong> access. With ongoing access, the caregiver can see past and new shared logs, including notes and saved voice transcripts.</p>
+            <p>Caregivers can add, edit and delete shared entries. The app encrypts shared entries before sending them through Nubo’s service. Both phones need an internet connection to sync.</p>
             <p>Remove someone in <strong>Caregivers</strong> to stop future updates after sync. They can keep copies they saved separately.</p>
+          </dd>
+        </div>
+        <div id="temporary-caregiver-access">
+          <dt>Temporary Caregiver Access</dt>
+          <dd>
+            <p>As the profile owner, you <a href="/caregivers/#temporary-caregiver-access">set the duration</a> and choose whether to share recent logs before showing the QR code. The time starts when the caregiver joins.</p>
+            <p><strong>With recent logs on,</strong> your sitter can check how much your baby drank from the last bottle, when a nap ended or when you changed a diaper. Shared entries can include notes and saved voice transcripts. If you invite them from an iPhone, Nubo shares logs for activities that started in the 24 hours before they joined.</p>
+            <p><strong>With recent logs off,</strong> the invitation skips past logs. Either way, Nubo skips past milestones and keeps your pump log private. Your sitter can see new shared entries after sync.</p>
+            <p>When the time is up, connect to the internet and reopen Nubo on the phone you used to invite them. Nubo removes the caregiver automatically. Their phone updates when it syncs.</p>
           </dd>
         </div>
         <div>

@@ -2,9 +2,11 @@
 import CaregiverScreen from './CaregiverScreen.astro';
 
 const messages = [
-  { sender: 'Alex', time: '7:42 PM', text: 'She fell asleep to your song.' },
-  { sender: 'You', time: '7:43 PM', text: 'The one about the moon?' },
-  { sender: 'Alex', time: '7:44 PM', text: 'Yep! By the second verse.' },
+  {
+    sender: 'Mom', time: '10:15 AM',
+    text: 'Ella had a hard time settling this morning. Walking around with her helped more than rocking today.',
+  },
+  { sender: 'Dad', time: '10:18 AM', text: 'Good to know. I’ll try that this afternoon.', own: true },
 ];
 ---
 
@@ -33,8 +35,8 @@ const messages = [
     All messages auto-delete after 7 days.
   </p>
   <div class="day">Mon, Jun 8</div>
-  {messages.map(({ sender, time, text }) => (
-    <div class:list={['message', { own: sender === 'You' }]}>
+  {messages.map(({ sender, time, text, own }) => (
+    <div class:list={['message', { own }]}>
       <div class="metadata"><b>{sender}</b> · {time}</div>
       <p>{text}</p>
     </div>

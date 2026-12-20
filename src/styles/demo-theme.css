@@ -1,0 +1,11 @@
+.demo-theme { --shade: #0c1d35; --accent: #ffda8d; color: #fff8e8; }
+.demo-theme.teal { --shade: #03292c; }
+.demo-theme.plum { --shade: #42002a; --accent: #ffb6c9; }
+.demo-theme.mauve { --shade: #452038; --accent: #ffc5d7; }
+.demo-theme.ocean { --shade: #133d54; --accent: #ffbd93; }
+.demo-theme.rust { --shade: #62230f; }
+.demo-theme.forest { --shade: #073d31; --accent: #ffdf9e; }
+.demo-theme.berry { --shade: #530f20; --accent: #ffbeaf; }
+.demo-theme.violet { --shade: #301e4c; --accent: #ffceab; }
+.demo-theme.blue { --shade: #092771; }
+.demo-theme.ember-night { --shade: #310907; --accent: #ffb49d; }

@@ -2,13 +2,16 @@
 title: "How to read a Fenton growth chart for a baby born early"
 description: "Follow a preterm baby’s age in weeks from birth to the growth chart. Learn what corrected age means and what to ask when a clinic changes charts."
 datePublished: "2026-03-15"
-dateModified: "2026-12-19"
+dateModified: "2026-12-20"
 author: "Nubo Team"
 category: "product"
 primaryKeyword: "Fenton growth chart"
 excerpt: "Born at 28 weeks and now 14 weeks old. Why does the chart show 42 weeks, and how can corrected age be just two weeks?"
 tags: ["Fenton growth chart", "preterm growth", "corrected age", "postmenstrual age", "WHO growth charts"]
 ---
+
+import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
+import GrowthChart from '../../components/GrowthChart.astro';
 
 You’ve just told a relative your baby is 14 weeks old. At the next appointment, a nurse marks a point at 42 weeks on a **Fenton growth chart**. Then someone mentions two weeks of corrected age.
 
@@ -50,6 +53,10 @@ If the percentile looks different at the first visit after the switch, ask to se
 ## Keeping a copy in Nubo
 
 In [Nubo Baby Tracker](/app/), check the baby’s birth date and original due date. For babies born before 37 weeks, those dates help the app work out when to show a Fenton chart. Use the actual measurement date if you’re entering an older clinic visit.
+
+<FeatureDemo art="growth-door" title="Finding the due date on the chart" caption="This fictional baby was born at 28 weeks. The WHO shading starts at the March 31 due date. The solid dots show measurements and the dotted line shows an estimate.">
+  <GrowthChart />
+</FeatureDemo>
 
 Weight, length and head circumference each have their own units. Check whether the discharge sheet uses grams or kilograms and whether the app is set to centimeters or inches. If something looks unexpected, compare the entry with the original sheet before your next appointment.
 

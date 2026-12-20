@@ -18,7 +18,7 @@ The source of truth for current access, platform wording and release state is [p
 | How do I catch up? | Quick Log, manual entry or English in-app voice with review before saving. Voice processing runs on the phone. Saved entries can include a transcript that syncs or backs up. Alexa is a separate connected service with Nubo Plus and Amazon account linking. |
 | Can someone else see the last feed? | Unlimited caregiver sync is free. Use separate sign-ins, approval and a shared baby profile. Entries can be logged offline. The phones need to connect and sync before another person sees an update. |
 | What stays private? | Keep the signed-in parent’s free pumping record distinct from a bottle the baby drank. Use the platform qualifier. Explain exactly which records can sync or appear in a view. Avoid guarantees that nothing leaves a phone. |
-| What changes with Plus? | Make the free and paid boundaries explicit where the decision depends on them. Reminders, CSV export, Midnight Ember and iPhone Live Activities require Plus. Receiving a message and sending one have different access rules. Check owner permissions for Care Vault. |
+| What changes with Plus? | Make the free and paid boundaries explicit where the decision depends on them. Reminders are free. Auto Reminders, CSV export, Midnight Ember and iPhone Live Activities require Plus. Receiving a message and sending one have different access rules. Check owner permissions for Care Vault. |
 | Is there a trial? | Check the eligibility rules for the app Preview. A one-time 14-day Preview for an eligible born profile or confirmed arrival ends without starting a charge. A subscription is a separate purchase managed in the buyer’s store. |
 | Can I log from my wrist? | A compatible Apple Watch paired with an iPhone supports free logging. Keep Watch separate from Lock Screen controls and Alexa. |
 | Can I move my records? | Explain the source file, supported rows, child, time zone and duplicates. Qualify Huckleberry by platform. Use Nara Baby or Nubo CSV only where verified. There is no verified Nighp importer. Keep the original export. |
@@ -1529,6 +1529,18 @@ These are natural minis (500-700 words). Interleave between full posts for publi
 [2026-12-19] BONUS. DONE. Added a homepage post and `/blog/product/nubo-intelligence/`. One fictional family shows how Nubo Intelligence brings changes in bottle logs, a wind-down estimate and a voice entry into everyday tracking without a chat interface. Checked where Nubo Noticed appears in the iOS and Android source. Reviewed the local card and article on mobile and desktop, including keyboard navigation and the link without JavaScript. No deployment.
 
 [2026-12-19] REVISED. Expanded the Nubo Intelligence feature list, homepage card and article to explain proactive AI and predictive assistance without a chatbot. Checked editable bottle amounts and growth projections through today against the iOS and Android source. No deployment.
+
+[2026-12-19] REVISED. Corrected the reminder plan details in the newborn feeding schedule, eat-play-sleep routine, free tracker and Huckleberry comparison articles. Reminders are free. Auto Reminders require Nubo Plus. Local changes only.
+
+[2026-12-20] REVISED. Updated the Huckleberry, Nara Baby and Baby Tracker by NIGHP comparisons in place. Each now leads with a family decision, compares US pricing and sharing, and explains transfer limits. Checked the publishers’ pricing pages, support material and store listings. Kept the sample imports and cross-device example. Removed the standalone Imprints sections and preserved previous heading links. Direct NIGHP import and an official Huckleberry Alexa skill remain unverified. Local revision only.
+
+[2026-12-20] REVISED. Matched US App Store monthly and annual billing periods on the Huckleberry comparison. Replaced the sample CSV walkthrough with a single sentence about importing supported entries. Kept both previous import links. Local revision only.
+
+[2026-12-20] REVISED. Compared Nara Baby and Nubo monthly plans side by side and separated annual billing from lifetime access. Simplified the Nara CSV import to one sentence and kept prior section links. Local revision only.
+
+[2026-12-20] REVISED. Updated the Sleep Forecasts article at its original URL. Explained how a wind-down estimate helps parents prepare, why Nubo leaves the next feed time open and how parent-set reminders work. Checked hunger cues and individual feeding plans against American Academy of Pediatrics guidance. Local revision only.
+
+[2026-12-20] REVISED. Adapted homepage demos for 38 blog posts and the first 12 weeks guide, including the exclusive pumping pilot. Matched the examples to each article and retained app screenshots for specific steps. Checked the local build, mobile and desktop layouts, keyboard controls and homepage cards. No deployment.
 
 ---
 

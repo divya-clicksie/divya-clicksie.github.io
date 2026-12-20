@@ -2,7 +2,7 @@
 title: "A handoff checklist for Grandma’s first day"
 description: "Try a grandma baby handoff checklist for contacts, routines and comfort notes. See what belongs on a paper sheet or in Nubo’s shared Care Vault."
 datePublished: "2026-05-21"
-dateModified: "2026-12-19"
+dateModified: "2026-12-20"
 author: "Nubo Team"
 category: "caregiver"
 primaryKeyword: "grandma baby handoff checklist"
@@ -10,6 +10,8 @@ excerpt: "What helps the baby settle? Who can pick up if you’re stuck? Leave G
 tags: ["grandma baby handoff checklist", "Care Vault", "caregiver access", "care instructions"]
 ---
 
+import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
+import CareVault from '../../components/CareVault.astro';
 import { onDevice, hasNursingControls, nursingQualifier } from '../../data/productFacts';
 
 Your bag is half packed and Grandma is asking good questions. “Which number should I call if the office rings back? Where are the spare bottles? What’s that song that finally got her to settle?”
@@ -54,9 +56,13 @@ A note on the fridge is enough for many families. If you already use Nubo Baby T
 
 A profile owner can use Care Vault locally while signed out. A signed-in owner needs Nubo Plus to edit it or share it. Grandma can read the shared information when she has access. She doesn’t need a separate subscription to read it.
 
+<FeatureDemo art="vault" title="Grandma’s read-only view" caption="Open Ella’s bedtime routine to find the song. The contacts and phone numbers in this example are fictional.">
+  <CareVault inline routine="Sing the verse about the bus twice. Grandpa recorded it on your phone." />
+</FeatureDemo>
+
 Before sharing, check who’s connected to this baby and what’s in the vault. Shared information can sync to connected caregiver phones. {hasNursingControls && <>The owner can choose who sees it in the app{onDevice(nursingQualifier)}. That setting controls the view. </>}Read [how caregiver sharing works](/privacy/#sharing) before adding sensitive details.
 
-If the owner’s Plus access ends, they can still read existing entries. Check access before the next visit and keep essential numbers handy separately. If you regain Plus, check whether you need to confirm sharing again. [See what continues after Plus](/pricing/#after-plus).
+If the owner’s Plus access ends, they can still read existing entries. Check access before the next visit and keep essential numbers handy separately. If you regain Plus, check whether you need to confirm sharing again. [See what continues after Plus](/faq/#billing).
 
 ## Before the front door closes
 

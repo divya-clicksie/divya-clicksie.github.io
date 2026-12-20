@@ -40,7 +40,7 @@ function feature(
 
 export const productFacts = {
   intelligence: feature('Nubo Intelligence', 'Nubo Intelligence is not a chatbot. It provides proactive AI and predictive assistance right where you log and review your baby’s care.', 'Mixed',
-    'Observations need enough recent and earlier logs. Access depends on the plan and day of the week.', 'Voice logging, feed entry, growth charts and Nubo Noticed on iPhone and Android', released),
+    'Nubo Noticed needs enough recent and earlier logs. Access to Nubo Noticed depends on the plan and day of the week.', 'Voice logging, feed entry, growth charts and Nubo Noticed on iPhone and Android', released),
   logging: feature('Daily tracking', 'Log feeds, sleep, diapers, medicine, growth and notes.', 'Free',
     'Start on one phone without an account. Use a separate profile for each child.', 'US store descriptions and Free plan', both),
   quickLog: feature('Quick Log', 'Add a routine entry with a tap.', 'Free',
@@ -61,6 +61,9 @@ export const productFacts = {
     'Backup is separate from caregiver sync.', 'Backup settings and Free plan', released),
   sync: feature('Caregiver sync', 'Invite unlimited caregivers on iPhone and Android.', 'Free',
     'Sign in, accept the invitation and connect to sync the shared timeline.', 'US store descriptions and caregiver plan', both),
+  temporaryCaregiverAccess: feature('Temporary Caregiver Access',
+    'Invite a babysitter for the evening or grandparents for the weekend. Choose how long they have access. You can share recent logs so they know when your baby last ate, slept or had a diaper change.', 'Free',
+    'Once the time is up, Nubo removes them automatically when you reopen the app and sync.', 'Temporary caregiver access release plan for iPhone and Android', launch),
   handoff: feature('Caregiver handoff', 'When you take over, check Quick Actions for the latest feed, nap and diaper change after sync. Read Caregiver Messages for important updates.', 'Mixed',
     'Live Activities require a compatible iPhone. Sending messages requires Plus for the profile owner.', 'Quick Actions, Live Activities and Caregiver Messages', released),
   pumping: feature('Private pumping', 'Track pumping sessions and milk output in your own account.', 'Free',
@@ -100,8 +103,10 @@ export const productFacts = {
     'Receiving is free. Sending requires Plus for the profile owner. Messages stay visible for seven days.', 'Messages permissions and US App Store', { ios: 'listed', android: 'release' }),
   careVault: feature('Care Vault', 'Keep care notes and reference details together.', 'Mixed',
     'The profile owner can use it locally while signed out. A signed-in owner needs Plus to edit and share. Invited viewers have read-only access when permitted.', 'Care Vault access policy', released),
-  reminders: feature('Reminders', 'Set reminders for everyday care.', 'Plus',
-    'Allow notifications on your phone.', 'Reminder preferences and Plus feature checks', released),
+  reminders: feature('Reminders', 'Choose a date and time for a reminder, like “Pack the daycare bag” at 7 AM tomorrow.', 'Free',
+    'Allow notifications on your phone.', 'iOS and Android manual reminder editors', released),
+  autoReminders: feature('Auto Reminders', 'Choose how long after a feed you’d like a reminder. Each time you log a bottle, Nubo counts from the new feed time.', 'Plus',
+    'Allow notifications on your phone.', 'Auto Reminders settings and Plus access checks', released),
   charts: feature('Charts and trends', 'Review totals and patterns in your logs.', 'Free',
     'Only recorded events appear.', 'Journal and chart screens', released),
   rhythm: feature('Daily Rhythm', 'Chart sleep or another event type across days for free.', 'Mixed',
@@ -194,6 +199,10 @@ export const pumpingQualifier = qualifierFor('pumping');
 export const hasPlusSharing = platformsFor('plusSharing').length === 2;
 export const hasMondayNoticed = available('noticedMonday');
 export const intelligenceFeatures = [
+  {
+    name: 'Sleep interruptions',
+    detail: 'If your baby wakes briefly and settles back to sleep, Nubo recognizes the break in your logs and keeps both stretches in one sleep session.',
+  },
   ...(hasForecasts ? [{
     name: `Sleep forecasting${onDevice(forecastsQualifier)}`,
     detail: 'After you stop the Sleep timer, Nubo can suggest when to wind down for the next nap based on your baby’s age and recent sleep history.',
@@ -201,6 +210,10 @@ export const intelligenceFeatures = [
   {
     name: 'On-device voice logging',
     detail: 'Say what happened in English. Your phone picks out details like the time and amount for you to review, even offline.',
+  },
+  {
+    name: 'Observation titles and tags',
+    detail: 'Nubo Intelligence can use the words in a voice or text note to create a title and add tags directly on your phone.',
   },
   {
     name: 'Feed volume predictions',

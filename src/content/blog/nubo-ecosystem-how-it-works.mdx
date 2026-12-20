@@ -2,7 +2,7 @@
 title: "How Nubo Baby Tracker works across a family’s day"
 description: "Follow a bottle from voice review to a partner’s timeline. See when Quick Log, Apple Watch, Nubo Remote or Alexa might suit your family."
 datePublished: "2026-03-30"
-dateModified: "2026-12-19"
+dateModified: "2026-12-20"
 author: "Nubo Team"
 category: "product"
 primaryKeyword: "how Nubo Baby Tracker works"
@@ -10,7 +10,9 @@ excerpt: "A missed bottle, a morning shift change and a nap at home. See how dif
 tags: ["Nubo Baby Tracker", "Quick Log", "Apple Watch", "Nubo Remote", "Alexa", "caregiver sync"]
 ---
 
-import Example from '../../components/editorial/Example.astro';
+import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
+import WatchPreview from '../../components/WatchPreview.astro';
+import { media } from '../../data/discoveryMedia';
 import { onDevice, hasImprints, imprintsQualifier, hasForecasts, forecastsQualifier, pumpingQualifier } from '../../data/productFacts';
 
 The bottle was yours. The next shift is your partner’s. Neither of you wants to talk at 3 a.m. A single feed can show you **how Nubo Baby Tracker works**. One person saves it and the other can check it on their own phone after sync.
@@ -21,7 +23,10 @@ You can do that with the free app on iPhone and Android. No hardware or subscrip
 
 At 3:20 a.m. you notice the last bottle is missing. Open the microphone in the app and say, “She had three ounces of formula at 2:14 a.m.” Nubo Intelligence prepares an entry for review. Check the time, amount and type of feed, then save it.
 
-<Example image="voice-review" second="handoff-partner">A fictional feed. First, the review on iPhone. Then, the saved bottle on a partner’s Android phone after sync.</Example>
+<FeatureDemo art="voice-newborn" title="One bottle across two shifts" panels={[
+  { kind: 'screen', label: 'Review on your iPhone', image: media['voice-review'] },
+  { kind: 'screen', label: 'Android after sync', image: media['handoff-partner'] },
+]} caption="You spoke at 3:20 a.m. The saved feed still shows 2:14 a.m., when your baby drank the 3 oz." />
 
 English voice logging in the app is free. Speech processing runs on your phone. A saved entry can include a transcript that syncs along with the feed. If it’s too quiet to talk, use [Quick Log or enter the time by hand](/app/#voice).
 
@@ -38,6 +43,10 @@ On a compatible iPhone, [Nubo Plus Live Activities](/blog/caregiver/baby-care-at
 ## On a walk, use your wrist or your phone
 
 If your phone is at the bottom of a bag, a compatible [Apple Watch paired with your iPhone](/app/#watch) lets you log from your wrist for free. On Android you can use Quick Log or voice, and check recent care with a Home Screen widget.
+
+<FeatureDemo art="watch" title="On the walk" caption="Choose Bottle or Diaper to see what you could log from a paired Apple Watch while your iPhone stays in the bag.">
+  <WatchPreview />
+</FeatureDemo>
 
 If you don’t have either device to hand, take a note and [catch up when you get home](/blog/tracking/catch-up-baby-logging-after-the-fact/). Include the original time so the entry lands in the right part of the day.
 

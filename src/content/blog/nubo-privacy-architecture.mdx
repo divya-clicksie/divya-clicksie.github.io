@@ -2,7 +2,7 @@
 title: "Where does a baby log go after you save it?"
 description: "Follow a Nubo entry from your phone to another caregiver, a cloud backup or a shared file. Check what changes when you log by voice or ask for help."
 datePublished: "2026-03-28"
-dateModified: "2026-12-19"
+dateModified: "2026-12-20"
 author: "Nubo Team"
 category: "privacy"
 primaryKeyword: "baby tracker privacy"
@@ -10,7 +10,8 @@ excerpt: "Follow a single bottle from the voice review screen to the next caregi
 tags: ["baby tracker privacy", "caregiver sync", "cloud backup", "voice logging", "CSV import"]
 ---
 
-import Example from '../../components/editorial/Example.astro';
+import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
+import { media } from '../../data/discoveryMedia';
 import { onDevice, hasNursingControls, nursingQualifier, pumpingQualifier, hasImprints, imprintsQualifier } from '../../data/productFacts';
 
 It’s 3 a.m. and you’d rather get back to bed than read a privacy policy. If your question about baby tracker privacy is “Will anyone else see what I just said?”, the answer depends on what you save and whether you’ve shared your baby’s profile.
@@ -20,8 +21,6 @@ In Nubo Baby Tracker, speech processing happens on your phone. **A saved entry c
 ## Before you save
 
 Open the microphone in Nubo and say, “She had three ounces of formula at 2:14 a.m.” Nubo Intelligence prepares an entry for review. Check the amount, time and baby before you save. If there’s something you’d rather keep to yourself, leave it out of the spoken entry and the notes on the feed.
-
-<Example image="voice-review">A fictional bottle ready to review on iPhone. Check the time and amount before adding it to the timeline.</Example>
 
 You can use Quick Log if you’d rather tap. The optional [Alexa skill](/alexa/) works differently. It needs a linked account, an internet connection and Plus. Amazon handles the voice request, and the skill shares your child’s name and recent activities with Alexa.
 
@@ -37,7 +36,10 @@ When you sign in, Nubo uses account and device information to identify you and d
 
 After approval, the app encrypts shared activity entries before sending them through Nubo’s service. The service uses identifiers for the account, profile and recipient to route those updates. Both phones need a connection to sync.
 
-<Example image="handoff-partner">After sync, the next caregiver can see the same 2:14 a.m. bottle on Android.</Example>
+<FeatureDemo art="voice-mic" title="What syncs with a voice entry?" panels={[
+  { kind: 'screen', label: 'Your words before saving', image: media['voice-result'] },
+  { kind: 'screen', label: 'Android after sync', image: media['handoff-partner'] },
+]} caption="The bottle summary shows 3 oz at 2:14 a.m. A transcript can still be part of the shared record even when the summary shows only the feed." />
 
 **An invitation includes earlier entries.** Before a sitter joins, look back at the notes already on your baby’s profile. A remark about a difficult feed, for example, may have been written with just your partner in mind.
 

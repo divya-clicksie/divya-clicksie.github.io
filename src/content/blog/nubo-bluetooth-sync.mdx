@@ -2,7 +2,7 @@
 title: "How Nubo Remote syncs over Bluetooth"
 description: "See what each Nubo Remote button logs, how bottle amounts work and why a press can wait for a paired phone before another caregiver sees it."
 datePublished: "2026-06-01"
-dateModified: "2026-12-19"
+dateModified: "2026-12-20"
 author: "Nubo Team"
 category: "product"
 primaryKeyword: "Nubo Remote"
@@ -10,6 +10,7 @@ excerpt: "A press at 2:07 a.m. can reach your phone hours later. Follow it from 
 tags: ["Nubo Remote", "Bluetooth sync", "caregiver sharing", "bottle buttons", "nursing timer"]
 ---
 
+import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
 import { media } from '../../data/discoveryMedia';
 
 You pressed Sleep at 2:07 a.m. Your phone was charging in another room. When does the next caregiver see the nap?
@@ -22,7 +23,10 @@ Start with your baby’s profile in [Nubo Baby Tracker](/app/). Turn on Bluetoot
 
 You can use the free app without buying a Remote. If you do add one, you don’t need a subscription to sync your button presses.
 
-<img {...media['remote-angle']} sizes="(min-width: 47rem) 672px, 90vw" loading="lazy" decoding="async" />
+<FeatureDemo art="night-feed-hero" title="From the Remote to your phone" panels={[
+  { kind: 'screen', label: 'Three presses of Formula', image: media['remote-angle'] },
+  { kind: 'screen', label: 'After Bluetooth sync', image: media['handoff-owner'] },
+]} caption="In this example the default is 1 oz per press. The paired phone shows one 3 oz bottle at 2:14 a.m. Sharing it with another caregiver takes an internet connection." />
 
 ## What the buttons do
 

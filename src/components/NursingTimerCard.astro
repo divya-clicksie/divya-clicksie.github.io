@@ -1,10 +1,13 @@
 ---
 import QuickActionHistory from './QuickActionHistory.astro';
 
-const sides = [
+interface Props {
+  sides?: { name: 'Left' | 'Right'; minutes: number; range: string }[];
+}
+const { sides = [
   { name: 'Left', minutes: 15, range: '3:50 pm – 4:05 pm' },
   { name: 'Right', minutes: 20, range: '4:05 pm – 4:25 pm' },
-];
+] } = Astro.props;
 const total = sides.reduce((sum, side) => sum + side.minutes, 0);
 ---
 

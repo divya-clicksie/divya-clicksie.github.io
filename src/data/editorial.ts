@@ -78,6 +78,12 @@ export const topics: Record<Category, Topic> = {
 // The article keeps its original address. Its public preview, lists and schema
 // should describe the same app capabilities as the rendered article.
 export function postData(post: Post): Post['data'] {
+  if (hasForecasts && post.slug === 'free-huckleberry-alternative') {
+    return {
+      ...post.data,
+      excerpt: `Huckleberry’s paid SweetSpot predicts naps and bedtime from two months adjusted age. Nubo is a free Huckleberry alternative for nap estimates ${forecastsQualifier || 'on iPhone and Android'} from 3 through 18 months with enough sleep history. Both apps offer free caregiver sync.`,
+    };
+  }
   if (post.slug === 'pumping-tracker-private-data') {
     const platform = pumpingQualifier || 'on iPhone and Android';
     const access = `Sign in to Nubo ${platform} for free private pumping.`;
@@ -91,8 +97,8 @@ export function postData(post: Post): Post['data'] {
   return {
     ...post.data,
     title: 'How Nubo Sleep Forecasts work and when they appear',
-    description: `Learn when Nubo can estimate a wind-down time ${forecastsQualifier || 'for your baby'}, what sleep history it needs and why some days have no estimate.`,
-    excerpt: `See why a six-month-old’s nap can lead to a wind-down estimate ${forecastsQualifier || 'in Nubo'} and why a newborn’s log shows sleep history.`,
+    description: `See when a wind-down estimate appears ${forecastsQualifier || 'in Nubo'}, how it helps you prepare for a nap and why Nubo doesn’t predict your baby’s next feed.`,
+    excerpt: `A wind-down estimate ${forecastsQualifier || 'in Nubo'} gives you time to get ready for a nap. Here’s why we leave the timing of the next feed to your baby’s cues.`,
     tags: ['Nubo Sleep Forecasts', 'sleep history', 'baby sleep tracker'],
   };
 }
@@ -128,12 +134,43 @@ const portraits: Partial<Record<string, EditorialArt>> = {
   'why-track-baby-sleep-feeds-diapers': 'laugh-washer',
 };
 
-export type ArticleCover = { art: EditorialArt } | { src: string };
+export type ArticleCover = { art: EditorialArt } | { src: string; position?: string };
 
 export function articleCover(slug: string, heroImage?: string): ArticleCover | undefined {
   if (heroImage) return { src: heroImage };
   const art = portraits[slug];
   return art ? { art } : undefined;
+}
+
+// The home feed leaves space below the subject for a headline. Crop from the top.
+function feedThumbnail(name: string): ArticleCover {
+  return { src: `/images/feed/${name}-400.webp`, position: 'top' };
+}
+
+const thumbnails: Partial<Record<string, ArticleCover>> = {
+  'baby-allergen-introduction-tracker': feedThumbnail('food-face'),
+  'fenton-preemie-growth-charts': feedThumbnail('advanced'),
+  'free-huckleberry-alternative': feedThumbnail('nap'),
+  'free-nara-baby-alternative': feedThumbnail('plus-team'),
+  'free-nighp-baby-tracker-alternative': feedThumbnail('preferences'),
+  'how-many-hours-should-newborn-sleep': { src: '/images/feed/live-wallpaper-400.webp' },
+  'iphone-home-screen-widgets': feedThumbnail('widget-home'),
+  'is-my-newborn-eating-enough': feedThumbnail('milk-stats'),
+  'newborn-diaper-output-normal': feedThumbnail('diapers'),
+  'newborn-feeding-schedule': feedThumbnail('reminders'),
+  'nubo-bluetooth-sync': { src: '/images/remote/remote-in-hand-400.webp', position: 'top' },
+  'physical-baby-tracker-vs-app': { art: 'night-feed-hero' },
+  'returning-to-work-baby-caregiver-handoff': { art: 'why-life-pillars' },
+  'smart-averages-baby-tracking': feedThumbnail('average-missing'),
+  'vaccine-tracker-immunization-record': feedThumbnail('shot-date'),
+  'what-data-does-baby-tracking-app-collect': { art: 'privacy-hands' },
+  'what-to-bring-newborn-pediatrician-visit': { src: '/images/audience-doctors-720.webp' },
+  'why-nubo-does-not-predict-your-baby': feedThumbnail('rhythm'),
+};
+
+function blogThumbnail(post: Post): ArticleCover {
+  const lead = topics[post.data.category].lead;
+  return thumbnails[post.slug] ?? { art: portraits[lead] ?? 'expect-grin' };
 }
 
 export function articleLink(entry: Post | Guide) {
@@ -145,12 +182,14 @@ export function articleLink(entry: Post | Guide) {
 // The same item can lead a section, appear in a reading list or link from Resources.
 export function readingItem(entry: Post | Guide) {
   const data = entry.collection === 'blog' ? postData(entry) : entry.data;
+  const cover = articleCover(entry.slug, data.heroImage);
   return {
     slug: entry.slug,
     title: data.title,
     href: articleLink(entry),
     summary: data.excerpt || data.description,
-    cover: articleCover(entry.slug, data.heroImage),
+    cover,
+    thumbnail: cover ?? (entry.collection === 'blog' ? blogThumbnail(entry) : undefined),
   };
 }
 

@@ -189,10 +189,24 @@ const prints = [
     status.textContent = count ? `${count} feature${count === 1 ? '' : 's'}` : 'No matching features';
   }
 
+  function syncPlanURL() {
+    const url = new URL(location.href);
+    if (plan.value) url.searchParams.set('plan', plan.value.toLowerCase());
+    else url.searchParams.delete('plan');
+    history.replaceState(history.state, '', url);
+  }
+
   function clear() {
     search.value = phone.value = plan.value = '';
+    syncPlanURL();
     update();
   }
+  const initialPlan = new URLSearchParams(location.search).get('plan')?.toLowerCase();
+  if (initialPlan === 'plus' || initialPlan === 'free') {
+    plan.value = initialPlan === 'plus' ? 'Plus' : 'Free';
+    update();
+  }
+  plan.addEventListener('change', syncPlanURL);
   filters.addEventListener('input', update);
   filters.addEventListener('submit', event => event.preventDefault());
   filters.addEventListener('reset', () => { clear(); search.focus(); });

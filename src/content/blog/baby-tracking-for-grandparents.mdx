@@ -2,7 +2,7 @@
 title: "Baby tracking for grandparents"
 description: "Try an afternoon baby log for grandparents. Decide how to pass on a bottle, a nap and a diaper change with paper, a shared app or an optional button."
 datePublished: "2026-02-22"
-dateModified: "2026-12-19"
+dateModified: "2026-12-20"
 author: "Nubo Team"
 category: "caregiver"
 primaryKeyword: "baby tracking for grandparents"
@@ -10,7 +10,7 @@ excerpt: "“1:10 p.m., drank 3 oz.” One line gives Grandma a starting point 
 tags: ["baby tracking for grandparents", "baby log", "caregiver handoff", "shared timeline"]
 ---
 
-import Example from '../../components/editorial/Example.astro';
+import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
 
 On broken sleep, it’s hard to remember whether your baby finished the whole bottle or left some behind. Baby tracking for grandparents can start with that one detail. Write down how much your baby drank and leave room for the next feed.
 
@@ -42,7 +42,12 @@ With [Nubo Baby Tracker](/app/), one person creates the baby profile and invites
 
 Approve Grandma’s request to join and look up the last feed together. If she logs the next one offline, you’ll see it after the phones reconnect and sync. See [how to set up a caregiver invitation](/caregivers/#invite).
 
-<Example image="handoff-partner">An overnight example. After the phones sync, Grandma can see the 3 oz bottle you logged at 2:14 a.m.</Example>
+<FeatureDemo art="milk-stats" title="Grandma’s afternoon" panels={[
+  { kind: 'feeds', label: 'Bottles on the shared timeline', bottles: [
+    { start: 15 * 60 + 15, ounces: 2 },
+    { start: 13 * 60 + 10, ounces: 3 },
+  ] },
+]} caption="Grandma offered 4 oz at 3:15 and the baby finished 2 oz. Together with the earlier 3 oz, that makes 5 oz of milk in this example." />
 
 ## When Grandpa likes a button
 

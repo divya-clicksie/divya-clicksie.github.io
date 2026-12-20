@@ -1,4 +1,5 @@
 ---
+import '../styles/demo-theme.css';
 import HomePostDemo from './HomePostDemo.astro';
 import IntelligenceTag from './IntelligenceTag.astro';
 import EditorialPicture from './EditorialPicture.astro';
@@ -8,6 +9,7 @@ import { editorialMedia, type EditorialArt } from '../data/editorialMedia';
 import type { HomePost as Props } from '../data/homePosts';
 
 const { art, color, label, intelligence, heading, caption, alt, href, action, demo } = Astro.props;
+const isIntelligencePost = art === 'why-life-signature';
 const openLabels: Record<string, string> = {
   'widget-home': 'Explore widgets',
   vault: 'Explore Care Vault',
@@ -19,13 +21,14 @@ const openLabels: Record<string, string> = {
   'privacy-hands': 'How we protect your data',
 };
 const openLabel = openLabels[art] ?? 'See in action';
+const linksToListing = href.startsWith('/app/#');
 const detailsLabel = art === 'privacy-hands' || art === 'widget-home' ? action : 'See more details';
 const original = (width: number) => `/images/feed/${art}-${width}.webp`;
 const sources = [400, 720, 940].map(width => `${original(width)} ${width}w`).join(', ');
 const sizes = 'auto, (min-width: 60rem) 34vw, (min-width: 40rem) 50vw, 100vw';
 ---
 
-<article class:list={['post', art, color]} data-art={art}>
+<article class:list={['post', 'demo-theme', art, color]} data-art={art}>
   <div class="front">
     <div class:list={['art', { 'tagged-art': !!intelligence }]}>
       {art === 'sleep-mandala' ? (
@@ -46,7 +49,7 @@ const sizes = 'auto, (min-width: 60rem) 34vw, (min-width: 40rem) 50vw, 100vw';
       )}
     </div>
     <div class="feature-heading">
-      <span class="feature" id={`${art}-label`}>{label}</span>
+      <span class="feature" id={`${art}-label`}>{isIntelligencePost ? <IntelligenceTag /> : label}</span>
       {intelligence && <IntelligenceTag />}
     </div>
     <div class="caption">
@@ -63,7 +66,7 @@ const sizes = 'auto, (min-width: 60rem) 34vw, (min-width: 40rem) 50vw, 100vw';
   </div>
   <div class="back" inert>
     <h2 class="feature">
-      {label}
+      {isIntelligencePost ? <IntelligenceTag /> : label}
       {intelligence && <IntelligenceTag />}
     </h2>
     <template><HomePostDemo {art} {demo} {intelligence} /></template>
@@ -74,12 +77,14 @@ const sizes = 'auto, (min-width: 60rem) 34vw, (min-width: 40rem) 50vw, 100vw';
         </svg>
         Back
       </button>
-      <a class="action" href={href} aria-label={`${detailsLabel}, ${label}`}>
-        {detailsLabel}
-        <svg aria-hidden="true" width="32" height="20" viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M1 10h29m-9-8 9 8-9 8" />
-        </svg>
-      </a>
+      {!linksToListing && (
+        <a class="action" href={href} aria-label={`${detailsLabel}, ${label}`}>
+          {detailsLabel}
+          <svg aria-hidden="true" width="32" height="20" viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 10h29m-9-8 9 8-9 8" />
+          </svg>
+        </a>
+      )}
     </div>
   </div>
 </article>
@@ -119,22 +124,9 @@ const sizes = 'auto, (min-width: 60rem) 34vw, (min-width: 40rem) 50vw, 100vw';
     overflow: clip;
     flex: 1 0 calc(100% / var(--columns));
     min-width: 0;
-    --shade: #0c1d35;
-    --accent: #ffda8d;
     background: var(--shade);
-    color: #fff8e8;
   }
-  .teal { --shade: #03292c; }
-  .plum { --shade: #42002a; --accent: #ffb6c9; }
-  .mauve { --shade: #452038; --accent: #ffc5d7; }
-  .ocean { --shade: #133d54; --accent: #ffbd93; }
-  .rust { --shade: #62230f; }
-  .forest { --shade: #073d31; --accent: #ffdf9e; }
-  .berry { --shade: #530f20; --accent: #ffbeaf; }
-  .ember-night { --shade: #310907; --accent: #ffb49d; }
   .ember-night .back { gap: .5rem; background: linear-gradient(#310907, #170504); }
-  .violet { --shade: #301e4c; --accent: #ffceab; }
-  .blue { --shade: #092771; }
 
   .front, .back {
     grid-area: 1/1;
@@ -256,8 +248,9 @@ const sizes = 'auto, (min-width: 60rem) 34vw, (min-width: 40rem) 50vw, 100vw';
   /* Reserve room for both logs before the first flip on narrow phones. */
   .pump-sides .front { min-height: clamp(32rem, 147cqw, 38rem); }
   .why-life-signature .front { min-height: 34.5rem; }
+  .why-life-signature :global(.intelligence) { margin-top: 0; }
   .handoff .front { min-height: 33rem; }
-  .message-note .front { min-height: clamp(34rem, calc(115cqw + 9.5rem), 43.5rem); }
+  .message-note .front { min-height: clamp(34.5rem, calc(115cqw + 9.5rem), 43.5rem); }
   .vault .front { min-height: 34rem; }
   .milestones .front { min-height: 37rem; }
   .rhythm .front { min-height: 33.5rem; }

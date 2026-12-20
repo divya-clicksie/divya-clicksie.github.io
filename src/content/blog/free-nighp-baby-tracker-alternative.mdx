@@ -1,65 +1,62 @@
 ---
-title: "Baby Tracker by Nighp vs Nubo for shared care"
-description: "Compare Nighp’s What’s Next and Group Plus with Nubo’s free voice logging and ad-free shared timeline. Check your export options before switching."
+title: "Baby Tracker by NIGHP vs Nubo for ad-free tracking"
+description: "Compare Baby Tracker by NIGHP with Nubo. Check the cost of Remove Ads and Group Plus, What’s Next predictions, caregiver sync and options for moving records."
 datePublished: "2026-09-20"
-dateModified: "2026-12-19"
+dateModified: "2026-12-20"
 author: "Nubo Team"
 category: "tracking"
-primaryKeyword: "Baby Tracker by Nighp alternative"
+primaryKeyword: "Baby Tracker by NIGHP alternative"
 hideNextStep: true
-excerpt: "Keep Nighp if you use its paid feed and diaper cues. Try Nubo to share logs free on iPhone and Android, without ads."
-tags: ["Nighp Baby Tracker alternative", "Baby Tracker by Nighp alternative", "Group Plus", "ad-free baby tracker"]
+excerpt: "Baby Tracker by NIGHP and Nubo both let you log feeds, sleep and diapers for free. Nubo is ad-free from the start. NIGHP’s paid What’s Next feature may be worth keeping if you use its feed and diaper cues."
+tags: ["Baby Tracker by NIGHP vs Nubo", "Baby Tracker by NIGHP alternative", "Group Plus", "ad-free baby tracker"]
 ---
 
+import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
 import ComparisonTable from '../../components/ComparisonTable.astro';
 import ComparisonLink from '../../components/ComparisonLink.astro';
-import ComparisonProof from '../../components/ComparisonProof.astro';
-import ComparisonKeepsakes from '../../components/ComparisonKeepsakes.astro';
 import { offers } from '../../data/competitorFacts';
-import { onDevice, hasPlusSharing, hasForecasts, forecastsQualifier, pumpingQualifier } from '../../data/productFacts';
+import { onDevice, hasPlusSharing, hasForecasts, forecastsQualifier } from '../../data/productFacts';
 
-Was that bottle at two or three? It’s hard to remember on broken sleep. Both apps let you look up the last feed for free. If you’re looking for a **Baby Tracker by Nighp alternative** because of ads, check what you’ve already paid for first.
+## Does Baby Tracker require a subscription to remove ads?
 
-<h2 id="the-short-answer-which-app-fits-your-family">Does removing ads include timing cues?</h2>
+**If you already bought Remove Ads, you can keep using it without a subscription.** NIGHP’s <ComparisonLink source="bapp">US App Store listing</ComparisonLink> shows a separate {offers.nighp.removeAds} Remove Ads purchase. NIGHP also confirms <ComparisonLink source="bplay">existing purchases on Android</ComparisonLink>. Check whether your store still offers the one-time option.
 
-Nighp lists them separately. Its <ComparisonLink source="bapp">US App Store listing</ComparisonLink> shows Remove Ads ({offers.nighp.removeAds} once) and a Baby Tracker Plus subscription with timing cues. Nighp says existing purchases still work. Check whether your phone still offers the one-time purchase.
-
-If you’ve already removed ads and everyone can find yesterday’s bottles, you may have little to gain by switching. Nubo Baby Tracker includes an ad-free timeline and English voice logging with its free app.
+If you want an ad-free **Baby Tracker by NIGHP alternative**, Nubo Baby Tracker includes ad-free tracking, caregiver sharing and in-app voice logging for $0. All three stay free after an optional Plus Preview.
 
 <ComparisonTable pair="nighp" />
 
-<h2 id="what-feels-different-in-everyday-use">Can we both see the same bottle?</h2>
+## What does Baby Tracker Plus include?
 
-Yes. Create Nighp’s sync group on the phone with your records. Join on the other phone. In Settings, use <ComparisonLink source="bfaq">Sync Data between Devices on iPhone</ComparisonLink> or <ComparisonLink source="bafaq">Sync Group on Android</ComparisonLink>.
+**Baby Tracker Plus removes ads and unlocks What’s Next.** NIGHP’s <ComparisonLink source="bapp">iPhone app</ComparisonLink> offers a three-day preview of the timing cues. In the US, 12 monthly payments total {offers.nighp.twelvePayments}, compared with {offers.nighp.yearly} for a year. Check Google Play for Android pricing.
 
-<ComparisonLink source="bapp">Apple</ComparisonLink> and <ComparisonLink source="bplay">Google Play</ComparisonLink> both list Group Plus. One subscription covers the sync group. We didn’t test billing across stores, so check access on both phones before subscribing again.
+What’s Next uses recent logs on your phone to estimate when your baby might sleep, wake or feed and when you might check a diaper. If those cues help you plan the day, removing ads alone won’t give you the same tools.
 
-In Nubo, [invite your partner and sitter](/caregivers/) for $0. Each person signs in separately and accepts the invitation. After the phones connect and sync, everyone on the baby’s profile can check the same bottle.
+{hasForecasts ? <p><a href="/app/#sleep">Nubo Sleep Forecasts</a>{onDevice(forecastsQualifier)} estimate when to wind down for a nap for free. Estimates start three months after birth, or three months after the due date for babies born early, and end before 19 months from birth. Nubo needs similar recent sleep logs and a wake recorded by stopping Sleep in Quick Actions on that phone.</p> : <p><a href="/app/#sleep">Nubo’s free sleep history</a> shows when the last nap ended and the time awake between logged sleeps.</p>}
 
-<ComparisonProof example="handoff">Both phones show the same fictional feed, 3 oz of formula at 2:14 AM. The bottle icon changes color between phones.</ComparisonProof>
+In Nubo you can set a reminder for a specific time for free. With [Auto Reminders](/app/#auto-reminders) on Nubo Plus, you choose an interval. Logging the next bottle restarts the countdown.
 
-You can also [track pumping privately](/exclusive-pumping/) for free when you sign in {pumpingQualifier || 'on iPhone or Android'}. Caregivers using their own accounts can see a separately logged bottle after sync. They can’t see how much you pumped.
+## How do parents share logs on iPhone and Android?
 
-## Do I need Siri for voice logging?
+In Baby Tracker, create a sync group on the phone that holds your records. Join it from the other phone. Look in Settings for <ComparisonLink source="bfaq">Sync Data between Devices on iPhone</ComparisonLink> or <ComparisonLink source="bafaq">Sync Group on Android</ComparisonLink>.
 
-In Nubo, no. Say “She had three ounces of formula at 2:14 AM.” [Review the time, type and amount](/app/#voice) before saving. English speech processing works offline on iPhone and Android. Saved transcripts can sync with feeds.
+**Group Plus shares one paid subscription across the sync group.** Both the <ComparisonLink source="bapp">App Store</ComparisonLink> and <ComparisonLink source="bplay">Google Play</ComparisonLink> list it. We haven’t tested billing across stores, so check both phones before paying twice.
 
-<ComparisonLink source="bapp">Nighp supports Siri Shortcuts</ComparisonLink>. Its Quick Log lets you use your own words with Siri on iOS 26 with Apple Intelligence enabled. Check which plan your phone offers for that feature.
+In Nubo, [invite your partner and sitter](/caregivers/#invite) for free. Each caregiver signs in separately. Everyone can see a shared feed once their phones connect and sync.
 
-<h2 id="compare-the-paid-extras-only-if-you-need-them">Which timing cues would we use?</h2>
+{hasPlusSharing && <p>For paid features, a verified, account-linked <a href="/caregivers/#plus">Nubo Plus subscription</a> can cover approved caregivers on the same baby profile after sync. The buyer manages billing.</p>}
 
-Nighp’s What’s Next uses recent logs on your phone to estimate sleep, wakes, feeds and diaper checks. After a three-day iOS preview, you need Baby Tracker Plus for the cues. The <ComparisonLink source="bapp">US App Store</ComparisonLink> lists {offers.nighp.monthly} a month ({offers.nighp.twelvePayments} for 12 payments) or {offers.nighp.yearly} a year. Check Google Play for Android pricing.
+<FeatureDemo art="share-shift" title="A shared bottle in Nubo" caption="In this fictional example, one caregiver logs 3 oz on iPhone. The other sees the same 2:14 a.m. feed on Android after sync." />
 
-{hasForecasts ? <p>Nubo’s <a href="/app/#sleep">free wind-down estimate</a>{onDevice(forecastsQualifier)} focuses on sleep from 3 through 18 months. It starts three months after the due date for babies born early and ends before 19 months from birth. It needs similar recent sleep logs and a wake recorded by stopping Sleep in Quick Actions on this phone.</p> : <p>If you just want to see when the last nap ended, <a href="/app/#sleep">Nubo’s free sleep history</a> shows that and the time awake between logged sleeps.</p>}
+## Siri and in-app voice logging
 
-{hasPlusSharing && <p>After sync, one <a href="/caregivers/#plus">Nubo Plus subscription</a> can cover approved caregivers on the same baby’s profile. The purchaser manages billing.</p>}
+<ComparisonLink source="bapp">NIGHP supports Siri Shortcuts</ComparisonLink>. Its conversational Quick Log requires iOS 26 with Apple Intelligence enabled. Check which plan includes it on your phone.
 
-<ComparisonKeepsakes pair="nighp" />
+[Nubo’s in-app microphone](/app/#voice) works offline in English on iPhone and Android. Say the amount and time, review the entry and save it. Saved transcripts can sync with the feed.
 
-<h2 id="try-one-ordinary-day">Can I transfer everything?</h2>
+## Can I transfer Baby Tracker records to Nubo?
 
-We couldn’t verify a [direct import into Nubo](/app/#switch) from Nighp. A backup can restore records in the original app. A report lets you read them. Neither guarantees another app can import them.
+**We couldn’t verify a direct import from NIGHP into Nubo.** Keep your backup for restoring Baby Tracker. Use a report if you want a copy you can read outside the app.
 
-1. Keep your Nighp records accessible. Check your report options, including <ComparisonLink source="bapp">PDF on iPhone</ComparisonLink>.
-2. Start a fresh day in Nubo. Log one bottle and have your partner find it.
-3. Compare that day before changing plans. [Tracking stays free after a preview](/blog/tracking/free-baby-tracker-no-paywalls/). New CSV exports from Nubo require [Plus](/pricing/#plus).
+1. Keep the original app and your records accessible. Check your report options, including <ComparisonLink source="bapp">PDF export on iPhone</ComparisonLink>.
+2. Start a fresh day in Nubo and check that both caregivers can find the same feed.
+3. If you need a spreadsheet going forward, [Nubo CSV export requires Plus](/pricing/#plus).

@@ -2,13 +2,13 @@
 title: "Tracking feeds, sleep and diapers in the first 12 weeks"
 description: "Try a short newborn log, see a sample shift change and learn how to catch up on missed bottles, naps and diaper changes in the first 12 weeks."
 datePublished: "2026-03-30"
-dateModified: "2026-12-19"
+dateModified: "2026-12-20"
 author: "Nubo Team"
 excerpt: "“2:14 a.m., drank 3 oz of formula. 2:30 a.m., wet diaper.” A few lines can get the next person up to speed."
 tags: ["newborn tracking", "feeding", "sleep", "diapers", "caregiver handoff"]
 ---
 
-import Example from '../../components/editorial/Example.astro';
+import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
 import { onDevice, hasImprints, imprintsQualifier } from '../../data/productFacts';
 
 At 4 a.m. it’s easy to remember warming a bottle and hard to remember whether that was tonight or yesterday. Start your newborn log with the question you keep asking. For many families it’s **“When was the last feed?”**
@@ -17,16 +17,13 @@ At 4 a.m. it’s easy to remember warming a bottle and hard to remember whether 
 
 This is one fictional stretch of a night. Use your baby’s own times and follow any instructions from your care team.
 
-| Time | What happened |
-| --- | --- |
-| 2:14 a.m. | Drank 3 oz of formula. |
-| 2:30 a.m. | Wet diaper. |
-| 2:45 a.m. | Fell asleep. |
-| 4:05 a.m. | Woke up. |
+<FeatureDemo art="offline-flight" title="What your partner sees at 4:10" panels={[
+  { kind: 'entry', label: 'Formula', icon: 'bottle', time: '2:14 AM', amount: '3 oz' },
+  { kind: 'entry', label: 'Wet diaper', icon: 'pee', time: '2:30 AM' },
+  { kind: 'entry', label: 'Sleep', icon: 'sleep', time: '2:45 to 4:05 AM', amount: '1h 20m' },
+]} caption="After sync, your partner can check all three entries on their own phone. The last nap ended five minutes ago." />
 
-If your partner takes over at 4:10, they know the baby just woke from an hour and 20 minutes of sleep. You can use your last bit of conversation for the detail a log misses, like “She settled when I sang that song from the car.”
-
-<Example image="handoff-owner" second="handoff-partner">One bottle on two phones. You save it on iPhone and your partner sees the same entry on Android after sync.</Example>
+That leaves you time to share the detail a log misses, like “She settled when I sang that song from the car.”
 
 ## The first week at home
 

@@ -2,13 +2,15 @@
 title: "How to read your baby’s feeding average after a missed day"
 description: "Follow a week of fictional bottle logs to see how a daily average and a typical range differ, which days count and how to explain a gap at a visit."
 datePublished: "2026-03-19"
-dateModified: "2026-12-19"
+dateModified: "2026-12-20"
 author: "Nubo Team"
 category: "product"
 primaryKeyword: "baby feeding average per day"
 excerpt: "A missing Wednesday and a half-logged Thursday affect a feeding chart in different ways. Work through the numbers for one week."
 tags: ["baby feeding average per day", "Smart Average", "formula volume", "feeding charts", "missed logs"]
 ---
+
+import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
 
 On Wednesday your sister gave the bottles and wrote the times on a scrap of paper. On Thursday you entered one bottle before heading out and forgot the rest. What happens to the **baby feeding average per day** in your app?
 
@@ -30,7 +32,13 @@ Here’s a fictional week of formula logs, measured in milliliters. The amounts 
 
 The recorded total is **3,300 mL**. On Monday morning, looking back at these seven finished days, you have six days with some formula in the app. Divide 3,300 by six and the simple daily average is **550 mL**.
 
-Wednesday contributes neither volume nor a day to the calculation. Thursday contributes 150 mL and one whole day. That’s why the average looks low next to the other bottles you remember.
+<FeatureDemo art="average-missing" title="Which days count?" panels={[
+  { kind: 'example', label: 'Formula over seven days', rows: [
+    ['Wednesday', 'No logs', 'Left out of the average'],
+    ['Thursday', '150 mL', 'Counts as one day'],
+    ['Daily average', '550 mL', '3,300 mL divided by 6 days'],
+  ] },
+]} caption="In this example, the single bottle recorded on Thursday brings the average down. Wednesday’s blank page has no effect." />
 
 ## What Smart Average changes
 

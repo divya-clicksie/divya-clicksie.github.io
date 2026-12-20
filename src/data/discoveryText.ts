@@ -119,7 +119,7 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
       ] : [
         '## Plans and optional extras',
         '',
-        entry('Free and Nubo Plus', '/pricing/#compare-plans', 'Home Screen widgets and single-event rhythm charts are free. Plus adds reminders, combined Daily Rhythm charts, CSV export, advanced growth metrics and iPhone Live Activities.'),
+        entry('Free and Nubo Plus', '/pricing/#compare-plans', 'Reminders, Home Screen widgets and single-event rhythm charts are free. Plus adds Auto Reminders, combined Daily Rhythm charts, CSV export, advanced growth metrics and iPhone Live Activities.'),
         entry('US App Store prices', '/pricing/#store-price', `On ${prices.ios.checked}, Plus was listed as Premium at ${prices.ios.monthly}/month or ${prices.ios.yearly}/year. Google Play and regional prices can differ.`),
         entry('Plus Preview', links.afterPlus, productFacts.preview.benefit),
       ]),
@@ -152,17 +152,16 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
       entry('Talli Baby alternative', '/compare/talli/', full ? 'Compare Nubo Remote with the Talli Baby One-Touch Tracker. Nubo stores button presses offline and syncs with a paired phone over Bluetooth. Talli sends events over Wi-Fi.' : 'Compare Bluetooth and Wi-Fi tracking.'),
       ...(full ? [entry('Buy on Amazon', amazonURL, `One-time purchase. US Amazon price $${prices.remote.amazon}. Retail price $${prices.remote.retail}.`)] : []),
       '',
-      '## Switching apps',
+      '## Comparing and switching baby tracker apps',
       '',
       entry('Free CSV import', links.migration, full
         ? 'Import supported Nara Baby and Nubo records on iPhone and Android. Check the child, dates and duplicates before confirming. CSV export requires Plus.'
         : 'Preview supported Nara Baby and Nubo records on iPhone and Android before importing.'),
-      ...(hasHuckleberryImport ? [
-        entry(qualified('Free Huckleberry CSV import', huckleberryQualifier || 'on iPhone and Android'), links.huckleberry, 'Review supported records and check dates and times in your phone’s time zone.'),
-      ] : []),
-      entry('Baby Tracker by Nighp', links.nighp, 'A direct import has not been verified.'),
-      entry('Nara Baby', links.nara, `Sign in ${pumpingQualifier || 'on iPhone or Android'} to include private pumping records. Some entries may import as notes.`),
-      entry('Compare baby trackers', '/compare/'),
+      entry('Compare baby tracker apps by task', '/compare/#apps'),
+      entry('Huckleberry vs Nubo', links.huckleberry, 'SweetSpot, free tracking and caregiver accounts.' +
+        (hasHuckleberryImport ? ` Free import of supported Huckleberry CSV records ${huckleberryQualifier || 'on iPhone and Android'}.` : '')),
+      entry('Nara Baby vs Nubo', links.nara, `Family plan costs after the trial and free Nara Baby CSV import on iPhone and Android. Sign in ${pumpingQualifier || 'on iPhone or Android'} to include private pumping records.`),
+      entry('Baby Tracker by NIGHP vs Nubo', links.nighp, 'Ad removal, Group Plus and caregiver sync. A direct NIGHP import has not been verified.'),
       ...(full ? [
         entry('Import privacy', '/privacy/#support', 'Nubo previews the CSV on your phone. Sending an in-app import support request uploads the file, including personal notes. You can email support without attaching the file.'),
       ] : []),

@@ -73,11 +73,15 @@ const groups = [
     questions: [
       {
         q: 'How do I share a baby profile across iPhone and Android?',
-        a: 'Each person signs in separately. The profile owner opens Caregivers and chooses Add Caregiver. Keep the invitation open and show the QR code only to the caregiver you want to invite. They scan it in Nubo to join. They can see earlier shared logs, notes and saved transcripts. Both phones need a connection to sync.',
+        a: 'Each person signs in separately. The profile owner opens Caregivers, taps Add Caregiver and chooses Ongoing or Temporary access. Keep the invitation open and show the QR code only to the person you want to invite. They scan it in Nubo to join. Both phones need a connection to sync.',
+      },
+      {
+        q: 'How does Temporary Caregiver Access work?',
+        a: 'It’s free on iPhone and Android. As the profile owner, choose Temporary, set a duration and decide whether to share recent logs before showing the QR code. The time starts when the caregiver joins. Once the time is up, reopen Nubo on the same phone while online. Nubo removes the caregiver automatically. Their phone updates when it syncs.',
       },
       {
         q: 'What can my sitter see?',
-        a: `A sitter you approve can see shared history, including feeds, sleep, diaper changes and notes.${hasNursingControls ? ` The owner can hide side details for nursing logged by others${onDevice(nursingQualifier)}. The sitter still sees 14 minutes total, without the 8 minutes on the left and 6 on the right. That controls the view in Nubo. Records can still sync.` : ''}`,
+        a: `With temporary access, you choose whether to share recent logs so your sitter can check the last feed, nap or diaper change. On iPhone, the option is called “Share logs from the last 24 hours.” With ongoing access, a sitter can see earlier shared logs, notes and saved voice transcripts.${hasNursingControls ? ` The owner can hide side details for nursing logged by others${onDevice(nursingQualifier)}. The sitter still sees the total nursing time. This changes the view in Nubo. Records can still sync.` : ''}`,
       },
       {
         q: 'Can someone else log a bottle without seeing my pumping history?',
@@ -92,7 +96,7 @@ const groups = [
         a: 'You can receive Messages for free. Sending requires Plus for the profile owner. Messages go to all caregivers and stay visible for seven days. A signed-in owner needs Plus to edit and share Care Vault. Permitted caregivers get read-only access to the shared details.',
       },
     ],
-    related: [['Caregiver setup', '/caregivers/#invite'], ['Private pumping', '/exclusive-pumping/'], ['Privacy overview', '/privacy/']],
+    related: [['Caregiver setup', '/caregivers/#invite'], ['Temporary access', '/caregivers/#temporary-caregiver-access'], ['Private pumping', '/exclusive-pumping/'], ['Privacy overview', '/privacy/']],
   },
   {
     id: 'billing', label: 'Billing', heading: 'Nubo Plus and billing',
@@ -101,7 +105,7 @@ const groups = [
         q: 'Who needs to subscribe?',
         a: hasPlusSharing
           ? 'No one needs Plus for shared tracking. Any approved caregiver with a verified, active subscription linked to their Nubo account automatically shares Plus with approved caregivers on that baby’s profile after sync. It works from iPhone to Android and the other way around. The purchaser manages billing. Existing subscriptions keep renewing unless canceled separately.'
-          : 'No one needs Plus for shared tracking. If you want extras like reminders and CSV export, check Plus access in your app. The purchaser manages billing. Each store shows its price and renewal terms before you subscribe.',
+          : 'No one needs Plus for shared tracking. If you want extras like Auto Reminders and CSV export, check Plus access in your app. The purchaser manages billing. Each store shows its price and renewal terms before you subscribe.',
       },
       {
         q: 'Does the Plus Preview turn into a charge?',
@@ -117,7 +121,7 @@ const groups = [
       },
       {
         q: 'What happens when Plus expires?',
-        a: `Your logs, daily tracking and free caregiver sync remain available.${hasPlusSharing ? ' Shared access from that subscription ends after sync.' : ''} Another valid source of Plus still applies. Without one, you lose Plus tools like reminders and CSV export. The owner can still read existing Care Vault entries.`,
+        a: `Your logs, daily tracking and free caregiver sync remain available.${hasPlusSharing ? ' Shared access from that subscription ends after sync.' : ''} Another valid source of Plus still applies. Without one, you lose Plus tools like Auto Reminders and CSV export. The owner can still read existing Care Vault entries.`,
       },
     ],
     related: [['Compare plans', '/pricing/'], ['Apple billing help', 'https://support.apple.com/en-us/118428'], ['Google Play billing help', 'https://support.google.com/googleplay/answer/7018481?hl=en']],

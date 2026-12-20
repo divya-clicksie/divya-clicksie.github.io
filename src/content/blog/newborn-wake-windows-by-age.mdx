@@ -2,7 +2,7 @@
 title: "Newborn wake windows by age and how to count them"
 description: "Count from waking to the next sleep, including feeds and changes. Compare broad age ranges with your own baby’s cues and see a worked example."
 datePublished: "2026-01-05"
-dateModified: "2026-12-19"
+dateModified: "2026-12-20"
 author: "Nubo Team"
 category: "sleep"
 primaryKeyword: "newborn wake windows"
@@ -10,7 +10,7 @@ excerpt: "A 25-minute feed and a diaper change count toward time awake. Follow o
 tags: ["newborn wake windows", "wake windows by age", "sleep cues", "sleep history", "nap log"]
 ---
 
-import Example from '../../components/editorial/Example.astro';
+import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
 import { onDevice, hasForecasts, forecastsQualifier } from '../../data/productFacts';
 
 The feed took 25 minutes. Then there was a change of clothes, a second diaper and a yawn. Is it already time to think about another nap?
@@ -38,9 +38,12 @@ Imagine a newborn wakes at 8:10 a.m., nurses until 8:35, has a diaper change and
 
 The wake window lasted **48 minutes**. Count from 8:10, when your baby woke, to 8:58, when they fell asleep. The time you started settling is useful to remember separately. It tells the next person how long that part of the morning took.
 
-Here’s how to read a different nap on a phone.
-
-<Example image="sleep-history">In this fictional log, the nap ran from 9:14 to 9:55 a.m. The next stretch of time awake starts at 9:55.</Example>
+<FeatureDemo art="nap" title="From waking to sleeping" panels={[
+  { kind: 'example', label: 'One morning', rows: [
+    ['Woke up', '8:10 AM'], ['Finished nursing', '8:35 AM'], ['Started settling', '8:50 AM'],
+    ['Fell asleep', '8:58 AM'], ['Time awake', '48 min'],
+  ] },
+]} caption="In this example the eight minutes spent settling still count as time awake. Your baby’s mornings may look different." />
 
 If you were out and missed a nap, you might see a much longer gap between logged sleeps. A missing entry can make time awake look longer than it was. It’s fine to mark a time as approximate in a note.
 

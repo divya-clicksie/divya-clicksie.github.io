@@ -2,13 +2,15 @@
 title: "What data does a baby tracking app collect?"
 description: "Check a baby tracker’s privacy labels, caregiver permissions, backups and exports with a short list of questions to ask before you share your first log."
 datePublished: "2026-02-12"
-dateModified: "2026-12-19"
+dateModified: "2026-12-20"
 author: "Nubo Team"
 category: "privacy"
 primaryKeyword: "baby app data privacy"
 excerpt: "An app can collect information to sign you in, share a bottle with a caregiver or investigate a crash. Learn how to check each use separately."
 tags: ["baby app data privacy", "caregiver permissions", "app privacy labels", "backup and deletion"]
 ---
+
+import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
 
 Between feeds and diaper changes, it’s hard to find a quiet minute to sort out baby app data privacy. One place to start is the last note you wrote. Was it just “3 oz,” or did you add something about your own health or how the night went?
 
@@ -48,6 +50,11 @@ Imagine a grandparent is helping for one afternoon. They need the last feed and 
 **With a button tracker**, trace the entry beyond the button. A Nubo Remote sends the event to a nearby paired phone over Bluetooth. What happens next depends on [the app’s sharing and backup settings](/blog/privacy/nubo-privacy-architecture/).
 
 In Nubo Baby Tracker, a bottle on the shared timeline is visible to approved caregivers after sync. The signed-in person’s own pumping sessions stay separate. A note you write on the shared bottle is part of that bottle entry. See [where to put a personal pumping note](/blog/privacy/pumping-tracker-private-data/).
+
+<FeatureDemo art="pump-sides" title="What Grandma can see" panels={[
+  { kind: 'pumping', label: 'Only you', sessions: [{ start: 13 * 60, minutes: 15, left: 2, right: 1.5 }] },
+  { kind: 'feeds', label: 'Shared with Grandma', bottles: [{ start: 14 * 60, ounces: 3 }] },
+]} caption="In this example, Grandma has her own account. A note on the 2 p.m. bottle goes with it when the phones sync." />
 
 ## If you want to leave later
 

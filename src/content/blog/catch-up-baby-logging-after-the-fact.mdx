@@ -2,7 +2,7 @@
 title: "How to log a missed feed or nap by voice"
 description: "Try free English voice logging on iPhone or Android, even offline. See the review screen, correct a missed bottle and check what syncs with your partner."
 datePublished: "2026-04-30"
-dateModified: "2026-12-19"
+dateModified: "2026-12-20"
 author: "Nubo Team"
 category: "tracking"
 primaryKeyword: "catch-up logging"
@@ -10,6 +10,8 @@ excerpt: "Say when the feed or nap happened, check the entry and save it. Nubo�
 tags: ["catch-up logging", "in-app voice", "missed feed", "shared timeline"]
 ---
 
+import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
+import { media } from '../../data/discoveryMedia';
 import Example from '../../components/editorial/Example.astro';
 import { onDevice, hasForecasts, forecastsQualifier } from '../../data/productFacts';
 
@@ -19,9 +21,9 @@ For **catch-up logging**, open the microphone in Nubo Baby Tracker and use the t
 
 ## Try one sentence
 
-> “She had three ounces of formula at 2:14 AM.”
-
-<Example image="voice-review">An example of Nubo’s review screen. Formula, 3 oz, 2:14 a.m.</Example>
+<FeatureDemo art="voice-newborn" title="“She had three ounces of formula at 2:14 AM.”" panels={[
+  { kind: 'screen', label: 'Review before saving', image: media['voice-review'] },
+]} caption="You’re entering the bottle at 3:20 a.m. Check that the time on the card is 2:14 a.m., when the feed happened." />
 
 Nubo Intelligence prepares the entry on your phone. Check three details before you save.
 

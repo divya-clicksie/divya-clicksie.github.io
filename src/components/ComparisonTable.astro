@@ -1,5 +1,5 @@
 ---
-import { checked, comparisons, country, rivals, rows, type App, type Rival } from '../data/competitorFacts';
+import { checked, comparisons, country, pairRows, rivals, rows, type App, type Rival } from '../data/competitorFacts';
 import ComparisonLink from './ComparisonLink.astro';
 
 interface Props {
@@ -7,9 +7,10 @@ interface Props {
 }
 
 const { pair } = Astro.props;
+const decisions = pair ? pairRows(pair) : rows;
 const apps: App[] = pair ? ['nubo', pair] : ['nubo', ...rivals];
 const name = (id: App) => id === 'nubo' ? 'Nubo' : comparisons[id].name;
-const caption = pair ? `Nubo and ${name(pair)}` : 'Nubo, Huckleberry, Nara Baby and Baby Tracker by Nighp';
+const caption = new Intl.ListFormat('en-US').format(apps.map(name));
 const date = new Date(checked).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 const columnId = (app: App) => `compare-column-${app}`;
 ---
@@ -17,28 +18,34 @@ const columnId = (app: App) => `compare-column-${app}`;
 <div class:list={['comparison-table', pair ? 'pair' : 'hub']}
   id={pair ? 'comparison-table' : undefined} tabindex={pair ? '-1' : undefined}>
   <p class="method">
-    Nubo checked these {country} listings and app guides on <time datetime={checked}>{date}</time>. Offers vary by store.
+    Nubo checked these {country} listings and app guides on <time datetime={checked}>{date}</time>.
+    {pair === 'huckleberry' ? 'US App Store prices. Nubo Plus is listed as Premium.'
+      : pair === 'nara' ? 'Nubo Plus is listed as Premium on the US App Store. Nara Baby prices exclude promotions.'
+      : 'Offers vary by store.'}
   </p>
   <div class="table-frame">
     <table role="table">
-      <caption class="sr-only">{caption} for six everyday decisions</caption>
+      <caption class="sr-only">{caption} by feature and cost</caption>
       <thead role="rowgroup">
         <tr role="row">
-          <th scope="col" role="columnheader">Your question</th>
+          <th scope="col" role="columnheader">{pair ? 'Feature' : 'Your question'}</th>
           {apps.map(app => <th id={columnId(app)} scope="col" role="columnheader">{name(app)}</th>)}
         </tr>
       </thead>
       <tbody role="rowgroup">
-        {rows.map(row => (
+        {decisions.map(row => (
           <tr role="row" id={pair ? undefined : row.id} tabindex={pair ? undefined : '-1'}>
             <th id={`compare-row-${row.id}`} scope="row" role="rowheader">{row.label}</th>
             {apps.map(app => {
-              const { answer, detail, source, detailSource, unknown } = row.values[app];
+              const value = row.values[app];
+              if (!value) throw new Error(`Missing comparison for ${app} in ${row.id}`);
+              const { answer, detail, source, detailSource, unknown } = value;
               return (
                 <td role="cell" headers={`compare-row-${row.id} ${columnId(app)}`}>
                   <span class="mobile-name" aria-hidden="true">{name(app)}</span>
                   <span>
                     <ComparisonLink source={source} label={`${answer} ${name(app)} source for “${row.label}”`}>{answer}</ComparisonLink>{' '}
+                    {detail && (row.id === 'monthly' || row.id === 'yearly') && <br />}
                     {detailSource ? <ComparisonLink source={detailSource}>{detail}</ComparisonLink> : detail}
                     {unknown && <span class="unknown"> {unknown}</span>}
                   </span>

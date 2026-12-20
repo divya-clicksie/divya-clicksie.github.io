@@ -12,9 +12,9 @@ const { items, compact = false } = Astro.props;
 <ul class:list={['list', { compact }]}>
   {items.map(item => (
     <li>
-      {item.cover && (
+      {item.thumbnail && (
         <div class="thumbnail">
-          <StoryPicture cover={item.cover} sizes={compact ? '(min-width: 40rem) 96px, 20vw' : '(min-width: 40rem) 140px, 24vw'} decorative />
+          <StoryPicture cover={item.thumbnail} sizes={compact ? '(min-width: 40rem) 96px, 20vw' : '(min-width: 40rem) 140px, 24vw'} decorative />
         </div>
       )}
       <h3><a href={item.href}>{item.title}&nbsp;<span aria-hidden="true">→</span></a></h3>

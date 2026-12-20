@@ -2,7 +2,7 @@
 title: "How Nubo Intelligence helps before you ask"
 description: "See how Nubo Intelligence provides proactive AI and predictive assistance with on-device voice logging, feed volumes, growth projections and Nubo Noticed."
 datePublished: "2026-12-19"
-dateModified: "2026-12-19"
+dateModified: "2026-12-20"
 author: "Nubo Team"
 category: "product"
 primaryKeyword: "Nubo Intelligence"
@@ -10,6 +10,7 @@ excerpt: "You remember the bottle you gave at 2 a.m. Your partner remembers the 
 tags: ["Nubo Intelligence", "Nubo Noticed", "voice logging", "feeding patterns"]
 ---
 
+import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
 import Example from '../../components/editorial/Example.astro';
 import { hasForecasts, forecastsQualifier, hasMondayNoticed, onDevice, productFacts } from '../../data/productFacts';
 
@@ -24,6 +25,12 @@ After a broken night, you open Nubo to check when your baby last ate. While you�
 Take Ella, a fictional six-month-old. Her parents trade off overnight, and her grandmother takes care of her on weekdays. Each person knows the bottles they gave her. Nobody has sat down to add them all up.
 
 On Monday morning, **Nubo Noticed** shows that Ella’s logged bottles averaged about **24 oz a day** over the last three completed days. In the previous seven days, they averaged **20 oz a day**.
+
+<FeatureDemo art="notice-look" title="Ella’s daily bottle averages" panels={[
+  { kind: 'example', label: 'Nubo Noticed', rows: [
+    ['Previous 7 days', '20 oz'], ['Last 3 days', '24 oz'],
+  ] },
+]} caption="This comparison includes the bottles Ella’s family logged. Nursing time is recorded separately in minutes." />
 
 Her dad remembers what changed on Friday. He started giving Ella a bottle of pumped milk in the morning while her mom slept in. Before that, she usually nursed at that feed.
 

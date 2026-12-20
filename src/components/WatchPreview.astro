@@ -17,7 +17,7 @@ const screens = [
       <div class="glass">
         <div class="display" aria-live="polite">
           {screens.map(({ image }, index) => (
-            <img {...image} hidden={index !== 0} decoding="async" />
+            <img {...image} hidden={index !== 0} loading="lazy" decoding="async" />
           ))}
         </div>
       </div>

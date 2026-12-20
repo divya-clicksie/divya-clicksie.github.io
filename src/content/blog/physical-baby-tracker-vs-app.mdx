@@ -2,7 +2,7 @@
 title: "Physical baby tracker vs app, or would paper do?"
 description: "Compare a paper chart, Nubo Baby Tracker and the optional Nubo Remote for a bottle, a nap and a handoff when one parent is away."
 datePublished: "2026-02-02"
-dateModified: "2026-12-19"
+dateModified: "2026-12-20"
 author: "Nubo Team"
 category: "tracking"
 primaryKeyword: "physical baby tracker vs app"
@@ -10,7 +10,7 @@ excerpt: "A grandparent is home with the baby. You have the only paired phone. W
 tags: ["physical baby tracker vs app", "paper baby log", "Nubo Remote", "caregiver sharing", "baby tracking buttons"]
 ---
 
-import Example from '../../components/editorial/Example.astro';
+import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
 
 The baby is home with your dad, who’s happy to write down every bottle. You’re heading back to work. Would you like to know how the morning went at lunchtime, or is a note when you get home enough?
 
@@ -42,7 +42,10 @@ For a short visit you might only want a [one-page handoff](/blog/caregiver/retur
 
 With [Nubo Baby Tracker](/app/) on iPhone or Android, your dad can make the entry on his own phone. For sharing, one of you creates the baby profile and [invites the other](/caregivers/#invite). Each person signs in separately. After approval, a bottle saved on one phone can appear on the other when both connect and sync. You can keep logging offline in the meantime.
 
-<Example image="handoff-owner" second="handoff-partner">A separate overnight example. The same 3 oz bottle at 2:14 a.m. appears on iPhone and Android after sync. Only one person had to log it.</Example>
+<FeatureDemo art="offline-flight" title="The morning on Dad’s phone" panels={[
+  { kind: 'entry', label: 'Formula', icon: 'bottle', time: '8:15 AM', amount: '3 oz' },
+  { kind: 'entry', label: 'Sleep', icon: 'sleep', time: '9:14 AM to 9:55 AM', amount: '41 min' },
+]} caption="Once the phones sync, you can check the same bottle and nap. Ask Dad about the song when you get home." />
 
 This is also where an app helps later. If a paper entry says “8:15, formula, 3 oz,” you can enter those details with the original time. Or say them in English with [in-app voice logging](/app/#voice), review what the phone heard and save. If you want a spreadsheet, CSV export is a [Nubo Plus feature](/pricing/#plus).
 

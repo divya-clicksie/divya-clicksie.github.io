@@ -2,7 +2,7 @@
 title: "Practical baby shower gifts for new parents"
 description: "Choose a useful gift for the newborn weeks, from a stocked diaper caddy to dinner after the visitors go home. Includes ideas that cost only your time."
 datePublished: "2026-03-02"
-dateModified: "2026-12-19"
+dateModified: "2026-12-20"
 author: "Nubo Team"
 category: "gifts"
 primaryKeyword: "best baby shower gifts for new parents"
@@ -10,7 +10,9 @@ excerpt: "A stocked caddy, a freezer meal or a handwritten promise to walk the d
 tags: ["best baby shower gifts for new parents", "practical baby shower gifts", "newborn gifts", "Nubo Remote"]
 ---
 
-import Example from '../../components/editorial/Example.astro';
+import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
+import ImprintCarousel from '../../components/imprints/ImprintCarousel.astro';
+import FullPrint from '../../components/imprints/FullPrint.astro';
 import { onDevice, hasImprints, imprintsQualifier } from '../../data/productFacts';
 import { amazonURL } from '../../data/destinations';
 
@@ -52,7 +54,15 @@ Ask where they’d use it. If most feeds happen away from home or they’re happ
 
 Leave a small journal on the kitchen counter with a pen and the first entry already written. Tell them what made you laugh at the shower or one thing you’re looking forward to doing with the baby. A single remembered detail is a lovely way to begin.
 
-{hasImprints && <><p>If they use Nubo, offer to frame a print they choose from <a href="/imprints/">Nubo Imprints</a>{onDevice(imprintsQualifier)}. Once a week or month ends with enough logs, they can save the original PNG for their latest eligible period free and choose whether to send you a copy.</p><Example image="sleep-mandala">A sample print made from a fictional month of sleep logs.</Example></>}
+{hasImprints && (
+  <>
+    <p>If they use Nubo, offer to frame a print they choose from <a href="/imprints/">Nubo Imprints</a>{onDevice(imprintsQualifier)}. Once a week or month ends with enough logs, they can save the original PNG for their latest eligible period free and choose whether to send you a copy.</p>
+    <FeatureDemo art="sleep-mandala" caption="Browse prints made from Ella’s fictional sleep, diaper and growth logs. Open a design to see the details before choosing one to frame.">
+      <ImprintCarousel />
+    </FeatureDemo>
+    <FullPrint />
+  </>
+)}
 
 ## If what they need most is dinner
 

@@ -28,7 +28,7 @@ const androidAccess = hasNursingControls && nursingPlatforms.includes('android')
       </div>
       <p class="moment" role="status">Sam scans the invitation in Nubo.</p>
       <p>In this demo, Alex invites Sam to help with Mia.</p>
-      <p class="records">After sync, invited caregivers can see <a href="/privacy/#sharing">past and new shared logs</a>, including notes and saved voice transcripts.</p>
+      <p class="records">With ongoing access, Sam can see <a href="/privacy/#sharing">past and new shared logs</a> after sync, including notes and saved voice transcripts.</p>
       <p class="private">
         <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
           <rect x="3" y="8" width="14" height="10" rx="2" /><path d="M6 8V6a4 4 0 0 1 8 0v2M10 12v3"/>
@@ -40,7 +40,7 @@ const androidAccess = hasNursingControls && nursingPlatforms.includes('android')
   <div class="steps" id="setup">
     <h3>On your phones</h3>
     <ol>
-      <li>On your phone, open <strong>Settings → Caregivers → Add Caregiver</strong>. Show the code only to the person you want to invite.</li>
+      <li>On your phone, open <strong>Settings → Caregivers → Add Caregiver</strong>. Choose <strong>Ongoing</strong> or <strong>Temporary</strong> access. Show the code only to the person you want to invite.</li>
       <li>On the other phone, choose <strong>{androidAccess ? 'Collaborate with the caregiver' : 'Join a family as a caregiver'}</strong> in Nubo and scan the QR code. Keep the invitation open while the phones connect.</li>
       <li>Once they join, {iosAccess && <>review <strong>Sharing and access</strong> and </>}tap <strong>Done</strong> on your phone. They tap <strong>{androidAccess ? 'Get started' : 'Get Started'}</strong>.</li>
     </ol>

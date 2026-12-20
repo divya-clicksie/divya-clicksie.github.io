@@ -15,8 +15,7 @@ const { cover, sizes, priority = false, decorative = false } = Astro.props;
 {'art' in cover ? (
   <EditorialPicture art={cover.art} sizes={sizes} priority={priority} landscape={!decorative} alt={decorative ? '' : undefined} />
 ) : (
-  // Legacy heroImage overrides are decorative, with their layout set by the parent.
-  <img src={cover.src} alt="" loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} />
+  <img src={cover.src} alt="" style={{ objectPosition: cover.position }} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} />
 )}
 
 <style>

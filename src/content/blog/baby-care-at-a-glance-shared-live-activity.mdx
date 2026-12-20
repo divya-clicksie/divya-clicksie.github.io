@@ -2,7 +2,7 @@
 title: "A quick check with Nubo Live Activities on iPhone"
 description: "Check a recent feed or diaper on your iPhone Lock Screen with Nubo Plus. Learn when a caregiver’s update appears and how the free app and Apple Watch differ."
 datePublished: "2026-09-20"
-dateModified: "2026-12-19"
+dateModified: "2026-12-20"
 author: "Nubo Team"
 category: "caregiver"
 primaryKeyword: "baby care at a glance"
@@ -10,7 +10,8 @@ excerpt: "With Nubo Plus on a compatible iPhone, a bottle your partner logged ca
 tags: ["baby care at a glance", "Nubo Live Activities", "baby tracker Lock Screen", "caregiver handoff", "shared baby timeline"]
 ---
 
-import LockScreen from '../../components/editorial/LockScreen.astro';
+import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
+import LiveActivities from '../../components/LiveActivities.astro';
 
 "When did the baby last feed?" You are holding a bag, a bottle, and the baby, and you cannot remember whether that feed happened before or after you went out. Or you come home and wonder, "Was there a diaper change while I was gone?" Baby care at a glance means getting those answers without asking someone to repeat the day or digging through a timeline.
 
@@ -22,7 +23,9 @@ Say your partner gives a bottle while you are out. They log it in the Nubo app, 
 
 The Remote can hold a button press until a paired caregiver phone is nearby. If it has not synced yet, the Lock Screen cannot show that new event. Once it reaches the shared timeline, the view can catch up too. That small detail matters during handoffs: the screen reflects the record everyone is sharing, not a separate account of only your own taps.
 
-<LockScreen />
+<FeatureDemo art="live-glance" title="" caption="At 4:49 p.m. you can see the formula feed your partner logged eight minutes ago. This example uses Nubo Plus Live Activities on a compatible iPhone after sync.">
+  <LiveActivities careOnly />
+</FeatureDemo>
 
 ## A calmer handoff starts with the last few facts
 

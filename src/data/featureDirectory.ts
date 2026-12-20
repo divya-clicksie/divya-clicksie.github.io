@@ -29,8 +29,8 @@ const topics: Topic[] = [
         intro: productFacts.intelligence.benefit,
         highlights: intelligenceFeatures,
         split: {
-          Free: `Voice logging, feed volume predictions and growth projections are included.${hasForecasts ? ' Sleep Forecasts are free for eligible babies ages 3 through 18 months.' : ''}${hasMondayNoticed ? ' Read Nubo Noticed observations on Mondays.' : ''}`,
-          Plus: 'Read available Nubo Noticed observations any day of the week.',
+          Free: `Voice logging, observation titles and tags, feed volume predictions and growth projections are included.${hasForecasts ? ' Sleep Forecasts are free for eligible babies ages 3 through 18 months.' : ''}${hasMondayNoticed ? ' Check Nubo Noticed for changes in your baby’s routine on Mondays.' : ''}`,
+          Plus: 'Check Nubo Noticed for changes in your baby’s routine any day of the week.',
         },
         link: ['How Nubo Intelligence works', links.intelligenceGuide],
       },
@@ -49,9 +49,32 @@ const topics: Topic[] = [
         link: ['Log a missed feed or nap', links.voiceGuide],
       },
       {
-        key: 'logging', title: 'Feeds, nursing and diapers',
-        description: 'Log bottles, time each side while breastfeeding and record wet or dirty diapers. Check the last feed and diaper change together on the Home screen.',
+        key: 'logging', id: 'feeding-tracking', title: 'Feeding tracking',
+        description: 'Track nursing by duration on each side. Even if you pause to burp your baby or switch from left to right and back again, Nubo keeps the whole feed together as one nursing session. For bottles, log the volume of formula or pumped milk your baby drank.',
         link: ['Use the nursing timer', '/blog/feeding/how-to-track-breastfeeding-without-phone/'],
+      },
+      {
+        key: 'pumping', id: 'pumping-tracking', title: 'Pumping sessions',
+        description: 'Sign in to track pumping duration and milk volume for each side. Your pumping sessions stay private. Log pumped milk feeds separately on your baby’s timeline so caregivers can see how much your baby drank.',
+        link: ['See what caregivers can view', '#private-pumping'],
+      },
+      {
+        key: 'sleepHistory', id: 'sleep-tracking', title: 'Sleep tracking',
+        description: 'Track naps and nighttime sleep, including the duration of each. Nubo detects wake windows from your logs and shows how long your baby was awake between sleeps. Nubo Intelligence automatically identifies and tracks sleep interruptions. It groups the sleep before and after a brief wake-up into one sleep session.',
+        link: ['Explore sleep and naps', '#sleep'],
+      },
+      {
+        key: 'logging', id: 'diaper-tracking', title: 'Diaper tracking',
+        description: 'Log dry, wet, dirty or mixed diapers. Choose mixed when a diaper is both wet and dirty. Record diaper rash separately as a symptom.',
+        link: ['See symptom tracking', '#symptoms'],
+      },
+      {
+        key: 'logging', id: 'daily-activities', title: 'Activity tracking',
+        description: 'Log everyday activities like tummy time, a walk in the park, playtime, a bath or reading together. Add notes about a favorite book or game.',
+      },
+      {
+        key: 'logging', id: 'observations', title: 'Observations',
+        description: 'Use voice notes or text notes for details that don’t fit a regular log, like “She wouldn’t drink her milk this morning and seemed to have less energy than usual.” Nubo Intelligence can process each note on your phone to create a title and add tags.',
       },
       {
         key: 'phoneHand',
@@ -65,14 +88,8 @@ const topics: Topic[] = [
         key: 'logging', id: 'profiles', title: 'Twins and siblings',
         description: 'Give each child a separate timeline. Switch profiles to start a second nap timer while the first one keeps running.',
       },
-      {
-        key: 'logging', id: 'daily-activities', title: 'Daily activities and notes',
-        description: 'Track tummy time, walks, baths, reading and play. Add a note to remember a favorite book or game.',
-      },
-      {
-        key: 'reminders',
-        description: 'Choose an interval for a reminder. For a bottle, Nubo counts from the feed time you logged. Allow notifications on your phone.',
-      },
+      { key: 'reminders', id: 'reminders' },
+      { key: 'autoReminders', id: 'auto-reminders' },
     ],
   },
   {
@@ -110,7 +127,7 @@ const topics: Topic[] = [
         description: 'Stop the Sleep timer on your phone to get a wind-down estimate for the next nap. Estimates need enough similar sleep history and cover ages 3 through 18 months. For babies born early, they start three months after the due date and end before 19 months from birth.',
         link: ['How Sleep Forecasts work', links.sleepGuide],
       },
-      { key: 'sleepSounds', description: 'Play Gentle Shush on its own or mix it with another bedtime sound, like Pink Noise.' },
+      { key: 'sleepSounds', id: 'sleep-sounds', description: 'Play Gentle Shush on its own or mix it with another bedtime sound, like Pink Noise.' },
     ],
   },
   {
@@ -122,16 +139,21 @@ const topics: Topic[] = [
         link: ['Invite a caregiver', '/caregivers/#invite'],
       },
       {
+        key: 'temporaryCaregiverAccess', id: 'temporary-caregiver-access',
+        description: productFacts.temporaryCaregiverAccess.benefit + ' ' + productFacts.temporaryCaregiverAccess.caveat,
+      },
+      {
         key: 'handoff', id: 'caregiver-handoff',
         split: {
           Free: productFacts.handoff.benefit,
-          Plus: 'On a compatible iPhone, Live Activities show the latest feed, diaper change and active timers right on the Lock Screen. When the profile owner has Plus, any caregiver can send a message like “Use the bottle in the fridge first.”',
+          Plus: 'On a compatible iPhone, Live Activities show the latest feed, diaper change and active timers right on the Lock Screen.',
         },
       },
       {
         key: 'messages', id: 'handoff',
+        intro: 'Share handoff notes and updates that don’t fit in your baby’s regular logs. Let the next caregiver know how your baby’s feeling and what’s helped.',
         split: {
-          Free: 'Read group updates from other caregivers. Messages stay visible for seven days.',
+          Free: 'Read group updates from other caregivers. All messages auto-delete after 7 days.',
           Plus: 'Everyone on the profile can send messages when the profile owner has Plus.',
         },
       },
@@ -154,8 +176,8 @@ const topics: Topic[] = [
     id: 'privacy', title: 'Privacy and sharing', thumbnail: '/images/editorial/pump-sides-224.webp',
     entries: [
       {
-        key: 'pumping',
-        description: 'Sign in to track pumping time and output by side. Only you see the session. Log the bottle separately so caregivers can see how much your baby drank.',
+        key: 'pumping', id: 'private-pumping',
+        description: 'Say you pump 4 oz and your baby drinks 3 oz. The 4 oz pumping session stays private in your account. After sync, caregivers on your baby’s shared timeline see only the 3 oz bottle you logged separately.',
         link: ['How private pumping works', '/exclusive-pumping/'],
       },
       {
@@ -178,7 +200,7 @@ const topics: Topic[] = [
         description: 'Save weight and length from each checkup. Follow measurements on WHO charts or Fenton charts for babies born early.',
         link: ['Read about Fenton charts', '/blog/product/fenton-preemie-growth-charts/'],
       },
-      { key: 'advancedGrowth', description: 'View weight for length and Z-scores when available for your child’s age and measurements.' },
+      { key: 'advancedGrowth', id: 'advanced-growth', description: 'View weight for length and Z-scores when available for your child’s age and measurements.' },
       {
         key: 'milestones', id: 'milestones',
         description: 'Save firsts with dates and notes. Checklists for ages 2 months to 5 years draw on the CDC’s milestone guides. Four rings show your entries across physical, cognitive, language and social skills. Checklists don’t replace developmental screening.',
@@ -209,8 +231,8 @@ const topics: Topic[] = [
           Plus: 'See sleep, feeds, diaper changes and other activities together on one timeline.',
         },
       },
-      { key: 'noticedMonday', description: 'On Mondays, read observations about changes in recent totals, like ounces of milk per day. Nubo needs enough logs to make a comparison.' },
-      { key: 'noticed', description: 'Check for changes in your baby’s routines any day of the week. Observations appear when you have enough recent logs.' },
+      { key: 'noticedMonday', description: 'On Mondays, see changes in recent totals, like ounces of milk per day. Nubo needs enough logs to make a comparison.' },
+      { key: 'noticed', description: 'Check for changes in your baby’s routines any day of the week. Nubo Noticed highlights trends once you have enough recent logs.' },
       { key: 'imprints', id: 'imprints', link: ['See the Imprints gallery', '/imprints/'] },
       { key: 'imprintsCustom', description: 'Choose custom dates, personalize supported artwork and export print-ready PDFs.' },
     ],
@@ -258,14 +280,14 @@ const topics: Topic[] = [
       },
       { key: 'nuboImport', description: 'Bring supported Nubo records into a profile you own. Check the child and duplicate count before saving.' },
       { key: 'backup', description: 'Save an optional encrypted backup in your own iCloud on iPhone or Google Drive on Android. Backups are separate from caregiver sync.' },
-      { key: 'csvExport', description: 'Export baby logs as a CSV file you can open in a spreadsheet. Review the entries before sharing a copy.' },
+      { key: 'csvExport', id: 'csv-export', description: 'Export baby logs as a CSV file you can open in a spreadsheet. Review the entries before sharing a copy.' },
     ],
   },
 ];
 
 const phoneNames: Record<Platform, string> = { ios: 'iPhone', android: 'Android' };
 
-export const directory = topics.map(topic => ({
+const currentTopics = topics.map(topic => ({
   ...topic,
   entries: topic.entries.flatMap(entry => {
     const platforms = platformsFor(entry.key);
@@ -281,3 +303,23 @@ export const directory = topics.map(topic => ({
     }];
   }),
 })).filter(topic => topic.entries.length);
+
+// Planned integrations participate in search and phone filters without a plan or release claim.
+type CurrentEntry = (typeof currentTopics)[number]['entries'][number];
+type UpcomingEntry = Omit<CurrentEntry, 'key'> & { key: 'siri' | 'wearOs' };
+function upcoming(key: UpcomingEntry['key'], title: string, phone: Platform, intro: string): UpcomingEntry {
+  return { key, title, intro, platforms: [phone], availability: `Planned for ${phoneNames[phone]}`, benefits: [] };
+}
+
+export const directory = [
+  ...currentTopics,
+  {
+    id: 'upcoming', title: 'Upcoming', thumbnail: '/images/editorial/voice-mic-224.webp',
+    entries: [
+      upcoming('siri', 'Siri integration', 'ios',
+        'Ask Siri to log a feed in Nubo while your hands are full.'),
+      upcoming('wearOs', 'Wear OS', 'android',
+        'Start a nap timer from your watch while your baby settles in your arms.'),
+    ],
+  },
+];

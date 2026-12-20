@@ -21,7 +21,7 @@ export const comparisonChoices: ComparisonChoice[] = [
     aliases: ['Nara', 'Nara Baby & Pregnancy Tracker'], article: links.nara,
   },
   {
-    code: 'nighp', name: 'Baby Tracker by Nighp',
+    code: 'nighp', name: 'Baby Tracker by NIGHP',
     identity: 'Baby Tracker - Newborn Log by Nighp Software, Apple ID 779656557',
     aliases: ['Nighp', 'Nighp Baby Tracker', 'Baby Tracker - Newborn Log'], article: links.nighp,
   },

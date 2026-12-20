@@ -31,7 +31,6 @@ const handoff = '/app/#handoff';
 const appearance = '/blog/product/midnight-ember-night-mode/';
 const foods = '/blog/feeding/baby-allergen-introduction-tracker/';
 const activity = '/app/#daily-activities';
-const plan = (key: Capability) => '/pricing/#feature-' + key;
 
 export const homePosts = [
   hasForecasts
@@ -122,8 +121,8 @@ export const homePosts = [
     'Your partner logged three ounces at 2:14 AM. Once your phones sync, you can see the time and amount without waking them.',
     'Two parents lean over their baby at a shift change, when a shared bottle feeding log helps both caregivers.',
     '/caregivers/', 'See both phones'),
-  post('message-note', 'plum', 'Caregiver messages and updates', ['“She fell asleep', 'to your song.”'],
-    'Send one message to all your baby’s caregivers. Share how the last feed went or what helped your baby settle at bedtime.',
+  post('message-note', 'plum', 'Caregiver messages and updates', ['“She needed a little', 'extra cuddling.”'],
+    'Share how your baby’s feeling, what helped them settle, and the little things you noticed along the way. Give the next caregiver a head start.',
     'A paper airplane leaves an envelope, illustrating Nubo’s shared caregiver messages.',
     handoff, 'How messages work'),
   post('noaccount', 'teal', 'Free tracking without sign-up', ['Still picking', 'a middle name?'],
@@ -159,7 +158,7 @@ export const homePosts = [
   post('sounds', 'midnight', 'Nubo Plus · Sleep Sounds', ['Let Nubo do', 'the shushing.'],
     'Give your voice a break. Play Gentle Shush alone or with Pink Noise.',
     'A golden felt moon gently shushes a sleepy star.',
-    plan('sleepSounds'), 'See Sleep Sounds in Plus', { feature: 'sleepSounds' }),
+    '/app/#sleep-sounds', 'See Sleep Sounds in Plus', { feature: 'sleepSounds' }),
   post('live-glance', 'midnight', 'Nubo Plus · Live Activities', ['Three answers.', 'One glance.'],
     'See the last feed, last diaper change, and next likely nap right on your iPhone Lock Screen.',
     'A bottle and folded diapers glow in moonlight, the recent care details Nubo can show on the iPhone Lock Screen.',
@@ -172,12 +171,12 @@ export const homePosts = [
     'Find short reads on feeds, sleep and diapers in What To Expect. Topics are available for eligible newborn profiles through day 90.',
     'A parent holds a sleeping newborn close, illustrating Nubo’s age-based reading for the first 90 days.',
     '/blog/product/what-to-expect-age-specific-guidance/', 'Check which ages are covered'),
-  post('reminders', 'forest', 'Nubo Plus · Reminders', ['The bottle was', 'at 10:10.'],
+  post('reminders', 'forest', 'Nubo Plus · Auto Reminders', ['The bottle was', 'at 10:10.'],
     'Set your own reminder interval. Nubo counts from the bottle time you log. Your baby may be hungry sooner.',
     'A bottle on an alarm clock represents an automatic reminder based on a logged feeding time.',
-    plan('reminders'), 'See automatic reminders', { feature: 'reminders' }),
+    '/app/#auto-reminders', 'See Auto Reminders', { feature: 'autoReminders' }),
   post('notice-look', 'blue', hasMondayNoticed ? 'Free on Mondays · Nubo Noticed' : 'Nubo Plus · Nubo Noticed', ['What changed', 'this week?'],
-    `With enough logs, Nubo can spot changes in daily totals, like a change from 20 to 24 ounces of logged bottles.${hasMondayNoticed ? ' Plus includes access all week.' : ''}`,
+    `Nubo Intelligence can flag trends in your baby’s daily logs before you notice them.${hasMondayNoticed ? ' Plus is required to see trends all week.' : ' Plus is required to see trends.'}`,
     'A baby peers through a magnifying glass, illustrating the patterns Nubo Noticed can find in baby care logs.',
     journal, 'Explore weekly changes', {
       feature: 'noticed',
@@ -214,7 +213,7 @@ export const homePosts = [
   post('colors', 'rust', 'Nubo Plus · Colorful mode', ['Find a nap', 'in a sea of feeds.'],
     'Give feeds, sleep and diaper changes different colors so you can pick out one activity as you scroll.',
     'A rainbow of tiny socks illustrates color coding for feeds, sleep and diapers in Nubo.',
-    plan('colorfulMode'), 'See Colorful mode in Plus', { feature: 'colorfulMode' }),
+    '/app/#colorful-mode', 'See Colorful mode in Plus', { feature: 'colorfulMode' }),
   post('bag', 'forest', 'Free walk tracking', ['All the way', 'to the mailbox.'],
     'Want to remember a little outing? Add Walk to Quick Actions and jot down who made your baby smile.',
     'A bag packed with a bottle, a diaper and a toy rabbit sits ready for a walk with baby.',
@@ -222,7 +221,7 @@ export const homePosts = [
   post('advanced', 'berry', 'Nubo Plus · Advanced growth', ['Weight', 'and length.'],
     'Save both measurements for free. Plus adds advanced growth views, including weight for length and Z-scores.',
     'A tiny sneaker on a scale illustrates weight and length measurements in Nubo’s growth charts.',
-    plan('advancedGrowth'), 'Compare growth tools', {
+    '/app/#advanced-growth', 'Compare growth tools', {
       feature: 'advancedGrowth',
       intelligence: { processor: 'phone', message: 'Growth calculations happen privately on your phone.' },
     }),
@@ -261,7 +260,7 @@ export const homePosts = [
   post('export', 'teal', 'Nubo Plus · CSV export', ['A copy', 'for your records.'],
     'Export your baby’s log as a CSV file to open in a spreadsheet. Review the entries before sharing a copy.',
     'A paper airplane with a heart-shaped trail represents exporting baby logs as a CSV file from Nubo Plus.',
-    plan('csvExport'), 'Compare file options', { feature: 'csvExport' }),
+    '/app/#csv-export', 'Compare file options', { feature: 'csvExport' }),
   post('preview-days', 'violet', 'Nubo Plus preview', ['A little time', 'to try Plus.'],
     'Eligible families can try Plus for 14 days after their baby arrives. The preview ends automatically without starting a subscription.',
     'A golden plus-shaped balloon illustrates the optional preview of Nubo Plus features.',

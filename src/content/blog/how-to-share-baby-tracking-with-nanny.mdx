@@ -2,7 +2,7 @@
 title: "How to share baby tracking with your nanny"
 description: "Set up a nanny baby tracking app, agree on what to log and check which details a caregiver can see. Learn how to remove access after the last shift."
 datePublished: "2026-01-22"
-dateModified: "2026-12-19"
+dateModified: "2026-12-20"
 author: "Nubo Team"
 category: "caregiver"
 primaryKeyword: "nanny baby tracking app"
@@ -10,6 +10,8 @@ excerpt: "A short first-day checklist, a trial handoff and a way to check what y
 tags: ["nanny baby tracking app", "caregiver handoff", "caregiver access", "shared baby log"]
 ---
 
+import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
+import { media } from '../../data/discoveryMedia';
 import Example from '../../components/editorial/Example.astro';
 import { onDevice, hasNursingControls, nursingQualifier, nursingPlatforms, pumpingQualifier, hasPlusSharing } from '../../data/productFacts';
 
@@ -37,7 +39,10 @@ You’ll need the app on both phones and an internet connection. Each person use
 3. **Back on your phone**, check who is joining and approve the request. Let the phones sync.
 4. **Try a handoff.** Ask your nanny to find the most recent feed. After the next real diaper change, have them log it and check it on your phone.
 
-<Example image="handoff-owner" second="handoff-partner">One fictional feed, recorded on iPhone and visible on Android after sync. Both people see 3 oz at 2:14 a.m.</Example>
+<FeatureDemo art="share-shift" title="Check the last bottle together" panels={[
+  { kind: 'screen', label: 'Your iPhone', image: media['handoff-owner'] },
+  { kind: 'screen', label: 'Your nanny’s Android', image: { ...media['handoff-partner'], alt: 'The same 3 oz bottle at 2:14 AM on your nanny’s Android after sync.' } },
+]} caption="In this example, your nanny can find the 3 oz bottle you logged at 2:14 a.m. before the shift began." />
 
 A phone can keep logging offline. Other caregivers will see those entries after the phones reconnect and sync. If an update is missing at pickup, ask before adding the event again.
 

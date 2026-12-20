@@ -2,7 +2,7 @@
 title: "One-handed baby tracking with Phone Hand in Nubo"
 description: "Choose where the buttons on your Quick Actions cards sit, put the events you use most within reach and catch up when you have a free hand."
 datePublished: "2026-03-22"
-dateModified: "2026-12-19"
+dateModified: "2026-12-20"
 author: "Nubo Team"
 category: "product"
 primaryKeyword: "one-handed baby tracker"
@@ -10,7 +10,8 @@ excerpt: "Always holding the bottle in your right hand? Move the button to the l
 tags: ["one-handed baby tracker", "Quick Actions", "Phone Hand", "voice logging"]
 ---
 
-import Example from '../../components/editorial/Example.astro';
+import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
+import FormulaQuickLog from '../../components/FormulaQuickLog.astro';
 
 You write with your right hand. You also hold the bottle in your right hand. At the end of a feed, it’s your **left** thumb that has to reach the button on your phone.
 
@@ -23,7 +24,9 @@ If you’re setting up a one-handed baby tracker, start by noticing which hand i
 3. Pick **Left** or **Right** for the hand that usually holds the phone.
 4. Return to your cards and check where the round button sits. You can see the change without logging anything.
 
-<Example image="quick-formula-empty" second="quick-formula">Look for the round bottle button on the right. In this example the card starts empty. After a 3 oz feed, it shows how long ago the bottle happened and how much was logged today.</Example>
+<FeatureDemo art="voice-review" caption="Choose a hand, then tap the round bottle button three times to log a 3 oz feed in this demo. Use the replay arrow to watch the taps again.">
+  <FormulaQuickLog chooseHand />
+</FeatureDemo>
 
 Phone Hand changes the position of those action buttons. The rest of the app keeps its usual layout. If you need to scroll to reach the card itself, there’s a separate setting for that.
 

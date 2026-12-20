@@ -22,6 +22,23 @@
     "what-if-tracking-feels-like-being-checked-up-on": ["this-is-not-about-control"],
     "try-one-shift-before-changing-the-whole-routine": ["building-the-habit-together"]
   },
+  "free-huckleberry-alternative": {
+    "is-there-a-free-alternative-to-huckleberry-sweetspot": ["where-huckleberry-may-be-the-better-fit"],
+    "what-stays-free-for-parents-and-caregivers": ["the-short-answer-which-app-fits-your-day", "why-try-nubo-when-huckleberry-is-also-free", "try-the-routine-before-you-decide"],
+    "import-from-huckleberry": ["move-huckleberry", "how-to-import-huckleberry-data-into-nubo"]
+  },
+  "free-nara-baby-alternative": {
+    "is-nara-baby-free-after-seven-days": ["the-short-answer-which-app-fits-your-family"],
+    "pregnancy-journals-and-pumping-privacy": ["what-changes-after-the-switch", "ready-to-try-a-day-in-nubo"],
+    "import-from-nara-baby": ["how-to-import-a-nara-baby-csv-into-nubo", "bring-your-nara-history-into-nubo", "which-nara-baby-records-transfer", "an-overnight-sleep-log-on-the-same-android-phone"]
+  },
+  "free-nighp-baby-tracker-alternative": {
+    "does-baby-tracker-require-a-subscription-to-remove-ads": ["the-short-answer-which-app-fits-your-family"],
+    "what-does-baby-tracker-plus-include": ["compare-the-paid-extras-only-if-you-need-them"],
+    "how-do-parents-share-logs-on-iphone-and-android": ["what-feels-different-in-everyday-use"],
+    "siri-and-in-app-voice-logging": ["do-i-need-siri-for-voice-logging"],
+    "can-i-transfer-baby-tracker-records-to-nubo": ["try-one-ordinary-day"]
+  },
   "grandma-baby-handoff-checklist": {
     "": ["why-the-grandma-handoff-gets-messy-so-fast"],
     "details-to-keep-for-the-next-visit": ["the-five-entries-to-add-before-grandmas-first-full-day"],

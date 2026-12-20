@@ -5,12 +5,12 @@ import {
 } from './productFacts';
 
 // A price review and a Nubo release check can happen on different days.
-export const checked = '2026-12-19';
+export const checked = '2026-12-20';
 export const country = 'US';
 export const comparisons = {
   huckleberry: { name: 'Huckleberry', url: links.huckleberry },
   nara: { name: 'Nara Baby', url: links.nara },
-  nighp: { name: 'Baby Tracker by Nighp', url: links.nighp },
+  nighp: { name: 'Baby Tracker by NIGHP', url: links.nighp },
 } as const;
 export type Rival = keyof typeof comparisons;
 export type App = 'nubo' | Rival;
@@ -66,15 +66,17 @@ function cell(
   return { country, checked, plan, platform, source, answer, detail, unknown };
 }
 
-// Huckleberry displays monthly equivalents for yearly billing. Do not
-// derive a yearly charge from those rounded labels. Nubo and Nighp
-// subscription prices are from the US App Store only.
+// Use US App Store charges for Nubo, Huckleberry and NIGHP. Huckleberry’s
+// website displays rounded monthly equivalents for annual subscriptions.
 const usd = (cents: number) => '$' + (cents / 100).toFixed(2);
 const nara = 999;
 const nighp = 599;
 export const offers = {
-  huckleberry: { plus: usd(574), premium: usd(999) },
-  nara: { monthly: usd(nara), lifetime: usd(9999), twelvePayments: usd(nara * 12) },
+  huckleberry: {
+    monthly: { plus: usd(1199), premium: usd(1499) },
+    yearly: { plus: usd(6899), premium: usd(11999) },
+  },
+  nara: { monthly: usd(nara), lifetime: usd(9999) },
   nighp: { removeAds: usd(499), monthly: usd(nighp), yearly: usd(4999), twelvePayments: usd(nighp * 12) },
   nubo: prices.ios,
 } as const;
@@ -182,3 +184,74 @@ export const rows: Row[] = [
     },
   },
 ];
+
+// Show the relevant transfer path and billing basis on two-app pages.
+function planRows(pair: Rival): { id: string; label: string; values: Partial<Record<App, Cell>> }[] {
+  if (pair !== 'nighp') {
+    const subscriptions = (['monthly', 'yearly'] as const).map(period => {
+      const { plus, premium } = offers.huckleberry[period];
+      const unit = period === 'monthly' ? 'month' : 'year';
+      return {
+        id: period, label: period === 'monthly' ? 'Monthly billing' : 'Annual billing',
+        values: {
+          nubo: cell('Plus', 'iOS', 'nuboStore', `Plus ${offers.nubo[period]}/${unit}`, ''),
+          huckleberry: cell('Plus or Premium', 'iOS', 'happ', `Plus ${plus}/${unit}`, `Premium ${premium}/${unit}`),
+          nara: cell('Paid', 'Both', 'nfaq', period === 'monthly'
+            ? `Family plan ${offers.nara.monthly}/month` : 'No annual plan.', ''),
+        },
+      };
+    });
+    if (pair === 'huckleberry') return subscriptions;
+    return [...subscriptions, {
+      id: 'lifetime', label: 'Lifetime access',
+      values: {
+        nubo: cell('Unknown', 'iOS', 'nuboStore', 'No lifetime plan listed.', ''),
+        nara: cell('Paid', 'Both', 'nfaq', `${offers.nara.lifetime} once`, 'for the life of the app.'),
+      },
+    }];
+  }
+  return [{
+    id: 'plans', label: 'US prices',
+    values: {
+      nubo: cell('Plus', 'iOS', 'nuboStore', 'Optional Plus.',
+        `${offers.nubo.monthly}/month or ${offers.nubo.yearly}/year. Listed as Premium on the App Store.`),
+      nighp: cell('Plus', 'iOS', 'bapp', 'Baby Tracker Plus.',
+        `${offers.nighp.monthly}/month or ${offers.nighp.yearly}/year on the App Store.`),
+    },
+  }];
+}
+
+const transfers = {
+  huckleberry: hasHuckleberryImport
+    ? cell('Mixed', hImport ? 'Varies' : 'Both', 'nuboMigration',
+      `Free Huckleberry CSV import ${huckleberryQualifier || 'on iPhone and Android'}.`, 'CSV export needs Plus.')
+    : cell('Unknown', 'Varies', 'nuboMigration', 'Check supported imports.', 'CSV export needs Plus.'),
+  nara: cell('Mixed', 'Both', 'nuboMigration', 'Free Nara CSV import.', 'iPhone and Android. CSV export needs Plus.'),
+  nighp: cell('Unknown', 'Varies', 'nuboMigration', 'No verified NIGHP import.', 'CSV export needs Plus.'),
+};
+
+const labels = {
+  free: 'Daily tracking', sharing: 'Caregiver access', timing: 'Sleep tools',
+  privacy: 'Pumping privacy', watch: 'Apple Watch and voice', moving: 'Data transfer',
+};
+
+export function pairRows(pair: Rival) {
+  const result = rows.filter(row => row.id !== 'privacy' || pair === 'nara').map(row => {
+    const values = { ...row.values };
+    if (row.id === 'sharing') {
+      values.nubo = cell('Free', 'Both', 'nuboSharing', 'Unlimited free invites.', 'Separate sign-ins.');
+      values.nara = cell('Paid', 'Both', 'nfaq', 'Family invites.', 'All invited caregivers share the plan.');
+      values.nighp = cell('Mixed', 'Both', 'bfaq', 'Sync group.', 'Join from iPhone or Android.');
+    }
+    if (row.id === 'privacy') {
+      values.nubo = cell('Free', pumpingQualifier ? 'Varies' : 'Both', 'nuboPrivacy',
+        'Private when signed in.', `Available ${pump}. Log bottles separately.`);
+    }
+    if (row.id === 'moving') {
+      values.nubo = transfers[pair];
+      values.huckleberry = cell('Mixed', 'Both', 'hexport', 'CSV export by email.', '');
+    }
+    return { ...row, label: labels[row.id], values };
+  });
+  return [result[0], ...planRows(pair), ...result.slice(1)];
+}

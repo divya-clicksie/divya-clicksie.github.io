@@ -1,6 +1,6 @@
 ---
 import { links } from '../data/destinations';
-import { hasImprints, imprintsPlatforms, imprintsQualifier } from '../data/productFacts';
+import { imprintsPlatforms, imprintsQualifier } from '../data/productFacts';
 import StoreLinks from './StoreLinks.astro';
 import CompareBar from './CompareBar.astro';
 
@@ -13,17 +13,8 @@ interface Props {
 const { ctaHref = links.downloads, ctaLabel = 'Get the app', ctaExternal = false } = Astro.props;
 const showStorePicker = !ctaExternal && ctaHref === links.downloads;
 const { pathname } = Astro.url;
-const comparePage = ['/', '/app/', '/pricing/', '/compare/', links.huckleberry, links.nara, links.nighp].includes(pathname);
+const comparePage = ['/', '/app/', links.huckleberry, links.nara, links.nighp].includes(pathname);
 const imprintPage = pathname === '/imprints/';
-const appLinks = [
-  ...(hasImprints ? [[`Nubo Imprints ${imprintsQualifier}`.trim(), '/imprints/']] : []),
-  ['Voice logging', links.voice],
-  ['Sleep', links.sleep],
-  ['Apple Watch', links.watch],
-  ['Caregivers', '/caregivers/'],
-  ['Pumping', '/exclusive-pumping/'],
-  ['Privacy', '/privacy/'],
-];
 const navLinks = [
   ['Features', '/app/'],
   ['Pricing', '/pricing/'],
@@ -62,18 +53,9 @@ const mobileLinks = [...navLinks, ['FAQ', '/faq/'], ['Contact', '/contact/']];
         </svg>
       </summary>
       <nav class="menu-panel" aria-label="Main">
-        <div>
-          <p>Explore</p>
-          {mobileLinks.map(([label, href]) => (
-            <a href={href} aria-current={pathname === href ? 'page' : undefined}>{label}</a>
-          ))}
-        </div>
-        <div>
-          <p>In the app</p>
-          {appLinks.map(([label, href]) => (
-            <a href={href} aria-current={pathname === href ? 'page' : undefined}>{label}</a>
-          ))}
-        </div>
+        {mobileLinks.map(([label, href]) => (
+          <a href={href} aria-current={pathname === href ? 'page' : undefined}>{label}</a>
+        ))}
       </nav>
     </details>
   </div>
@@ -244,21 +226,6 @@ const mobileLinks = [...navLinks, ['FAQ', '/faq/'], ['Contact', '/contact/']];
     overflow: auto;
     overscroll-behavior: contain;
     font-size: 1rem;
-  }
-
-  .mobile-menu .menu-panel {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
-    gap: .75rem;
-  }
-
-  .menu-panel p {
-    font: 650 .8125rem/1.4 var(--font-body);
-    font-weight: 700;
-    color: var(--color-text-secondary);
-    letter-spacing: .04em;
-    text-transform: uppercase;
-    margin: .625rem 0 .25rem;
   }
 
   .menu-panel a {

@@ -17,7 +17,7 @@ COMPARISON_ARTICLES = {
     "/blog/tracking/free-nara-baby-alternative/": "nara",
     "/blog/tracking/free-nighp-baby-tracker-alternative/": "nighp",
 }
-COMPARISON_PAGES = {"/", "/app/", "/pricing/", "/compare/", *COMPARISON_ARTICLES}
+COMPARISON_BAR_PAGES = {"/", "/app/", *COMPARISON_ARTICLES}
 COMPARISON_APPS = {
     "huckleberry": "1169136078", "nara": "1444639029", "nighp": "779656557",
     "baby-connect": "326574411", "glow": "1077177456", "baby-plus": "1093774002",
@@ -111,8 +111,8 @@ def check(root, imprints):
         if not condition:
             errors.append(f"{route}  {message}")
 
-    for path in ["/contact/", "/faq/", "/privacy-policy/", "/device/", "/compare/talli/",
-                 "/404.html", *COMPARISON_PAGES, *REDIRECTS]:
+    for path in ["/contact/", "/faq/", "/pricing/", "/privacy-policy/", "/device/", "/compare/", "/compare/talli/",
+                 "/404.html", *COMPARISON_BAR_PAGES, *REDIRECTS]:
         expect(path in pages, path, "missing page")
     seen = {}
     for page_path, page in pages.items():
@@ -125,7 +125,7 @@ def check(root, imprints):
             expect(page.headings == 1, page_path, "expected one h1")
             noindex = "noindex" in page.meta.get("robots", "").lower()
             expect(noindex == (page_path == "/404.html"), page_path, "incorrect noindex setting")
-            expect(page.comparisons == int(page_path in COMPARISON_PAGES), page_path,
+            expect(page.comparisons == int(page_path in COMPARISON_BAR_PAGES), page_path,
                    "incorrect comparison bar placement")
             if page.comparisons:
                 expect("static-prompt" in page.ids and TEMPORARY_CHAT_URL in page.targets,
@@ -172,7 +172,7 @@ def check(root, imprints):
             url = urlsplit(href)
             query = parse_qs(url.query, keep_blank_values=True)
             prompt = query.get("prompt", [""])[0]
-            expect(page_path in COMPARISON_PAGES and link.get("target") == "_blank"
+            expect(page_path in COMPARISON_BAR_PAGES and link.get("target") == "_blank"
                    and href.startswith("https://chatgpt.com/?") and not url.fragment
                    and len(href) < 2000 and query == {"temporary-chat": ["true"], "prompt": [prompt]}
                    and "Apple ID 1667461158" in prompt

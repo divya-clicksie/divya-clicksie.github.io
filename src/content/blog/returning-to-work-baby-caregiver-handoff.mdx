@@ -2,7 +2,7 @@
 title: "Returning to work with a baby, one handoff at a time"
 description: "Use a printable daily sheet to pass on feeds, naps and diaper changes. Plan a trial handoff with your caregiver before returning to work with a baby."
 datePublished: "2026-03-05"
-dateModified: "2026-12-19"
+dateModified: "2026-12-20"
 author: "Nubo Team"
 category: "caregiver"
 primaryKeyword: "returning to work with a baby"
@@ -10,6 +10,7 @@ excerpt: "Print a blank daily sheet, fill out a sample morning and decide which 
 tags: ["returning to work with a baby", "caregiver handoff", "printable baby log", "daycare checklist"]
 ---
 
+import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
 import HandoffSheet from '../../components/editorial/HandoffSheet.astro';
 
 Returning to work with a baby can feel like splitting yourself in half. You might know which verse of a song finally settles her, but when you try to explain the whole day to someone else, it’s hard to know where to start.
@@ -54,6 +55,14 @@ If your day care provides a daily report with the details you need, use that. Ot
 Paper can tell you how the day went when you get home. A shared app can answer the “Did she have lunch?” question between meetings. Agree on when it’s convenient for your caregiver to log. There may be a delay when they’re busy with the baby.
 
 In [Nubo Baby Tracker](/caregivers/#invite), the owner invites the caregiver to the baby’s profile. Each person signs in separately. Log a bottle on one phone and check it on the other after sync. Sharing is free on iPhone and Android.
+
+<FeatureDemo art="milk-stats" title="A check before lunch" panels={[
+  { kind: 'feeds', label: 'Bottles from the morning sheet', bottles: [
+    { start: 11 * 60, ounces: 5 },
+    { start: 9 * 60 + 30, ounces: 3 },
+    { start: 7 * 60, ounces: 4 },
+  ] },
+]} caption="In this example the 9:30 bottle ended early. The caregiver logged the 3 oz your baby finished, so the morning total is 12 oz." />
 
 A caregiver can also use the optional [Nubo Remote](/device/). A button press first travels over Bluetooth to a nearby paired phone. If you take the only paired phone to work, the event can wait until you get home. Online sync then updates the other caregivers.
 

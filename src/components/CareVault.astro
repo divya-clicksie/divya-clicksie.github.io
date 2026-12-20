@@ -1,6 +1,12 @@
 ---
 import CaregiverScreen from './CaregiverScreen.astro';
 
+interface Props {
+  inline?: boolean;
+  routine?: string;
+}
+const { inline, routine = 'Blue pajamas, one story, then the song about the moon. She loves it when you hum the last verse.' } = Astro.props;
+
 const groups = [
   {
     name: 'Contacts',
@@ -20,16 +26,16 @@ const groups = [
     entries: [
       {
         title: 'Ella’s bedtime routine', type: 'Custom Note',
-        fields: [['Title', 'Ella’s bedtime routine'], ['Details', 'Blue pajamas, one story, then the song about the moon. She loves it when you hum the last verse.']],
+        fields: [['Title', 'Ella’s bedtime routine'], ['Details', routine]],
       },
     ],
   },
 ];
 ---
 
-<care-vault-preview>
+<care-vault-preview class:list={{ inline }}>
   <div class="list">
-    <CaregiverScreen title="Care Vault" label="Example of a sitter’s shared Care Vault" backLabel="Close Care Vault preview">
+    <CaregiverScreen title="Care Vault" label="Example of a caregiver’s shared Care Vault" backLabel={inline ? undefined : 'Close Care Vault preview'}>
       <div class="profile">
         <span aria-hidden="true">E</span>
         <div><b>Ella</b><small>8 months</small></div>
@@ -88,9 +94,9 @@ const groups = [
   customElements.define('care-vault-preview', class extends HTMLElement {
     connectedCallback() {
       const list = this.querySelector<HTMLElement>('.list')!;
-      const close = this.closest('.back')!.querySelector<HTMLButtonElement>('.close')!;
+      const close = this.closest('.back')?.querySelector<HTMLButtonElement>('.close');
       const details = this.querySelectorAll<HTMLElement>('.detail');
-      list.querySelector('button')!.onclick = () => close.click();
+      if (close) list.querySelector('button')!.onclick = () => close.click();
 
       this.querySelectorAll<HTMLButtonElement>('.entry').forEach((entry, index) => {
         const detail = details[index];
@@ -112,7 +118,7 @@ const groups = [
           }
         };
       });
-      close.addEventListener('click', () => {
+      close?.addEventListener('click', () => {
         list.inert = false;
         details.forEach(detail => detail.inert = true);
       });
@@ -122,6 +128,7 @@ const groups = [
 
 <style>
   care-vault-preview { display: grid; }
+  .inline .list :global(.back-icon) { visibility: hidden; }
   .list, .detail { grid-area: 1 / 1; display: grid; min-width: 0; }
   [inert] { visibility: hidden; }
   .profile, .access, .entry { display: flex; align-items: center; gap: .65em; }
