@@ -9,11 +9,17 @@ import type { HomePost as Props } from '../data/homePosts';
 
 const { art, color, label, intelligence, heading, caption, alt, href, action, demo } = Astro.props;
 const openLabels: Record<string, string> = {
+  'widget-home': 'Explore widgets',
+  vault: 'Explore Care Vault',
   'sleep-mandala': 'Explore designs',
   'ember-night': 'Compare modes',
   sounds: 'Try Gentle Shush',
+  milestones: 'Try the milestone rings',
+  rhythm: 'See sleep and wake windows',
+  'privacy-hands': 'How we protect your data',
 };
 const openLabel = openLabels[art] ?? 'See in action';
+const detailsLabel = art === 'privacy-hands' || art === 'widget-home' ? action : 'See more details';
 const original = (width: number) => `/images/feed/${art}-${width}.webp`;
 const sources = [400, 720, 940].map(width => `${original(width)} ${width}w`).join(', ');
 const sizes = 'auto, (min-width: 60rem) 34vw, (min-width: 40rem) 50vw, 100vw';
@@ -45,7 +51,7 @@ const sizes = 'auto, (min-width: 60rem) 34vw, (min-width: 40rem) 50vw, 100vw';
     </div>
     <div class="caption">
       <h2 id={`${art}-title`}>{heading[0]} <em>{heading[1]}</em></h2>
-      <p>{caption}</p>
+      {caption && <p>{caption}</p>}
       <a class="action" href={href}>{action} <span aria-hidden="true">→</span></a>
       <button type="button" class="action open" aria-label={`${openLabel}, ${label}`} hidden>
         {openLabel}
@@ -68,8 +74,8 @@ const sizes = 'auto, (min-width: 60rem) 34vw, (min-width: 40rem) 50vw, 100vw';
         </svg>
         Back
       </button>
-      <a class="action" href={href} aria-label={`See more details, ${label}`}>
-        See more details
+      <a class="action" href={href} aria-label={`${detailsLabel}, ${label}`}>
+        {detailsLabel}
         <svg aria-hidden="true" width="32" height="20" viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M1 10h29m-9-8 9 8-9 8" />
         </svg>
@@ -196,6 +202,22 @@ const sizes = 'auto, (min-width: 60rem) 34vw, (min-width: 40rem) 50vw, 100vw';
     object-position: 50% 20%;
   }
   .art .portrait { object-position: center top; }
+  .widget-home .front { --photo: min(90cqw, 36rem); }
+  @container (width > 40rem) {
+    .widget-home .portrait {
+      max-width: 40rem;
+      margin-inline: auto;
+      mask-image: linear-gradient(to right, transparent, black 7% 93%, transparent);
+    }
+  }
+  .privacy-hands .front { min-height: 33rem; --photo: min(100cqw, 34rem); }
+  .privacy-hands .caption { gap: 1.25rem; }
+  .privacy-hands .art {
+    top: calc(var(--inset) + 2rem);
+    height: calc(var(--photo) - var(--inset) - 3.5rem);
+  }
+  .privacy-hands .art :global(img) { object-fit: contain; }
+  .privacy-hands .art::after { display: none; }
   .watch .art {
     width: min(100%, 37.5rem);
     height: auto;
@@ -233,8 +255,15 @@ const sizes = 'auto, (min-width: 60rem) 34vw, (min-width: 40rem) 50vw, 100vw';
   .pump-sides .art { height: calc(var(--photo) + min(11cqw, 5rem)); }
   /* Reserve room for both logs before the first flip on narrow phones. */
   .pump-sides .front { min-height: clamp(32rem, 147cqw, 38rem); }
+  .why-life-signature .front { min-height: 34.5rem; }
   .handoff .front { min-height: 33rem; }
-  .pump-sides .back, .handoff .back { gap: .5rem; }
+  .message-note .front { min-height: clamp(34rem, calc(115cqw + 9.5rem), 43.5rem); }
+  .vault .front { min-height: 34rem; }
+  .milestones .front { min-height: 37rem; }
+  .rhythm .front { min-height: 33.5rem; }
+  .rhythm .feature-heading, .growth-door .feature-heading { text-wrap: balance; }
+  .milestones .back, .rhythm .back { gap: .5rem; }
+  .pump-sides .back, .handoff .back, .message-note .back, .vault .back { gap: .5rem; }
   .sounds .front { --photo: clamp(23.5rem, 84cqw, 30rem); min-height: 38.25rem; }
   .sounds .art { height: calc(var(--photo) + 1.5rem); background: #071338; }
   .sounds .art :global(img) {

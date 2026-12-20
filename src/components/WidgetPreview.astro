@@ -1,0 +1,128 @@
+---
+interface Props {
+  kind: 'feeding' | 'activity' | 'day';
+}
+
+const { kind } = Astro.props;
+const activities = [
+  { color: 'sleep', name: 'Sleep', label: 'Awake since', time: '4:04 PM', elapsed: '45m ago',
+    detail: 'Last sleep', value: '1h 10m', total: '2h 10m' },
+  { color: 'diaper', name: 'Diaper', label: 'Last change', time: '4:37 PM', elapsed: '12m ago',
+    detail: '', value: 'Pee', total: '4 wet · 1 dirty' },
+];
+const events = [
+  ['sleep', 'sleep', 'Awake for', '45m', '2 naps · 2h 10m'],
+  ['nursing', 'nursing-left', 'Nursing', '3h ago · 18m', '18m · 1 feed'],
+  ['formula', 'bottle', 'Formula', '25m ago · 3 fl oz', '5 fl oz · 2 feeds'],
+  ['pumped', 'pump', 'Pumped milk', '2h ago · 2 fl oz', '2 fl oz · 1 feed'],
+];
+---
+
+<div class:list={['preview', { pair: kind === 'activity' }]}>
+  {kind === 'feeding' && (
+    <div class="widget">
+      <div class="cards">
+        <div class="last formula">
+          <div class="row">
+            <span>Last feed</span>
+            <span class="type"><img src="/images/handoff/bottle.svg" alt="" width="16" height="16" loading="lazy" />Formula</span>
+          </div>
+          <div class="row values"><span>3 fl oz</span><span>25m ago</span></div>
+        </div>
+        <div class="row today"><span>Today’s totals</span><span>4 feeds</span></div>
+        <div class="totals">
+          <div class="nursing">Nursing<b>18m</b>1 log</div>
+          <div class="formula">Formula<b>5 fl oz</b>2 logs</div>
+          <div class="pumped">Pumped milk<b>2 fl oz</b>1 log</div>
+        </div>
+      </div>
+    </div>
+  )}
+  {kind === 'activity' && activities.map(({ color, name, label, time, elapsed, detail, value, total }) => (
+    <div class:list={['activity', color]}>
+      <div class="row"><span>Ella</span><b>{name}</b></div>
+      <div class="row"><span>{label}</span><b>{time}</b></div>
+      <b class="elapsed">{elapsed}</b>
+      <div class="row"><span>{detail}</span><b>{value}</b></div>
+      <div class="row total"><span>Today</span><b>{total}</b></div>
+      <span class="plus" aria-hidden="true">+</span>
+    </div>
+  ))}
+  {kind === 'day' && (
+    <div class="widget day">
+      <div class="cards">
+        {events.map(([color, icon, title, latest, total]) => (
+          <div class:list={['event', color]}>
+            <img src={`/images/handoff/${icon}.svg`} width="24" height="24" alt="" loading="lazy" />
+            <div>{title}<b>{latest}</b>Today: {total}</div>
+            <span class="plus" aria-hidden="true">+</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  )}
+</div>
+
+<style>
+  /* Each thumbnail uses the same layout as its full-size preview. */
+  .preview {
+    container-type: inline-size;
+    width: 100%;
+    color: white;
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+  }
+  .preview > div {
+    font: 500 3.5cqw/1.25 system-ui, sans-serif;
+    border-radius: 7.5cqw;
+  }
+  .widget {
+    padding: 2.2%;
+    background: #fff;
+    box-shadow: 0 .4rem 1.6rem #08233c26, 0 0 0 1px #08233c0d;
+  }
+  .cards { border-radius: 5.5cqw; overflow: hidden; }
+  .row, .type { display: flex; align-items: center; justify-content: space-between; }
+  .type { gap: .25em; }
+  img { width: 1.2em; height: 1.2em; }
+  .last { padding: 2.75% 4%; }
+  .values { margin-top: .2em; font-size: 1.65em; font-weight: 600; }
+  .today { padding: 1.75% 3%; color: var(--color-ink); }
+  .totals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1cqw; }
+  .totals > div { padding: 1.8cqw 2.4cqw 2.6cqw; }
+  .totals b { display: block; font-size: 1.55em; font-weight: 600; }
+  .nursing { background: var(--color-nursing); }
+  .formula { background: var(--color-formula); }
+  .pumped { background: var(--color-pumped); }
+  .sleep { background: var(--color-sleep); }
+  .diaper { background: #684c32; }
+  .plus {
+    display: grid;
+    place-items: center;
+    border-radius: 100vmax;
+    background: #ffffff29;
+    font-size: 1.9em;
+    line-height: 1;
+  }
+  .pair { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3%; }
+  .preview .activity {
+    display: grid;
+    padding: 7%;
+    background-image: linear-gradient(140deg, transparent, #0002);
+    aspect-ratio: 1;
+    border-radius: 7.8cqw;
+    font-size: 3.55cqw;
+  }
+  .activity .elapsed { text-align: right; font-size: 1.65em; }
+  .activity .total { border-top: 1px solid #fff5; margin-block: .25em; }
+  .activity .plus { background: #0003; }
+  .preview .day { font-size: 4cqw; }
+  .day .cards { display: grid; aspect-ratio: 1; gap: 1cqw; }
+  .event { display: flex; align-items: center; gap: 2cqw; padding-inline: 3.4cqw; }
+  .event img { width: 9cqw; height: 9cqw; }
+  .event b { display: block; font-size: 1.4em; line-height: 1.15; }
+  .event .plus { margin-left: auto; width: 11cqw; height: 11cqw; }
+  @media print {
+    .preview { print-color-adjust: exact; }
+  }
+</style>

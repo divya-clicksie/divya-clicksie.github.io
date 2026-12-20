@@ -1,0 +1,185 @@
+---
+import CaregiverScreen from './CaregiverScreen.astro';
+
+const groups = [
+  {
+    name: 'Contacts',
+    entries: [
+      {
+        title: 'Alex Rivera', type: 'Emergency Contact',
+        fields: [['Name', 'Alex Rivera'], ['Relationship', 'Dad'], ['Phone', '(202) 555-0142']],
+      },
+      {
+        title: 'Sam Rivera', type: 'Backup Contact',
+        fields: [['Name', 'Sam Rivera'], ['Relationship', 'Grandma'], ['Phone', '(202) 555-0138']],
+      },
+    ],
+  },
+  {
+    name: 'Custom',
+    entries: [
+      {
+        title: 'Ella’s bedtime routine', type: 'Custom Note',
+        fields: [['Title', 'Ella’s bedtime routine'], ['Details', 'Blue pajamas, one story, then the song about the moon. She loves it when you hum the last verse.']],
+      },
+    ],
+  },
+];
+---
+
+<care-vault-preview>
+  <div class="list">
+    <CaregiverScreen title="Care Vault" label="Example of a sitter’s shared Care Vault" backLabel="Close Care Vault preview">
+      <div class="profile">
+        <span aria-hidden="true">E</span>
+        <div><b>Ella</b><small>8 months</small></div>
+      </div>
+      <div class="access">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="4" y="10" width="16" height="12" rx="3" />
+          <path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.5" />
+        </svg>
+        Shared read-only
+      </div>
+      {groups.map(group => (
+        <div class="group">
+          <h4>{group.name}</h4>
+          <div class="card">
+            {group.entries.map(entry => (
+              <button type="button" class="entry">
+                <span>{entry.title}<small>{entry.type}</small></span>
+              </button>
+            ))}
+          </div>
+        </div>
+      ))}
+    </CaregiverScreen>
+  </div>
+  {groups.flatMap(group => group.entries).map(entry => (
+    <div class="detail" inert>
+      <CaregiverScreen title={entry.type} label={entry.title} backLabel="Back to Care Vault">
+        <div class="card heading">
+          <b>{entry.title}</b>
+          <small>{entry.type}</small>
+        </div>
+        <dl class="card">
+          {entry.fields.map(([label, value]) => (
+            <div class:list={['field', { phone: label === 'Phone' }]}>
+              <dt>
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                  {label === 'Phone' ? (
+                    <path d="M4 3h4l2 5-3 2a16 16 0 0 0 7 7l2-3 5 2v4c0 1-1 2-3 1C10 19 5 14 3 6c-.5-2 0-3 1-3Z" fill="currentColor" />
+                  ) : (
+                    <path d="M5 2h9l5 5v15H5ZM14 2v6h5M8 12h8M8 16h6" />
+                  )}
+                </svg>
+                {label}
+              </dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </CaregiverScreen>
+    </div>
+  ))}
+</care-vault-preview>
+
+<script>
+  customElements.define('care-vault-preview', class extends HTMLElement {
+    connectedCallback() {
+      const list = this.querySelector<HTMLElement>('.list')!;
+      const close = this.closest('.back')!.querySelector<HTMLButtonElement>('.close')!;
+      const details = this.querySelectorAll<HTMLElement>('.detail');
+      list.querySelector('button')!.onclick = () => close.click();
+
+      this.querySelectorAll<HTMLButtonElement>('.entry').forEach((entry, index) => {
+        const detail = details[index];
+        const back = detail.querySelector('button')!;
+        entry.onclick = () => {
+          list.inert = true;
+          detail.inert = false;
+          back.focus({ preventScroll: true });
+        };
+        back.onclick = () => {
+          detail.inert = true;
+          list.inert = false;
+          entry.focus({ preventScroll: true });
+        };
+        detail.onkeydown = event => {
+          if (event.key === 'Escape') {
+            event.stopPropagation();
+            back.click();
+          }
+        };
+      });
+      close.addEventListener('click', () => {
+        list.inert = false;
+        details.forEach(detail => detail.inert = true);
+      });
+    }
+  });
+</script>
+
+<style>
+  care-vault-preview { display: grid; }
+  .list, .detail { grid-area: 1 / 1; display: grid; min-width: 0; }
+  [inert] { visibility: hidden; }
+  .profile, .access, .entry { display: flex; align-items: center; gap: .65em; }
+  .profile { margin-block: .85em; }
+  .profile > span {
+    display: grid;
+    place-items: center;
+    width: 2.4em;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--tint);
+    color: #ad380b;
+    font-size: 1.15em;
+    font-weight: 600;
+  }
+  b { font-size: 1.125em; }
+  .access {
+    padding: .75em;
+    border-radius: .8em;
+    background: #f4ebcf;
+    color: #904609;
+    font-size: .95em;
+    font-weight: 550;
+  }
+  svg { width: 1.1em; }
+  .group { margin: 1.2em 0 .3em; }
+  h4, small, dt {
+    color: var(--secondary);
+    font: 400 max(.75rem, .82em)/1.3 var(--font-body);
+    letter-spacing: normal;
+  }
+  h4 { margin: 0 0 .5em 1.4em; }
+  small { display: block; margin-top: .18em; }
+  .card { background: white; border-radius: .75em; }
+  .entry, .field { padding: .78em 1em; }
+  .entry + .entry, .field + .field { border-top: 1px solid #e2e2e7; }
+  .entry {
+    justify-content: space-between;
+    text-align: left;
+    width: 100%;
+    background: transparent;
+    border: 0;
+    color: inherit;
+  }
+  .entry:first-child { border-radius: .75em .75em 0 0; }
+  .entry:last-child { border-bottom-left-radius: .75em; border-bottom-right-radius: .75em; }
+  .entry:is(:hover, :focus-visible) { background: #fff3ed; }
+  .entry::after {
+    content: "";
+    width: .5em;
+    height: .5em;
+    border: solid #86868b;
+    border-width: .12em .12em 0 0;
+    transform: rotate(45deg);
+  }
+  .heading { padding: .9em; margin-block: 1em; }
+  .field { position: relative; padding-left: 3em; }
+  .field svg { position: absolute; top: 1.2em; left: 1.2em; width: 1.35em; color: #86868b; }
+  dd { margin-top: .25em; }
+  .phone svg, .phone dd { color: #ad380b; }
+</style>

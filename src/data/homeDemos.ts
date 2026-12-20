@@ -1,5 +1,5 @@
 import { media, type DiscoveryImage } from './discoveryMedia';
-import { hasForecasts } from './productFacts';
+import { forecastsQualifier, hasForecasts, onDevice } from './productFacts';
 
 // Panels appear in order. Captures keep their original alt text.
 // Illustrated panels use fictional entries.
@@ -9,9 +9,16 @@ type Panel =
   | { kind: 'nap'; label: string; phone: 'iphone' | 'android' }
   | { kind: 'nursing' }
   | { kind: 'live-activities' }
+  | { kind: 'widget-gallery' }
+  | { kind: 'messages' }
+  | { kind: 'vault' }
   | { kind: 'watch' }
   | { kind: 'appearance' }
   | { kind: 'sounds' }
+  | { kind: 'milestones' }
+  | { kind: 'rhythm' }
+  | { kind: 'growth' }
+  | { kind: 'checklist'; items: string[] }
   | { kind: 'imprints' }
   | { kind: 'pumping'; label: string; sessions: { start: number; minutes: number; left: number; right: number }[] }
   | { kind: 'feeds'; label: string; bottles: { start: number; ounces: number }[] }
@@ -39,6 +46,13 @@ export const homeDemos = {
   'voice-newborn': demo('“Ella had three ounces of formula at 2... 10 minutes later she had a wet diaper.”',
     { kind: 'entry', label: 'Formula', icon: 'bottle', time: '2:00', amount: '3 oz' },
     { kind: 'entry', label: 'Wet diaper', icon: 'pee', time: '2:10' }),
+  'why-life-signature': demo('What Nubo Intelligence powers', { kind: 'checklist', items: [
+    ...(hasForecasts ? [`Sleep forecasting${onDevice(forecastsQualifier)} based on past naps and nights.`] : []),
+    'On-device voice logging, even offline.',
+    'Feed volume predictions as you enter a bottle.',
+    'Growth projections from your baby’s last measurement to today.',
+    'Nubo Noticed, which highlights changing trends before you ask.',
+  ] }),
   'pump-sides': demo('Two separate records',
     { kind: 'pumping', label: 'Only you', sessions: [
       { start: 15 * 60 + 50, minutes: 15, left: 1.8, right: 2 },
@@ -64,21 +78,28 @@ export const homeDemos = {
   diapers: demo('Since breakfast', example('Journal · Today', ['Wet', '8:15 AM'], ['Dirty', '9:10 AM'], ['Wet', '10:30 AM'], ['Total', '3 changes'])),
   'twins-pair': profiles(['Sleep', 'Awake', 'Last nap ended at 9:55 AM']),
   'food-face': demo('The first spoonful', example('Food journal', ['Sweet potato', 'Dec 6', '12:15 PM'], ['Observation', '', 'Wrinkled her nose, then reached for the spoon.'])),
-  rhythm: demo('', screen(media['journal-rhythm'])),
-  milestones: demo('A first to remember', example('Milestones', ['First laugh', 'Dec 6', '4:20 PM'], ['Note', '', 'Round 17 of peekaboo. Dad hid behind the yellow blanket.'])),
-  'growth-door': demo('Two checkups', example('Growth · Length', ['October 6', '54 cm'], ['November 6', '57 cm'])),
+  rhythm: demo('', { kind: 'rhythm' }),
+  milestones: demo('', { kind: 'milestones' }),
+  'growth-door': demo('', { kind: 'growth' }),
   'notice-look': demo('Daily bottle totals', example('Nubo Noticed', ['Last week', '20 oz', 'Daily average'], ['This week', '24 oz', 'Daily average'])),
   'alexa-hands': demo('“Alexa, tell Newborn Tracker that my child had three ounces of formula.”', bottle),
   'night-feed-hero': demo('Press the bottle button', screen(media['remote-angle']), screen(media['handoff-owner'], 'On your phone after sync')),
   'plus-team': demo('One subscription for Mia’s caregivers',
     example('Mia’s profile after sync', ['Alex', 'Plus', 'Subscriber'], ['Sam', 'Plus', 'Approved caregiver'], ['Grandma', 'Plus', 'Approved caregiver'])),
+  'privacy-hands': demo('', { kind: 'checklist', items: [
+    'No ads, even in the free app.',
+    'We never sell or rent your baby’s data.',
+    'When you track without an account, we don’t store your baby’s logs on our servers.',
+    'Optional encrypted backups go to your own iCloud or Google Drive.',
+    'Our servers temporarily hold encrypted entries for delivery to caregivers you approve.',
+  ] }),
 
   nap: demo('Between naps', nap, example('Next nap starts at 11:55 AM', ['Time awake', '2 hr', '9:55 AM to 11:55 AM'])),
   onehand: demo('Move the bottle button', example('Quick Actions · Phone Hand', ['Right hand', 'Formula'], ['Left hand', 'Formula'])),
   'milk-stats': demo('Today’s bottles', example('Journal', ['7:15 AM', '3 oz'], ['10:30 AM', '4 oz'], ['Total', '7 oz'])),
-  'widget-home': demo('On your Home Screen', example('Nubo · Mia', ['Last feed', '3 oz', 'Formula at 2:14 AM'])),
+  'widget-home': demo('', { kind: 'widget-gallery' }),
   'share-shift': demo('The same bottle', screen(media['handoff-owner'], 'Your iPhone'), screen(media['handoff-partner'], 'Your partner’s Android after sync')),
-  'message-note': demo('A note for the next shift', example('Caregiver Messages', ['Alex', '8:05 AM', 'Clean bibs in the dryer.'], ['Sam', '8:12 AM', 'Found them, thanks!'])),
+  'message-note': demo('', { kind: 'messages' }),
   noaccount: demo('First feed on this phone', screen(media['quick-formula-tapped'], 'Quick Actions'), bottle),
   'average-missing': demo('Six days with logs', example('Formula · This week', ['Wednesday', 'No logs', 'Skipped'], ['Thursday', '150 mL', 'Included'], ['Daily average', '550 mL', '3,300 mL over 6 days'])),
   'nursing-secret': demo('One feed, two views', screen(media['nursing-detail'], 'Full details'), screen(media['nursing-total'], 'Total only')),
@@ -89,7 +110,7 @@ export const homeDemos = {
   backup: demo('Before switching phones', example('iCloud backup', ['Last backup', 'Today', '8:15 AM'])),
   'voice-whisper': demo('A week old', example('What To Expect', ['Feeding', '', 'How often do newborns eat?'], ['Diapers', '', 'What counts as a wet diaper?'])),
   reminders: demo('Two hours after the feed', example('Formula · 2-hour reminder', ['Bottle logged', '10:10 AM'], ['Reminder', '12:10 PM'])),
-  vault: demo('A shared bedtime routine', example('Care Vault · Sitter’s view', ['Bedtime', '', 'Blue pajamas, one story, then the song about the moon.'])),
+  vault: demo('', { kind: 'vault' }),
   reading: demo('Three times before lunch', example('Reading', ['The Yellow Duck', '11:15 AM', 'Asked for the duck book again!'])),
   bath: demo('Last night’s bath', example('Shared timeline', ['Bath', '7:05 PM', 'Yesterday · Logged by Sam'])),
   'safe-wait': demo('First tastes', example('Allergen SafeStart', ['Yogurt', 'Dec 6'], ['Egg', 'Dec 13', '7 days later'])),

@@ -25,12 +25,13 @@ const appLinks = [
   ['Privacy', '/privacy/'],
 ];
 const navLinks = [
+  ['Features', '/app/'],
   ['Pricing', '/pricing/'],
   ['Compare', '/compare/'],
   ['Nubo Remote', '/device/'],
   ['Resources', '/resources/'],
 ];
-const mobileLinks = [['App', '/app/'], ...navLinks, ['FAQ', '/faq/'], ['Contact', '/contact/']];
+const mobileLinks = [...navLinks, ['FAQ', '/faq/'], ['Contact', '/contact/']];
 ---
 
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -41,22 +42,6 @@ const mobileLinks = [['App', '/app/'], ...navLinks, ['FAQ', '/faq/'], ['Contact'
     </a>
 
     <nav class="nav-links" aria-label="Main">
-      <div class="app-nav">
-        <a href="/app/" aria-current={pathname === '/app/' ? 'page' : undefined}>App</a>
-        <details class="app-menu">
-          <summary>
-            <span class="sr-only">App features</span>
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="m3.5 6 4.5 4.5L12.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </summary>
-          <div class="menu-panel">
-            {appLinks.map(([label, href]) => (
-              <a href={href} aria-current={pathname === href ? 'page' : undefined}>{label}</a>
-            ))}
-          </div>
-        </details>
-      </div>
       {navLinks.map(([label, href]) => (
         <a href={href} aria-current={pathname === href ? 'page' : undefined}>{label}</a>
       ))}
@@ -354,7 +339,6 @@ const mobileLinks = [['App', '/app/'], ...navLinks, ['FAQ', '/faq/'], ['Contact'
 
   @container header (min-width: 56rem) {
     .header-inner { display: flex; min-height: 4.5rem; gap: 1.5rem; }
-    .header-inner:has(.app-menu[open]) { margin-bottom: 3.5rem; }
     .logo img { width: 124px; }
     .mobile-menu { display: none; }
 
@@ -365,46 +349,20 @@ const mobileLinks = [['App', '/app/'], ...navLinks, ['FAQ', '/faq/'], ['Contact'
       font-size: 1.0625rem;
     }
 
-    .nav-links > a, .app-nav > a {
+    .nav-links > a {
       display: flex;
       align-items: center;
       min-height: 44px;
       position: relative;
     }
 
-    .nav-links > a[aria-current], .app-nav > a[aria-current] {
+    .nav-links > a[aria-current] {
       text-decoration: underline;
       text-decoration-color: var(--color-brand);
       text-decoration-thickness: 2px;
       text-underline-offset: .4rem;
     }
 
-    .app-nav {
-      display: flex;
-      align-items: center;
-      margin-right: -.875rem;
-    }
-
-    .app-menu summary { width: 44px; }
-    .app-menu summary:focus-visible { outline-offset: -3px; box-shadow: none; }
-    .app-menu[open] svg { transform: rotate(180deg); }
-
-    .app-menu .menu-panel {
-      position: absolute;
-      inset: 4.5rem var(--gutter) auto;
-      max-width: calc(var(--content-width) - 2 * var(--gutter));
-      margin-inline: auto;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: clamp(.5rem, 1.6vw, 1.75rem);
-      height: 3.5rem;
-      padding: 0;
-    }
-
-    .menu-panel a { padding: .375rem 0; text-align: center; }
-    .menu-panel a:hover { text-decoration: underline; text-underline-offset: .25em; }
-    summary:hover { background: var(--color-brand-light); }
     .header-cta { font-size: 1.0625rem; }
   }
 </style>

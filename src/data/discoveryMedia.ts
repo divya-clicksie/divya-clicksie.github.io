@@ -67,7 +67,7 @@ export const media = {
   'private-pump': card('private-pump', 291, 'A private 20-minute pump session from 1:14 to 1:34 AM, with 2 oz from each side.'),
   'shared-milk': card('shared-milk', 354, 'A separate 3 oz bottle of pumped milk logged at 2:14 AM.'),
   'sleep-history': card('sleep-history', 346, 'A logged 41-minute nap from 9:14 to 9:55 AM.'),
-  'journal-rhythm': card('journal-rhythm', 1761, 'A fictional week in Journal’s Daily Rhythm view. Purple bands mark recorded sleep from January 22 through 28.', 1200),
+  'journal-rhythm': card('journal-rhythm', 1761, 'A sample week in the free sleep rhythm chart. Each column shows one day, with purple blocks for logged naps and nighttime sleep.', 1200),
   'journal-quantity': card('journal-quantity', 1763, 'Journal shows 81 hours and 37 minutes of sleep logged over seven fictional days. The highest daily total was 13 hours and 27 minutes.', 1200),
   'remote-nap': null,
   'nara-review': card('nara-review', 2348, 'Nubo on iPhone previews four new logs from a fictional Nara Baby export before creating a profile.'),

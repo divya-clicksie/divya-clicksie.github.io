@@ -1,0 +1,107 @@
+---
+import WidgetPreview from './WidgetPreview.astro';
+
+const widgets = [
+  { kind: 'feeding', label: 'Feeding', title: 'Feeding at a glance',
+    note: 'See the last feed and today’s totals. Each feeding type appears as you log it.' },
+  { kind: 'activity', label: 'Activity', title: 'Activity at a glance',
+    note: 'Choose one of 11 activities for each widget. Add two to see Sleep and Diaper side by side.' },
+  { kind: 'day', label: 'Baby’s day', title: 'Baby’s day at a glance',
+    note: 'Choose up to four activities for one baby. Each has a shortcut to log the next one.' },
+] as const;
+---
+
+<fieldset class="gallery">
+  <legend class="sr-only">Preview free Nubo widgets on iPhone</legend>
+  <div class="choices">
+    {widgets.map(({ kind, label, title, note }) => (
+      <>
+        <input class="sr-only" type="radio" name="widget-preview" id={`choose-${kind}`}
+          checked={kind === 'feeding'} aria-describedby={`example-${kind}`} />
+        <label for={`choose-${kind}`}>
+          <span class="thumbnail" aria-hidden="true"><WidgetPreview {kind} /></span>
+          {label}
+        </label>
+        <div class="slide" id={`example-${kind}`}>
+          <p class="title">{title}</p>
+          <div class:list={['sample', kind]}><WidgetPreview {kind} /></div>
+          <p class="note">{note}</p>
+        </div>
+      </>
+    ))}
+  </div>
+</fieldset>
+
+<style>
+  .gallery {
+    container-type: inline-size;
+    border: 0;
+    min-width: 0;
+    width: min(100%, 28rem);
+    margin: 1.5rem auto;
+    padding: 0;
+    --highlight: var(--color-brand);
+  }
+  :global(.widget-home) .gallery { margin: 0; --highlight: var(--accent); }
+  .choices {
+    display: grid;
+    position: relative;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4cqw 2cqw;
+    align-items: center;
+  }
+  /* Stack the examples so the thumbnail row stays still as the selection changes. */
+  .slide {
+    grid-area: 1 / 1 / 2 / -1;
+    visibility: hidden;
+    display: grid;
+    align-self: stretch;
+    grid-template-rows: auto 1fr auto;
+    justify-items: center;
+    align-items: center;
+    gap: 3cqw;
+    text-align: center;
+  }
+  input:checked + label + .slide { visibility: visible; }
+  .title {
+    font: italic 400 clamp(1.4rem, 8.1cqw, 2.35rem)/1.1 var(--font-speech);
+    letter-spacing: -.035em;
+    color: var(--highlight);
+  }
+  .sample { width: 100%; }
+  .sample.day { width: 77%; }
+  .note {
+    font-size: clamp(.875rem, 4.5cqw, 1.0625rem);
+    line-height: 1.35;
+    text-wrap: balance;
+    max-width: 38ch;
+  }
+  input { bottom: 10cqw; }
+  label {
+    grid-row: 2;
+    display: grid;
+    justify-items: center;
+    gap: .3rem;
+    padding: .4rem 0;
+    border: 2px solid transparent;
+    border-radius: .875rem;
+    font: 600 clamp(.6875rem, 3.7cqw, .875rem)/1.2 var(--font-body);
+    letter-spacing: -.025em;
+    cursor: pointer;
+  }
+  .thumbnail {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: min(13cqw, 3.5rem);
+  }
+  .thumbnail :global(.preview) { width: 84%; }
+  label[for="choose-day"] .thumbnail :global(.preview) { width: min(13cqw, 3.5rem); }
+  label:hover { background: color-mix(in srgb, var(--highlight) 9%, transparent); }
+  input:checked + label { color: var(--highlight); border-color: currentColor; }
+  input:focus-visible + label { outline: 2px solid currentColor; outline-offset: 2px; }
+  @media print {
+    label, input, .slide { display: none; }
+    input:checked + label + .slide { display: grid; }
+  }
+</style>

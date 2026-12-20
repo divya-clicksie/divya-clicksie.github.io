@@ -26,21 +26,6 @@ export const comparisonChoices: ComparisonChoice[] = [
     aliases: ['Nighp', 'Nighp Baby Tracker', 'Baby Tracker - Newborn Log'], article: links.nighp,
   },
   {
-    code: 'robin', name: 'Robin Baby',
-    identity: 'Baby Tracker: Robin by Bunny Hopper Labs, Apple ID 6762530883',
-    aliases: ['Robin', 'Baby Tracker: Robin'],
-  },
-  {
-    code: 'nappi', name: 'nappi',
-    identity: 'nappi: Baby Tracker (www.nappi.app), Apple ID 6758960996',
-    aliases: ['nappi Baby Tracker'],
-  },
-  {
-    code: 'pebbi', name: 'Pebbi',
-    identity: 'Pebbi: Newborn Baby Tracker (pebbi.co), Apple ID 6756668942',
-    aliases: ['Pebbi Newborn Baby Tracker'],
-  },
-  {
     code: 'baby-connect', name: 'Baby Connect',
     identity: 'Baby Connect by Seacloud Software, Apple ID 326574411',
     aliases: ['Baby Connect Newborn Tracker'],

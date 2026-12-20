@@ -12,10 +12,11 @@ const wideWidths = [...standardWidths, 1280, 1600, 1880];
 
 function picture(name: string, alt: string, focus: string, wideFocus = focus, height = 940, widths = standardWidths): Artwork {
   const url = (width: number) => `/images/editorial/${name}-${width}.webp`;
+  const width = Math.min(940, Math.max(...widths));
   return {
-    src: url(940),
+    src: url(width),
     srcset: widths.map(width => `${url(width)} ${width}w`).join(', '),
-    width: 940,
+    width,
     height,
     focus,
     wideFocus,
@@ -28,6 +29,7 @@ export const editorialMedia = {
   'handoff': picture('handoff', 'A grandmother holds a smiling baby cheek to cheek.', '50% 51%', '50% 8%'),
   'tap-thumb': picture('tap-thumb', 'A baby in a yellow sweater holds on to a parent’s thumb.', '50% 40%', '50% 44%', 940, insetWidths),
   'privacy-yours': picture('privacy-yours', 'A baby’s hand wraps around an adult’s finger under a tiny gold heart.', '50% 36%', '50% 39%'),
+  'privacy-hands': picture('privacy-hands', 'Adult hands gently cup a newborn’s feet.', 'center', 'center', 600, [400, 600]),
   'voice-mic': picture('voice-mic', 'A bottle with a microphone in place of the nipple.', '50% 36%', '50% 36%', 1034),
   'onehand': picture('onehand', 'One hand comforts a baby while the other holds a phone.', '50% 30%', '50% 38%'),
   'share-shift': picture('share-shift', 'Two parents lean close to their baby in the warm light of a window.', '50% 53%'),

@@ -28,6 +28,7 @@ export const prices = {
 
 export const links = {
   downloads: '/app/#app-downloads',
+  intelligenceGuide: '/blog/product/nubo-intelligence/',
   voice: '/app/#voice',
   quickLog: '/app/#quick-log',
   voiceGuide: '/blog/tracking/catch-up-baby-logging-after-the-fact/',

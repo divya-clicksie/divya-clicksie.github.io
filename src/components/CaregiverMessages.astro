@@ -1,0 +1,109 @@
+---
+import CaregiverScreen from './CaregiverScreen.astro';
+
+const messages = [
+  { sender: 'Alex', time: '7:42 PM', text: 'She fell asleep to your song.' },
+  { sender: 'You', time: '7:43 PM', text: 'The one about the moon?' },
+  { sender: 'Alex', time: '7:44 PM', text: 'Yep! By the second verse.' },
+];
+---
+
+<CaregiverScreen title="Messages" label="Example caregiver conversation">
+  <div class="profile">
+    <div>
+      <b>Ella</b>
+      <div class="group">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <circle cx="9" cy="8" r="3.5" />
+          <path d="M2 20c0-7.5 14-7.5 14 0ZM16 5a3.5 3.5 0 0 1 0 7m2 3q4 1 4 5h-3" />
+        </svg>
+        All caregivers
+      </div>
+    </div>
+    <svg aria-hidden="true" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10" />
+      <path d="M8 12h.01M12 12h.01M16 12h.01" stroke-width="2.5" />
+    </svg>
+  </div>
+  <p class="retention">
+    <svg aria-hidden="true" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 6v6l4 2" />
+    </svg>
+    All messages auto-delete after 7 days.
+  </p>
+  <div class="day">Mon, Jun 8</div>
+  {messages.map(({ sender, time, text }) => (
+    <div class:list={['message', { own: sender === 'You' }]}>
+      <div class="metadata"><b>{sender}</b> · {time}</div>
+      <p>{text}</p>
+    </div>
+  ))}
+  <div class="composer" aria-hidden="true">
+    Message all caregivers…
+    <svg viewBox="0 0 32 32">
+      <circle cx="16" cy="16" r="16" fill="#dedee3" stroke="none" />
+      <path d="M16 23V9m-6 6 6-6 6 6" stroke-width="2.2" />
+    </svg>
+  </div>
+  <div class="count" aria-hidden="true">0 / 2,000 characters</div>
+</CaregiverScreen>
+
+<style>
+  svg {
+    flex: none;
+    width: 1.2em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .profile, .composer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  b { font-weight: 550; }
+  .profile { margin: .7em 0 .5em; }
+  .profile > svg { color: #d74710; width: 1.45em; margin-right: .5em; }
+  .group, .retention, .metadata, .day, .count {
+    font-size: max(.75rem, .76em);
+    color: var(--secondary);
+  }
+  .group, .retention { display: flex; gap: .5em; align-items: center; }
+  .group { margin-top: .25em; }
+  .day {
+    width: fit-content;
+    margin: .8em auto;
+    padding: .32em .9em;
+    background: #e4e4ea;
+    border-radius: 2em;
+    font-weight: 500;
+  }
+  .message { margin-top: .7em; max-width: calc(100% - 1.9em); }
+  .metadata { margin: 0 .3em .35em; }
+  .message p {
+    width: fit-content;
+    padding: .58em .82em;
+    background: white;
+    border-radius: 1.05em 1.05em 1.05em .35em;
+  }
+  .own { margin-left: auto; text-align: right; }
+  .own p {
+    margin-left: auto;
+    text-align: left;
+    background: var(--tint);
+    border-radius: 1.05em 1.05em .35em 1.05em;
+  }
+  .composer {
+    margin-top: 1em;
+    padding: .45em .55em .45em .82em;
+    border: 1px solid #cccbd1;
+    border-radius: 1.5em;
+    background: white;
+    color: var(--secondary);
+  }
+  .composer svg { width: 1.9em; }
+  .count { margin: .55em .3em 0; text-align: right; }
+</style>

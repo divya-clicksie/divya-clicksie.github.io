@@ -78,7 +78,7 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
       '',
       ...(full ? [
         entry('Free sleep history', links.sleep, 'Track sleep from birth. Journal shows when a nap ended, how long it lasted and time awake between logged sleeps.'),
-        entry('Journal', '/app/#journal', 'Save or share a visual summary for free. Daily Rhythm with Plus shows logged sleep side by side across days.'),
+        entry('Journal', '/app/#journal', `Save or share a visual summary for free. ${productFacts.rhythm.benefit} ${productFacts.rhythm.caveat}`),
         entry('Nubo Noticed', '/app/#journal', `With enough history, Nubo can spot changes in daily totals such as bottle intake. ${hasMondayNoticed ? 'Read available observations for free on Mondays or with Plus all week.' : 'Viewing observations requires Plus.'}`),
       ] : [
         entry('Free sleep history', links.sleep, 'Track naps and past wake windows from birth.'),
@@ -119,7 +119,7 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
       ] : [
         '## Plans and optional extras',
         '',
-        entry('Free and Nubo Plus', '/pricing/#compare-plans', 'Home Screen widgets are free. Plus adds reminders, Daily Rhythm, CSV export, advanced growth metrics and iPhone Live Activities.'),
+        entry('Free and Nubo Plus', '/pricing/#compare-plans', 'Home Screen widgets and single-event rhythm charts are free. Plus adds reminders, combined Daily Rhythm charts, CSV export, advanced growth metrics and iPhone Live Activities.'),
         entry('US App Store prices', '/pricing/#store-price', `On ${prices.ios.checked}, Plus was listed as Premium at ${prices.ios.monthly}/month or ${prices.ios.yearly}/year. Google Play and regional prices can differ.`),
         entry('Plus Preview', links.afterPlus, productFacts.preview.benefit),
       ]),

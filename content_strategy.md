@@ -74,6 +74,7 @@ Blog and guide layouts provide article metadata and store links. Keep the public
 | Print a handoff | `/blog/caregiver/returning-to-work-baby-caregiver-handoff/` | `/blog/caregiver/grandma-baby-handoff-checklist/` |
 | Keep pumping private | `/blog/privacy/pumping-tracker-private-data/` | `/exclusive-pumping/`, `/blog/feeding/exclusive-pumping-tracker/` |
 | Understand a nap | `/blog/product/why-nubo-does-not-predict-your-baby/` | `/app/#sleep`, `/pricing/` |
+| Understand Nubo Intelligence | `/blog/product/nubo-intelligence/` | `/app/#journal`, `/blog/tracking/catch-up-baby-logging-after-the-fact/` |
 | Save a keepsake when supported | `/imprints/` | Qualifying logs and completion in the app, then `/pricing/` for extras |
 | Read about data use | `/blog/privacy/nubo-privacy-architecture/` | `/privacy/`, `/privacy-policy/` |
 | Choose paper, the app or buttons | `/blog/tracking/physical-baby-tracker-vs-app/` | `/compare/#hardware`, `/compare/talli/`, `/device/` |
@@ -1523,6 +1524,12 @@ These are natural minis (500-700 words). Interleave between full posts for publi
 
 [2026-12-19] REVISED. Reviewed the openings of all 42 posts and the first 12 weeks guide for the local website redesign. Paired 26 stories with distinct Nubo Growth photographs. Kept 17 openings focused on instructions, product evidence or sensitive questions. Updated the handoff, voice and pumping examples, topic indexes and related reading. Rechecked the three app comparison articles against first-party sources. Clarified Huckleberry’s monthly equivalents billed yearly, Nara’s private import limits by platform and Nighp’s Group Plus. Retained the original URLs and publication dates. No new posts or publication.
 
+[2026-12-19] BONUS. DONE. Added `/blog/product/iphone-home-screen-widgets/` and a homepage post. Both show the three Home Screen widgets. The Activity at a glance preview pairs Sleep and Diaper to show how each widget can follow a different activity. Checked the layouts, feeding totals, combo feeds and the midnight reset against the iOS source and tests. Verified setup against [Apple’s widget guide](https://support.apple.com/en-us/118610). Local build, site checks and browser review passed. No deployment.
+
+[2026-12-19] BONUS. DONE. Added a homepage post and `/blog/product/nubo-intelligence/`. One fictional family shows how Nubo Intelligence brings changes in bottle logs, a wind-down estimate and a voice entry into everyday tracking without a chat interface. Checked where Nubo Noticed appears in the iOS and Android source. Reviewed the local card and article on mobile and desktop, including keyboard navigation and the link without JavaScript. No deployment.
+
+[2026-12-19] REVISED. Expanded the Nubo Intelligence feature list, homepage card and article to explain proactive AI and predictive assistance without a chatbot. Checked editable bottle amounts and growth projections through today against the iOS and Android source. No deployment.
+
 ---
 
 ## Summary Tracker
@@ -1560,3 +1567,5 @@ Original IDs, planned lengths and completion dates are retained. See the executi
 | POST-027 | The invisible tracker (ecosystem) | 4 | Full | 1,400-1,700 | `DONE` | 2026-03-30 |
 | POST-028 | Allergen introduction tracker | 4 | Full | 1,200-1,500 | `DONE` | 2026-04-02 |
 | BONUS | Nubo Bluetooth sync | 4 | Medium | 900-1,100 | `DONE` | 2026-06-01 |
+| BONUS | Free Home Screen widgets on iPhone | 4 | Mini | 500-800 | `DONE` | 2026-12-19 |
+| BONUS | How Nubo Intelligence helps before you ask | 4 | Mini | 500-800 | `DONE` | 2026-12-19 |

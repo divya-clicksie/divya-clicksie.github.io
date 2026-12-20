@@ -2,7 +2,7 @@ import { appStoreURL, links, playStoreURL, productNames } from './destinations';
 import {
   hasForecasts, forecastsQualifier, hasHuckleberryImport, huckleberryQualifier,
   hasImprints, imprintsQualifier, hasNursingControls, nursingQualifier, hasPlusSharing,
-  onDevice, productFacts, pumpingQualifier,
+  intelligenceFeatures, onDevice, productFacts, pumpingQualifier,
 } from './productFacts';
 
 const site = 'https://www.nubotracker.com';
@@ -20,6 +20,7 @@ export const appSchema = {
   description: 'Track feeds, sleep and diaper changes for free on iPhone and Android. Invite unlimited caregivers to share one timeline. Nubo Remote is optional.',
   featureList: [
     'Free tracking for feeds, sleep and diapers',
+    `${productFacts.intelligence.benefit} It powers ${intelligenceFeatures.map(feature => feature.name).join(', ')}.`,
     'Free English voice logging on your phone, even offline. Review the entry before saving.',
     'Free Apple Watch logging with a paired iPhone',
     'Free sharing with unlimited caregivers. Sign in separately and scan a QR code to join. Start a nap timer on one phone and stop it on another after sync.',

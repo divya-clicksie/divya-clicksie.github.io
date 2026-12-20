@@ -118,6 +118,7 @@ const portraits: Partial<Record<string, EditorialArt>> = {
   'midnight-ember-night-mode': 'ember-night',
   'newborn-wake-windows-by-age': 'yawn',
   'nubo-ecosystem-how-it-works': 'share-shift',
+  'nubo-intelligence': 'why-life-signature',
   'nubo-privacy-architecture': 'voice-newborn',
   'phone-hand-mode-one-handed': 'onehand',
   'pumping-tracker-private-data': 'privacy-yours',

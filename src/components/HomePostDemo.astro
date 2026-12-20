@@ -4,9 +4,15 @@ import NapHandoffCard from './NapHandoffCard.astro';
 import NursingTimerCard from './NursingTimerCard.astro';
 import FormulaQuickLog from './FormulaQuickLog.astro';
 import LiveActivities from './LiveActivities.astro';
+import WidgetGallery from './WidgetGallery.astro';
+import CaregiverMessages from './CaregiverMessages.astro';
+import CareVault from './CareVault.astro';
 import WatchPreview from './WatchPreview.astro';
 import AppearancePreview from './AppearancePreview.astro';
 import SleepSoundMixer from './SleepSoundMixer.astro';
+import MilestoneRings from './MilestoneRings.astro';
+import GrowthChart from './GrowthChart.astro';
+import SleepRhythm from './SleepRhythm.astro';
 import ImprintCarousel from './imprints/ImprintCarousel.astro';
 import type { HomePost } from '../data/homePosts';
 
@@ -45,23 +51,38 @@ const sizes = '(min-width: 90rem) 440px, (min-width: 60rem) 30vw, (min-width: 40
         <FormulaQuickLog />
       ) : panel.kind === 'live-activities' ? (
         <LiveActivities />
+      ) : panel.kind === 'widget-gallery' ? (
+        <WidgetGallery />
+      ) : panel.kind === 'messages' ? (
+        <CaregiverMessages />
+      ) : panel.kind === 'vault' ? (
+        <CareVault />
       ) : panel.kind === 'watch' ? (
         <WatchPreview />
       ) : panel.kind === 'appearance' ? (
         <AppearancePreview />
       ) : panel.kind === 'sounds' ? (
         <SleepSoundMixer />
+      ) : panel.kind === 'milestones' ? (
+        <MilestoneRings />
+      ) : panel.kind === 'rhythm' ? (
+        <SleepRhythm />
+      ) : panel.kind === 'growth' ? (
+        <GrowthChart />
+      ) : panel.kind === 'checklist' ? (
+        <ul class="checklist" role="list">
+          {panel.items.map(item => (
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m4 12 5 5L20 6" />
+              </svg>
+              {item}
+            </li>
+          ))}
+        </ul>
       ) : (
         <div class="example">
           <strong>{panel.label}</strong>
-          {art === 'growth-door' && (
-            <svg class="trend" viewBox="0 0 280 88" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
-              <path d="M16 16H264M16 44H264M16 72H264" opacity=".14" stroke-width="1" />
-              <path class="line" pathLength="1" d="M30 72L250 16" />
-              <circle cx="30" cy="72" r="6" fill="white"/>
-              <circle cx="250" cy="16" r="6" fill="white"/>
-            </svg>
-          )}
           <div class="records">
             {panel.rows.map(([name, value, note], index) => (
               <div class="row" style={`--row: ${index}`}>
@@ -119,6 +140,17 @@ const sizes = '(min-width: 90rem) 440px, (min-width: 60rem) 30vw, (min-width: 40
     text-wrap: balance;
   }
   .panel { min-width: 0; }
+  .checklist { list-style: none; padding: 0; }
+  .checklist li {
+    display: flex;
+    gap: .65em;
+    padding-block: .75em;
+    font-size: clamp(1rem, 4.5cqw, 1.375rem);
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+  .checklist li + li { border-top: 1px solid #ffffff36; }
+  .checklist svg { width: 1.15em; height: 1.35em; flex: none; color: var(--accent); }
   :global(.handoff) figure { --panel-interval: 2s; }
   .forecast-demo, :global(.handoff) figure, :global(.watch) figure, :global(.ember-night) figure {
     gap: clamp(.5rem, 2.5cqw, 1rem);
@@ -149,7 +181,6 @@ const sizes = '(min-width: 90rem) 440px, (min-width: 60rem) 30vw, (min-width: 40
     box-shadow: 0 .75rem 2rem #0002;
   }
   .example strong { margin: 0 0 .75rem; }
-  .trend { width: 100%; color: var(--color-brand); }
   .records {
     border-radius: .875rem;
     background: white;
@@ -249,10 +280,6 @@ const sizes = '(min-width: 90rem) 440px, (min-width: 60rem) 30vw, (min-width: 40
       animation: reveal .32s ease-out backwards;
       animation-delay: calc(var(--reveal-delay) + var(--step) * var(--panel-interval) + var(--row, 0) * .26s);
     }
-    :global(.back:not([inert])) .line {
-      stroke-dasharray: 1;
-      animation: draw .75s .55s ease-out backwards;
-    }
     :global(.back:not([inert])) .bar::after { animation: grow .6s .8s ease-out backwards; }
     :global(.night-feed-hero) .panel:first-of-type::after {
       content: "";
@@ -274,6 +301,5 @@ const sizes = '(min-width: 90rem) 440px, (min-width: 60rem) 30vw, (min-width: 40
     to { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
   }
   @keyframes reveal { from { opacity: 0; transform: translateY(.45rem); } }
-  @keyframes draw { from { stroke-dashoffset: 1; } }
   @keyframes grow { from { transform: scaleX(0); } }
 </style>

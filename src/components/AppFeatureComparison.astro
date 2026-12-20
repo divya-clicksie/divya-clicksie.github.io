@@ -4,7 +4,7 @@ import type { Capability } from '../data/productFacts';
 
 const groups: { title: string; keys: Capability[] }[] = [
   { title: 'Everyday tracking and sharing', keys: ['logging', 'quickLog', 'sync', 'pumping', 'nursing', 'messages', 'careVault', 'offline', 'backup'] },
-  { title: 'Voice, Watch and phone shortcuts', keys: ['voice', 'watch', 'widgets', 'liveActivities', 'alexa', 'reminders', 'darkMode', 'themes'] },
+  { title: 'Voice, Watch and phone shortcuts', keys: ['voice', 'watch', 'widgets', 'liveActivities', 'alexa', 'reminders', 'darkMode', 'midnightEmber', 'colorfulMode'] },
   { title: 'Sleep, growth and patterns', keys: ['sleepHistory', 'forecasts', 'sleepSounds', 'noticed', 'charts', 'rhythm', 'growth', 'advancedGrowth', 'milestones', 'allergenLog', 'safeStart'] },
   { title: 'Journal, files and switching apps', keys: ['journal', 'imprints', 'csvExport', 'nuboImport', 'huckleberryImport', 'naraImport'] },
 ];
@@ -27,7 +27,7 @@ const groups: { title: string; keys: Capability[] }[] = [
           <tbody role="rowgroup">
             {keys.map(key => comparisonRows.find(row => row.key === key)).map(row => row && (
               <tr id={`feature-${row.key}`} role="row">
-                <th scope="row" role="rowheader">{row.feature}</th>
+                <th scope="row" role="rowheader" id={row.key === 'colorfulMode' ? 'feature-themes' : undefined}>{row.feature}</th>
                 <td role="cell"><span aria-hidden="true">Free</span>{row.free}</td>
                 <td role="cell"><span aria-hidden="true">Nubo Plus</span>{row.plus}</td>
               </tr>

@@ -39,16 +39,30 @@ function feature(
 }
 
 export const productFacts = {
+  intelligence: feature('Nubo Intelligence', 'Nubo Intelligence is not a chatbot. It provides proactive AI and predictive assistance right where you log and review your baby’s care.', 'Mixed',
+    'Observations need enough recent and earlier logs. Access depends on the plan and day of the week.', 'Voice logging, feed entry, growth charts and Nubo Noticed on iPhone and Android', released),
   logging: feature('Daily tracking', 'Log feeds, sleep, diapers, medicine, growth and notes.', 'Free',
     'Start on one phone without an account. Use a separate profile for each child.', 'US store descriptions and Free plan', both),
   quickLog: feature('Quick Log', 'Add a routine entry with a tap.', 'Free',
     'Set up the shortcuts you use most.', 'Quick Actions', released),
+  phoneHand: feature('One-handed logging', 'Move the buttons in Quick Actions to the left or right and put the activities you use most at the top.', 'Free',
+    'Choose Phone Hand in App Preferences.', 'Phone Hand setup guide for iPhone and Android', both),
+  temperature: feature('Temperature tracking', 'Enter a thermometer reading in °F or °C. Look back at the time and temperature of each reading in your baby’s timeline.', 'Free',
+    'Readings are entered manually.', 'iOS and Android temperature entry controls', released),
+  symptoms: feature('Symptom tracking', 'Record the symptoms you notice and how severe each one seems. You can add a temperature reading to the same entry.', 'Free',
+    'Severity reflects the caregiver’s observations.', 'iOS and Android symptom entry controls', released),
+  vaccines: feature('Vaccine log', 'Keep a personal record of vaccine names and dates alongside your baby’s other entries.', 'Free',
+    'Entries do not update clinic records.', 'Vaccine tracker guide for iPhone and Android', both),
+  newbornGuidance: feature('What To Expect', 'From birth through day 90, Nubo uses your baby’s age to personalize the articles you see about feeding, sleep and diapers.', 'Free',
+    'Articles are available for babies born at 37 weeks or later with a birth date in their profile.', 'What To Expect guide for iPhone and Android', both),
   offline: feature('Offline tracking', 'Keep logging when you lose your connection.', 'Free',
     'Caregiver updates need a connection to sync.', 'Free plan and local event storage', released),
   backup: feature('Cloud backup', 'Back up your records to your own iCloud or Google Drive account.', 'Free',
     'Backup is separate from caregiver sync.', 'Backup settings and Free plan', released),
   sync: feature('Caregiver sync', 'Invite unlimited caregivers on iPhone and Android.', 'Free',
     'Sign in, accept the invitation and connect to sync the shared timeline.', 'US store descriptions and caregiver plan', both),
+  handoff: feature('Caregiver handoff', 'When you take over, check Quick Actions for the latest feed, nap and diaper change after sync. Read Caregiver Messages for important updates.', 'Mixed',
+    'Live Activities require a compatible iPhone. Sending messages requires Plus for the profile owner.', 'Quick Actions, Live Activities and Caregiver Messages', released),
   pumping: feature('Private pumping', 'Track pumping sessions and milk output in your own account.', 'Free',
     'Sign in first. A bottle your baby drinks is a separate shared entry.', 'Pumping access policy and iPhone 3.5.2 release notes',
     { ios: 'listed', android: 'launch' }),
@@ -90,8 +104,8 @@ export const productFacts = {
     'Allow notifications on your phone.', 'Reminder preferences and Plus feature checks', released),
   charts: feature('Charts and trends', 'Review totals and patterns in your logs.', 'Free',
     'Only recorded events appear.', 'Journal and chart screens', released),
-  rhythm: feature('Daily Rhythm', 'Compare daily routines on one timeline.', 'Plus',
-    'Coverage depends on the events you log.', 'Rhythm chart access', released),
+  rhythm: feature('Daily Rhythm', 'Chart sleep or another event type across days for free.', 'Mixed',
+    'Nubo Plus overlays multiple event types on one timeline.', 'Individual and combined Journal charts', released),
   growth: feature('Growth tracking', 'Follow measurements with WHO and Fenton growth charts.', 'Free',
     'Use the charts for reference and ask your clinician about growth concerns.', 'Growth chart screens and US App Store', { ios: 'listed', android: 'release' }),
   advancedGrowth: feature('Advanced growth metrics', 'See additional growth measures such as Z-scores.', 'Plus',
@@ -123,7 +137,9 @@ export const productFacts = {
     'The allergen journal remains free.', 'Allergen SafeStart access', released),
   darkMode: feature('Dark mode', 'Use a darker display at night.', 'Free',
     'Extra color themes are optional.', 'Appearance preferences', released),
-  themes: feature('Midnight Ember and Colorful mode', 'Choose a red night theme or different colors for each activity.', 'Plus',
+  midnightEmber: feature('Midnight Ember', 'Schedule a soft red display for night feeds so you can check the last bottle time without a bright white screen. You choose when Nubo switches back to your usual colors.', 'Plus',
+    'The schedule applies only to Nubo on this phone.', 'Appearance preferences', released),
+  colorfulMode: feature('Colorful mode', 'Feeds, naps and diaper changes each have their own color, so you can spot the last nap without reading every entry.', 'Plus',
     'Standard dark mode remains free.', 'Appearance preferences', released),
   preview: feature('Plus Preview', 'Eligible families can explore Plus for 14 days without subscribing.', 'Mixed',
     'The preview can start when you create a profile for a baby who has arrived or confirm their arrival. Existing Plus access or a paired Remote can affect eligibility. Earlier previews may last seven days. Free tracking continues without a charge.', 'Promotional preview activation and expiry', released),
@@ -177,5 +193,27 @@ export const pumpingPlatforms = platformsFor('pumping');
 export const pumpingQualifier = qualifierFor('pumping');
 export const hasPlusSharing = platformsFor('plusSharing').length === 2;
 export const hasMondayNoticed = available('noticedMonday');
+export const intelligenceFeatures = [
+  ...(hasForecasts ? [{
+    name: `Sleep forecasting${onDevice(forecastsQualifier)}`,
+    detail: 'After you stop the Sleep timer, Nubo can suggest when to wind down for the next nap based on your baby’s age and recent sleep history.',
+  }] : []),
+  {
+    name: 'On-device voice logging',
+    detail: 'Say what happened in English. Your phone picks out details like the time and amount for you to review, even offline.',
+  },
+  {
+    name: 'Feed volume predictions',
+    detail: 'As you enter a bottle, Nubo suggests an amount based on recent feeds of the same type. Adjust it to match what your baby drank.',
+  },
+  {
+    name: 'Growth projections',
+    detail: 'Nubo estimates today’s weight, length or head circumference by following the growth curve from your baby’s last measurement.',
+  },
+  {
+    name: 'Nubo Noticed',
+    detail: 'With enough history, Nubo proactively highlights changing trends in Quick Actions and Journal. You might see that daily bottle totals have gone up.',
+  },
+];
 export const hasHuckleberryImport = available('huckleberryImport');
 export const huckleberryQualifier = qualifierFor('huckleberryImport');

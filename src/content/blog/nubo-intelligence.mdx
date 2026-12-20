@@ -1,0 +1,68 @@
+---
+title: "How Nubo Intelligence helps before you ask"
+description: "See how Nubo Intelligence provides proactive AI and predictive assistance with on-device voice logging, feed volumes, growth projections and Nubo Noticed."
+datePublished: "2026-12-19"
+dateModified: "2026-12-19"
+author: "Nubo Team"
+category: "product"
+primaryKeyword: "Nubo Intelligence"
+excerpt: "You remember the bottle you gave at 2 a.m. Your partner remembers the one at six. Who’s keeping track of what changed over the whole week?"
+tags: ["Nubo Intelligence", "Nubo Noticed", "voice logging", "feeding patterns"]
+---
+
+import Example from '../../components/editorial/Example.astro';
+import { hasForecasts, forecastsQualifier, hasMondayNoticed, onDevice, productFacts } from '../../data/productFacts';
+
+After a broken night, you open Nubo to check when your baby last ate. While you’re there, you see something you hadn’t thought to ask about. Over the past few days, your baby has been getting more milk by bottle.
+
+{productFacts.intelligence.benefit}
+
+**Nubo Intelligence powers** {hasForecasts ? `sleep forecasting${onDevice(forecastsQualifier)}, ` : ''}on-device voice logging, feed volume predictions, growth projections and **Nubo Noticed**, which proactively highlights changes in your baby’s routine. The comparison appears in Quick Actions alongside the last feed.
+
+## A change that’s easy to miss between shifts
+
+Take Ella, a fictional six-month-old. Her parents trade off overnight, and her grandmother takes care of her on weekdays. Each person knows the bottles they gave her. Nobody has sat down to add them all up.
+
+On Monday morning, **Nubo Noticed** shows that Ella’s logged bottles averaged about **24 oz a day** over the last three completed days. In the previous seven days, they averaged **20 oz a day**.
+
+Her dad remembers what changed on Friday. He started giving Ella a bottle of pumped milk in the morning while her mom slept in. Before that, she usually nursed at that feed.
+
+The extra four ounces in the bottle log make sense now. Nursing time is measured in minutes, so the family can’t tell from those numbers whether Ella drank more milk overall. What they can see is how the early shift has changed.
+
+Nubo Intelligence looks for patterns on your phone. It needs enough logs from both periods to make a comparison. If you’re [sharing care](/caregivers/), give everyone’s phones a chance to connect and sync before you look back at the week.
+
+You can read available Nubo Noticed observations in Quick Actions and [Journal](/app/#journal){hasMondayNoticed ? ' for free on Mondays and with Nubo Plus all week' : ' with Nubo Plus'}. Some days there’s nothing new to show.
+
+## When the nap ends
+
+Later that morning, Ella wakes at 9:55. Grandma stops the Sleep timer in Quick Actions on her phone. She’s deciding whether there’s time to walk to the library before the next nap.
+
+{hasForecasts ? (
+  <>
+    <p>With enough similar naps in Ella’s history, Nubo Intelligence can use that wake-up to suggest when to wind down. Grandma sees the estimate as she finishes logging the nap.</p>
+    <Example image="sleep-window">In Ella’s example, wind-down is around 11:45 a.m. That leaves about an hour and 50 minutes for the outing.</Example>
+    <p>Free <a href="/blog/product/why-nubo-does-not-predict-your-baby/">Sleep Forecasts</a>{onDevice(forecastsQualifier)} start at three months, or three months after the due date for babies born early. They end before 19 months from birth. An unusual day, a wake entered later or a timer stopped on another phone can leave you with the nap in your history and no estimate.</p>
+  </>
+) : <p>Grandma can check <a href="/blog/product/why-nubo-does-not-predict-your-baby/">Ella’s sleep history</a> to see how long she stayed awake between naps on similar mornings.</p>}
+
+## What happens when you speak to Nubo?
+
+Say Ella’s dad remembered the overnight bottle only after he’d washed up. He taps the microphone in the app and says, “She had three ounces of formula at 2:14 a.m.”
+
+<Example image="voice-review">Nubo picks out the feed type, amount and time. Ella’s dad can check all three before saving.</Example>
+
+The microphone is a shortcut for [logging a missed feed](/blog/tracking/catch-up-baby-logging-after-the-fact/). The time belongs to the bottle, even if Dad says it an hour later. Once he saves, that bottle goes into the same history as the ones Grandma logs by hand.
+
+In-app voice logging is free in English and works offline. Your phone processes the speech. A saved entry can include a transcript that [syncs with caregivers or goes into a backup](/privacy/#sharing).
+
+## How Nubo predicts a feed volume as you enter it
+
+If Dad would rather keep the room quiet, he can enter the bottle by hand. When he opens a new formula entry, Nubo Intelligence can suggest a starting amount based on Ella’s recent formula feeds.
+
+Say Nubo suggests 4 oz. Dad prepared that much, but Ella left an ounce in the bottle. He changes the entry to 3 oz before saving. The prediction helps fill in the log. It doesn’t tell him how much to feed Ella.
+
+## How Nubo estimates growth between checkups
+
+On Ella’s length chart, **Latest** shows the last measurement her parents logged. **Estimated** shows how long she’d be today if she continued along the same percentile curve.
+
+Nubo Intelligence can also project weight and head circumference from the last measurement on each chart. When Grandma asks how long Ella was at her last visit, her parents can read her the number under **Latest**.

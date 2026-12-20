@@ -20,7 +20,6 @@ COMPARISON_ARTICLES = {
 COMPARISON_PAGES = {"/", "/app/", "/pricing/", "/compare/", *COMPARISON_ARTICLES}
 COMPARISON_APPS = {
     "huckleberry": "1169136078", "nara": "1444639029", "nighp": "779656557",
-    "robin": "6762530883", "nappi": "6758960996", "pebbi": "6756668942",
     "baby-connect": "326574411", "glow": "1077177456", "baby-plus": "1093774002",
     "my-baby": "1439575933",
 }
