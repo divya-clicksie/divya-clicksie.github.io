@@ -5,7 +5,7 @@ import { hasForecasts } from './productFacts';
 // Illustrated panels use fictional entries.
 type Panel =
   | { kind: 'screen'; label: string; image: DiscoveryImage }
-  | { kind: 'voice'; label: string; icon: 'bottle' | 'pee'; time: string; amount?: string }
+  | { kind: 'entry'; label: string; icon: 'bottle' | 'pee' | 'sleep'; time: string; amount?: string }
   | { kind: 'nap'; label: string; phone: 'iphone' | 'android' }
   | { kind: 'nursing' }
   | { kind: 'live-activities' }
@@ -36,8 +36,8 @@ export const homeDemos = {
     ? demo('From one nap to the next', nap, screen(media['sleep-window'], 'After the 9:55 AM wake-up'))
     : demo('A 41-minute nap', nap),
   'voice-newborn': demo('“Ella had three ounces of formula at 2... 10 minutes later she had a wet diaper.”',
-    { kind: 'voice', label: 'Formula', icon: 'bottle', time: '2:00', amount: '3 oz' },
-    { kind: 'voice', label: 'Wet diaper', icon: 'pee', time: '2:10' }),
+    { kind: 'entry', label: 'Formula', icon: 'bottle', time: '2:00', amount: '3 oz' },
+    { kind: 'entry', label: 'Wet diaper', icon: 'pee', time: '2:10' }),
   'pump-sides': demo('Two separate records',
     { kind: 'pumping', label: 'Only you', sessions: [
       { start: 15 * 60 + 50, minutes: 15, left: 1.8, right: 2 },
@@ -55,8 +55,10 @@ export const homeDemos = {
   'voice-review': demo('', { kind: 'formula' }),
   'nursing-clock': demo('Finished on the right', { kind: 'nursing' }),
   watch: demo('Log from your wrist.', { kind: 'watch' }),
-  'offline-flight': demo('A nap in airplane mode', screen(media['sleep-history'], 'Saved on your phone'),
-    example('Back online after landing', ['Sleep', '41 min', 'Shared with caregivers after sync'])),
+  'offline-flight': demo('Saved on your phone.',
+    { kind: 'entry', label: 'Formula', icon: 'bottle', time: '8:45 AM', amount: '3 oz' },
+    { kind: 'entry', label: 'Wet diaper', icon: 'pee', time: '9:02 AM' },
+    { kind: 'entry', label: 'Sleep', icon: 'sleep', time: '9:14 AM – 9:55 AM', amount: '41m' }),
   'ember-night': demo('Same logs, different light.', { kind: 'appearance' }),
   diapers: demo('Since breakfast', example('Journal · Today', ['Wet', '8:15 AM'], ['Dirty', '9:10 AM'], ['Wet', '10:30 AM'], ['Total', '3 changes'])),
   'twins-pair': profiles(['Sleep', 'Awake', 'Last nap ended at 9:55 AM']),

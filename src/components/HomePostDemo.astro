@@ -29,8 +29,8 @@ const sizes = '(min-width: 90rem) 440px, (min-width: 60rem) 30vw, (min-width: 40
         <NursingTimerCard />
       ) : panel.kind === 'imprints' ? (
         <ImprintCarousel />
-      ) : panel.kind === 'voice' ? (
-        <div class="voice-entry">
+      ) : panel.kind === 'entry' ? (
+        <div class="log-entry">
           <img class={panel.icon} src={`/images/handoff/${panel.icon}.svg`} alt="" width="44" height="44" />
           <div>
             <strong>{panel.label}</strong>
@@ -75,6 +75,17 @@ const sizes = '(min-width: 90rem) 440px, (min-width: 60rem) 30vw, (min-width: 40
       )}
     </div>
   ))}
+  {art === 'offline-flight' && (
+    <div class="backup panel" style={`--step: ${demo.panels.length}`}>
+      <h3>
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 18a5 5 0 0 1-1-9.9A7 7 0 0 1 18.6 9 4.5 4.5 0 0 1 18 18M12 21V10m-4 4 4-4 4 4" />
+        </svg>
+        Free automatic backups
+      </h3>
+      <p>Sign in to set up backups to iCloud or Google Drive. When you’re online, Nubo saves a copy you can restore on a new phone.</p>
+    </div>
+  )}
   {intelligence && (
     <p class="processing-note">
       {intelligence.processor === 'phone' && (
@@ -173,7 +184,7 @@ const sizes = '(min-width: 90rem) 440px, (min-width: 60rem) 30vw, (min-width: 40
   .bottle { width: 2.5rem; padding: .5rem; background: var(--color-formula); border-radius: 50%; }
   .row:first-child .bottle { order: 1; }
   :global(.voice-newborn) figcaption { font-size: clamp(1.45rem, 7.2cqw, 2.35rem); line-height: 1.18; }
-  .voice-entry {
+  .log-entry {
     display: flex;
     align-items: center;
     gap: .75rem;
@@ -183,11 +194,28 @@ const sizes = '(min-width: 90rem) 440px, (min-width: 60rem) 30vw, (min-width: 40
     color: var(--color-ink);
     font-size: clamp(.9375rem, 4cqw, 1.125rem);
   }
-  .voice-entry img { width: 2.75rem; height: 2.75rem; flex: none; }
-  .voice-entry .pee { background: var(--color-brand); padding: .25rem; border-radius: 50%; }
-  .voice-entry strong { margin: 0 0 .125rem; }
-  .voice-entry span { color: var(--color-text-secondary); }
-  .voice-entry b { margin-left: auto; color: var(--color-formula-ink); font-size: 1.2em; }
+  .log-entry img { width: 2.75rem; height: 2.75rem; flex: none; border-radius: 50%; }
+  .log-entry .pee { background: var(--color-brand); padding: .25rem; }
+  .log-entry .sleep { background: var(--color-sleep); padding: .35rem; }
+  .log-entry strong { margin: 0 0 .125rem; }
+  .log-entry span { color: var(--color-text-secondary); }
+  .log-entry b { margin-left: auto; color: var(--color-formula-ink); font-size: 1.2em; }
+  .log-entry .sleep ~ b { color: var(--color-sleep); }
+  :global(.offline-flight) figure { gap: min(2.4cqw, 1rem); }
+  :global(.offline-flight) figcaption { font-size: clamp(1.5rem, 8cqw, 2.5rem); }
+  .backup h3 {
+    display: flex;
+    align-items: center;
+    gap: .45em;
+    color: var(--accent);
+    margin: .3em 0;
+    font: 700 clamp(1rem, 4.6cqw, 1.25rem)/1.25 var(--font-display);
+  }
+  .backup p {
+    font-size: clamp(.9375rem, 4.1cqw, 1.125rem);
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
   :global(.pump-sides) figure { gap: clamp(.75rem, 4cqw, 1.375rem); }
   :global(.pump-sides) figcaption { font-size: clamp(1.5rem, 8cqw, 2.5rem); }
   .processing-note {
