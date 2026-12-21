@@ -1,7 +1,7 @@
 import { homeDemos, type HomeDemo } from './homeDemos';
 import { links } from './destinations';
 import {
-  available, hasForecasts, hasMondayNoticed, onDevice, productFacts, qualifierFor, type Capability,
+  available, hasForecasts, hasMondayNoticed, onDevice, qualifierFor, type Capability,
 } from './productFacts';
 
 export interface HomePost {
@@ -49,10 +49,10 @@ export const homePosts = [
     links.voice, 'See how voice logging works', {
       intelligence: { processor: 'phone', message: 'Nubo processes your speech privately on your phone, even offline.' },
     }),
-  post('why-life-signature', 'berry', 'Nubo Intelligence', ['How much did', 'she finish?'],
-    productFacts.intelligence.benefit,
+  post('why-life-signature', 'berry', 'Nubo Intelligence', ['Help before', 'you ask.'],
+    'From recognizing a briefly interrupted nap to organizing a note you wrote half asleep, Nubo Intelligence works quietly throughout the app as you go about your day.',
     'A parent nuzzles a newborn’s cheek, holding the baby’s tiny fist in their palm.',
-    links.intelligenceGuide, 'How Nubo Intelligence works'),
+    '/app/#nubo-intelligence', 'Explore Nubo Intelligence'),
   post('pump-sides', 'plum', 'Free private pumping', ['Your pump log', 'stays private.'],
     'Sign in to keep your pumping sessions private. Log the bottle separately so your partner can see how much your baby drank.',
     'A lock between two milk bottles illustrates how Nubo keeps per-side pumping amounts private from caregivers.',

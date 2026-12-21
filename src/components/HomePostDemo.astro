@@ -61,6 +61,17 @@ const { art, demo, intelligence } = Astro.props;
         <SleepRhythm />
       ) : panel.kind === 'growth' ? (
         <GrowthChart />
+      ) : panel.kind === 'intelligence' ? (
+        <table class="intelligence-examples">
+          <thead>
+            <tr><th scope="col">What you do</th><th scope="col">What Nubo does</th></tr>
+          </thead>
+          <tbody>
+            {panel.rows.map(([action, result]) => (
+              <tr><th scope="row">{action}</th><td>{result}</td></tr>
+            ))}
+          </tbody>
+        </table>
       ) : panel.kind === 'checklist' ? (
         <ul class="checklist" role="list">
           {panel.items.map(item => (
@@ -119,6 +130,21 @@ const { art, demo, intelligence } = Astro.props;
     text-wrap: balance;
   }
   .panel { min-width: 0; }
+  .intelligence-examples {
+    border-collapse: collapse;
+    text-align: left;
+    font-size: clamp(1rem, 4.25cqw, 1.25rem);
+    line-height: 1.35;
+  }
+  .intelligence-examples :is(th, td) {
+    padding-block: .85em;
+    vertical-align: top;
+    text-wrap: pretty;
+  }
+  .intelligence-examples th { text-align: left; font-weight: 700; }
+  .intelligence-examples th:first-child { width: 40%; padding-right: .85em; }
+  .intelligence-examples thead { color: #ffda8d; }
+  .intelligence-examples tbody tr { border-top: 1px solid #ffffff36; }
   .checklist { list-style: none; padding: 0; }
   .checklist li {
     display: flex;

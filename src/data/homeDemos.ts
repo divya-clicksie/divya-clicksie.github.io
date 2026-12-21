@@ -1,5 +1,5 @@
 import { media, type DiscoveryImage } from './discoveryMedia';
-import { forecastsQualifier, hasForecasts, onDevice } from './productFacts';
+import { hasForecasts } from './productFacts';
 
 // Panels appear in order. Captures keep their original alt text.
 // Illustrated panels use fictional entries.
@@ -19,6 +19,7 @@ type Panel =
   | { kind: 'milestones' }
   | { kind: 'rhythm' }
   | { kind: 'growth' }
+  | { kind: 'intelligence'; rows: [action: string, result: string][] }
   | { kind: 'checklist'; items: string[] }
   | { kind: 'imprints' }
   | { kind: 'pumping'; label: string; sessions: { start: number; minutes: number; left: number; right: number }[] }
@@ -47,12 +48,10 @@ export const homeDemos = {
   'voice-newborn': demo('“Ella had three ounces of formula at 2... 10 minutes later she had a wet diaper.”',
     { kind: 'entry', label: 'Formula', icon: 'bottle', time: '2:00', amount: '3 oz' },
     { kind: 'entry', label: 'Wet diaper', icon: 'pee', time: '2:10' }),
-  'why-life-signature': demo('What Nubo can pick up from your logs', { kind: 'checklist', items: [
-    ...(hasForecasts ? [`Sleep forecasting${onDevice(forecastsQualifier)} based on past naps and nights.`] : []),
-    'On-device voice logging, even offline.',
-    'Feed volume predictions as you enter a bottle.',
-    'Growth projections from your baby’s last measurement to today.',
-    'Nubo Noticed can compare this week’s bottle totals with last week’s.',
+  'why-life-signature': demo('Built into the little things.', { kind: 'intelligence', rows: [
+    ['Log a brief wake-up', 'Keeps both stretches of sleep together as one session.'],
+    ['Jot down an observation', 'Creates a title and adds relevant tags on your phone.'],
+    ['Start a bottle entry', 'Suggests an amount based on similar recent feeds.'],
   ] }),
   'pump-sides': demo('Two separate records',
     { kind: 'pumping', label: 'Only you', sessions: [

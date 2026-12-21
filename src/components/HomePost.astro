@@ -12,6 +12,7 @@ interface Props extends HomePost { first: boolean }
 const { art, color, label, intelligence, heading, caption, alt, href, action, demo, first } = Astro.props;
 const isIntelligencePost = art === 'why-life-signature';
 const openLabels: Record<string, string> = {
+  'why-life-signature': 'See where it helps',
   'widget-home': 'Explore widgets',
   vault: 'Explore Care Vault',
   'sleep-mandala': 'Explore Sample Designs',
@@ -88,8 +89,8 @@ const sizes = 'auto, (min-width: 60rem) 34vw, (min-width: 40rem) 50vw, 100vw';
         </svg>
         Back
       </button>
-      {!linksToListing && (
-        <a class="action" href={href} aria-label={`${action}, ${label}`}>
+      {(!linksToListing || isIntelligencePost) && (
+        <a class="action" href={href} aria-label={isIntelligencePost ? undefined : `${action}, ${label}`}>
           {action}
           <svg aria-hidden="true" width="32" height="20" viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M1 10h29m-9-8 9 8-9 8" />
@@ -269,8 +270,9 @@ const sizes = 'auto, (min-width: 60rem) 34vw, (min-width: 40rem) 50vw, 100vw';
   .controls .action { gap: .5rem; }
   .controls .close { color: inherit; }
   @container (width < 23rem) {
-    .night-feed-hero .controls .action { gap: .25rem; font-size: .9375rem; }
-    .night-feed-hero .controls { column-gap: .5rem; }
+    :is(.night-feed-hero, .why-life-signature) .controls .action { gap: .25rem; font-size: .9375rem; }
+    :is(.night-feed-hero, .why-life-signature) .controls { column-gap: .5rem; }
+    .why-life-signature .controls svg { width: 1.25rem; }
   }
   .action:focus-visible { outline-color: white; box-shadow: none; }
   .front .action::after {
