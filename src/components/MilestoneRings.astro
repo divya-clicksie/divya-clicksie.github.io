@@ -1,0 +1,95 @@
+---
+// Outer to inner in Nubo: movement, thinking, language, social and emotional.
+const rings = ['#4dc78c', '#fab840', '#4dadeb', '#f56180'];
+const ages = ['2 months', '4 months', '6 months', '9 months', '1 year', '15 months'];
+---
+
+<div class="story">
+  <ol role="list" aria-label="Example milestone log">
+    {ages.map((age, i) => (
+      <li style={`--index:${i}`} class:list={{ pause: age === '6 months' }}>
+        <svg viewBox="-55 -55 110 110" fill="none" stroke-width="7" stroke-linecap="round" aria-hidden="true">
+          {rings.map((color, j) => (
+            <g stroke={color} transform="rotate(-90)">
+              <circle r={50 - j * 9} opacity=".2" />
+              <circle class="arc" r={50 - j * 9} pathLength="1" stroke-dasharray="1" style={`--ring:${j}`} />
+            </g>
+          ))}
+        </svg>
+        {age}
+      </li>
+    ))}
+  </ol>
+  <div class="captions">
+    <p class="intro">
+      <strong>One baby’s story</strong>
+      Her family logs a smile, then a chuckle. The rings fill with each entry.
+    </p>
+    <p class="question">
+      <strong>At 6 months, they ask her doctor</strong>
+      “She chuckles, but we haven’t heard a full laugh yet. Should we do a developmental screening?”
+    </p>
+    <p class="laugh">Then one day, Dad sneezes. They log her first laugh.</p>
+    <p class="advice">
+      <strong>Act early</strong>
+      If your baby misses a milestone, loses a skill or you’re worried, talk to their doctor right away.
+    </p>
+  </div>
+</div>
+
+<style>
+  .story {
+    --start: .5s;
+    --interval: 1.5s;
+    --pause: 8s;
+    --question: calc(var(--start) + 3 * var(--interval));
+    --resume: calc(var(--question) + var(--pause));
+    --finish: calc(var(--resume) + 3 * var(--interval));
+    font: 500 clamp(1rem, 4.5cqw, 1.25rem)/1.38 var(--font-body);
+  }
+  ol {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1em .4rem;
+    list-style: none;
+    text-align: center;
+    font-size: .93em;
+    font-weight: 650;
+  }
+  li { --delay: calc(var(--start) + var(--interval) * var(--index)); }
+  .pause ~ li { --delay: calc(var(--start) + var(--interval) * var(--index) + var(--pause) + .9s); }
+  svg { display: block; width: 92%; max-width: 7.5rem; margin: 0 auto .4em; }
+  .captions { display: grid; gap: 1em; margin-top: 1.4em; text-wrap: pretty; }
+  strong { display: block; color: var(--accent); margin-bottom: .25em; }
+  .intro, .laugh { display: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pause g:last-child .arc { stroke-dashoffset: .3333; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.back:not([inert])) .arc {
+      animation: fill-ring .82s ease-in-out calc(var(--delay) + var(--ring) * .15s) backwards;
+    }
+    /* Hold at two of three social milestones until the example laugh is logged. */
+    :global(.back:not([inert])) .pause g:last-child .arc {
+      animation: partial-ring .82s ease-out calc(var(--delay) + .45s) both,
+                 close-ring .7s ease-in-out var(--resume) forwards;
+    }
+    .captions p { display: block; grid-area: 1/1; }
+    .intro { --in: 0s; --out: var(--question); }
+    .question { --in: var(--question); --out: var(--resume); }
+    .laugh { --in: var(--resume); --out: var(--finish); }
+    :global(.back:not([inert])) .captions p {
+      animation: appear .3s ease-out var(--in) backwards,
+                 disappear .25s ease-in calc(var(--out) - .25s) forwards;
+    }
+    :global(.back:not([inert])) .captions .advice {
+      animation: appear .35s ease-out var(--finish) backwards;
+    }
+  }
+  @keyframes fill-ring { from { stroke-dashoffset: 1; opacity: 0; } 10% { opacity: 1; } }
+  @keyframes partial-ring { from { stroke-dashoffset: 1; opacity: 0; } 10% { opacity: 1; } to { stroke-dashoffset: .3333; } }
+  @keyframes close-ring { from { stroke-dashoffset: .3333; } to { stroke-dashoffset: 0; } }
+  @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes disappear { to { opacity: 0; } }
+</style>

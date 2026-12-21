@@ -1,143 +1,113 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import EditorialPicture from '../components/EditorialPicture.astro';
+import { collectionSchema } from '../data/editorial';
+import { tools } from '../data/tools';
 
-const title = 'Resources | One-Tap Baby Tracker Guides and Articles';
-const description = 'Start here for baby tracking guides on night feeds, sleep, diapers, caregivers, privacy, and choosing the right one-tap Nubo setup.';
-
-const posts = (await getCollection('blog'))
-  .sort((a, b) => new Date(b.data.datePublished).getTime() - new Date(a.data.datePublished).getTime())
-  .slice(0, 9);
-
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'CollectionPage',
-  name: title,
-  description,
-  url: 'https://www.nubotracker.com/resources/',
-  mainEntity: {
-    '@type': 'ItemList',
-    itemListElement: posts.map((post, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      url: `https://www.nubotracker.com/blog/${post.data.category}/${post.slug}/`,
-      name: post.data.title,
-    })),
+const title = 'Parenting blog, free baby tools and app help | Nubo resources';
+const description = 'Browse articles on feeding and sleep, open a free baby log or age calculator, and find help with Nubo Baby Tracker and Nubo Remote.';
+const collections = [
+  {
+    id: 'guides', title: 'Parenting blog', href: '/blog/', art: 'tummy',
+    shortcuts: [
+      { title: 'Feeding', href: '/blog/feeding/' },
+      { title: 'Sleep', href: '/blog/sleep/' },
+      { title: 'Caregiver handoffs', href: '/blog/caregiver/' },
+      { title: 'First 12 weeks guide', href: '/guides/track-feeding-sleep-diapers-first-12-weeks/' },
+    ],
   },
-};
-
-const categoryCopy = [
-  ['Sleep', 'Wake windows, regressions, night tracking, and the logs that make patterns visible.', '/blog/sleep/'],
-  ['Feeding', 'Breastfeeding, bottles, exclusive pumping, allergens, and pediatrician-ready intake notes.', '/blog/feeding/'],
-  ['Tracking', 'Daily logging routines for diapers, pediatrician visits, catch-up entries, and patterns.', '/blog/tracking/'],
-  ['Caregivers', 'Handoffs for partners, grandparents, nannies, and returning to work.', '/blog/caregiver/'],
-  ['Privacy', 'Plain-English guidance on baby data, backups, sharing, and voice logging.', '/blog/privacy/'],
-  ['Product', 'Nubo setup, app features, Alexa, Nubo Plus, and how the ecosystem fits together.', '/blog/product/'],
-  ['Gifts', 'Practical baby shower ideas for the newborn weeks and the people helping.', '/blog/gifts/']
+  {
+    id: 'tools', title: 'Free tools', href: '/tools/', art: 'bag',
+    shortcuts: tools,
+  },
+  {
+    id: 'app-help', title: 'Using Nubo', href: '/blog/product/', art: 'using-nubo',
+    shortcuts: [
+      { title: 'Getting started', href: '/faq/#getting-started' },
+      { title: 'Invite a caregiver', href: '/caregivers/#invite' },
+      { title: 'Where your data goes', href: '/blog/privacy/' },
+      { title: 'Set up Nubo Remote', href: '/faq/#remote' },
+    ],
+  },
+] as const;
+const more = [
+  { title: 'Compare apps', href: '/compare/' },
+  { title: 'Baby shower gifts', href: '/blog/gifts/' },
+  { title: 'FAQ', href: '/faq/' },
+  { title: 'Support', href: '/contact/' },
 ];
-
-const intentLinks = [
-  ['I want to start tracking today', 'Download the free app, then read the first 12 weeks guide when you need a simple routine.', '/app/#app-downloads', 'Download free app'],
-  ['I am choosing app, Nubo Plus, or device', 'Compare setup paths before you commit to hardware or Nubo Plus.', '/pricing/', 'Compare setups'],
-  ['My caregiver routine is getting messy', 'Start with handoff guidance for partners, grandparents, nannies, and returning to work.', '/blog/caregiver/', 'Read caregiver guides'],
-  ['I am exclusively pumping', 'See how Nubo separates shared pumped milk bottles from private milk output tracking.', '/exclusive-pumping/', 'View EP setup'],
-  ['I care most about privacy', 'Review how voice, backups, sharing, and private pumping are handled.', '/privacy/', 'Read privacy overview'],
-];
+const jsonLd = collectionSchema('/resources/', title, description, [
+  ...collections.flatMap(group => [group, ...group.shortcuts]), ...more,
+]);
 ---
 
-<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+<BaseLayout {title} {description} {jsonLd} ogImage="/images/family-social.jpg" stickyCtaVariant="none">
   <Header />
-  <main>
-    <section class="page-hero">
-      <div class="container">
-        <p class="overline">One-tap baby tracker resources</p>
-        <h1>Baby tracker app guides for feeding, sleep, diapers, and caregivers.</h1>
-        <p class="page-hero-sub">Start with the first 12 weeks, then explore newborn feeding tracking, baby sleep and diaper logs, caregiver handoffs, privacy, and product decisions.</p>
-      </div>
-    </section>
-
-    <section class="start-section">
-      <div class="container start-inner">
-        <div>
-          <p class="overline">Start here</p>
-          <h2>Newborn feeding tracker, sleep, and diaper guidance for the first 12 weeks.</h2>
-          <p>A practical guide for the stretch when nobody remembers exactly when the last feed, nap, or diaper happened. Pair it with the <a href="/app/" class="text-link">free baby tracker app</a> or the <a href="/device/" class="text-link">screen-free baby tracker</a> if phone logging is hard at night.</p>
-          <a href="/guides/track-feeding-sleep-diapers-first-12-weeks/" class="btn-primary">Read the guide</a>
-        </div>
-        <img src="/images/nubo-instant-tracker-900.webp" alt="Hand pressing the Nubo instant tracker beside a sleeping baby" width="900" height="900" loading="lazy" decoding="async" />
-      </div>
-    </section>
-
-    <section class="category-section">
-      <div class="container">
-        <div class="section-intro"><p class="overline">Start here if</p><h2>Choose the baby tracker resource by what you need.</h2></div>
-        <div class="intent-grid">
-          {intentLinks.map(([label, copy, href, cta]) => (
-            <article>
-              <h3>{label}</h3>
-              <p>{copy}</p>
-              <a href={href}>{cta}</a>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="category-section category-section-alt">
-      <div class="container">
-        <div class="section-intro"><p class="overline">Browse by topic</p><h2>Find feeding, sleep, diaper, caregiver, and privacy help.</h2></div>
-        <div class="category-grid">
-          {categoryCopy.map(([label, copy, href]) => (
-            <a href={href} class="category-card"><h3>{label}</h3><p>{copy}</p></a>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="latest-section">
-      <div class="container">
-        <div class="section-intro"><p class="overline">Latest articles</p><h2>Baby tracker guides for tired families and the people helping them.</h2></div>
-        <div class="post-grid">
-          {posts.map((post) => (
-            <article>
-              <p class="post-category">{post.data.category}</p>
-              <h3><a href={`/blog/${post.data.category}/${post.slug}/`}>{post.data.title}</a></h3>
-              <p>{post.data.excerpt ?? post.data.description}</p>
-            </article>
-          ))}
-        </div>
-        <div class="all-posts"><a href="/blog/" class="btn-ghost">View all articles</a></div>
-      </div>
-    </section>
+  <main id="main-content" data-placement="resources">
+    <div class="container">
+      <h1>Resources for parents</h1>
+      <nav class="directory" aria-label="Resources">
+        {collections.map(({ id, title, href, art, shortcuts }, index) => (
+          <section {id}>
+            <h2>
+              <a {href}>
+                <span class="photo">
+                  <EditorialPicture {art} alt="" priority={index === 0} sizes="(min-width: 80rem) 374px, (min-width: 48rem) 29vw, 36vw" />
+                </span>
+                {title}&nbsp;<span aria-hidden="true">→</span>
+              </a>
+            </h2>
+            <ul>
+              {shortcuts.map(link => (
+                <li><a href={link.href}>{link.title}</a></li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </nav>
+      <nav class="more" id="compare" aria-label="More resources">
+        {more.map(({ href, title }) => (
+          <a class="text-link" {href}>{title}&nbsp;<span aria-hidden="true">→</span></a>
+        ))}
+      </nav>
+    </div>
   </main>
   <Footer />
 </BaseLayout>
 
 <style>
-  .start-section, .category-section, .latest-section { padding: 6rem 0; }
-  .start-section, .latest-section { background: #fff; }
-  .category-section { background: var(--color-bg-soft); }
-  .category-section-alt { background: #fff; }
-  .start-inner { display: grid; grid-template-columns: 1fr 0.65fr; gap: 4rem; align-items: center; }
-  .start-inner h2 { font-size: clamp(1.75rem, 4vw, 3rem); line-height: 1.12; margin-bottom: 1rem; }
-  .start-inner p, .category-card p, .post-grid p { color: var(--color-text-secondary); line-height: 1.7; }
-  .start-inner .btn-primary { margin-top: 1.5rem; }
-  .start-inner img { max-height: 520px; width: auto; justify-self: center; border-radius: var(--radius-xl); }
-  .intent-grid, .category-grid, .post-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
-  .intent-grid { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
-  .post-grid { grid-template-columns: repeat(3, 1fr); }
-  .intent-grid article, .category-card, .post-grid article { background: #fff; border: 1px solid #e8e8e8; border-radius: var(--radius-xl); padding: 1.75rem; transition: transform 0.2s ease, box-shadow 0.2s ease; }
-  .intent-grid article { display: flex; flex-direction: column; }
-  .category-section-alt .category-card { background: var(--color-bg-soft); }
-  .category-card:hover, .post-grid article:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06); }
-  .intent-grid h3, .category-card h3, .post-grid h3 { font-size: 1.125rem; line-height: 1.3; margin-bottom: 0.625rem; }
-  .intent-grid p { color: var(--color-text-secondary); line-height: 1.7; flex: 1; }
-  .intent-grid a { display: inline-flex; margin-top: 1rem; color: var(--color-brand-dark); font-weight: 800; }
-  .post-category { color: var(--color-brand-dark) !important; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-bottom: 0.5rem; }
-  .post-grid h3 a:hover { color: var(--color-brand-dark); }
-  .all-posts { margin-top: 2.5rem; text-align: center; }
-  @media (max-width: 980px) { .start-inner { grid-template-columns: 1fr; } .intent-grid, .category-grid, .post-grid { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 640px) { .start-section, .category-section, .latest-section { padding: 4rem 0; } .intent-grid, .category-grid, .post-grid { grid-template-columns: 1fr; } .start-inner img { max-height: 420px; } }
+  main { background: var(--color-canvas); }
+  .container { padding-block: clamp(1.5rem, 4vw, 3.5rem) 1.5rem; }
+  h1 { font-size: clamp(min(8.75vw, 2rem), 4.5vw, 3.75rem); letter-spacing: -.045em; margin-bottom: clamp(1.375rem, 3vw, 2.5rem); }
+  .directory { display: grid; gap: clamp(1.5rem, 2.5vw, 2.25rem); }
+  section { position: relative; padding-left: 43%; }
+  .photo { display: block; position: absolute; inset: 0 auto 0 0; width: 38%; max-height: 46cqw; margin-block: auto; overflow: hidden; border-radius: var(--radius-xl); }
+  h2 { font-size: clamp(1.25rem, 5.65vw, 1.875rem); }
+  h2 a, li a, .more a { display: block; min-height: 2.75rem; padding-block: .625rem; }
+  h2 span[aria-hidden] { color: var(--color-accent); }
+  ul { list-style: none; }
+  li { border-top: 1px solid var(--color-border); }
+  li a { color: var(--color-brand); font-size: clamp(1rem, 1.4vw, 1.125rem); font-weight: 550; line-height: 1.45; }
+  a:hover, a:focus-visible { color: var(--color-brand-dark); text-decoration: underline; text-underline-offset: .18em; }
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 clamp(.875rem, 4vw, 3rem);
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+    font-size: 1rem;
+  }
+  @container page (min-width: 48rem) {
+    .directory { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    section { padding-left: 0; }
+    .photo { position: relative; width: 100%; aspect-ratio: 4 / 3; margin-bottom: 1.25rem; }
+    .photo :global(img) { position: absolute; inset: 0; }
+    h2 { font-size: clamp(1.45rem, 2.5vw, 2rem); }
+    h2 a { padding-block: 0 1rem; }
+    li a { padding-block: .75rem; }
+    .more { font-size: 1.125rem; }
+  }
 </style>

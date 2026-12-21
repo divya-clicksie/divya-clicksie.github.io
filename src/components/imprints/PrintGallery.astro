@@ -1,0 +1,72 @@
+---
+import PrintImage from './PrintImage.astro';
+import { media } from '../../data/discoveryMedia';
+
+interface Props { hero: boolean }
+const { hero } = Astro.props;
+const samples = [
+  {
+    key: 'sleep-mandala', title: 'Sleep Mandala', label: 'A month of sleep',
+    caption: 'Follow the days clockwise around Sleep Mandala. Each ray runs from midnight at the center to midnight at the edge. Each band of color is a nap or a stretch of night sleep someone logged.',
+  },
+  {
+    key: 'we-just-changed-you', title: 'We Just Changed You', label: 'Two diapers in 3 minutes',
+    caption: 'We Just Changed You shows the closest pair of Luna’s 63 diaper changes in her first week. A wet diaper at 2:14 PM, then a dirty one at 2:17 PM.',
+  },
+] as const;
+const sizes = hero
+  ? '(min-width: 80rem) 560px, (min-width: 42rem) 42vw, (min-width: 36rem) 528px, 89vw'
+  : '(min-width: 80rem) 296px, (min-width: 48rem) 22vw, (min-width: 42rem) 290px, 41vw';
+---
+
+<!-- Keep existing bookmarks on the featured samples. -->
+<figure id={hero ? 'seven-nightflowers' : undefined} class:list={{ hero }} data-gallery aria-label="Sample Nubo Imprints">
+  <div class="prints">
+    {samples.map(({key, title, label, caption}, index) => (
+      <div class="print">
+        <a href={media[key].src} id={key} data-full={title} data-alt={media[key].alt}
+           aria-label={`${label}. Open ${title} at full size`}>
+          <PrintImage print={media[key]} sizes={sizes} priority={hero ? (index === 0 ? 'high' : 'auto') : 'low'} />
+          <span>{label}
+            <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="10" cy="10" r="7" /><path d="M15 15l6 6M7 10h6m-3 3V7" />
+            </svg>
+          </span>
+        </a>
+        {hero && <p>{caption}</p>}
+      </div>
+    ))}
+  </div>
+  <figcaption>
+    {hero && 'These samples use fictional logs. '}
+    <span>{hero ? 'Open either picture to view the full print.' : 'Open either sample to see it up close.'}</span>
+  </figcaption>
+</figure>
+
+<style>
+  figure { width: min(100%, 38rem); margin: auto; }
+  .hero { width: 100%; }
+  .prints { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.875rem, 2.5vw, 2rem); }
+  a { display: block; cursor: zoom-in; }
+  a :global(img) { width: 100%; border: 1px solid #faf4e870; }
+  a:focus-visible { outline-color: var(--color-canvas); outline-offset: .35rem; box-shadow: none; }
+  a span { display: flex; align-items: center; justify-content: space-between; gap: .25rem; margin-top: .875rem; font: 700 clamp(1rem, 1.6vw, 1.25rem)/1.25 var(--font-display); letter-spacing: -.02em; text-wrap: balance; }
+  svg { flex: none; }
+  a:hover span { text-decoration: underline; text-underline-offset: .2em; }
+  figcaption { font-size: .9375rem; line-height: 1.45; margin-top: 1.125rem; }
+  .hero .prints { grid-template-columns: 1fr; gap: clamp(2.25rem, 4vw, 3.5rem); }
+  .hero .print { max-width: 33rem; margin-inline: auto; }
+  .hero a span { font-size: clamp(1.45rem, 2.25vw, 2rem); margin-top: 1.2rem; }
+  .hero p { max-width: 48ch; margin-top: .65rem; text-wrap: pretty; }
+  .hero figcaption { border-top: 1px solid #faf4e870; margin-top: 2rem; padding-top: 1rem; }
+  @media (min-width: 42rem) {
+    .hero .prints { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero .print { max-width: none; }
+  }
+  @media print {
+    .prints, .hero .prints { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .print { break-inside: avoid; }
+    a :global(img) { max-width: 14rem; }
+    svg, figcaption span, figure:not(.hero) figcaption { display: none; }
+  }
+</style>

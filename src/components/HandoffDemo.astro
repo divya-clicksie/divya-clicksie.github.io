@@ -1,0 +1,289 @@
+---
+import { appStoreURL, playStoreURL } from '../data/destinations';
+import { media } from '../data/discoveryMedia';
+
+interface Props { start?: 'you' | 'review'; }
+const { start = 'you' } = Astro.props;
+const voice = start === 'review';
+const reviewScreen = voice ? media['voice-review'] : media['voice-result'];
+const screenSize = '(min-width: 64rem) 432px, (min-width: 48rem) 43vw, (min-width: 30rem) 432px, 90vw';
+const steps = [media['quick-formula-empty'], media['quick-formula-one'], media['quick-formula-two'], media['quick-formula-tapped']];
+const views = [
+  { key: 'you', name: 'Your phone', status: 'Saved on your iPhone', screen: media['handoff-owner'] },
+  { key: 'partner', name: 'Partner’s phone', status: 'The same bottle on Android', screen: media['handoff-partner'] },
+];
+const phrase = '“She had three ounces of formula at 2:14 AM.”';
+// Two minutes per minor tick. The dial spans 0.39 degrees per minute.
+const degreesPerMinute = .39;
+const feedMinute = 2 * 60 + 14;
+const dialAngle = (minute: number) => (minute - feedMinute) * degreesPerMinute;
+---
+
+<figure class:list={['handoff', { voice }]} data-handoff data-start={start}
+  aria-label={voice ? 'Try logging a bottle by voice or tap' : 'Try a caregiver handoff'} data-placement="demo">
+  {voice ? (
+    <div class="spoken">
+      <blockquote>{phrase}</blockquote>
+    </div>
+  ) : (
+    <div class="clock" aria-hidden="true">
+      <svg viewBox="0 0 500 130" fill="currentColor">
+        <g transform={`rotate(${dialAngle(0) - 90} 250 412)`} fill="none" stroke="currentColor">
+          {[2, 10, 60].map((interval, index) => {
+            const length = [7, 15, 24][index];
+            return <circle cx="250" cy="412" r={394 - length / 2} pathLength="360"
+              opacity={index ? 1 : .42} stroke-width={length}
+              stroke-dasharray={`.18 ${interval * degreesPerMinute - .18}`} stroke-dashoffset=".09" />;
+          })}
+        </g>
+        {[1, 2, 3].map(hour => (
+          <text transform={`rotate(${dialAngle(hour * 60)} 250 412)`} x="250" y="65" text-anchor="middle">{hour} AM</text>
+        ))}
+        <path d="M250 18v40" stroke="#ffb882" stroke-width="3" />
+        <circle cx="250" cy="18" r="5" fill="#ffb882" />
+      </svg>
+      <time datetime="02:14">2:14<small>AM</small></time>
+    </div>
+  )}
+  {voice && <p class="context" data-context hidden></p>}
+  <div class="example">
+    <div role="group" aria-label="Choose a phone" class="phones" data-phones hidden>
+      {views.map(({ key, name }) => (
+        <button type="button" data-go={key} aria-pressed={key === 'you' ? 'true' : 'false'}>{name}</button>
+      ))}
+    </div>
+    {views.map(({ key, name, status, screen }) => (
+      <div data-view={key} hidden={voice}>
+        <strong data-static>{name}</strong>
+        <img class="native" {...screen} sizes={screenSize} loading="lazy" />
+        <div class="actions">
+          <span class="status">{status}</span>
+          {key === 'you' ? (
+            <div class="modes" data-modes hidden>
+              <button type="button" data-go="taps">Try Quick Log</button>
+              <button type="button" data-go={voice ? 'review' : 'phrase'}>See voice example</button>
+            </div>
+          ) : (
+            <button type="button" data-go="reset" hidden>Start again</button>
+          )}
+        </div>
+        {key === 'partner' && <div class="links">
+          <a href="/caregivers/#invite">How to invite your partner <span aria-hidden="true">→</span></a>
+          <a href={appStoreURL} target="_blank" rel="noopener noreferrer">App Store</a>
+          <a href={playStoreURL} target="_blank" rel="noopener noreferrer">Google Play</a>
+        </div>}
+      </div>
+    ))}
+    <div data-view="taps" hidden>
+      <p class="step" data-tap-tip>Tap the bottle 3 times · 1 oz per tap</p>
+      <button type="button" class="dose" data-dose aria-label="Add 1 oz of formula to the example">
+        {steps.map((screen, i) => (
+          <img {...screen} alt="" sizes={screenSize} loading="lazy" hidden={i !== 0} />
+        ))}
+      </button>
+      <div class="actions">
+        <button type="button" data-go="reset">Start again</button>
+        <span data-progress aria-hidden="true">0 of 3 oz</span>
+        <button type="button" class="btn-primary" data-go="partner" data-tap-done hidden>See partner’s phone</button>
+      </div>
+    </div>
+    {!voice && <div data-view="phrase" hidden>
+      <p class="step">Sample voice entry in English · No microphone needed</p>
+      <blockquote>{phrase}</blockquote>
+      <div class="actions">
+        <button type="button" data-go="reset">Start again</button>
+        <button type="button" class="btn-primary" data-go="review">Use this example</button>
+      </div>
+    </div>}
+    <div data-view="review" hidden={!voice}>
+      {!voice && <p class="step">Review the entry</p>}
+      <img class="native" {...reviewScreen} sizes={screenSize} loading={voice ? 'eager' : 'lazy'} />
+      {voice && <p class="screen-note">App screenshot · No microphone needed</p>}
+      <div class="actions" data-review-actions hidden>
+        <button type="button" data-go={voice ? 'taps' : 'phrase'}>{voice ? 'Try Quick Log' : 'Retry'}</button>
+        <button type="button" class="btn-primary" data-go="saved">Save example</button>
+      </div>
+    </div>
+    <div data-view="saved" hidden>
+      <p class="step">3 oz of formula saved at 2:14 AM</p>
+      <img class="native" {...media['handoff-owner']} sizes={screenSize} loading="lazy" />
+      <div class="actions">
+        <button type="button" data-go="reset">Start again</button>
+        <button type="button" class="btn-primary" data-go="partner">See partner’s phone</button>
+      </div>
+    </div>
+  </div>
+  <p class="record-note" hidden={voice}>Sample feed</p>
+  <span class="sr-only" role="status" data-announcement></span>
+
+  <script is:inline>
+    // Set the initial view before the first paint. Without scripts, keep the initial example visible.
+    (() => {
+      const demo = document.currentScript.closest('[data-handoff]');
+      const picker = demo.querySelector('[data-phones]');
+      const panels = Array.from(demo.querySelectorAll('[data-view]'));
+      const context = demo.querySelector('[data-context]');
+      const announce = demo.querySelector('[data-announcement]');
+      const dose = demo.querySelector('[data-dose]');
+      const amounts = dose.querySelectorAll('img');
+      const tip = demo.querySelector('[data-tap-tip]');
+      const progress = demo.querySelector('[data-progress]');
+      const done = demo.querySelector('[data-tap-done]');
+      let ounces = 0;
+      function displayDose(value) {
+        ounces = value;
+        const complete = ounces === 3;
+        amounts.forEach((image, i) => {
+          image.loading = 'eager';
+          image.hidden = i !== ounces;
+        });
+        tip.textContent = complete ? '3 oz of formula saved at 2:14 AM' : 'Tap the bottle 3 times · 1 oz per tap';
+        progress.textContent = ounces + ' of 3 oz';
+        progress.hidden = complete;
+        done.hidden = !complete;
+        dose.disabled = complete;
+        if (complete) done.focus({ preventScroll: true });
+      }
+      dose.addEventListener('click', () => {
+        if (ounces >= 3) return;
+        displayDose(ounces + 1);
+        announce.textContent = ounces === 3 ? 'Example saved. Formula, 3 oz at 2:14 AM.' : progress.textContent;
+        if (!done.hidden) done.scrollIntoView({ block: 'nearest' });
+      });
+      const notices = {
+        you: 'Your phone. Bottle saved at 2:14 AM, 3 oz of formula.',
+        partner: 'Partner’s phone after sync. Same bottle at 2:14 AM, 3 oz of formula.',
+        taps: 'Tap the bottle three times to log a sample feed, one ounce per tap.',
+        phrase: 'Example phrase. She had three ounces of formula at 2:14 AM.',
+        review: 'Review one event. Formula, 3 oz, 2:14 AM.',
+        saved: 'Example saved. Formula, 3 oz, 2:14 AM.',
+      };
+      const show = (key, clicked) => {
+        const state = key === 'reset' ? demo.dataset.start : key;
+        if (context) {
+          const reviewing = state === 'review';
+          context.hidden = reviewing;
+          demo.querySelector('.spoken').hidden = !reviewing;
+          context.textContent = state === 'taps' ? 'Quick Log' : 'One bottle, two phones';
+          demo.querySelector('.record-note').hidden = reviewing;
+        }
+        if (state === 'taps') displayDose(0);
+        picker.hidden = state !== 'you' && state !== 'partner';
+        for (const panel of panels) panel.hidden = panel.dataset.view !== state;
+        for (const button of picker.querySelectorAll('button')) {
+          button.setAttribute('aria-pressed', String(button.dataset.go === state));
+        }
+        if (!clicked) return;
+        announce.textContent = notices[state];
+        if (!picker.contains(clicked)) {
+          const next = state === 'taps' ? dose : picker.hidden
+            ? demo.querySelector('[data-view]:not([hidden]) .btn-primary')
+            : picker.querySelector('[aria-pressed="true"]');
+          next?.focus({ preventScroll: true });
+          next?.scrollIntoView({ block: 'nearest' });
+        }
+        if (state === 'partner' || picker.hidden) {
+          demo.querySelector('.example').scrollIntoView({ block: 'nearest' });
+        }
+        const startVoice = (key === 'phrase' && clicked.closest('[data-view="you"]'))
+          || (key === 'saved' && demo.dataset.start === 'review');
+        const action = startVoice ? 'demo-start'
+          : key === 'taps' ? 'demo-taps' : key === 'partner' ? 'demo-partner' : key === 'reset' ? 'demo-reset' : '';
+        if (action) document.dispatchEvent(new CustomEvent('nubo:interaction', { detail: { placement: 'demo', action } }));
+      };
+      for (const button of demo.querySelectorAll('[data-go]')) {
+        button.addEventListener('click', () => show(button.dataset.go, button));
+        if (button !== done) button.hidden = false;
+      }
+      demo.querySelector('[data-modes]').hidden = false;
+      demo.querySelectorAll('[data-static]').forEach(label => label.hidden = true);
+      demo.querySelector('[data-review-actions]').hidden = false;
+      show(demo.dataset.start);
+    })();
+  </script>
+</figure>
+
+<style>
+  .handoff {
+    --ink: var(--color-canvas);
+    --subtle: #d7e4e7;
+    --accent: #ffca9e;
+    --rule: #ffffff45;
+    --button: var(--color-ink);
+    container-type: inline-size;
+    width: min(100%, 32rem);
+    margin-inline: auto;
+    text-align: center;
+    color: var(--ink);
+  }
+  .voice {
+    --ink: var(--color-text);
+    --subtle: var(--color-text-secondary);
+    --accent: var(--color-brand);
+    --rule: var(--color-border);
+    --button: #fff;
+    margin-inline: 0;
+    width: min(100%, 27rem);
+  }
+  .handoff [hidden] { display: none; }
+  .clock svg { display: block; width: 100%; overflow: hidden; color: #d7e4e7; font-size: 14px; font-weight: 600; }
+  time { display: block; font: 650 16cqw/1 var(--font-display); letter-spacing: -.06em; margin: -11% auto 3%; }
+  time small { font-size: .32em; letter-spacing: .04em; margin-left: .3em; font-weight: 600; }
+  .context { font: 700 clamp(1.5rem, 7cqw, 2.25rem)/1.1 var(--font-display); margin-bottom: 1.25rem; letter-spacing: -.04em; }
+  blockquote { font: italic clamp(1.45rem, 7.2cqw, 2.35rem)/1.23 var(--font-speech); text-wrap: balance; letter-spacing: -.025em; margin: 1rem auto 1.4rem; }
+  .voice blockquote { text-align: left; color: var(--color-formula-ink); margin: 0 0 .875rem; }
+  .example { width: min(100%, 27rem); margin: auto; min-height: 14.5rem; scroll-margin-block: .875rem; }
+  .voice .example { min-height: 0; }
+  .phones { display: flex; margin: 0 4% .85rem; }
+  [data-static] { display: block; margin-block: 1.375rem .5rem; }
+  button, .links a { font-size: 1rem; font-weight: 700; color: inherit; min-height: 44px; border: 0; background: transparent; }
+  .phones button { flex: 1; color: var(--subtle); border-bottom: 1px solid var(--rule); }
+  .phones [aria-pressed="true"] { color: var(--ink); box-shadow: 0 2px var(--accent); border-color: var(--accent); }
+  .native, .dose { width: 100%; display: block; }
+  .actions, .modes, .links { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1.15rem; }
+  .actions, .links { margin: .25rem 4% 0; }
+  .actions { position: relative; }
+  .actions button:not(.btn-primary), .links a { color: var(--accent); text-decoration: underline; text-underline-offset: .28em; text-decoration-thickness: 1px; }
+  .actions button:hover, .links a:hover { text-decoration-thickness: 2px; }
+  .actions .btn-primary { color: var(--button); background: var(--accent); border-radius: .6rem; padding: .6rem 1rem; }
+  .actions .btn-primary:hover { filter: brightness(.92); }
+  .links { border-top: 1px solid var(--rule); justify-content: center; }
+  .links a { font-size: .875rem; display: inline-flex; align-items: center; gap: .4rem; }
+  .status, .record-note, .screen-note { color: var(--subtle); font-size: .875rem; font-weight: 500; }
+  .status { font-weight: 600; }
+  .record-note { margin-top: .75rem; }
+  .screen-note { margin-bottom: .5rem; }
+  .voice [data-review-actions] { border-top: 1px solid var(--rule); padding-top: .5rem; }
+  .step { font-weight: 700; margin-bottom: .75rem; text-wrap: balance; }
+  .dose { border-radius: .8rem; overflow: hidden; touch-action: manipulation; }
+  .dose:disabled { cursor: default; }
+  .dose:not(:disabled):active { transform: scale(.98); }
+  .handoff :focus-visible { outline-color: var(--accent); }
+  @container (max-width: 26rem) {
+    .links a:first-child { flex-basis: 100%; justify-content: center; }
+  }
+  @container (max-width: 25rem) {
+    [data-view="you"] .actions { justify-content: center; }
+    [data-view="you"] .status { width: 100%; }
+  }
+  @container (max-width: 23rem) {
+    .actions, .modes, .links { column-gap: .8rem; }
+    button { font-size: .92rem; }
+    .status { font-size: .8125rem; }
+    .example { min-height: 0; }
+    .actions .btn-primary { padding-inline: .65rem; }
+  }
+  @container (max-width: 19rem) {
+    .actions { justify-content: center; }
+    .step { font-size: 1rem; }
+    .status { width: 100%; }
+  }
+  @media print {
+    .handoff { color: black; --subtle: black; break-inside: avoid; }
+    .handoff .actions, .handoff .links, .handoff .phones, .handoff .context,
+    .handoff .clock, .handoff [data-view] { display: none; }
+    .handoff.voice .spoken, .handoff.voice [data-view="review"],
+    .handoff:not(.voice) [data-view="you"] { display: block; }
+    .example { min-height: 0; }
+  }
+</style>

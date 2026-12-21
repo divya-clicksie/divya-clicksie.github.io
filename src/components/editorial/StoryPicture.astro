@@ -1,0 +1,23 @@
+---
+import type { ArticleCover } from '../../data/editorial';
+import EditorialPicture from '../EditorialPicture.astro';
+
+interface Props {
+  cover: ArticleCover;
+  sizes: string;
+  priority?: boolean;
+  decorative?: boolean;
+}
+
+const { cover, sizes, priority = false, decorative = false } = Astro.props;
+---
+
+{'art' in cover ? (
+  <EditorialPicture art={cover.art} sizes={sizes} priority={priority} landscape={!decorative} alt={decorative ? '' : undefined} />
+) : (
+  <img src={cover.src} alt="" style={{ objectPosition: cover.position }} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} />
+)}
+
+<style>
+  img { width: 100%; height: 100%; object-fit: cover; }
+</style>

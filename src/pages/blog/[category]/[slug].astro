@@ -1,34 +1,23 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Heading2 from '../../../components/editorial/Heading2.astro';
+import Heading3 from '../../../components/editorial/Heading3.astro';
+import ArticleTable from '../../../components/editorial/ArticleTable.astro';
 import BlogLayout from '../../../layouts/BlogLayout.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
-  return posts.map((post) => ({
-    params: {
-      category: post.data.category,
-      slug: post.slug,
-    },
+  return posts.map(post => ({
+    params: { category: post.data.category, slug: post.slug },
     props: { post },
   }));
 }
 
+interface Props { post: CollectionEntry<'blog'> }
 const { post } = Astro.props;
-const { Content } = await post.render();
-const { title, description, datePublished, dateModified, author, category, hideNextStep, heroImage, ogImage, tags } = post.data;
+const { Content, headings } = await post.render();
 ---
 
-<BlogLayout
-  title={title}
-  description={description}
-  datePublished={datePublished}
-  dateModified={dateModified}
-  author={author}
-  category={category}
-  hideNextStep={hideNextStep}
-  heroImage={heroImage}
-  ogImage={ogImage}
-  tags={tags}
->
-  <Content />
+<BlogLayout post={post} headings={headings}>
+  <Content components={{ h2: Heading2, h3: Heading3, table: ArticleTable }} />
 </BlogLayout>

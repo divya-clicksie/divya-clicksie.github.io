@@ -1,0 +1,116 @@
+---
+import QuickActionHistory from './QuickActionHistory.astro';
+import type { HomeDemo } from '../data/homeDemos';
+
+type Props = Extract<HomeDemo['panels'][number], { kind: 'nap' }>;
+const { phone, label } = Astro.props;
+const android = phone === 'android';
+---
+
+<section class:list={['nap-step', phone]}>
+  <h3>{label}</h3>
+  <div class="sleep-card">
+    {android ? (
+      <div>
+        Sleep
+        <b>Awoke 1m ago</b>
+        <span class="daily">Today · 9h 55m sleep · 2 naps</span>
+      </div>
+    ) : (
+      <div>
+        Sleeping
+        <time datetime="PT2H2M8S">
+          2h 2m <span class="seconds"><span class="ticks"><span aria-hidden="true">6s<br />7s<br /></span>8s</span></span>
+        </time>
+        <span class="daily">Today · 9h 55m sleep · 1 nap</span>
+      </div>
+    )}
+    <div class="sleep-icon" aria-hidden="true">
+      {!android && (
+        <svg viewBox="0 0 60 60" fill="none">
+          <circle cx="30" cy="30" r="27" pathLength="100" stroke="currentColor" stroke-width="3"
+            stroke-linecap="round" stroke-dasharray="76 100" />
+        </svg>
+      )}
+    </div>
+  </div>
+  {android && (
+    <QuickActionHistory activity="sleep" rows={[
+      { range: '2:15 pm – 4:17 pm', detail: '2h 2m' },
+      { range: '11:05 pm – 7:53 am', detail: '8h 48m', yesterday: true },
+      { range: '8:31 pm – 9:33 pm', detail: '1h 1m', yesterday: true },
+    ]} />
+  )}
+</section>
+
+<style>
+  h3 {
+    margin-bottom: .35rem;
+    font: 700 clamp(1rem, 4.6cqw, 1.25rem)/1.25 var(--font-display);
+  }
+  .sleep-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 3% 4.5%;
+    border-radius: 1.1em;
+    background: var(--color-sleep);
+    color: white;
+    font: 500 clamp(.875rem, 3.9cqw, 1.2rem)/1.25 var(--font-body);
+  }
+  time, b {
+    display: block;
+    font-size: 1.35em;
+    font-weight: 650;
+    line-height: 1.2;
+    margin: .2em 0;
+  }
+  .seconds {
+    display: inline-block;
+    vertical-align: top;
+    height: 1.2em;
+    overflow: hidden;
+    font-variant-numeric: tabular-nums;
+  }
+  .ticks { display: block; transform: translateY(-2.4em); }
+  .daily { font-size: .9em; font-weight: 400; }
+  .sleep-icon {
+    grid-area: 1/2;
+    position: relative;
+    width: 3.6em;
+    aspect-ratio: 1;
+    margin-right: .55em;
+    border-radius: 50%;
+    background: white;
+    color: var(--color-sleep);
+  }
+  .sleep-icon::before {
+    content: "";
+    position: absolute;
+    inset: 18%;
+    background: currentColor;
+    mask: url('/images/handoff/sleep.svg') center / contain no-repeat;
+  }
+  .sleep-icon svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform-origin: center;
+    opacity: .45;
+    transform: rotate(-72deg);
+  }
+  .android .sleep-card { border-radius: 1.1em 1.1em 0 0; }
+
+  /* Finish both animations as the second panel begins its reveal. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.back:not([inert])) .ticks {
+      animation: count var(--panel-interval) steps(2) var(--reveal-delay) backwards;
+    }
+    :global(.back:not([inert])) .sleep-icon svg {
+      animation: spin var(--panel-interval) linear var(--reveal-delay) backwards;
+    }
+  }
+  @keyframes count { from { transform: translateY(0); } }
+  @keyframes spin { from { transform: rotate(calc(-72deg - 2turn)); } }
+</style>

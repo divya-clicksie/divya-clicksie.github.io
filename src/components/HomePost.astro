@@ -1,0 +1,480 @@
+---
+import '../styles/demo-theme.css';
+import HomePostDemo from './HomePostDemo.astro';
+import IntelligenceTag from './IntelligenceTag.astro';
+import EditorialPicture from './EditorialPicture.astro';
+import PrintImage from './imprints/PrintImage.astro';
+import { featuredImprints, media } from '../data/discoveryMedia';
+import { editorialMedia, type EditorialArt } from '../data/editorialMedia';
+import type { HomePost } from '../data/homePosts';
+
+interface Props extends HomePost { first: boolean }
+const { art, color, label, intelligence, heading, caption, alt, href, action, demo, first } = Astro.props;
+const isIntelligencePost = art === 'why-life-signature';
+const openLabels: Record<string, string> = {
+  'widget-home': 'Explore widgets',
+  vault: 'Explore Care Vault',
+  'sleep-mandala': 'Explore Sample Designs',
+  'ember-night': 'Compare modes',
+  'night-feed-hero': 'See how a bottle syncs',
+  'remote-nap': 'See a nap example',
+  sounds: 'Try Gentle Shush',
+  milestones: 'Watch the milestone rings',
+  rhythm: 'See sleep and wake windows',
+  'privacy-hands': 'How we protect your data',
+};
+const openLabel = openLabels[art] ?? 'See an example';
+const linksToListing = href.startsWith('/app/#');
+const original = (width: number) => `/images/feed/${art}-${width}.webp`;
+const sources = [400, 720, 940].map(width => `${original(width)} ${width}w`).join(', ');
+const sizes = 'auto, (min-width: 60rem) 34vw, (min-width: 40rem) 50vw, 100vw';
+---
+
+<article class:list={['post', 'demo-theme', art, color]} data-art={art}>
+  <div class="front">
+    <div class:list={['art', { 'tagged-art': !!intelligence }]}>
+      {art === 'sleep-mandala' ? (
+        <div class="prints" role="img" aria-label={alt}>
+          {featuredImprints.map(({ image }) => (
+            <div class="print">
+              <PrintImage print={image} decorative sizes="auto, (min-width: 60rem) 17vw, (min-width: 40rem) 25vw, 50vw" priority="low" />
+            </div>
+          ))}
+        </div>
+      ) : art in editorialMedia ? (
+        <>
+          <EditorialPicture art={art as EditorialArt} alt={alt} sizes={sizes} />
+          {art === 'watch' && <img class="wrist-screen" src={media['watch-home'].src} width="416" height="496" alt="" loading="lazy" />}
+        </>
+      ) : (
+        <img class="portrait" src={original(720)} srcset={sources} sizes={sizes} alt={alt} loading="lazy" decoding="async" />
+      )}
+    </div>
+    <div class="feature-heading">
+      <div>
+        <span class="feature" id={`${art}-label`}>{isIntelligencePost ? <IntelligenceTag /> : label}</span>
+        {intelligence && <IntelligenceTag />}
+      </div>
+      <span class="flip-cue" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 10V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5M6 17v2a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2" />
+          <path d="M21 9c4 4-2 6-9 6-3 0-6-.5-9-2m4-1-4 1 1 4" />
+        </svg>
+        {first && <span class="flip-label"><span class="tap">Tap</span><span class="click">Click</span> to flip</span>}
+      </span>
+    </div>
+    <div class="caption">
+      <h2 id={`${art}-title`}>{heading[0]} <em>{heading[1]}</em></h2>
+      {caption && <p>{caption}</p>}
+      <a class="action" href={href}>{action} <span aria-hidden="true">→</span></a>
+      <button type="button" class="action open" aria-label={`${openLabel}, ${label}, flip card`} hidden>
+        {openLabel}
+        <svg aria-hidden="true" width="32" height="20" viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1 10h29m-9-8 9 8-9 8" />
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div class="back" inert>
+    <h2 class="feature">
+      {isIntelligencePost ? <IntelligenceTag /> : label}
+      {intelligence && <IntelligenceTag />}
+    </h2>
+    <template><HomePostDemo {art} {demo} {intelligence} /></template>
+    <div class="controls">
+      <button type="button" class="action close" aria-label={`Back to post, ${label}`} aria-describedby={`${art}-demo`}>
+        <svg aria-hidden="true" width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 9H1m8-8L1 9l8 8" />
+        </svg>
+        Back
+      </button>
+      {!linksToListing && (
+        <a class="action" href={href} aria-label={`${action}, ${label}`}>
+          {action}
+          <svg aria-hidden="true" width="32" height="20" viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 10h29m-9-8 9 8-9 8" />
+          </svg>
+        </a>
+      )}
+    </div>
+  </div>
+</article>
+
+<script>
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const canHover = matchMedia('(hover: hover) and (pointer: fine)');
+
+  // Hint once on the way down without moving focus, loading a demo or counting an open.
+  function previewFlip(post: HTMLElement, front: HTMLElement) {
+    if (!('IntersectionObserver' in window) || reducedMotion.matches) return;
+    const hint = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < .5) return;
+      hint.disconnect();
+      if (entry.boundingClientRect.top >= 0 && !front.inert) front.classList.add('preview-flip');
+    }, { threshold: .5 });
+    hint.observe(post);
+    const stopHint = () => {
+      hint.disconnect();
+      front.classList.remove('preview-flip');
+    };
+    front.addEventListener('focusin', stopHint, { once: true });
+    front.addEventListener('click', stopHint, { once: true });
+    front.addEventListener('animationend', stopHint, { once: true });
+  }
+
+  function turnIcon(cue: Element) {
+    if (reducedMotion.matches || cue.closest('[inert]') || cue.getAnimations().length) return;
+    cue.animate([
+      { transform: 'perspective(8rem) rotateY(0deg)' },
+      { transform: 'perspective(8rem) rotateY(-360deg)' },
+    ], { duration: 600, easing: 'ease-in-out' });
+  }
+
+  const pendingIcons = new Set<Element>();
+  let icons: IntersectionObserver;
+
+  function watchIcons() {
+    icons?.disconnect();
+    window.removeEventListener('resize', watchIcons);
+    if (canHover.matches) return;
+
+    // Use pixels so the icon's midpoint crosses 25% of the viewport height at any aspect ratio.
+    const margin = Math.round(window.innerHeight * .75);
+    icons = new IntersectionObserver((entries, observer) => {
+      if (canHover.matches) return;
+      for (const entry of entries) {
+        if (entry.intersectionRatio < .5 || !pendingIcons.delete(entry.target)) continue;
+        observer.unobserve(entry.target);
+        turnIcon(entry.target);
+      }
+      if (!pendingIcons.size) {
+        window.removeEventListener('resize', watchIcons);
+        canHover.removeEventListener('change', watchIcons);
+      }
+    }, { threshold: .5, rootMargin: `0px 0px -${margin}px` });
+    for (const cue of pendingIcons) icons.observe(cue);
+    window.addEventListener('resize', watchIcons);
+  }
+
+  for (const post of document.querySelectorAll<HTMLElement>('#features [data-art]')) {
+    const front = post.querySelector<HTMLElement>('.front')!;
+    const back = post.querySelector<HTMLElement>('.back')!;
+    const open = front.querySelector('button')!;
+    const close = back.querySelector<HTMLButtonElement>('button.close')!;
+
+    // Keep the original link usable until the flip controls are ready.
+    front.querySelector('a')!.hidden = true;
+    open.hidden = false;
+    const cue = front.querySelector('.flip-cue')!;
+    const labeled = cue.querySelector('.flip-label');
+    if (labeled) {
+      previewFlip(post, front);
+    } else if ('IntersectionObserver' in window) {
+      pendingIcons.add(cue);
+    }
+    // Wait for pointer movement so scrolling a card under the cursor doesn't trigger a turn.
+    const onHover = (event: PointerEvent) => {
+      if (canHover.matches && event.pointerType !== 'touch') turnIcon(labeled ? cue.querySelector('svg')! : cue);
+    };
+    front.addEventListener('pointerenter', () => {
+      front.addEventListener('pointermove', onHover, { once: true });
+    });
+
+    function flip(showDemo: boolean) {
+      // Only request the screenshots for a post someone actually opens.
+      const template = back.querySelector('template');
+      if (template) template.replaceWith(template.content);
+      front.inert = showDemo;
+      back.inert = !showDemo;
+      (showDemo ? close : open).focus({ preventScroll: true });
+      if (showDemo) post.scrollIntoView({ block: 'nearest' });
+    }
+    open.addEventListener('click', () => flip(true));
+    close.addEventListener('click', () => flip(false));
+    back.addEventListener('keydown', event => {
+      if (event.key === 'Escape') flip(false);
+    });
+  }
+
+  if (pendingIcons.size) {
+    watchIcons();
+    canHover.addEventListener('change', watchIcons);
+  }
+</script>
+
+<style>
+  .post {
+    container-type: inline-size;
+    display: grid;
+    overflow: clip;
+    flex: 1 0 calc(100% / var(--columns));
+    min-width: 0;
+    background: var(--shade);
+  }
+  .ember-night .back { gap: .5rem; background: linear-gradient(#310907, #170504); }
+
+  .front, .back {
+    grid-area: 1/1;
+    position: relative;
+    min-width: 0;
+    backface-visibility: hidden;
+    background: var(--shade);
+    transform: perspective(85rem) rotateY(0);
+    --bottom: clamp(.875rem, 4.5cqw, 2rem);
+    --inset: clamp(1rem, 6cqw, 2.75rem);
+    --photo: min(84cqw, 30rem);
+  }
+  .front {
+    display: flex;
+    flex-direction: column;
+    isolation: isolate;
+  }
+  .back {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 1rem;
+    padding: var(--inset) var(--inset) var(--bottom);
+    background: radial-gradient(ellipse at top, #ffffff14, transparent 75%), var(--shade);
+  }
+  .night-feed-hero .back, .voice-review .back, .watch .back, .offline-flight .back { gap: .5rem; }
+  .live-glance .front {
+    min-height: min(calc(142cqw + 4.5rem), 50rem);
+    --photo: min(92cqw, 32rem);
+  }
+  .live-glance .caption p { max-width: 29ch; text-wrap: balance; }
+  .live-glance .back { background: black; gap: .5rem; }
+  [inert] { visibility: hidden; }
+  .front[inert] { transform: perspective(85rem) rotateY(-180deg); }
+  .back[inert] { transform: perspective(85rem) rotateY(180deg); }
+  @media (prefers-reduced-motion: no-preference) {
+    .front, .back { transition: transform .48s cubic-bezier(.4, 0, .2, 1); }
+    [inert] { transition-property: transform, visibility; }
+    .preview-flip { animation: peek .95s .15s ease-in-out; }
+    /* Keep the whole post tappable while the face turns away. */
+    .front.preview-flip .open::after { inset: -25%; }
+  }
+  @keyframes peek {
+    45% {
+      transform: perspective(340cqw) rotateY(-30deg) scale(.94);
+      box-shadow: 0 0 2rem #0009;
+    }
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem 1rem;
+    flex-wrap: wrap;
+  }
+  .controls .action { gap: .5rem; }
+  .controls .close { color: inherit; }
+  @container (width < 23rem) {
+    .night-feed-hero .controls .action { gap: .25rem; font-size: .9375rem; }
+    .night-feed-hero .controls { column-gap: .5rem; }
+  }
+  .action:focus-visible { outline-color: white; box-shadow: none; }
+  .front .action::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .art {
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto;
+    height: calc(var(--photo) + min(19cqw, 8rem));
+    overflow: hidden;
+  }
+  .art :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 20%;
+  }
+  .art .portrait { object-position: center top; }
+  .widget-home .front { --photo: min(90cqw, 36rem); }
+  @container (width > 40rem) {
+    .widget-home .portrait {
+      max-width: 40rem;
+      margin-inline: auto;
+      mask-image: linear-gradient(to right, transparent, black 7% 93%, transparent);
+    }
+  }
+  .privacy-hands .front { min-height: 33rem; --photo: min(100cqw, 34rem); }
+  .privacy-hands .caption { gap: 1.25rem; }
+  .privacy-hands .art {
+    top: calc(var(--inset) + 2rem);
+    height: calc(var(--photo) - var(--inset) - 3.5rem);
+  }
+  .privacy-hands .art :global(img) { object-fit: contain; }
+  .privacy-hands .art::after { display: none; }
+  .watch .art {
+    width: min(100%, 37.5rem);
+    height: auto;
+    aspect-ratio: 1;
+    margin-inline: auto;
+  }
+  @container (width > 37.5rem) {
+    .watch .art { mask-image: linear-gradient(to right, transparent, black 5% 95%, transparent); }
+  }
+  /* Keep the screen registered to the square watch-grip artwork at every width. */
+  .watch .art .wrist-screen {
+    position: absolute;
+    top: 46%;
+    left: 17.55%;
+    width: 7.65%;
+    height: auto;
+    border-radius: 20% / 17%;
+    transform: rotate(-3deg) skewX(3deg);
+    opacity: .92;
+  }
+  .watch .art::after {
+    background: linear-gradient(#20090085, transparent 20% 62%, var(--shade) 96%);
+  }
+  .nursing-clock .art .portrait {
+    max-width: 35.75rem;
+    margin-inline: auto;
+    object-position: center 10%;
+    mask-image: linear-gradient(to right, transparent, black 7% 93%, transparent);
+  }
+  .nursing-clock .art::after {
+    background: linear-gradient(transparent 63%, var(--shade) 93%);
+  }
+  .plus-team .art .portrait { object-position: center 15%; }
+  .pump-sides .art :global(img) { object-position: center bottom; }
+  .pump-sides .art { height: calc(var(--photo) + min(11cqw, 5rem)); }
+  /* Reserve room for both logs before the first flip on narrow phones. */
+  .pump-sides .front { min-height: clamp(32rem, 147cqw, 38rem); }
+  .why-life-signature .front { min-height: 34.5rem; }
+  .why-life-signature :global(.intelligence) { margin-top: 0; }
+  .handoff .front { min-height: 33rem; }
+  .message-note .front { min-height: clamp(34.5rem, calc(115cqw + 9.5rem), 43.5rem); }
+  .vault .front { min-height: 34rem; }
+  .milestones .front { min-height: 37rem; }
+  .rhythm .front { min-height: 33.5rem; }
+  .growth-door .front { min-height: clamp(34rem, calc(110cqw + 11.5rem), 44rem); }
+  .rhythm .feature-heading, .growth-door .feature-heading { text-wrap: balance; }
+  .milestones .back, .rhythm .back { gap: .5rem; }
+  .pump-sides .back, .handoff .back, .message-note .back, .vault .back { gap: .5rem; }
+  .sounds .front { --photo: clamp(23.5rem, 84cqw, 30rem); min-height: 38.25rem; }
+  .sounds .art { height: calc(var(--photo) + 1.5rem); background: #071338; }
+  .sounds .art :global(img) {
+    object-fit: contain;
+    object-position: center;
+    mask-image: radial-gradient(circle closest-side, black 85%, transparent);
+  }
+  .sounds .art::after { background: linear-gradient(transparent 74%, var(--shade) 96%); }
+  .sounds .back { gap: .5rem; padding-block: min(4cqw, 1.5rem) .625rem; }
+  .pump-sides .art::after { background: linear-gradient(transparent 74%, var(--shade)); }
+  .art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, var(--label-shade, #070c16ca, #070c167a 9%, transparent 23%)),
+      linear-gradient(to bottom, transparent 51%, var(--shade) 100%);
+  }
+  .tagged-art { --label-shade: #070c16d6, #070c1694 16%, transparent 31%; }
+  .feature-heading {
+    position: absolute;
+    inset: var(--inset) var(--inset) auto;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: .5rem;
+    pointer-events: none;
+  }
+  .flip-cue {
+    display: none;
+    flex: none;
+    align-items: center;
+    gap: .25rem;
+    padding: .45rem;
+    margin-top: -.375rem;
+    border-radius: 2rem;
+    color: white;
+    background: #07142199;
+    box-shadow: inset 0 0 0 1px #ffffff70;
+    font: 700 clamp(.75rem, 3.5cqw, .9375rem)/1.2 var(--font-display);
+  }
+  .front:has(.open:not([hidden])) .flip-cue { display: flex; }
+  .flip-cue:has(.flip-label) {
+    padding-inline: .55em .8em;
+    color: var(--shade);
+    background: var(--accent);
+  }
+  .click { display: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .click { display: inline; }
+    .tap { display: none; }
+  }
+  .feature-heading > div, .back .feature {
+    text-wrap: balance;
+    color: white;
+    font: 700 clamp(.6875rem, 3cqw, .875rem)/1.35 var(--font-body);
+    text-transform: uppercase;
+    letter-spacing: .13em;
+    text-shadow: 0 1px 5px #000b;
+  }
+  .prints {
+    display: grid;
+    place-items: center;
+    width: min(100%, 35.75rem);
+    height: var(--photo);
+    margin: min(4cqw, 1.4rem) auto 0;
+  }
+  .print {
+    grid-area: 1/1;
+    width: 44%;
+    padding: 1.1%;
+    background: #fff9ec;
+    box-shadow: 0 .8rem 1.4rem #02152459, 0 .1rem .35rem #02152430;
+  }
+  .print:first-child { z-index: 1; width: 47%; transform: translateY(-2%); }
+  .print:nth-child(2) { transform: translate(-47%, 3%) rotate(-12deg); }
+  .print:nth-child(3) { transform: translate(47%, 3%) rotate(12deg); }
+  .print :global(img) { height: auto; }
+  .sleep-mandala .art::after { display: none; }
+  .sleep-mandala .back { text-align: center; }
+  .caption {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: var(--photo) var(--inset) var(--bottom);
+  }
+  .caption h2 {
+    font: 400 clamp(1.875rem, 10.5cqw, 3.625rem)/1.04 var(--font-speech);
+    letter-spacing: -.05em;
+  }
+  .remote-nap .caption h2, .diapers .caption h2 {
+    font-size: clamp(1.5rem, 7.9cqw, 3rem);
+    text-wrap: balance;
+  }
+  em { display: block; color: var(--accent); }
+  p {
+    margin-block: clamp(.75rem, 3.5cqw, 1.25rem);
+    font-size: clamp(1rem, 4.35cqw, 1.25rem);
+    line-height: 1.4;
+    letter-spacing: -.015em;
+    text-wrap: pretty;
+  }
+  .action:not([hidden]) {
+    background: none;
+    border: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 44px;
+    margin-top: auto;
+    color: var(--accent);
+    font: 700 clamp(1rem, 4cqw, 1.2rem)/1.3 var(--font-display);
+  }
+  svg { flex: none; }
+  .action:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .25em; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    svg { transition: transform .2s ease; }
+    .action:hover svg { transform: translateX(.25rem); }
+    .close:hover svg { transform: translateX(-.25rem); }
+  }
+</style>

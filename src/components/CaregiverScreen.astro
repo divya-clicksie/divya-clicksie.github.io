@@ -1,0 +1,71 @@
+---
+interface Props {
+  title: string;
+  label: string;
+  backLabel?: string;
+}
+const { title, label, backLabel } = Astro.props;
+---
+
+<section class="screen" aria-label={label}>
+  <div class="title">
+    {backLabel ? (
+      <button type="button" aria-label={backLabel}></button>
+    ) : (
+      <span class="back-icon" aria-hidden="true"></span>
+    )}
+    <h3>{title}</h3>
+    <span class="avatar" aria-hidden="true">E</span>
+  </div>
+  <slot />
+</section>
+
+<style>
+  .screen {
+    --secondary: #595962;
+    --tint: #ffddcf;
+    background: #f2f2f7;
+    color: #17171b;
+    border-radius: 1.4em;
+    padding: .7em .95em;
+    font: 400 clamp(.875rem, 4.1cqw, 1.1875rem)/1.3 var(--font-body);
+    box-shadow: 0 .75rem 2rem #0002;
+  }
+  .title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: .7em;
+    border-bottom: 1px solid #d5d5da;
+  }
+
+  button, .back-icon, .avatar { width: 1.9em; aspect-ratio: 1; }
+  button, .back-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    color: var(--secondary);
+    background: white;
+    border: 0;
+    border-radius: 50%;
+  }
+  button::before, .back-icon::before {
+    content: "";
+    width: .55em;
+    height: .55em;
+    margin-left: .2em;
+    border: solid currentColor;
+    border-width: 0 0 .15em .15em;
+    transform: rotate(45deg);
+  }
+  button:hover { color: #ad380b; }
+  .avatar {
+    display: grid;
+    place-items: center;
+    background: var(--tint);
+    color: #ad380b;
+    border-radius: 50%;
+    font-weight: 600;
+  }
+  h3 { font: 400 1.4em/1.2 var(--font-body); }
+</style>

@@ -1,0 +1,76 @@
+---
+const hands = ['left', 'right'] as const;
+---
+
+<div class="preview">
+  <fieldset>
+    <legend class="sr-only">Preview Phone Hand in Quick Actions</legend>
+    {hands.map(hand => (
+      <label>
+        <input name="phone-hand" type="radio" value={hand} checked={hand === 'left'} />
+        {hand === 'left' ? 'Left hand' : 'Right hand'}
+      </label>
+    ))}
+  </fieldset>
+  <div class="screen">
+    {hands.map(hand => (
+      <img
+        class={hand}
+        src={`/images/phone-hand/${hand}-640.webp`}
+        srcset={[400, 640, 960].map(width => `/images/phone-hand/${hand}-${width}.webp ${width}w`).join(', ')}
+        sizes="(min-width: 25rem) 320px, 80vw"
+        width="1206" height="2622" loading="lazy"
+        alt={`Nubo Quick Actions on iPhone with the round buttons on the ${hand} side of each card.`}
+      />
+    ))}
+  </div>
+</div>
+
+<style>
+  .preview {
+    width: min(100%, clamp(17rem, 38svh, 20.75rem));
+    margin-inline: auto;
+  }
+  fieldset {
+    display: flex;
+    min-width: 0;
+    padding: .2rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--accent);
+    border-radius: 2rem;
+  }
+  label {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    position: relative;
+    min-height: 44px;
+    border-radius: 2rem;
+    font: 700 1rem/1.25 var(--font-display);
+    cursor: pointer;
+  }
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  label:hover { background: #ffffff16; }
+  label:has(:checked) { background: var(--accent); color: var(--shade); }
+  label:has(:focus-visible) { outline: 2px solid white; outline-offset: 1px; }
+  .screen {
+    display: grid;
+    border: 6px solid #171818;
+    border-radius: 14% / 6.7%;
+    box-shadow: 0 0 0 2px #668379, 0 .75rem 1.5rem #260a0559;
+    overflow: hidden;
+    background: var(--color-canvas);
+  }
+  img { grid-area: 1 / 1; width: 100%; height: auto; }
+  .right { visibility: hidden; }
+  fieldset:has([value="right"]:checked) + .screen .right { visibility: visible; }
+  fieldset:has([value="right"]:checked) + .screen .left { visibility: hidden; }
+</style>

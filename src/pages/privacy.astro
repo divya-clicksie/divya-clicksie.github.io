@@ -2,52 +2,169 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { onDevice, hasImprints, imprintsQualifier } from '../data/productFacts';
 
-const title = 'Privacy Overview | Private One-Tap Baby Tracker';
-const description = 'A plain-English overview of how Nubo protects one-tap baby tracking data, voice logging, end-to-end encrypted caregiver sharing, backups, and website privacy.';
-
+const title = 'Privacy in Plain Language | Nubo Baby Tracker';
+const description = 'A plain-language summary of what Nubo collects, who can see your baby’s records, where backups go and how to delete your information.';
 const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebPage',
-  name: title,
-  description,
-  url: 'https://www.nubotracker.com/privacy/'
+  '@type': 'WebPage', name: title, description, url: 'https://www.nubotracker.com/privacy/',
+  about: { '@id': 'https://www.nubotracker.com/app/#app' },
 };
 ---
 
 <BaseLayout title={title} description={description} jsonLd={jsonLd}>
   <Header />
-  <main>
-    <section class="page-hero privacy-hero">
+  <main id="main-content">
+    <header class="container overview">
+      <p class="kicker">Nubo Baby Tracker</p>
+      <h1>Privacy in plain language</h1>
+      <p>You can keep your baby’s records on your phone without an account. You choose whether to share them with caregivers or back them up to iCloud or Google Drive.</p>
+      <p>We collect information about app use and crashes to improve Nubo. We don’t sell or rent your personal information.</p>
+      <a href="/privacy-policy/" class="text-link">Read the full privacy policy <span aria-hidden="true">→</span></a>
+    </header>
+    <nav aria-label="Privacy topics">
       <div class="container">
-        <p class="overline">Private baby tracker</p>
-        <h1>Baby data should serve the family caring for the baby.</h1>
-        <p class="page-hero-sub">This is the plain-English version. The legal policy is still available when you need the full text.</p>
-        <div class="hero-actions-inline"><a href="/privacy-policy/" class="btn-primary">Read the legal policy</a><a href="/contact/" class="btn-ghost">Ask a privacy question</a></div>
+        <a href="#app" class="text-link">App data</a>
+        <a href="#sharing" class="text-link">Caregiver access</a>
+        <a href="#support" class="text-link">Files and support</a>
+        <a href="#analytics" class="text-link">App and website use</a>
+        <a href="#deletion" class="text-link">Backups and deletion</a>
+        <a href="#contact" class="text-link">Contact</a>
       </div>
-    </section>
+    </nav>
 
-    <section class="privacy-principles">
-      <div class="container">
-        <div class="principle-grid">
-          <article><h2>Local-first app data</h2><p>Your baby history starts on your phone. Backups use your own iCloud or Google Drive rather than a marketing data warehouse.</p></article>
-          <article><h2>Private voice logging</h2><p>In-app voice logging runs on your phone. Alexa logging works through Amazon's Alexa systems, the same way other Alexa skills do.</p></article>
-          <article><h2>End-to-end encrypted sharing</h2><p>Caregiver sharing works across iOS and Android while staying limited to invited helpers, not public links or ad targeting.</p></article>
-          <article><h2>Private pumping stays private</h2><p>Exclusive pumping families can share pumped milk bottles in the baby timeline while milk output stays separate from caregiver sync.</p></article>
-          <article><h2>Privacy-friendly site analytics</h2><p>This website uses cookieless Plausible analytics. It does not use tracking pixels, session replay, heatmaps, or retargeting scripts.</p></article>
-          <article><h2>No selling baby data</h2><p>Nubo is not built around selling or sharing baby activity data with advertisers.</p></article>
-          <article><h2>You keep your history</h2><p>If Nubo Plus access ends, your baby history remains available in the free app.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="privacy-deep-dive">
-      <div class="container privacy-deep-inner">
-        <div><p class="overline">What this means in practice</p><h2>Caregivers get the context they need. Advertisers do not.</h2></div>
+    <section class="container guide" id="app">
+      <h2>What information does Nubo use?</h2>
+      <dl>
         <div>
-          <p>Nubo exists to help families answer ordinary questions: when did the baby eat, how long did the nap last, was the diaper wet, and what should the next caregiver know. For exclusive pumping moms, that boundary matters in a second way: the bottle a caregiver gave the baby can be shared, but the pumping session that produced milk belongs to the person who pumped.</p>
-          <p>Shared tracking can cross Apple and Google ecosystems, but the baby's timeline stays end-to-end encrypted for the people you invite. Private pumping logs do not enter that caregiver timeline.</p>
-          <p>For formal terms, retention details, support contact, and legal language, use the full <a href="/privacy-policy/">privacy policy</a>.</p>
+          <dt>Your baby’s records</dt>
+          <dd>Your phone saves entries such as feeds, sleep, medicines, photos and notes. Nubo Remote sends button presses and their times to your phone over Bluetooth.</dd>
+        </div>
+        <div>
+          <dt>Your account</dt>
+          <dd>When you sign in, we use your account and device IDs to identify caregivers and send updates. We also receive details about how you signed in and any name, email or profile photo you provide.</dd>
+        </div>
+        <div>
+          <dt>Purchases</dt>
+          <dd>Apple or Google handles payments. Nubo checks your purchases and subscriptions.</dd>
+        </div>
+        <div>
+          <dt>Voice entries</dt>
+          <dd>
+            <p>The app processes speech on your phone. When you share or back up an entry, it can include a transcript of what you said.</p>
+            <p>If you link Alexa, Amazon processes your requests. Alexa receives your child’s name and recent activities and can record entries for you.</p>
+          </dd>
+        </div>
+        <div>
+          <dt>Children’s privacy</dt>
+          <dd>Nubo is for adults who care for a baby. We don’t knowingly collect personal information from children.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="container guide" id="sharing">
+      <h2>What can caregivers see?</h2>
+      <dl>
+        <div>
+          <dt>Shared records</dt>
+          <dd>
+            <p>Caregivers with ongoing access can see past and new entries, including notes and saved voice transcripts. They can add, edit and delete entries on the shared profile.</p>
+            <p>The app encrypts shared entries before sending them through our service to caregivers’ phones.</p>
+          </dd>
+        </div>
+        <div id="temporary-caregiver-access">
+          <dt>Temporary access</dt>
+          <dd>You choose how long access lasts and whether to share recent entries as well as new ones. When time runs out, connect the phone you used for the invitation to the internet and reopen Nubo. Access ends on their phone when it syncs.</dd>
+        </div>
+        <div>
+          <dt>Messages and care details</dt>
+          <dd>All caregivers on the profile can read messages for seven days. Shared Care Vault details, including emergency contacts, can reach their phones even if hidden in the app.</dd>
+        </div>
+        <div>
+          <dt>Pumping records</dt>
+          <dd>Caregivers using their own accounts can see bottles you log on the shared profile. Your pumping records stay separate. Anyone signed in to your account can see them.</dd>
+        </div>
+        <div>
+          <dt>Removing access</dt>
+          <dd>Remove someone in <strong>Caregivers</strong> to stop updates after the phones sync. They can keep any copies they saved.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="container guide" id="support">
+      <h2>Who gets your files?</h2>
+      <dl>
+        <div>
+          <dt>Importing records</dt>
+          <dd>The app reads the file on your phone. Caregivers can see records you add to a shared profile.</dd>
+        </div>
+        <div>
+          <dt>Asking for help</dt>
+          <dd>
+            <p>When you send feedback in the app, we receive your message, email address, phone model and app version through Formspree.</p>
+            <p><strong>Requesting import help in the app uploads your CSV file</strong>, including any names and notes, to our storage on Amazon Web Services. We also receive details about the import. You can <a href="mailto:support@clicksie.io">email us without attaching the file</a>.</p>
+          </dd>
+        </div>
+        <div id={hasImprints ? 'imprints' : undefined}>
+          <dt>Sharing and exports</dt>
+          <dd>Recipients can keep Journal images and exported files. Check names, dates and notes before sharing.{hasImprints && <> Nubo Imprints{onDevice(imprintsQualifier)} can also show feeding totals or how long you pumped.</>}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="container guide" id="analytics">
+      <h2>App usage and website privacy</h2>
+      <dl>
+        <div>
+          <dt>In the app</dt>
+          <dd>Firebase Analytics and Crashlytics can receive device details, an ID for your copy of the app, usage data and crash reports. For example, they may record whether you use backups. The app has no third-party advertising software.</dd>
+        </div>
+        <div>
+          <dt>On this website</dt>
+          <dd>Plausible counts visits and clicks without cookies. We don’t track you for ads or record browsing sessions. GitHub Pages logs IP addresses for security.</dd>
+        </div>
+        <div>
+          <dt>Browser storage</dt>
+          <dd>Others using your browser may see entries saved by our web tools. Choose <strong>Start fresh</strong> in each tool to clear them. Our analytics don’t receive your entries or results.</dd>
+        </div>
+        <div>
+          <dt>App comparisons</dt>
+          <dd>The app name you type stays in your browser until you open the comparison in ChatGPT. The link sends ChatGPT the name and our question. Both may appear in your browser history. Our analytics receive neither.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="container guide" id="deletion">
+      <h2>Backups and deletion</h2>
+      <dl>
+        <div>
+          <dt>Where backups go</dt>
+          <dd>Sharing with caregivers doesn’t create a backup. Nubo encrypts backups before saving them to the profile owner’s iCloud or Google Drive. You can back up pumping records separately.</dd>
+        </div>
+        <div>
+          <dt>Deleting your account</dt>
+          <dd>
+            <p>You can delete entries and profiles in the app. To delete your account, sign in and choose <strong>Delete Account</strong> in <strong>Settings</strong>. This affects profiles you own and caregiver connections.</p>
+            <p>Deleting your account won’t cancel a subscription. Cancel it through the store that billed you.</p>
+          </dd>
+        </div>
+        <div>
+          <dt>After deletion</dt>
+          <dd>
+            <p>Under our policy, we must permanently remove your data from our systems within <strong>30 days</strong> of account deletion. This includes backups in iCloud and Google Drive.</p>
+            <p>Check <strong>Backup &amp; Restore</strong> before deleting your account. The deletion screen can’t tell you whether a backup is still in your cloud account. If you find one afterward, <a href="#contact">contact us</a>.</p>
+            <a href="/privacy-policy/#deletion" class="text-link">Read the deletion policy <span aria-hidden="true">→</span></a>
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <h2>Privacy questions and updates</h2>
+        <div>
+          <p>For questions or help removing a backup or an uploaded file, email Clicksie LLC at <a href="mailto:support@clicksie.io">support@clicksie.io</a>.</p>
+          <p>If we make significant changes to our policy, we’ll let you know in the app or on the <a href="/privacy-policy/">privacy policy page</a>.</p>
         </div>
       </div>
     </section>
@@ -56,18 +173,51 @@ const jsonLd = {
 </BaseLayout>
 
 <style>
-  .privacy-hero .hero-actions-inline { justify-content: center; margin-top: 2rem; }
-  .hero-actions-inline { display: flex; gap: 1rem; flex-wrap: wrap; }
-  .privacy-principles, .privacy-deep-dive { padding: 6rem 0; }
-  .privacy-principles { background: #fff; }
-  .privacy-deep-dive { background: var(--color-bg-soft); }
-  .principle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-  .principle-grid article { background: var(--color-bg-soft); border: 1px solid #e8e8e8; border-radius: var(--radius-xl); padding: 1.75rem; }
-  .principle-grid h2 { font-size: 1.125rem; line-height: 1.25; margin-bottom: 0.75rem; }
-  .principle-grid p, .privacy-deep-inner p { color: var(--color-text-secondary); line-height: 1.7; }
-  .privacy-deep-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
-  .privacy-deep-inner h2 { font-size: clamp(1.75rem, 4vw, 3rem); line-height: 1.12; }
-  .privacy-deep-inner a { color: var(--color-brand-dark); font-weight: 700; }
-  @media (max-width: 900px) { .principle-grid { grid-template-columns: 1fr 1fr; } .privacy-deep-inner { grid-template-columns: 1fr; } }
-  @media (max-width: 640px) { .privacy-principles, .privacy-deep-dive { padding: 4rem 0; } .principle-grid { grid-template-columns: 1fr; } }
+  .overview, nav .container, .guide { max-width: 68rem; }
+  .overview, .contact .container { padding-block: clamp(1.75rem, 5vw, 4.5rem); }
+  .contact .container { display: grid; gap: 1.5rem; align-items: center; }
+  .kicker { font: 700 1rem/1.35 var(--font-display); color: var(--color-brand); margin-bottom: .8rem; }
+  h1, h2 { line-height: 1.08; letter-spacing: -.045em; }
+  h1 { font-size: clamp(2rem, 9.2vw, 3.75rem); }
+  h2 { font-size: clamp(1.85rem, 3.6vw, 3rem); }
+  p, dd { text-wrap: pretty; }
+  p + p, h1 + p, h2 + p { margin-top: .875rem; }
+  .overview p:not(.kicker) { font-size: clamp(1.0625rem, 1.65vw, 1.3rem); line-height: 1.5; max-width: 65ch; }
+  nav { background: var(--color-canvas); }
+  nav .container { display: flex; flex-wrap: wrap; gap: 0 clamp(1.25rem, 3vw, 3rem); padding-block: .75rem; }
+  .text-link { display: inline-flex; align-items: center; min-height: 44px; gap: .45rem; font-size: 1rem; }
+  .guide { padding-block: clamp(2.5rem, 5vw, 4rem); }
+  .guide + .guide { padding-top: 0; }
+  dl { margin-top: 1.5rem; border-top: 1px solid var(--color-ink); }
+  dl > div { display: grid; gap: .5rem; padding-block: 1.4rem; }
+  dl > div:last-child { padding-bottom: 0; }
+  dl > div + div { border-top: 1px solid var(--color-border); }
+  dt { font: 700 clamp(1.25rem, 1.7vw, 1.45rem)/1.28 var(--font-display); letter-spacing: -.02em; }
+  dd { max-width: 65ch; }
+  dd a:not(.text-link), .contact a { color: var(--color-brand); font-weight: 650; text-decoration: underline; text-underline-offset: .2em; }
+  p + .text-link { margin-top: .625rem; }
+  .contact { background: var(--color-canvas); }
+  @container page (width < 48rem) {
+    .container { max-width: 42rem; }
+  }
+  @container page (min-width: 48rem) {
+    h1 { font-size: clamp(2.4rem, 4.55vw, 4rem); }
+    .contact .container { grid-template-columns: 1.18fr 1fr; gap: clamp(2rem, 5vw, 4.75rem); }
+    dl > div { grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: clamp(1.5rem, 4vw, 4rem); }
+  }
+  @media print {
+    main { font-size: 11pt; line-height: 1.45; }
+    nav, .text-link { display: none; }
+    h1 { font-size: 22pt; }
+    h2 { font-size: 18pt; }
+    dt { font-size: 13pt; }
+    .container { max-width: none; padding-inline: 0; }
+    .overview p:not(.kicker) { font-size: 11pt; }
+    dl { margin-top: 1rem; }
+    dl > div { padding-block: .65rem; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 1rem; }
+    .contact .container { gap: .45rem; }
+    .guide, .overview, .contact .container { padding-block: 1rem; }
+    dl > div, .contact { break-inside: avoid; }
+    h2 { break-after: avoid; }
+  }
 </style>

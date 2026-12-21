@@ -1,0 +1,113 @@
+---
+interface Props { careOnly?: boolean }
+const { careOnly } = Astro.props;
+const activities = [
+  { kind: 'feed', label: 'Ella’s last feed', value: '8m ago', detail: 'Formula at 4:41 PM' },
+  { kind: 'diaper', label: 'Ella’s last diaper', value: '1h 37m ago', detail: 'Poop at 3:12 PM' },
+  { kind: 'sleep', label: 'Ella · 32m since last wake', value: 'Sleep likely around 6:10 PM', detail: 'Wind down around 6:00 PM' },
+];
+---
+
+<img class="wallpaper" src="/images/feed/live-wallpaper-720.webp" alt="" width="910" height="1728"
+  srcset="/images/feed/live-wallpaper-400.webp 400w, /images/feed/live-wallpaper-720.webp 720w, /images/feed/live-wallpaper-910.webp 910w"
+  sizes="(min-width: 60rem) 34vw, (min-width: 40rem) 50vw, 100vw" loading="lazy" decoding="async" />
+<div class="lock-screen">
+  <div class="clock">
+    <span>Sat Dec 19</span>
+    <time datetime="16:49">4:49</time>
+  </div>
+  <ul aria-label="Nubo Live Activities">
+    {activities.filter(item => !careOnly || item.kind !== 'sleep').map(({ kind, label, value, detail }, index) => (
+      <li class={kind} style={`--order: ${index}`}>
+        <span>{label}</span>
+        <b>{value}</b>
+        <small>{detail}</small>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .wallpaper {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Keep the baby's eyes between the clock and the first activity. */
+    object-position: 50% calc(41.5% - min(11.5cqw, 3.45rem));
+    opacity: .78;
+  }
+  .lock-screen {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    color: white;
+    text-align: center;
+    font-family: var(--font-body);
+  }
+  .clock {
+    font-size: clamp(.95rem, 4.8cqw, 1.4rem);
+    font-weight: 600;
+    line-height: 1;
+    margin-bottom: 20cqw;
+    letter-spacing: -.03em;
+  }
+  time {
+    display: block;
+    font-size: 23cqw;
+    font-weight: 450;
+    letter-spacing: -.06em;
+    padding-right: .06em;
+    color: transparent;
+    background: linear-gradient(160deg, #fff, #ffffff68 58%, #ffffffde);
+    background-clip: text;
+    -webkit-text-stroke: .012em #ffffffb5;
+  }
+  ul {
+    display: grid;
+    gap: 2.1cqw;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  li {
+    border: 1px solid var(--rim);
+    border-radius: 7.5cqw;
+    box-shadow: inset 0 1px 3px #ffffff3d, 0 2px 8px #0002;
+    background:
+      radial-gradient(ellipse at 25% 0, #ffffff22, transparent 75%),
+      var(--tint);
+    backdrop-filter: blur(14px);
+    padding: 2.75cqw 2cqw;
+    font-size: 4.35cqw;
+    line-height: 1.2;
+    letter-spacing: -.015em;
+    font-weight: 500;
+  }
+  .feed { --tint: #096849ec; --rim: #399f82; }
+  .diaper { --tint: #9d5600f5; --rim: #e89a1a; }
+  .sleep { --tint: #3d1b9bf2; --rim: #8053ed; }
+  b {
+    display: block;
+    margin-block: 1.25cqw;
+    font-size: 7.5cqw;
+    font-weight: 700;
+    line-height: 1.14;
+    letter-spacing: -.028em;
+  }
+  .sleep b { font-size: 7cqw; }
+  small { font-size: max(.75rem, 3.8cqw); }
+  span, small { color: #fffffff2; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.back:not([inert])) li {
+      animation: arrive .48s cubic-bezier(.2,.75,.25,1) calc(.85s + var(--order) * .95s) backwards;
+    }
+  }
+  @keyframes arrive {
+    from { opacity: 0; transform: translateY(1.2rem) scale(.965); }
+  }
+</style>

@@ -1,0 +1,16 @@
+---
+import FeatureDemo from './FeatureDemo.astro';
+
+interface Props {
+  workday?: boolean;
+  caption: string;
+}
+const { workday, caption } = Astro.props;
+---
+
+<FeatureDemo art="pump-sides" {caption} panels={[
+  { kind: 'pumping', label: 'Only you',
+    sessions: [{ start: workday ? 10 * 60 : 60 + 14, minutes: 20, left: 2, right: 2 }] },
+  { kind: 'feeds', label: 'Shared with caregivers',
+    bottles: [{ start: workday ? 10 * 60 + 5 : 2 * 60 + 14, ounces: 3 }] },
+]} />

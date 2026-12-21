@@ -1,64 +1,57 @@
 ---
-title: "Your Baby Tracker Is Only as Good as Its Worst Day"
-description: "Missed a day of logging? Most baby trackers drag your daily average down. Smart Averages filter out incomplete days so you get the real number."
+title: "How to read your baby’s feeding average after a missed day"
+description: "Follow a week of fictional bottle logs to see how a daily average and a typical range differ, which days count and how to explain a gap at a visit."
 datePublished: "2026-03-19"
-dateModified: "2026-03-19"
+dateModified: "2026-12-20"
 author: "Nubo Team"
 category: "product"
 primaryKeyword: "baby feeding average per day"
-excerpt: "One missed logging day can wreck your baby's feeding average. Smart Averages detect incomplete days and exclude them so the number you see is the number that's real."
-tags: ["baby feeding average per day", "baby tracker daily average", "how much baby eats per day", "baby bottle daily average", "Smart Averages"]
+excerpt: "A missing Wednesday and a half-logged Thursday affect a feeding chart in different ways. Work through the numbers for one week."
+tags: ["baby feeding average per day", "Smart Average", "formula volume", "feeding charts", "missed logs"]
 ---
 
-You tracked six bottles on Monday. Five on Tuesday. Wednesday, grandma was babysitting and nobody opened the app. Thursday you remembered two feeds but missed the rest. Friday, three logged before you gave up. Saturday you were back on it with five. Sunday, four, but you know she had at least two more while you were napping.
+import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
 
-Your baby tracker adds it all up and shows a baby feeding average per day of 3.6 bottles. Divide 25 by seven. Simple math. Except it is completely wrong, and it paints a picture of a baby who is not eating enough.
+On Wednesday your sister gave the bottles and wrote the times on a scrap of paper. On Thursday you entered one bottle before heading out and forgot the rest. What happens to the **baby feeding average per day** in your app?
 
-If you bring that number to your pediatrician, it could lead to a conversation about insufficient intake that your baby does not actually have.
+In Nubo, a day with no formula recorded drops out of the formula volume average. A day with just one bottle can still count. You’ll want to know which kind of gap you’re looking at before you use that number.
 
-## Why simple averages lie
+## A week with one missing day
 
-The math behind most baby tracker averages is basic: total events divided by total days. It treats every day equally, whether you logged every feed or missed half of them.
+Here’s a fictional week of formula logs, measured in milliliters. The amounts are here to show the math. Your baby’s feeding needs are individual.
 
-The problem is obvious once you see it. Wednesday's zero, Thursday's two, and Friday's three are pulling the average down, but your baby did not actually eat less on those days. You just did not track it. The data has gaps, and a simple average treats a gap like a fact.
+| Day | Formula recorded | What the family remembers |
+| --- | --- | --- |
+| Monday | 600 mL | All bottles entered |
+| Tuesday | 600 mL | All bottles entered |
+| Wednesday | No entry | Times on paper, amounts unknown |
+| Thursday | 150 mL | Only the first bottle entered |
+| Friday | 700 mL | All bottles entered |
+| Saturday | 600 mL | All bottles entered |
+| Sunday | 650 mL | All bottles entered |
 
-This matters most for feeding. Your pediatrician wants to know how much your baby eats per day. If the number on your screen is dragged down by three chaotic days when the app stayed in your pocket, it stops being useful. Worse, it becomes misleading.
+The recorded total is **3,300 mL**. On Monday morning, looking back at these seven finished days, you have six days with some formula in the app. Divide 3,300 by six and the simple daily average is **550 mL**.
 
-## How Smart Averages fix the math
+<FeatureDemo art="average-missing" title="Which days count?" panels={[
+  { kind: 'example', label: 'Formula over seven days', rows: [
+    ['Wednesday', 'No logs', 'Left out of the average'],
+    ['Thursday', '150 mL', 'Counts as one day'],
+    ['Daily average', '550 mL', '3,300 mL divided by 6 days'],
+  ] },
+]} caption="In this example, the single bottle recorded on Thursday brings the average down. Wednesday’s blank page has no effect." />
 
-Smart Averages look at your recent logging history and determine which days have reliable, complete data and which ones have gaps. Days that look incomplete get set aside. The average is then calculated using only the days where you actually tracked consistently.
+## What Smart Average changes
 
-The result is an average built from the days you actually tracked, not the days you forgot.
+In **Settings**, open **App Preferences** and look for **Smart Average** under Charts. You can use the free [Journal charts](/app/) to look at individual days, too.
 
-## A week in practice
+For this week the formula volume chart can give a typical range of **600 to 650 mL** with Smart Average on. The lower end comes from the middle of the logged daily amounts. The upper end looks toward the higher amounts, with a limit so that a single high day can’t set the upper end by itself.
 
-Here is what this looks like with real numbers:
+A week needs at least four days with amounts to show this range. It also needs enough consistency. Today is still in progress, so give it time before comparing today’s bottles with a full day.
 
-| Day | Bottles logged | Status |
-|-----|---------------|--------|
-| Monday | 6 | Complete |
-| Tuesday | 5 | Complete |
-| Wednesday | 0 | Incomplete |
-| Thursday | 2 | Incomplete |
-| Friday | 3 | Incomplete |
-| Saturday | 5 | Complete |
-| Sunday | 4 | Incomplete |
+The app has no way to tell whether Thursday’s 150 mL was a partial record or everything your baby drank. A low day can be real. Look at the entries themselves if something seems different.
 
-Smart Averages identify Wednesday, Thursday, Friday, and Sunday as incomplete. Only Monday, Tuesday, and Saturday have reliable data.
+## What to do with a gap
 
-**Simple average:** 25 / 7 = **3.6 bottles/day**
-**Smart Average:** 16 / 3 = **5.3 bottles/day**
+If your sister knows the amounts, you can [add those bottles later](/blog/tracking/catch-up-baby-logging-after-the-fact/) with their original times. If all she has is the time, keep that note. Filling in a typical amount would make it hard to tell later which bottles anyone actually measured.
 
-That is not a rounding error. The simple average says your baby is eating nearly half of what she actually consumes. A pediatrician seeing 3.6 bottles per day would have questions. A pediatrician seeing 5.3 would not.
-
-## The real number matters at the pediatrician
-
-When your doctor asks "how much is she eating per day?" they want the actual intake, not a number distorted by your logging consistency. They cannot adjust for the fact that grandma did not open the app. Smart Averages make that adjustment for you.
-
-The same logic applies to sleep totals. If you forgot to log the morning nap on two days this week, a simple average says your baby sleeps less than she does. Smart Averages recognize those days are under-reported and set them aside.
-
-## Gaps happen less when logging is easier
-
-Missed days happen to everyone. But they happen less when logging is a single tap on a device sitting on the counter instead of unlocking your phone, finding the app, and navigating to the right screen. Smart Averages are the safety net for when gaps still occur, because even with the simplest system, life gets in the way sometimes.
-
-The goal is not perfect data. It is accurate insight from imperfect data. One chaotic day should not wreck the number your pediatrician sees, and now it does not. When it is time for that appointment, [here's what else to have ready](/blog/tracking/what-to-bring-newborn-pediatrician-visit/).
+For a [visit with your baby’s clinician](/blog/tracking/what-to-bring-newborn-pediatrician-visit/), it can help to bring the daily view and say, “We have five full days here. We missed Wednesday and only recorded the first bottle on Thursday.” If you’re [concerned about feeding](/blog/feeding/is-my-newborn-eating-enough/), call your baby’s clinician. You don’t need a complete chart to ask for help.

@@ -2,120 +2,74 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import StoreLinks from '../components/StoreLinks.astro';
+import { hasImprints, imprintsQualifier } from '../data/productFacts';
 
-const title = 'Page not found | Nubo Baby Tracker';
-const description = 'This page does not exist. Find the Nubo app, device, pricing, and more from the links below.';
+const title = 'Page Not Found | Nubo Baby Tracker';
+const description = 'Find the free Nubo Baby Tracker app for iPhone and Android, check pricing, get help with Nubo Remote or contact support.';
+const recovery = [
+  ['Home', '/'],
+  ['Explore the app', '/app/'],
+  ...(hasImprints ? [[`Nubo Imprints ${imprintsQualifier}`.trim(), '/imprints/']] : []),
+  ['Pricing', '/pricing/'],
+  ['Nubo Remote', '/device/'],
+  ['Resources', '/resources/'],
+  ['FAQ', '/faq/'],
+  ['Contact support', '/contact/'],
+];
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} canonicalURL="/404.html" stickyCtaVariant="none">
   <Header />
-  <main>
-    <section class="page-hero">
-      <div class="container">
-        <p class="overline">404</p>
-        <h1>Page not found.</h1>
-        <p class="page-hero-sub">
-          This URL does not exist. Try one of the links below.
-        </p>
-      </div>
-    </section>
-
-    <section class="not-found-links">
-      <div class="container">
-        <ul class="not-found-grid">
-          <li>
-            <a href="/" class="not-found-card">
-              <span class="not-found-label">Home</span>
-              <span class="not-found-desc">Overview of the Nubo ecosystem</span>
-            </a>
-          </li>
-          <li>
-            <a href="/app/" class="not-found-card">
-              <span class="not-found-label">App</span>
-              <span class="not-found-desc">Free baby tracker for iOS and Android</span>
-            </a>
-          </li>
-          <li>
-            <a href="/device/" class="not-found-card">
-              <span class="not-found-label">Device</span>
-              <span class="not-found-desc">One-tap physical tracker for night feeds</span>
-            </a>
-          </li>
-          <li>
-            <a href="/pricing/" class="not-found-card">
-              <span class="not-found-label">Pricing</span>
-              <span class="not-found-desc">Compare free app, Nubo Plus, and device</span>
-            </a>
-          </li>
-          <li>
-            <a href="/blog/" class="not-found-card">
-              <span class="not-found-label">Blog</span>
-              <span class="not-found-desc">Sleep, feeding, caregivers, and more</span>
-            </a>
-          </li>
-          <li>
-            <a href="/contact/" class="not-found-card">
-              <span class="not-found-label">Contact</span>
-              <span class="not-found-desc">Reach the Nubo team</span>
-            </a>
-          </li>
-        </ul>
-      </div>
+  <main id="main-content" class="container">
+    <div>
+      <p class="kicker">Error 404</p>
+      <h1>We couldn’t find that page.</h1>
+    </div>
+    <nav aria-label="Find a Nubo page">
+      {recovery.map(([label, href]) => (
+        <a href={href}>{label} <span aria-hidden="true">→</span></a>
+      ))}
+    </nav>
+    <section>
+      <h2>Looking for the free app?</h2>
+      <p>Get Nubo Baby Tracker for iPhone or Android.</p>
+      <StoreLinks placement="hero" />
     </section>
   </main>
-  <Footer />
+  <Footer showStores={false} />
 </BaseLayout>
 
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-    if (typeof window.plausible === 'function') {
-      plausible('404', { props: { path: document.location.pathname } });
-    }
-  });
-</script>
-
 <style>
-  .not-found-links {
-    padding: 4rem 0 8rem;
-  }
-
-  .not-found-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 1rem;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    max-width: 900px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .not-found-card {
+  main { display: grid; gap: 1.75rem; max-width: 68rem; padding-block: clamp(2rem, 6vw, 5rem); }
+  .kicker { font: 700 1rem/1.35 var(--font-display); color: var(--color-brand); margin-bottom: .75rem; }
+  h1 { font-size: clamp(2.25rem, 9.8vw, 4.5rem); line-height: 1.06; letter-spacing: -.045em; }
+  h2 { font-size: clamp(1.625rem, 2.35vw, 2rem); line-height: 1.15; }
+  section p { margin-block: .55rem .8rem; text-wrap: pretty; }
+  nav { border-top: 1px solid var(--color-ink); }
+  nav a {
     display: flex;
-    flex-direction: column;
-    gap: 0.375rem;
-    padding: 1.5rem;
-    border: 1.5px solid var(--color-border, #e5e7eb);
-    border-radius: 16px;
-    background: #fff;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    min-height: 52px;
+    padding-block: .7rem;
+    font-weight: 600;
+    line-height: 1.4;
+    border-bottom: 1px solid var(--color-border);
   }
-
-  .not-found-card:hover {
-    border-color: var(--color-brand);
-    box-shadow: 0 4px 20px rgba(19, 188, 195, 0.1);
+  nav a span { color: var(--color-brand); font-size: 1.25rem; }
+  nav a:hover { color: var(--color-brand); text-decoration: underline; text-underline-offset: .2em; }
+  @media (max-width: 47.999rem) {
+    main { max-width: 42rem; }
   }
-
-  .not-found-label {
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--color-brand);
+  @media (min-width: 48rem) {
+    main { grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap: 2rem clamp(2.5rem, 7vw, 6rem); }
+    nav { grid-area: 1/2/3; }
+    h1 { font-size: clamp(2.75rem, 5vw, 4.25rem); }
   }
-
-  .not-found-desc {
-    font-size: 0.9rem;
-    color: var(--color-text-secondary);
-    line-height: 1.5;
+  @media print {
+    section, nav a span { display: none; }
+    nav a::after { content: attr(href); font-size: .9em; }
   }
 </style>

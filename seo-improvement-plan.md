@@ -1,5 +1,9 @@
 # Nubo SEO Improvement Plan
 
+For the current keyword inventory, page briefs and rollout, start with [How parents find Nubo](docs/seo/README.md).
+
+> **December 19, 2026** · This earlier plan predates the app-first implementation. Keep existing URLs and follow the current guidance on content, evidence and platform availability. See the [current site reference](nubo_static_site_implementation_brief.md).
+
 Updated: 2026-06-20, after first commercial-page implementation pass
 
 ## Executive take

@@ -1,0 +1,224 @@
+---
+import DemoPanel from './DemoPanel.astro';
+import RemoteBottleDemo from './RemoteBottleDemo.astro';
+import NursingTimerCard from './NursingTimerCard.astro';
+import FormulaQuickLog from './FormulaQuickLog.astro';
+import LiveActivities from './LiveActivities.astro';
+import WidgetGallery from './WidgetGallery.astro';
+import CaregiverMessages from './CaregiverMessages.astro';
+import CareVault from './CareVault.astro';
+import WatchPreview from './WatchPreview.astro';
+import AppearancePreview from './AppearancePreview.astro';
+import SleepSoundMixer from './SleepSoundMixer.astro';
+import MilestoneRings from './MilestoneRings.astro';
+import GrowthChart from './GrowthChart.astro';
+import SleepRhythm from './SleepRhythm.astro';
+import ImprintCarousel from './imprints/ImprintCarousel.astro';
+import type { HomePost } from '../data/homePosts';
+
+type Props = Pick<HomePost, 'art' | 'demo' | 'intelligence'>;
+const { art, demo, intelligence } = Astro.props;
+---
+
+<figure id={`${art}-demo`} class:list={{ 'forecast-demo': art === 'yawn' && !!intelligence }}>
+  {demo.title && (
+    <figcaption>
+      {art === 'voice-newborn' && (
+        <svg class="voice-wave" aria-hidden="true" width="52" height="32" viewBox="0 0 52 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+          <path d="M2 15v2 M10 12v8 M18 7v18 M26 2v28 M34 5v22 M42 10v12 M50 14v4" />
+        </svg>
+      )}
+      {demo.title}
+    </figcaption>
+  )}
+  {demo.panels.map((panel, i) => (
+    <div class="panel" style={`--step: ${i}`}>
+      {panel.kind === 'nursing' ? (
+        <NursingTimerCard />
+      ) : panel.kind === 'remote-bottle' ? (
+        <RemoteBottleDemo />
+      ) : panel.kind === 'imprints' ? (
+        <ImprintCarousel />
+      ) : panel.kind === 'formula' ? (
+        <FormulaQuickLog />
+      ) : panel.kind === 'live-activities' ? (
+        <LiveActivities />
+      ) : panel.kind === 'widget-gallery' ? (
+        <WidgetGallery />
+      ) : panel.kind === 'messages' ? (
+        <CaregiverMessages />
+      ) : panel.kind === 'vault' ? (
+        <CareVault />
+      ) : panel.kind === 'watch' ? (
+        <WatchPreview />
+      ) : panel.kind === 'appearance' ? (
+        <AppearancePreview />
+      ) : panel.kind === 'sounds' ? (
+        <SleepSoundMixer />
+      ) : panel.kind === 'milestones' ? (
+        <MilestoneRings />
+      ) : panel.kind === 'rhythm' ? (
+        <SleepRhythm />
+      ) : panel.kind === 'growth' ? (
+        <GrowthChart />
+      ) : panel.kind === 'checklist' ? (
+        <ul class="checklist" role="list">
+          {panel.items.map(item => (
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m4 12 5 5L20 6" />
+              </svg>
+              {item}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <DemoPanel {art} {panel} />
+      )}
+    </div>
+  ))}
+  {art === 'offline-flight' && (
+    <div class="backup panel" style={`--step: ${demo.panels.length}`}>
+      <h3>
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 18a5 5 0 0 1-1-9.9A7 7 0 0 1 18.6 9 4.5 4.5 0 0 1 18 18M12 21V10m-4 4 4-4 4 4" />
+        </svg>
+        Free automatic backups
+      </h3>
+      <p>Sign in to set up backups to iCloud or Google Drive. When you’re online, Nubo saves a copy you can restore on a new phone.</p>
+    </div>
+  )}
+  {intelligence && (
+    <p class="processing-note">
+      {intelligence.processor === 'phone' && (
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+          <rect x="4.5" y="10" width="15" height="11" rx="2.5" />
+          <path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 14.5v2" />
+        </svg>
+      )}
+      {intelligence.message}
+    </p>
+  )}
+</figure>
+
+<style>
+  figure {
+    --reveal-delay: .3s;
+    --panel-interval: .6s;
+    display: grid;
+    gap: clamp(.75rem, 4cqw, 1.5rem);
+    justify-self: center;
+    align-self: center;
+    width: min(100%, 27.5rem);
+    min-width: 0;
+  }
+  figcaption {
+    font: italic 400 clamp(1.75rem, 8.6cqw, 3rem)/1.1 var(--font-speech);
+    color: var(--accent);
+    letter-spacing: -.035em;
+    text-wrap: balance;
+  }
+  .panel { min-width: 0; }
+  .checklist { list-style: none; padding: 0; }
+  .checklist li {
+    display: flex;
+    gap: .65em;
+    padding-block: .75em;
+    font-size: clamp(1rem, 4.5cqw, 1.375rem);
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+  .checklist li + li { border-top: 1px solid #ffffff36; }
+  .checklist svg { width: 1.15em; height: 1.35em; flex: none; color: var(--accent); }
+  :global(.handoff) figure { --panel-interval: 2s; }
+  .forecast-demo, :global(.handoff) figure, :global(.watch) figure, :global(.ember-night) figure {
+    gap: clamp(.5rem, 2.5cqw, 1rem);
+  }
+  .forecast-demo figcaption, :global(.handoff) figcaption, :global(.ember-night) figcaption {
+    font-size: clamp(1.375rem, 7cqw, 2.25rem);
+  }
+  :global(.remote-nap) .panel:first-of-type {
+    width: 78%;
+    margin-inline: auto;
+    position: relative;
+  }
+  :global(.voice-newborn) figcaption { font-size: clamp(1.45rem, 7.2cqw, 2.35rem); line-height: 1.18; }
+  .voice-wave {
+    display: block;
+    width: 1.85em;
+    height: auto;
+    margin-bottom: .4em;
+  }
+  :global(.offline-flight) figure { gap: min(2.4cqw, 1rem); }
+  :global(.offline-flight) figcaption { font-size: clamp(1.5rem, 8cqw, 2.5rem); }
+  .backup h3 {
+    display: flex;
+    align-items: center;
+    gap: .45em;
+    color: var(--accent);
+    margin: .3em 0;
+    font: 700 clamp(1rem, 4.6cqw, 1.25rem)/1.25 var(--font-display);
+  }
+  .backup p {
+    font-size: clamp(.9375rem, 4.1cqw, 1.125rem);
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+  :global(.pump-sides) figure { gap: clamp(.75rem, 4cqw, 1.375rem); }
+  :global(.pump-sides) figcaption { font-size: clamp(1.5rem, 8cqw, 2.5rem); }
+  .processing-note {
+    font-size: clamp(.9375rem, 4cqw, 1.125rem);
+    line-height: 1.35;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .processing-note svg {
+    display: inline-block;
+    width: 1.1em;
+    height: 1.1em;
+    vertical-align: -.16em;
+    color: #ffda8d;
+  }
+  :global(.live-glance) figure {
+    align-self: stretch;
+    grid-template-rows: auto 1fr;
+    gap: clamp(.625rem, 3cqw, 1.25rem);
+  }
+  :global(.live-glance) figcaption { font-size: clamp(1.125rem, 6.1cqw, 1.95rem); }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.back:not([inert])) figure:not(#live-glance-demo) .panel {
+      animation: reveal .32s ease-out backwards;
+      animation-delay: calc(var(--reveal-delay) + var(--step) * var(--panel-interval) + var(--row, 0) * .26s);
+    }
+    :global(.remote-nap) figure { --panel-interval: 1.7s; }
+    :global(.remote-nap) .panel:first-of-type::before,
+    :global(.remote-nap) .panel:first-of-type::after {
+      content: "";
+      position: absolute;
+      width: 16%;
+      aspect-ratio: 1;
+      border: 3px solid var(--color-sleep);
+      border-radius: 50%;
+      opacity: 0;
+    }
+    :global(.remote-nap) .panel:first-of-type::before {
+      top: 37%;
+      left: 70%;
+    }
+    :global(.remote-nap) .panel:first-of-type::after {
+      top: 25%;
+      left: 60%;
+    }
+    :global(.remote-nap .back:not([inert])) .panel:first-of-type::before {
+      animation: tap .65s .55s;
+    }
+    :global(.remote-nap .back:not([inert])) .panel:first-of-type::after {
+      animation: tap .65s 1.3s;
+    }
+  }
+  @keyframes tap {
+    from { transform: translate(-50%, -50%) scale(.35); opacity: 1; }
+    to { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+  }
+  @keyframes reveal { from { opacity: 0; transform: translateY(.45rem); } }
+</style>

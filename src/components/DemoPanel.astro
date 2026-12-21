@@ -1,0 +1,168 @@
+---
+import type { HomeDemo } from '../data/homeDemos';
+import PumpingLog from './PumpingLog.astro';
+import NapHandoffCard from './NapHandoffCard.astro';
+
+interface Props {
+  art: string;
+  panel: Extract<HomeDemo['panels'][number], { kind: 'screen' | 'entry' | 'example' | 'nap' | 'pumping' | 'feeds' }>;
+  article?: boolean;
+}
+const { art, panel, article = false } = Astro.props;
+// Event colors apply to the illustrated logs as well as the native captures.
+const eventColors: Record<string, string> = {
+  nap: 'var(--color-sleep)', diapers: 'var(--color-diaper)', onehand: 'var(--color-formula)',
+  'milk-stats': 'var(--color-formula)', 'notice-look': 'var(--color-formula)',
+  'average-missing': 'var(--color-formula)', reminders: 'var(--color-formula)',
+  'food-face': '#6d7c2d', 'shot-date': '#713e75', tummy: '#3b8154', reading: '#a157a1',
+  bath: '#087dab', 'safe-wait': '#9a6b2b', medicine: '#c13c58', 'expect-grin': '#8954a4',
+  bag: '#546e9e', journal: '#627680', advanced: '#31836f',
+};
+const quickActions = art === 'colors' || art === 'preferences';
+function rowColor(name: string) {
+  if (quickActions || ['export', 'children-more', 'twins-pair'].includes(art)) {
+    return ({ Sleep: 'var(--color-sleep)', Formula: 'var(--color-formula)',
+      Diaper: 'var(--color-diaper)', Bath: eventColors.bath } as Record<string, string>)[name];
+  }
+  if (art === 'diapers' && name === 'Wet') return 'var(--color-pee)';
+  if (art === 'voice-whisper') {
+    if (name === 'Nursing') return 'var(--color-nursing)';
+    if (name === 'Wet diapers') return 'var(--color-pee)';
+  }
+  if (art === 'journal' && 'label' in panel && panel.label === 'Nursing log') return 'var(--color-nursing)';
+  if (art === 'advanced' && name === 'Weight') return '#ad7969';
+  return eventColors[art];
+}
+const sizes = article
+  ? '(min-width: 36rem) 440px, 83vw'
+  : '(min-width: 90rem) 440px, (min-width: 60rem) 30vw, (min-width: 40rem) 44vw, 88vw';
+---
+
+{panel.kind === 'screen' ? (
+  <>
+    {panel.label && <strong>{panel.label}</strong>}
+    <img class:list={{ tall: panel.image.height > panel.image.width }} {...panel.image} sizes={sizes} loading={article ? 'lazy' : undefined} decoding="async" />
+  </>
+) : panel.kind === 'nap' ? (
+  <NapHandoffCard {...panel} />
+) : panel.kind === 'entry' ? (
+  <div class="log-entry">
+    <img class={panel.icon} src={`/images/handoff/${panel.icon}.svg`} loading={article ? 'lazy' : undefined} alt="" width="44" height="44" />
+    <div>
+      <strong>{panel.label}</strong>
+      <span>{panel.time}</span>
+    </div>
+    {panel.amount && <b>{panel.amount}</b>}
+  </div>
+) : panel.kind === 'pumping' || panel.kind === 'feeds' ? (
+  <PumpingLog {panel} />
+) : (
+  <div class:list={['example', { quickActions }]}>
+    <strong>{panel.label}</strong>
+    <div class="records">
+      {panel.rows.map(([name, value, note], index) => (
+        <div class="row" style={{ '--row': index, '--event': rowColor(name) }}>
+          {art === 'onehand' && <img class="bottle" src="/images/handoff/bottle.svg" alt="" width="44" height="44" />}
+          <span>{name}</span>
+          {value && <b>{value}</b>}
+          {note && <span class="note">{note}</span>}
+          {art === 'notice-look' && <span class="bar" style={`--amount: ${index ? 100 : 83.33}%`}></span>}
+        </div>
+      ))}
+    </div>
+    {art === 'voice-whisper' && !article && (
+      <p class="guidance-source">
+        Source · <a href="https://www.healthychildren.org/English/ages-stages/baby/breastfeeding/Pages/How-to-Tell-if-Baby-is-Getting-Enough-Milk.aspx" target="_blank" rel="noopener noreferrer">HealthyChildren.org (AAP)</a>
+      </p>
+    )}
+  </div>
+)}
+
+<style>
+  :global(.forecast-demo) strong { margin-bottom: .25rem; }
+  strong {
+    display: block;
+    font: 700 clamp(1rem, 4.6cqw, 1.25rem)/1.25 var(--font-display);
+    margin: 0 4% .5rem;
+  }
+  img { width: 100%; border-radius: 1rem; }
+  .tall { width: auto; margin: auto; max-height: min(110cqw, 35rem); }
+  .example {
+    padding: 5%;
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    border-radius: 1.375rem;
+    font-size: clamp(.9375rem, 4.1cqw, 1.125rem);
+    line-height: 1.35;
+    box-shadow: 0 .75rem 2rem #0002;
+  }
+  .example strong { margin: 0 0 .75rem; }
+  .guidance-source { margin: .75rem 0 0; font-size: .875rem; }
+  .guidance-source a { color: var(--color-brand-dark); text-decoration: underline; text-underline-offset: .15em; }
+  .records {
+    border-radius: .875rem;
+    background: white;
+    overflow: hidden;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: .8em 1em;
+    gap: .25rem .625rem;
+    font-weight: 550;
+  }
+  .row + .row { border-top: 1px solid #80808033; }
+  .row { border-inline-start: .3rem solid var(--event, transparent); }
+  .row b { font-weight: 600; color: color-mix(in srgb, var(--event, var(--color-brand)) 80%, black); }
+  .note, .bar { flex-basis: 100%; }
+  .note { font-weight: 400; color: var(--color-text-secondary); }
+  .bar {
+    margin-block: .4em;
+    height: .5rem;
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--color-formula) 16%, white);
+  }
+  .bar::after {
+    content: "";
+    display: block;
+    width: var(--amount);
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-formula);
+    transform-origin: left;
+  }
+  .bottle { width: 2.5rem; padding: .5rem; background: var(--color-formula); border-radius: 50%; }
+  .row:first-child .bottle { order: 1; }
+  .log-entry {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: 4% 5%;
+    border-radius: 1.25rem;
+    background: white;
+    color: var(--color-ink);
+    font-size: clamp(.9375rem, 4cqw, 1.125rem);
+  }
+  .log-entry img { width: 2.75rem; height: 2.75rem; flex: none; border-radius: 50%; }
+  .log-entry .pee { background: var(--color-pee); padding: .25rem; }
+  .log-entry .sleep { background: var(--color-sleep); padding: .35rem; }
+  .log-entry strong { margin: 0 0 .125rem; }
+  .log-entry span { color: var(--color-text-secondary); }
+  .log-entry b { margin-left: auto; color: var(--color-formula-ink); font-size: 1.2em; white-space: nowrap; }
+  .log-entry .sleep ~ b { color: var(--color-sleep); }
+  .quickActions .records { background: transparent; display: grid; gap: .5em; }
+  .quickActions .row { background: var(--event); border: 0; border-radius: .875rem; color: white; }
+  .quickActions .row b { color: inherit; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.back:not([inert])) .row {
+      animation: reveal .32s ease-out backwards;
+      animation-delay: calc(var(--reveal-delay) + var(--step) * var(--panel-interval) + var(--row, 0) * .26s);
+    }
+    :global(.back:not([inert])) .bar::after { animation: grow .6s .8s ease-out backwards; }
+  }
+  @keyframes reveal { from { opacity: 0; transform: translateY(.45rem); } }
+  @keyframes grow { from { transform: scaleX(0); } }
+</style>

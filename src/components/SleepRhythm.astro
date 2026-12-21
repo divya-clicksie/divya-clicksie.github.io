@@ -1,0 +1,116 @@
+---
+// A fictional week of complete sleep logs, in minutes after midnight.
+// Each day starts and ends asleep. Use the same sessions for both charts.
+const sleep: [number, number][][] = [
+  [[0, 365], [510, 590], [745, 835], [990, 1025], [1170, 1440]],
+  [[0, 390], [530, 580], [750, 830], [970, 1000], [1185, 1440]],
+  [[0, 375], [535, 630], [815, 925], [1130, 1440]],
+  [[0, 400], [555, 625], [790, 865], [1010, 1040], [1200, 1440]],
+  [[0, 385], [550, 650], [835, 925], [1145, 1440]],
+  [[0, 410], [575, 640], [820, 910], [1150, 1440]],
+  [[0, 405], [590, 680], [870, 970], [1180, 1440]],
+];
+const days = sleep.map((sessions, i) => {
+  const windows = sessions.slice(1).map(([start], j) => start - sessions[j][1]);
+  const total = windows.reduce((sum, minutes) => sum + minutes, 0);
+  return { day: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][i], date: 5 + i, sessions, windows, total };
+});
+
+// Match AwakeTimeView's stacked duration scale and progressively lighter segments.
+const peak = Math.max(...days.map(day => day.total)) / 60;
+const scale = peak <= 12 ? 12 : peak <= 16 ? 16 : 20;
+const clock = (minutes: number) => {
+  const hour = Math.floor(minutes / 60) % 24;
+  return `${hour % 12 || 12}:${String(minutes % 60).padStart(2, '0')} ${hour < 12 ? 'AM' : 'PM'}`;
+};
+const duration = (minutes: number) => `${Math.floor(minutes / 60)}h ${minutes % 60}m`;
+---
+
+<div class="week">
+  <section aria-label="Sample sleep rhythm">
+    <h3>Sleep rhythm <small>Jan 5–11 · Sample</small></h3>
+    <div class="dates" aria-hidden="true">
+      {days.map(({ day, date }) => <span>{day}<br />{date}</span>)}
+    </div>
+    <div class="plot sleep">
+      {Array.from({ length: 12 }, (_, i) => 2 * i + 1).map(hour => (
+        <span class="tick" aria-hidden="true" style={`top:${hour / 24 * 100}%`}>{hour % 12} {hour < 12 ? 'AM' : 'PM'}</span>
+      ))}
+      {days.map(({ day, date, sessions }) => (
+        <div class="column" role="img" aria-label={`${day} Jan ${date}, sleep from ${sessions.map(([start, end]) => clock(start) + ' to ' + clock(end)).join(', ')}`}>
+          {sessions.map(([start, end]) => (
+            <span title={clock(start) + ' to ' + clock(end)} style={`top:${start / 1440 * 100}%;height:${(end - start) / 1440 * 100}%`}></span>
+          ))}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section aria-label="Sample wake windows">
+    <h3>Wake windows <small>Jan 5–11 · Sample</small></h3>
+    <div class="plot awake">
+      {[0, 1, 2, 3, 4].map(i => (
+        <span class="tick" aria-hidden="true" style={`bottom:${25 * i}%`}>{i * scale / 4}h</span>
+      ))}
+      {days.map(({ day, date, windows, total }) => (
+        <div class="column" role="img" aria-label={`${day} Jan ${date}, ${duration(total)} awake in ${windows.length} windows, ${windows.map(duration).join(', ')}`}>
+          {windows.map((minutes, i) => (
+            <span title={duration(minutes)} style={`height:${minutes / (scale * 60) * 100}%;--tint:${Math.max(35, 100 - 15 * i)}%`}></span>
+          ))}
+        </div>
+      ))}
+    </div>
+    <div class="dates" aria-hidden="true">
+      {days.map(({ day, date }) => <span>{day}<br />{date}</span>)}
+    </div>
+  </section>
+</div>
+
+<style>
+  .week {
+    display: grid;
+    gap: clamp(.5rem, 2.5cqw, .875rem);
+    color: var(--color-text-secondary);
+    font: 500 clamp(.625rem, 3cqw, .875rem)/1.15 var(--font-body);
+    font-variant-numeric: tabular-nums;
+    --gutter: 3.25em;
+  }
+  section {
+    padding: clamp(.75rem, 3.6cqw, 1.25rem);
+    background: white;
+    border-radius: 1.125rem;
+  }
+  h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .25rem;
+    font: 700 clamp(1rem, 4.5cqw, 1.375rem)/1.2 var(--font-display);
+    color: var(--color-ink);
+    margin-bottom: .55em;
+  }
+  small { font: 500 .7em/1.2 var(--font-body); color: var(--color-text-secondary); letter-spacing: normal; }
+  .dates, .plot { display: grid; grid-template-columns: repeat(7, 1fr); margin-left: var(--gutter); }
+  .dates { text-align: center; }
+  .plot { position: relative; }
+  .sleep { height: clamp(9.5rem, 42cqw, 14rem); margin-top: .55em; }
+  .awake { height: clamp(6.25rem, 28cqw, 10rem); margin-block: 1.25em .75em; }
+  .tick {
+    position: absolute;
+    width: 100%;
+    border-top: 1px solid #1921291a;
+    text-indent: calc(-1 * var(--gutter));
+    line-height: 0;
+  }
+  .column { position: relative; }
+  .column::before { content: ''; position: absolute; inset: 0 50% 0 auto; border-right: 1px dashed #19212916; }
+  .column span { display: block; width: 76%; background: var(--color-sleep); }
+  .sleep .column span { position: absolute; left: 12%; border-radius: 2px; }
+  .awake .column { display: flex; flex-direction: column-reverse; align-items: center; }
+  .awake .column span {
+    position: relative;
+    background: color-mix(in srgb, var(--color-sleep) var(--tint), white);
+    box-shadow: inset 0 1px #fffd;
+  }
+</style>

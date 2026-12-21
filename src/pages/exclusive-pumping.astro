@@ -1,183 +1,85 @@
 ---
+import { articlePreview } from '../data/editorial';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import StoreLinks from '../components/StoreLinks.astro';
+import EditorialPicture from '../components/EditorialPicture.astro';
+import { media } from '../data/discoveryMedia';
+import { links } from '../data/destinations';
+import { onDevice, hasImprints, imprintsQualifier, hasNursingControls, nursingQualifier, pumpingQualifier } from '../data/productFacts';
 
-const title = 'Exclusive Pumping Tracker App | Nubo';
-const description = 'Use Nubo as an exclusive pumping tracker: share pumped milk bottle feeds with caregivers while private pumping logs stay visible only to mom.';
-const appStoreURL = 'https://apps.apple.com/us/app/nubo-baby-tracker/id1667461158';
-const playStoreURL = 'https://play.google.com/store/apps/details?id=com.clicksie.nuboapp';
-const amazonURL = 'https://www.amazon.com/nubo-Newborn-Activity-Tracker-Color/dp/B0CJLNBG4P?maas=maas_adg_465D5CB69C73F660B7AD38831E2D680B_afap_abs&ref_=aa_maas&tag=maas';
-
-const faqItems = [
-  {
-    q: 'Can I use Nubo as an exclusive pumping tracker?',
-    a: 'Yes. Nubo supports the two records exclusive pumping families usually need: pumped milk bottles in the shared baby timeline, and private pumping logs for milk output.'
-  },
-  {
-    q: 'Can caregivers see my pumping output?',
-    a: 'No. Private pumping logs stay separate from the shared baby timeline. Partners, grandparents, nannies, sitters, and other caregivers can see baby feeds, not your private pumping sessions.'
-  },
-  {
-    q: 'Can caregivers log pumped milk bottles?',
-    a: 'Yes. A caregiver can log a pumped milk bottle as a baby feeding event from the app, the Nubo device, or Alexa when enabled.'
-  },
-  {
-    q: 'Does Nubo calculate my freezer stash?',
-    a: 'Not currently. Nubo tracks private pumping output and shared baby bottle intake, but it does not maintain a running milk stash total.'
-  }
-];
-
-const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: title,
-    description,
-    url: 'https://www.nubotracker.com/exclusive-pumping/',
-    about: [
-      { '@type': 'Thing', name: 'exclusive pumping tracker' },
-      { '@type': 'MobileApplication', name: 'Nubo Baby Tracker App' }
-    ]
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'MobileApplication',
-    name: 'Nubo Baby Tracker',
-    operatingSystem: 'iOS, Android',
-    applicationCategory: 'HealthApplication',
-    description: 'Baby tracker app with shared pumped milk bottle logs and private pumping output tracking.',
-    offers: [
-      { '@type': 'Offer', name: 'Nubo free app', price: '0', priceCurrency: 'USD', url: appStoreURL },
-      { '@type': 'Offer', name: 'Nubo Plus', price: '39.99', priceCurrency: 'USD', url: appStoreURL }
-    ],
-    installUrl: [appStoreURL, playStoreURL]
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqItems.map((faq) => ({
-      '@type': 'Question',
-      name: faq.q,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.a
-      }
-    }))
-  }
-];
+const platforms = pumpingQualifier || 'on iPhone or Android';
+const preview = articlePreview('exclusive-pumping-tracker');
+const title = 'Exclusive Pumping Tracker and Shared Bottle Log | Nubo';
+const description = `Track your pumping sessions privately for free ${platforms} after sign-in. Caregivers can log bottles in a separate baby timeline on iPhone or Android.`;
+const jsonLd = {
+  '@type': 'WebPage', name: title, description, url: 'https://www.nubotracker.com/exclusive-pumping/',
+  about: { '@id': 'https://www.nubotracker.com/app/#app' },
+};
+const screenSizes = '(min-width: 64rem) 448px, (min-width: 48rem) 42vw, (min-width: 32rem) 448px, 90vw';
 ---
 
-<BaseLayout title={title} description={description} jsonLd={jsonLd} stickyCtaVariant="app">
+<BaseLayout title={title} description={description} ogImage={preview?.src} ogImageAlt={preview?.alt} jsonLd={jsonLd}>
   <Header />
-  <main>
-    <section class="ep-hero">
-      <div class="container ep-hero-inner">
-        <div>
-          <p class="overline">Exclusive pumping tracker</p>
-          <h1>A baby tracker that understands exclusive pumping.</h1>
-          <p class="hero-sub">Exclusive pumping creates two different records: what your baby drank and what you pumped. Nubo lets caregivers share pumped milk bottle feeds while your private pumping output stays yours.</p>
-          <div class="hero-actions-inline">
-            <a href={appStoreURL} class="btn-primary" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
-            <a href={playStoreURL} class="btn-ghost" target="_blank" rel="noopener noreferrer">Get it on Google Play</a>
-          </div>
-        </div>
-        <img src="/images/nubo-app-screens.webp" srcset="/images/nubo-app-screens-720.webp 720w, /images/nubo-app-screens.webp 1280w" sizes="(max-width: 900px) 88vw, 430px" alt="Nubo app screens showing baby tracking logs for feeds, pumping, sleep, and diapers" width="640" height="400" loading="eager" decoding="async" />
-      </div>
-    </section>
-
-    <section class="ep-proof" aria-label="Exclusive pumping tracker benefits">
-      <div class="container proof-strip">
-        <span>Shared pumped milk bottles</span>
-        <span>Private milk output logs</span>
-        <span>Caregiver-friendly feeding history</span>
-        <span>No ads or selling baby data</span>
-      </div>
-    </section>
-
-    <section class="ep-section ep-section-white">
-      <div class="container split">
-        <div>
-          <p class="overline">The core distinction</p>
-          <h2>Baby intake is family data. Pumping output is body data.</h2>
-        </div>
-        <div class="copy-stack">
-          <p>When a caregiver gives the baby a 3 ounce bottle of pumped milk, that belongs in the baby timeline. Everyone helping needs to know when the baby ate and how much.</p>
-          <p>When you pump 4 ounces at 11 p.m., that is different. It says something about your body, your schedule, and your supply. Nubo keeps that milk output in private pumping instead of placing it in the shared baby log.</p>
-          <a href="/blog/privacy/pumping-tracker-private-data/" class="text-link">Read the pumping privacy guide &rarr;</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="ep-section ep-section-soft">
+  <main id="main-content">
+    <section class="intro">
       <div class="container">
-        <div class="section-intro">
-          <p class="overline">How it works</p>
-          <h2>Use the right log for the right question.</h2>
-          <p class="section-sub">Exclusive pumping is easier to manage when baby intake and mom output are not forced into one messy record.</p>
+        <div class="portrait">
+          <EditorialPicture art="privacy-yours" sizes="(min-width: 80rem) 516px, (min-width: 48rem) 40vw, (min-width: 40rem) 640px, 100vw" priority />
         </div>
-        <div class="workflow-grid">
-          <article><h3>Log pumped milk bottles</h3><p>Use the app, device, or Alexa to record what the baby drank. This stays in the shared timeline for partners and caregivers.</p></article>
-          <article><h3>Track private pumping output</h3><p>Use Nubo Plus private pumping for your own sessions, volume, duration, and side. Those logs are visible only to you.</p></article>
-          <article><h3>Review the day clearly</h3><p>Baby feeding history stays useful for handoffs and pediatrician questions, while your personal pumping history stays separate.</p></article>
+        <div class="opening">
+          <p class="kicker">Exclusive pumping with Nubo</p>
+          <h1>You pumped 4&nbsp;oz. <span>Baby drank 3&nbsp;oz.</span></h1>
+          <p class="lead">Sign in {platforms} to track pumping privately for free. Log the bottle of pumped milk separately. After sync, a partner using their own account sees the bottle. Your pump session stays private.</p>
+          <p class="note">Bottle tracking is free on iPhone and Android. <span>Nubo Remote is optional.</span></p>
+          <StoreLinks placement="hero" />
         </div>
       </div>
     </section>
 
-    <section class="ep-section ep-section-white">
-      <div class="container split">
+    <section class="container shift">
+      <h2>When someone else gives the bottle</h2>
+      <p class="caption">Fictional entries from the iPhone app.</p>
+      <div class="record">
         <div>
-          <p class="overline">Caregivers</p>
-          <h2>Partners and nannies can help without seeing everything.</h2>
+          <p class="kicker">1:14 AM · Your account</p>
+          <h3>Log a private pump session</h3>
+          <p>You pump for 20 minutes and collect 2&nbsp;oz on each side. Record all <strong>4&nbsp;oz</strong> in your pumping tracker. Anyone using the app as you could see this log.</p>
         </div>
-        <div class="copy-stack">
-          <p>Exclusive pumping often means another adult is feeding the baby while mom is pumping, sleeping, working, or washing parts. Nubo lets that caregiver log the bottle as a baby event.</p>
-          <p>The caregiver does not need your pumping output. They need clear intake history: amount, time, and notes. That is the record Nubo shares.</p>
-          <div class="inline-actions"><a href="/caregivers/" class="btn-primary">See caregiver sync</a><a href={amazonURL} class="btn-ghost" target="_blank" rel="noopener noreferrer">Buy device on Amazon</a></div>
-        </div>
+        <img {...media['private-pump']} sizes={screenSizes} loading="lazy" />
       </div>
-    </section>
-
-    <section class="ep-section ep-section-warm">
-      <div class="container split">
+      <div class="record">
         <div>
-          <p class="overline">What Nubo does not do</p>
-          <h2>It is not a freezer stash calculator.</h2>
+          <p class="kicker">2:14 AM · Baby’s shared timeline</p>
+          <h3>Log the bottle of pumped milk</h3>
+          <p>Your partner records the <strong>3&nbsp;oz</strong> your baby drank. They can log it offline. Caregivers on the profile see the bottle once their phones reconnect and sync.</p>
         </div>
-        <div class="copy-stack">
-          <p>Nubo does not currently maintain a running stash total. That is intentional. Stash math has to combine what you pumped, what was fed, what expired, what spilled, and what was discarded.</p>
-          <p>For now, Nubo keeps the privacy model clean: private pumping output on your side, pumped milk bottle feeds in the shared baby timeline.</p>
-        </div>
+        <img {...media['shared-milk']} sizes={screenSizes} loading="lazy" />
       </div>
+      <a class="text-link" href="/caregivers/#invite">Invite a caregiver to log bottles <span aria-hidden="true">→</span></a>
     </section>
 
-    <section class="ep-section ep-section-white">
+    <section class="questions">
       <div class="container">
-        <div class="section-intro">
-          <p class="overline">Exclusive pumping FAQ</p>
-          <h2>Quick answers for EP families.</h2>
-        </div>
-        <div class="faq-grid">
-          {faqItems.map((faq) => (
-            <article>
-              <h3>{faq.q}</h3>
-              <p>{faq.a}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="ep-cta">
-      <div class="container cta-inner">
+        <h2>What stays private?</h2>
         <div>
-          <p class="overline">Start with the app</p>
-          <h2>Track bottles together. Keep pumping private.</h2>
-          <p>Download Nubo free on iPhone or Android. Add Nubo Plus when private pumping output tracking becomes part of your routine.</p>
-        </div>
-        <div class="store-links" aria-label="Download Nubo app">
-          <a href={appStoreURL} target="_blank" rel="noopener noreferrer"><img src="/images/appstore-badge.webp" alt="Download on the App Store" width="160" height="56" loading="lazy" /></a>
-          <a href={playStoreURL} target="_blank" rel="noopener noreferrer"><img src="/images/playstore-badge.webp" alt="Get it on Google Play" width="160" height="56" loading="lazy" /></a>
+          <h3>Is private pumping free?</h3>
+          <p>Yes. Sign in {platforms} to track pumping for free. Your sessions stay out of the shared baby timeline.</p>
+
+          <h3>Does Plus change who sees my output?</h3>
+          <p>No. A caregiver’s access to Nubo Plus doesn’t give them access to your pumping history. Your private pump log can back up to your own cloud account separately from caregiver sync.</p>
+          {hasNursingControls && <p>For nursing, the profile owner can <a href={links.nursing}>choose who sees the time on each side{onDevice(nursingQualifier)}</a> for sessions others logged. The total stays visible. This changes the app view, and the record can still sync.</p>}
+
+          <h3>What if I use my voice or add a note?</h3>
+          <p>Nubo processes English speech on your phone, even offline. Check the entry before you save. <a href="/privacy/#sharing">Notes and saved transcripts</a> can sync with a shared feed, so leave private details out of the bottle log.</p>
+
+          <h3>What if I share a file?</h3>
+          <p>Check the contents before sending. {hasImprints && <>In <a href="/privacy/#imprints">Nubo Imprints{onDevice(imprintsQualifier)}</a>, a Milk Bar print can include your total pumping time. </>}A picture or file you send separately can reach people outside your baby’s timeline.</p>
+
+          <h3>Can I see how much milk is in the freezer?</h3>
+          <p>Nubo doesn’t calculate a running stash. The extra ounce in this example might be in the fridge, stored in the freezer or left in the bottle.</p>
+          <a class="text-link" href="/blog/caregiver/exclusive-pumping-return-to-work/">Plan your first workday handoff <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -186,200 +88,57 @@ const jsonLd = [
 </BaseLayout>
 
 <style>
-  .ep-hero {
-    padding: 9rem 0 5rem;
-    background: linear-gradient(170deg, #f0fafa 0%, #fff 62%);
+  .intro { background: var(--color-canvas); }
+  .intro .container, .record, .questions .container { display: grid; gap: 1.5rem; }
+  .portrait { position: relative; aspect-ratio: 1.85; margin-inline: calc(-1 * var(--gutter)); }
+  .portrait :global(img) { position: absolute; inset: 0; }
+  .opening { padding-bottom: clamp(1.75rem, 4vw, 3.5rem); }
+  .kicker { font: 700 1rem/1.35 var(--font-display); color: var(--color-brand); margin-bottom: .625rem; }
+  h1, h2 { line-height: 1.08; letter-spacing: -.045em; }
+  h1 { font-size: clamp(2rem, 10.2vw, 3.85rem); }
+  h1 span { color: var(--color-pumped-ink); display: block; }
+  p { max-width: 60ch; text-wrap: pretty; }
+  .lead { font-size: clamp(1.09rem, 1.65vw, 1.35rem); max-width: 47ch; margin-top: 1rem; line-height: 1.48; }
+  .note, .caption { margin-top: 1rem; font-size: 1rem; line-height: 1.45; color: var(--color-text-secondary); }
+  .note { max-width: 45ch; margin-bottom: .55rem; }
+  .note span { display: block; }
+  .shift, .questions { padding-block: var(--section-space); }
+  h2 { font-size: clamp(1.875rem, 3.6vw, 3rem); }
+  h3 { font-size: clamp(1.35rem, 2vw, 1.65rem); line-height: 1.22; }
+  h3 + p, .questions p + p { margin-top: .75rem; }
+  .caption { margin: .75rem 0 1.6rem; }
+  .record { align-items: center; padding-block: clamp(1.5rem, 3.5vw, 2.5rem); border-top: 1px solid var(--color-border); }
+  .record img { width: min(100%, 28rem); justify-self: center; }
+  .record:last-of-type strong { color: var(--color-pumped-ink); }
+  .questions { background: var(--color-bg-soft); }
+  .questions p + h3 { margin-top: 1.75rem; border-top: 1px solid var(--color-border); padding-top: 1.75rem; }
+  p a { color: var(--color-brand); text-decoration: underline; text-underline-offset: .2em; font-weight: 650; }
+  .text-link { display: inline-flex; align-items: center; min-height: 44px; gap: .5rem; font-size: 1rem; }
+  .questions .text-link { margin-top: 1rem; }
+  @container page (width < 48rem) {
+    .container { max-width: 40rem; }
   }
-
-  .ep-hero-inner,
-  .split,
-  .cta-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
-    gap: 4rem;
-    align-items: center;
+  @container page (min-width: 48rem) {
+    .intro .container, .record, .questions .container { grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(2rem, 5vw, 4.75rem); }
+    .intro .container { grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); align-items: center; }
+    .opening { padding-top: clamp(2rem, 4vw, 3.5rem); }
+    .portrait { grid-area: 1/2; margin-inline: 0; width: 100%; aspect-ratio: 1; }
+    h1 { font-size: clamp(2.4rem, 5.1vw, 4.5rem); }
+    .questions .container { grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); }
   }
-
-  .ep-hero h1 {
-    max-width: 720px;
-    margin-bottom: 1rem;
-    font-size: clamp(2.35rem, 5vw, 4.5rem);
-    line-height: 1.05;
-    overflow-wrap: anywhere;
-  }
-
-  .hero-sub {
-    max-width: 640px;
-    color: var(--color-text-secondary);
-    font-size: 1.18rem;
-    line-height: 1.7;
-  }
-
-  .ep-hero img {
-    width: 100%;
-    border-radius: var(--radius-xl);
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.12);
-  }
-
-  .hero-actions-inline,
-  .inline-actions,
-  .store-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-top: 2rem;
-  }
-
-  .ep-proof {
-    padding: 1.25rem 0;
-    background: #fff;
-  }
-
-  .proof-strip {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.75rem;
-  }
-
-  .proof-strip span {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 3.2rem;
-    border: 1px solid #e8e8e8;
-    border-radius: 999px;
-    background: var(--color-bg-soft);
-    padding: 0.65rem 0.95rem;
-    color: var(--color-text);
-    font-size: 0.88rem;
-    font-weight: 800;
-    line-height: 1.2;
-    text-align: center;
-  }
-
-  .ep-section {
-    padding: 6rem 0;
-  }
-
-  .ep-section-white {
-    background: #fff;
-  }
-
-  .ep-section-soft {
-    background: var(--color-bg-soft);
-  }
-
-  .ep-section-warm {
-    background: var(--color-bg-warm);
-  }
-
-  .split h2,
-  .cta-inner h2 {
-    max-width: 600px;
-    font-size: clamp(1.85rem, 4vw, 3.2rem);
-    line-height: 1.1;
-    overflow-wrap: anywhere;
-  }
-
-  .copy-stack {
-    display: grid;
-    gap: 1rem;
-  }
-
-  .copy-stack p,
-  .workflow-grid p,
-  .faq-grid p,
-  .cta-inner p {
-    color: var(--color-text-secondary);
-    line-height: 1.7;
-  }
-
-  .workflow-grid,
-  .faq-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.5rem;
-  }
-
-  .workflow-grid article,
-  .faq-grid article {
-    min-width: 0;
-    border: 1px solid #e8e8e8;
-    border-radius: var(--radius-xl);
-    background: #fff;
-    padding: 1.75rem;
-  }
-
-  .workflow-grid h3,
-  .faq-grid h3 {
-    margin-bottom: 0.65rem;
-    font-size: 1.15rem;
-    line-height: 1.25;
-    overflow-wrap: anywhere;
-  }
-
-  .ep-cta {
-    padding: 5rem 0;
-    background: var(--color-brand-light);
-  }
-
-  .store-links img {
-    height: 52px;
-    width: auto;
-  }
-
-  @media (max-width: 980px) {
-    .ep-hero-inner,
-    .split,
-    .cta-inner {
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
-    }
-
-    .proof-strip,
-    .workflow-grid,
-    .faq-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 640px) {
-    .ep-hero {
-      padding: 7rem 0 4rem;
-    }
-
-    .ep-section,
-    .ep-cta {
-      padding: 4rem 0;
-    }
-
-    .ep-hero h1 {
-      font-size: clamp(2rem, 9vw, 2.6rem);
-    }
-
-    .hero-sub {
-      font-size: 1.05rem;
-    }
-
-    .proof-strip,
-    .workflow-grid,
-    .faq-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .hero-actions-inline .btn-primary,
-    .hero-actions-inline .btn-ghost,
-    .inline-actions .btn-primary,
-    .inline-actions .btn-ghost {
-      width: 100%;
-      text-align: center;
-      white-space: normal;
-    }
-
-    .store-links a,
-    .store-links img {
-      width: 100%;
-      height: auto;
-    }
+  @media print {
+    main, .lead, .note, .caption { font-size: 11pt; line-height: 1.45; }
+    .intro .container, .questions .container { display: block; }
+    .container { max-width: none; padding-inline: 0; }
+    h1 { font-size: 24pt; }
+    h2 { font-size: 18pt; margin-bottom: .9rem; }
+    h3 { font-size: 14pt; }
+    p, .lead { max-width: none; }
+    .questions p + h3 { padding-top: 1rem; margin-top: 1rem; }
+    .portrait, .text-link { display: none; }
+    .opening, .shift, .questions { padding-block: 1rem; }
+    .record { grid-template-columns: 1fr 1fr; gap: 1rem; padding-block: 1rem; break-inside: avoid; }
+    .record img { width: min(100%, 20rem); }
+    h2, h3 { break-after: avoid; }
   }
 </style>

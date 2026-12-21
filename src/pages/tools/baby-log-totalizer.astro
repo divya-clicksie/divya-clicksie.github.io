@@ -1,0 +1,226 @@
+---
+import ToolPage from '../../components/tools/ToolPage.astro';
+import StoreLinks from '../../components/StoreLinks.astro';
+import { activities } from '../../components/daily/dailyLog';
+
+const icons = {
+  Bottle: 'M8 9h8v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2zM7 9V6h2l1-1V4a2 2 0 0 1 4 0v1l1 1h2v3zM8 13h3m-3 4h3',
+  Nursing: 'M12 21 4 13a6 6 0 0 1 8-9 6 6 0 0 1 8 9zM7 12h3l1-3 2 6 1-3h3',
+  Sleep: 'M20.5 14A9 9 0 0 1 10 3a9.2 9.2 0 1 0 10.5 11ZM18 2v6m-3-3h6',
+  Diaper: 'M2 5h20v6a9 9 0 0 1-9 9h-2a9 9 0 0 1-9-9zM2 9h20M2 12a8 8 0 0 1 8 8m4 0a8 8 0 0 1 8-8',
+  Pump: 'M12 2C9 6 5 11 5 14a7 7 0 0 0 14 0c0-3-4-8-7-12ZM9 14q0 3 3 3',
+};
+---
+<ToolPage
+  title="Free printable daily baby log and feeding tracker | Nubo"
+  description="Print a blank daily baby log or add feeds, sleep, diapers and pumping in your browser. See totals and copy or print the day’s log for free."
+  heading="Daily baby log"
+  intro="Print a blank sheet for the fridge, or add feeds, naps, diaper changes and pumping sessions here. We’ll add them up as you go."
+  ogImage="/images/timeline-social.jpg"
+  ogImageAlt="Nubo Baby Tracker timeline"
+>
+  <div class="container">
+    <noscript><p>Use your browser’s Print command for the blank sheet below. Turn on JavaScript to add up your entries here.</p></noscript>
+    <div id="daily-log" hidden>
+      <section class="editor" aria-labelledby="form-title">
+        <div class="heading">
+          <h2 id="form-title">Add an entry</h2>
+          <button type="button" class="text-link" id="blank">Print blank sheet</button>
+        </div>
+        <form autocomplete="off">
+          <fieldset>
+            <legend class="sr-only">Activity</legend>
+            {activities.map(kind => (
+              <label class="choice">
+                <input type="radio" name="activity" value={kind} checked={kind === 'Bottle'} class="sr-only" />
+                <span>
+                  <svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d={icons[kind]} /></svg>
+                  {kind}
+                </span>
+              </label>
+            ))}
+          </fieldset>
+          <div class="pair">
+            <label>Log date<input id="log-date" type="date" required max="9999-12-31" /></label>
+            <label>Start time<input id="log-time" type="time" required /></label>
+          </div>
+          <div id="amount-fields" class="pair">
+            <label><span id="amount-label">Drank (optional)</span><input type="number" id="amount" inputmode="decimal" min="0" max="999999" step="0.01" /></label>
+            <label>Unit<select id="unit"><option>oz</option><option>mL</option></select></label>
+          </div>
+          <div id="sleep-fields" hidden>
+            <div class="pair">
+              <label>Wake date<input id="end-date" type="date" required max="9999-12-31" /></label>
+              <label>Wake time<input id="end-time" type="time" required /></label>
+            </div>
+            <p>For overnight sleep, choose the next day as the wake date.</p>
+          </div>
+          <label id="diaper-field" hidden>Diaper details
+            <select id="detail"><option value="">Just count the change</option><option>Wet</option><option>Dirty</option><option>Both</option></select>
+          </label>
+          <p id="error" role="alert"></p>
+          <div class="actions">
+            <button type="submit" id="save" class="btn-primary">Add entry</button>
+            <button type="button" class="text-link" id="cancel" hidden>Cancel edit</button>
+          </div>
+        </form>
+        <p id="storage"></p>
+        <div class="actions">
+          <button type="button" class="text-link" id="clear">Clear saved values</button>
+          <button type="button" class="text-link" id="fresh">Start fresh</button>
+        </div>
+        <p role="status" id="message"></p>
+      </section>
+      <section class="results" aria-labelledby="day-label">
+        <h2 id="day-label">Daily totals</h2>
+        <dl id="totals"></dl>
+        <p id="help"></p>
+        <ol id="entries" role="list"></ol>
+        <div class="actions" id="share" hidden>
+          <button class="btn-ghost" id="copy">Copy day’s log</button>
+          <button class="btn-ghost" id="print">Print this day</button>
+        </div>
+        <textarea id="manual" aria-label="Select and copy this log" readonly rows="7" hidden></textarea>
+        <p role="status" id="share-status"></p>
+        <label id="dates" hidden>View another day<select id="days"></select></label>
+      </section>
+    </div>
+    <section class="paper" aria-label="Printable sheet">
+      <h2>Daily baby log</h2>
+      <p>Date ___________________________</p>
+      <table>
+        <thead><tr><th>Time</th><th>Feed or pump<br/>Amount and unit</th><th>Sleep<br/>Start to wake</th><th>Diaper<br/>Wet or dirty</th><th>Notes</th></tr></thead>
+        <tbody>{Array.from({length: 17}, () => <tr>{Array.from({length: 5}, () => <td />)}</tr>)}</tbody>
+      </table>
+      <p>Last feed ____________ &nbsp; Last wake ____________ &nbsp; Last change ____________</p>
+      <p>For the next shift __________________________________________________________</p>
+      <p>Get another sheet at www.nubotracker.com/tools/baby-log-totalizer/</p>
+    </section>
+    <section class="record">
+      <h2>Daily baby log</h2>
+      <p id="record-text"></p>
+    </section>
+    <div class="more">
+      <section>
+        <h2>Taking turns?</h2>
+        <p>With <a href="/app/#quick-log" class="text-link">Quick Log in Nubo</a>, a tap saves a feed. Invite your partner to see it on their phone after you both sign in and sync. Sharing is free on iPhone and Android.</p>
+        <p>These web entries stay separate from the app.</p>
+        <StoreLinks placement="tool" />
+      </section>
+      <section>
+        <h2>About your log</h2>
+        <details>
+          <summary>What counts toward the totals?</summary>
+          <p>Each bottle or nursing entry counts as one feed. If you leave the amount blank, the bottle still counts. We add up what your baby drank separately from what you pumped. We keep ounces and milliliters separate too. A wet and dirty diaper counts as one change.</p>
+        </details>
+        <details>
+          <summary>What if a nap crosses midnight?</summary>
+          <p>Sleep from 11:45 pm to 12:30 am adds 15 minutes to the first day and 30 to the next. Overlapping minutes count once. The log uses the clock times you enter, even on days when the clocks change.</p>
+        </details>
+        <details>
+          <summary>How much should I write down?</summary>
+          <p>Start with the detail you keep asking about. Our <a class="text-link" href="/guides/track-feeding-sleep-diapers-first-12-weeks/">guide to the first 12 weeks</a> has examples. These totals describe only your entries. Ask your baby’s clinician about any feeding or diaper concerns.</p>
+        </details>
+        <details>
+          <summary>Who can see the log?</summary>
+          <p>Anyone using this browser profile may see saved entries until you clear them or the browser removes site data. Review the list before copying or printing. Both include pumping entries. To share just a blank sheet, send <a class="text-link" href="?blank=1">this blank version</a>.</p>
+        </details>
+        <p class="method"><a href="/tools/methodology/" class="text-link">How we add up the day</a>. Reviewed December 20, 2026.</p>
+      </section>
+    </div>
+    <template id="total">
+      <div><dt></dt><dd><strong></strong><span></span></dd></div>
+    </template>
+    <template id="entry">
+      <li>
+        <span></span>
+        <button class="text-link" type="button">Edit</button>
+        <button class="text-link" type="button">Remove</button>
+      </li>
+    </template>
+  </div>
+</ToolPage>
+<script>
+  import '../../components/daily/editor';
+</script>
+<style>
+  [hidden] { display: none !important; }
+  #daily-log, .more { display: grid; gap: clamp(1.5rem, 4vw, 4rem); }
+  h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+  .editor, .results, .more section { min-width: 0; }
+  .editor { padding: clamp(.85rem, 2.5vw, 2rem); border-radius: var(--radius-2xl); background: var(--color-canvas); }
+  .editor .heading { margin-bottom: 1rem; }
+  fieldset, form { display: grid; gap: .8rem; min-width: 0; border: 0; }
+  fieldset { grid-template-columns: repeat(5, 1fr); gap: .25rem; }
+  .choice span {
+    display: grid; justify-items: center; gap: .25rem; cursor: pointer; padding-block: .6rem;
+    font-size: .9rem; color: var(--color-brand-dark); border: 1px solid var(--color-border); background: white; border-radius: .75rem;
+  }
+  .choice input:checked + span { background: var(--color-brand-dark); color: white; border-color: var(--color-brand-dark); }
+  .choice input:focus-visible + span { outline: 3px solid var(--color-ink); outline-offset: 2px; }
+  .pair { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: .75rem; }
+  label { display: grid; gap: .35rem; min-width: 0; font-size: 1rem; font-weight: 600; }
+  input:not([type=radio]), select, textarea {
+    appearance: auto; background: white; color: var(--color-ink); font-weight: 400;
+    border: 1px solid #86959a; border-radius: .5rem; width: 100%; min-width: 0; min-height: 48px; padding: .5rem;
+  }
+  .actions, .heading { display: flex; flex-wrap: wrap; column-gap: 1rem; align-items: center; }
+  .heading { justify-content: space-between; }
+  .actions .btn-ghost { padding-inline: .8rem; margin-top: .75rem; }
+  #save { flex: 1; }
+  button.text-link { min-height: 44px; font-size: 1rem; border: none; background: transparent; }
+  #daily-log p, .method { font-size: 1rem; color: var(--color-text-secondary); }
+  #storage, #help, #manual, #dates, #sleep-fields p { margin-top: .85rem; }
+  #daily-log :is(#message,#share-status,#error) { font-weight: 600; color: var(--color-brand-dark); }
+  p:empty { display: none; }
+  dl { margin-top: 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; }
+  dl > div { border-radius: 1rem; padding: .9rem; background: #fcebe8; }
+  dl > div:nth-child(2) { background: #f1ebff; }
+  dl > div:nth-child(3) { background: var(--color-bg-soft); }
+  dl > div:nth-child(4) { background: #e1f4f2; }
+  dt { font-size: .95rem; color: var(--color-text-secondary); }
+  dd strong { font: 700 clamp(1.25rem, 2vw, 1.6rem)/1.3 var(--font-display); }
+  dd span { display: block; font-size: .95rem; }
+  ol { margin-top: .75rem; list-style-type: none; }
+  li { display: flex; align-items: center; gap: .75rem; border-block-start: 1px solid var(--color-border); padding-block: .35rem; font-size: 1rem; }
+  li span { flex: 1; }
+  .more { border-top: 1px solid var(--color-border); margin-block: var(--section-space); padding-top: 2.25rem; }
+  .more h2 { margin-bottom: 1rem; }
+  .more p { margin-bottom: 1rem; }
+  details { border-bottom: 1px solid var(--color-border); }
+  summary { padding-block: .75rem; font-weight: 600; }
+  .method { margin-top: 1rem; }
+  .paper { margin-block: 1rem; }
+  .paper p { margin-top: .8rem; }
+  table { width: 100%; margin-top: .75rem; border-collapse: collapse; font-size: .875rem; }
+  th, td { border: 1px solid #748087; padding: .2rem; }
+  td { height: 1.7rem; }
+  td:first-child { width: 12%; }
+  td:last-child { width: 24%; }
+  .record { display: none; white-space: pre-line; }
+  @container page (width < 23rem) {
+    .pair { grid-template-columns: 1fr; }
+    fieldset { grid-template-columns: repeat(auto-fit, minmax(4.3rem, 1fr)); }
+  }
+  @container page (width < 25rem) {
+    .heading h2 { font-size: 1.28rem; }
+    .heading button.text-link { font-size: .94rem; }
+    .choice span { font-size: .83rem; }
+  }
+  @container page (min-width: 57rem) {
+    #daily-log, .more { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  }
+  @media screen { #daily-log:not([hidden]) ~ .paper { display: none; } }
+  @media print {
+    #daily-log, .more, noscript { display: none; }
+    .container { padding: 0; }
+    .paper { margin: 0; font-size: 10pt; }
+    .paper td { height: 9.5mm; }
+    .paper th { font-size: 10pt; }
+    .record { font-size: 11pt; }
+    .record h2 { margin-bottom: .8rem; }
+    #daily-log.filled ~ .paper { display: none; }
+    #daily-log.filled ~ .record { display: block; }
+    @page { margin: 13mm; }
+  }
+</style>

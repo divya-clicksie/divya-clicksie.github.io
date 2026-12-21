@@ -1,0 +1,442 @@
+---
+import RemoteBuyButton from './RemoteBuyButton.astro';
+
+const scenes = [
+  { id: 'home', label: 'Mom · First day back at work', title: '“Did she fall', accent: 'asleep?”', line: 'At home, Ella drifts off in Grandma’s arms.' },
+  { id: 'tap', label: 'Grandma · 10:32 AM', title: 'One little', accent: 'tap.', line: 'Grandma presses the Sleep button on Nubo Remote.' },
+  { id: 'sync', label: 'Grandma · At home', title: 'Her phone', accent: 'stays locked.', line: 'Grandma’s paired phone syncs over Bluetooth and shares the nap over the internet.' },
+  { id: 'family', label: 'Mom · 10:36 AM', title: '“I didn’t even', accent: 'have to ask.”', line: 'Mom’s Lock Screen shows the nap timer Grandma started. Dad sees it in the free app.' },
+];
+const phones = ['Mom', 'Grandma', 'Dad'];
+---
+
+<section class="nap" id="remote-demo" aria-labelledby="nap-title" data-scene="home">
+  <h2 class="sr-only" id="nap-title">How Grandma shares Ella’s nap with Nubo Remote</h2>
+  <div class="story">
+    <div class="copy">
+      <div class="words" aria-live="polite" aria-atomic="true">
+        {scenes.map(({ id, label, title, accent, line }, index) => (
+          <div data-step={id} class:list={{ current: index === 0 }}>
+            <span class="sr-only">Step {index + 1} of {scenes.length}.</span>
+            <p class="label">{label}</p>
+            <p class="quote">{title} <em>{accent}</em></p>
+            <p class="line">{line}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="sunlight"></div>
+      <img class="portrait grandma" src="/images/remote/grandma-ella-800.webp"
+        srcset="/images/remote/grandma-ella-480.webp 480w, /images/remote/grandma-ella-800.webp 800w, /images/remote/grandma-ella-1080.webp 1080w"
+        sizes="(min-width: 72rem) 440px, (min-width: 48rem) 37vw, 78vw" alt="" width="800" height="800" loading="lazy" />
+      {/* Two stills from the same desk, side by side in one image. */}
+      <img class="portrait desk" src="/images/remote/mom-at-work-960.webp"
+        srcset="/images/remote/mom-at-work-960.webp 960w, /images/remote/mom-at-work-1760.webp 1760w"
+        sizes="(min-width: 72rem) 880px, (min-width: 48rem) 74vw, 156vw" alt="" width="1760" height="880" loading="lazy" />
+      <svg class="sky" viewBox="0 0 540 460" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <g transform="translate(72 66) rotate(-12)" stroke="#ba642c">
+          <circle r="22" fill="#ffce74" stroke="none"/>
+          <path d="M0 -32v-13M0 32v13M32 0h13M-32 0h-13M23 23l9 9M-23 -23l-9 -9M23 -23l9 -9M-23 23l-9 9"/>
+        </g>
+        <path d="M462 84c-39-31-9-46 0-23 17-26 35-7 0 23Z" transform="rotate(12 462 84)"/>
+        <path d="M492 111c-22-20-5-29 0-14 11-16 23-4 0 14Z" transform="rotate(24 492 111)"/>
+        <path stroke="none" fill="#fffaf1" d="M37 292q0 17 15 17-15 0-15 17 0-17-15-17 15 0 15-17M482 352q0 24 20 24-20 0-20 24 0-24-20-24 20 0 20-24"/>
+      </svg>
+      <div class="hand">
+        <img class="held" src="/images/remote/remote-in-hand-640.webp"
+          srcset="/images/remote/remote-in-hand-400.webp 400w, /images/remote/remote-in-hand-640.webp 640w, /images/remote/remote-in-hand-920.webp 920w"
+          sizes="(min-width: 48rem) 360px, 65vw" width="640" height="1124" alt="" loading="lazy" />
+        <img class="front" src="/images/remote/remote-front-320.webp"
+          srcset="/images/remote/remote-front-320.webp 320w, /images/remote/remote-front-640.webp 640w"
+          sizes="(min-width: 48rem) 180px, 33vw" width="320" height="663" alt="" loading="lazy" />
+        <span class="press"></span>
+      </div>
+      <div class="signal"></div>
+      {phones.map((role, index) => (
+        <div class:list={['phone', { paired: role === 'Grandma', live: role === 'Mom' }]} style={`--x: ${(index - 1) * 115}%`}>
+          <div class="screen">
+            {role !== 'Dad' ? (
+              <>
+                <div class="locked">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M6 10V7a6 6 0 0 1 12 0v3h-2.5V7a3.5 3.5 0 0 0-7 0v3Z"/>
+                    <rect x="4" y="9" width="16" height="13" rx="3"/>
+                  </svg>
+                  <span class="earlier">10:32</span><span class="later">10:36</span>
+                </div>
+                {role === 'Mom' && (
+                  <div class="activity">
+                    <div class="asleep">Ella · Nap timer<b>4m elapsed</b>Since 10:32 AM</div>
+                  </div>
+                )}
+              </>
+            ) : (
+              <>
+                <img src="/images/night-shift/before-640.webp" width="640" height="1392" alt="" loading="lazy" />
+                <span class="clock">10:36</span>
+                <div class="sleep">
+                  <i></i>
+                  <strong>Sleeping</strong>
+                  <span>Since 10:32 AM</span>
+                  <b>4m</b>
+                </div>
+              </>
+            )}
+          </div>
+          <span class="name">{role}</span>
+        </div>
+      ))}
+    </div>
+    <div class="controls" role="group" aria-label="Nubo Remote walkthrough" hidden>
+      <button type="button" class="back" disabled>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 10H3m6-6-6 6 6 6"/>
+        </svg>
+        Back
+      </button>
+      <span class="count" aria-hidden="true"><b>1</b> of {scenes.length}</span>
+      <button type="button" class="next">
+        <span>Next</span>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path class="arrow" d="M3 10h14m-6-6 6 6-6 6"/>
+          <path class="restart" d="M3 9a7 7 0 1 1 1 5M3 4v5h5"/>
+        </svg>
+      </button>
+    </div>
+    <div class="note">
+      <p class="pairing">Before work, Mom invites Grandma to Ella’s timeline. Grandma pairs her phone with the Remote.</p>
+      <p class="saved">The Remote saves the time, even if Grandma’s phone is in another room.</p>
+      <p class="sharing">Grandma keeps her phone nearby with Bluetooth on and Nubo running in the background.</p>
+      <noscript>Grandma presses Sleep at 10:32 AM. After sync, Dad sees Ella’s nap in the free app and Mom sees it on her iPhone’s active Sleep Live Activity with Nubo Plus.</noscript>
+      <p class="access">Mom has a Sleep Live Activity running on her iPhone with Nubo Plus.</p>
+    </div>
+    <div class="purchase" data-placement="nap-demo"><RemoteBuyButton /></div>
+  </div>
+</section>
+
+<script>
+  const demo = document.querySelector<HTMLElement>('#remote-demo')!;
+  const controls = demo.querySelector<HTMLElement>('.controls')!;
+  const back = controls.querySelector<HTMLButtonElement>('.back')!;
+  const next = controls.querySelector<HTMLButtonElement>('.next')!;
+  const count = controls.querySelector('b')!;
+  const steps = demo.querySelectorAll<HTMLElement>('[data-step]');
+  let current = 0;
+
+  function show(index: number) {
+    current = index;
+    const last = index === steps.length - 1;
+    demo.dataset.scene = steps[index].dataset.step;
+    steps.forEach((item, i) => item.classList.toggle('current', i === index));
+    count.textContent = String(index + 1);
+    if (!index && document.activeElement === back) next.focus({ preventScroll: true });
+    back.disabled = index === 0;
+    next.classList.toggle('last', last);
+    next.querySelector('span')!.textContent = last ? 'Restart' : 'Next';
+  }
+
+  back.addEventListener('click', () => show(current - 1));
+  next.addEventListener('click', () => show((current + 1) % steps.length));
+  demo.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
+    if (event.key === 'ArrowLeft' && current > 0) show(current - 1);
+    if (event.key === 'ArrowRight' && current < steps.length - 1) show(current + 1);
+  });
+  controls.hidden = false;
+</script>
+
+<style>
+  .nap {
+    --accent: #963e26;
+    color: #3c2634;
+    background: radial-gradient(ellipse at 76% 105%, #f7b998, transparent 65%), linear-gradient(125deg, var(--color-canvas), #ffe7cd);
+    overflow: clip;
+  }
+  .story {
+    max-width: 72rem;
+    display: grid;
+    align-items: center;
+    gap: 1rem;
+    margin: auto;
+    padding: 1.8rem 4vw;
+    text-align: center;
+  }
+  .words { display: grid; }
+  .words > div { grid-area: 1/1; visibility: hidden; }
+  .words > .current { visibility: visible; }
+  .label {
+    font: 700 clamp(.7rem, 1vw, .9rem)/1.3 var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: .13em;
+    color: var(--accent);
+  }
+  .quote {
+    margin: .18em 0 .24em;
+    font: 400 clamp(1.9rem, min(9vw, 5svh), 3.25rem)/1.02 var(--font-speech);
+    letter-spacing: -.045em;
+  }
+  em { display: block; color: var(--accent); }
+  .line {
+    font-size: clamp(.94rem, 4vw, 1.2rem);
+    line-height: 1.3;
+    text-wrap: balance;
+    max-width: 35ch;
+    margin: auto;
+  }
+  .controls:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .4rem;
+    width: min(100%, 22rem);
+    margin-inline: auto;
+  }
+  .controls button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    min-width: min(31vw, 7.5rem);
+    padding: 0;
+    border: none;
+    border-radius: 2rem;
+    height: 46px;
+    font: 700 1rem/1 var(--font-display);
+  }
+  .controls .back { border: 1px solid; color: inherit; background: none; }
+  .back:disabled { opacity: .5; cursor: default; }
+  .back:enabled:hover { background: #fff7; }
+  .next { color: white; background: var(--accent); }
+  .next:hover { background: #74321f; }
+  .next:not(.last) .restart, .next.last .arrow { display: none; }
+  .count { font: 600 .9rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
+  .note {
+    display: grid;
+    grid-column: 1/-1;
+    font-size: clamp(.83rem, 1.13vw, .96rem);
+    line-height: 1.45;
+    color: #664332;
+    max-width: 64ch;
+    margin: auto;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .note p { grid-area: 1/1; visibility: hidden; }
+  [data-scene="home"] .pairing, [data-scene="tap"] .saved,
+  [data-scene="sync"] .sharing, [data-scene="family"] .access { visibility: visible; }
+  .nap:not([data-scene="family"]) .purchase { display: none; }
+  .purchase { grid-column: 1 / -1; text-align: center; }
+  .stage {
+    position: relative;
+    container-type: inline-size;
+    width: min(100%, 58svh, 34rem);
+    aspect-ratio: 540/460;
+    margin-inline: auto;
+  }
+  .stage > * { position: absolute; }
+  .portrait, .sunlight {
+    inset: 2% 9%;
+    width: 82%;
+    border-radius: 50%;
+    aspect-ratio: 1;
+  }
+  .sunlight { background: linear-gradient(#fff7dc, #ffcf9a); }
+  .portrait { opacity: 0; box-shadow: 0 2cqw 5cqw #69311521; }
+  [data-scene="home"] :is(.desk, .grandma) { opacity: 1; }
+  /* Keep the split crop while the opening portraits fade out on the next step. */
+  [data-scene="home"] .sunlight { visibility: hidden; }
+  :is([data-scene="home"], [data-scene="tap"]) :is(.desk, .grandma) {
+    inset: 17% auto auto 0;
+    width: 49.4%;
+    height: 72%;
+    object-fit: cover;
+    border-radius: 12cqw 1cqw 1cqw 12cqw;
+  }
+  :is([data-scene="home"], [data-scene="tap"]) .desk { object-position: 90% center; }
+  :is([data-scene="home"], [data-scene="tap"]) .grandma {
+    left: auto;
+    right: 0;
+    border-radius: 1cqw 12cqw 12cqw 1cqw;
+  }
+  :is([data-scene="home"], [data-scene="tap"]) .sky { transform: translateY(-9%); }
+  .sky { inset: 0; width: 100%; color: var(--accent); }
+  :is([data-scene="tap"], [data-scene="sync"], [data-scene="family"]) .sky { opacity: 0; }
+  .hand {
+    width: 70%;
+    top: 0;
+    left: 18%;
+    opacity: 0;
+    clip-path: ellipse(60% 34% at 46% 34%);
+    transform-origin: 47% 20%;
+  }
+  [data-scene="tap"] .hand { opacity: 1; transform: translateX(-24%); }
+  [data-scene="sync"] .hand { opacity: 1; transform: translate(-34%, 6%) scale(.82); }
+  /* Match the outline of the front view to the Remote in the hand photo. */
+  .front { position: absolute; width: 45%; left: 18.7%; top: 3.35%; opacity: 0; }
+  .press {
+    opacity: 0;
+    position: absolute;
+    left: 40%;
+    top: 16.1%;
+    width: 15%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: .55cqw solid white;
+    box-shadow: 0 0 3cqw #fff8c9, inset 0 0 2cqw #ffefac;
+  }
+  [data-scene="tap"] .press { opacity: 1; }
+  .signal {
+    background: white;
+    box-shadow: 0 0 2cqw .9cqw #fff4c3;
+    top: 33%;
+    left: 31%;
+    border-radius: 50%;
+    width: 2.4%;
+    aspect-ratio: 1;
+    opacity: 0;
+  }
+  .phone {
+    width: 29%;
+    top: 12%;
+    left: 35.5%;
+    text-align: center;
+    opacity: 0;
+    transform: translateX(var(--x)) scale(.85);
+  }
+  .phone.paired { z-index: 1; }
+  [data-scene="tap"] .paired { opacity: 1; transform: translateX(96%) scale(.9); }
+  [data-scene="sync"] .paired { opacity: 1; transform: translateX(80%) scale(1.14); }
+  [data-scene="family"] .phone { opacity: 1; transform: translateX(var(--x)); }
+  .screen {
+    position: relative;
+    aspect-ratio: 1206/2622;
+    background: var(--color-canvas);
+    border-radius: 14.5% / 6.67%;
+    box-shadow: 0 0 0 .8cqw #161317, 0 0 0 1.1cqw #b7abb8, 0 0 0 1.25cqw #28242b, 0 2.5cqw 4cqw #4822173d;
+    overflow: hidden;
+  }
+  .screen::before {
+    position: absolute;
+    content: "";
+    top: 1.25%;
+    left: 35%;
+    width: 30%;
+    height: 4.1%;
+    border-radius: 100px;
+    background: black;
+  }
+  .paired .screen {
+    background:
+      radial-gradient(ellipse 110% 55% at 100% 105%, #34304f 98%, transparent 99%),
+      radial-gradient(ellipse 130% 68% at 0 110%, #895375 98%, transparent 99%),
+      radial-gradient(circle at 70% 44%, #ffda8d 9%, transparent 9.6%),
+      linear-gradient(#35233f, #744361 32%, #efac8d 52%);
+    color: var(--color-canvas);
+  }
+  .live .screen {
+    background: #161317 url('/images/feed/live-wallpaper-400.webp') center / cover;
+    color: white;
+  }
+  .locked { margin-top: 28%; font: 600 8cqw/1.1 var(--font-body); letter-spacing: -.055em; }
+  .locked svg { display: block; width: 5.4cqw; margin: 0 auto 1.25cqw; }
+  .later, [data-scene="family"] .earlier { display: none; }
+  [data-scene="family"] .later { display: inline; }
+  .locked::after {
+    content: "";
+    position: absolute;
+    inset: auto 32% 2%;
+    height: .65cqw;
+    border-radius: 1cqw;
+    background: currentColor;
+  }
+  .activity {
+    position: absolute;
+    inset: auto 2% 10%;
+    display: grid;
+    align-items: center;
+    border: 1px solid #bfacff80;
+    border-radius: 3cqw;
+    background: #411f96ef;
+    font-size: 3.1cqw;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -.025em;
+    padding-block: 2.1cqw;
+  }
+  .activity > div { grid-area: 1/1; }
+  .activity b { display: block; font-size: 3.9cqw; margin-block: .7cqw; }
+  /* Dad's Quick Actions capture, with the nap enlarged for this story. */
+  .clock {
+    position: absolute;
+    left: 7%;
+    top: 2%;
+    width: 24%;
+    background: var(--color-canvas);
+    font: 650 1.24cqw/1.7 var(--font-body);
+    color: black;
+  }
+  .phone:not(.paired, .live) .screen::after {
+    position: absolute;
+    content: "";
+    inset: 27.8% 0 0;
+    background: #faf4e861;
+    backdrop-filter: blur(.24cqw);
+  }
+  .name { display: block; font: 700 clamp(.8rem, 3.6cqw, 1.15rem)/1.3 var(--font-display); margin-top: 2.75cqw; }
+  .sleep {
+    position: absolute;
+    z-index: 1;
+    inset: 15% 3% auto;
+    display: grid;
+    justify-items: center;
+    gap: .8cqw;
+    padding: 2.3cqw .25cqw;
+    color: white;
+    font-size: 2.95cqw;
+    line-height: 1.2;
+    background: var(--color-sleep);
+    border-radius: 2cqw;
+    box-shadow: 0 1cqw 2.4cqw #26133b4d;
+    transform-origin: top;
+  }
+  .sleep i { background: white; width: 8.5cqw; aspect-ratio: 1; border-radius: 50%; padding: 1.2cqw; }
+  .sleep i::before { content: ""; display: block; height: 100%; background: var(--color-sleep); mask: url(/images/handoff/sleep.svg) center/contain no-repeat; }
+  .sleep strong { font-size: 4.35cqw; letter-spacing: -.035em; font-weight: 600; }
+  .sleep b { margin-top: .7cqw; font-size: 3.6cqw; font-weight: 500; font-variant-numeric: tabular-nums; }
+  @media (min-width: 48rem) {
+    .story { grid-template-columns: 1fr 1.06fr; text-align: left; padding: 3rem 4vw 2.25rem; }
+    .stage { grid-area: 1 / 2 / 3; width: 100%; }
+    .copy { align-self: end; }
+    .quote { font-size: clamp(2.45rem, 4.55vw, 4rem); }
+    .line { font-size: clamp(1.1rem, 1.6vw, 1.375rem); margin: 0; }
+    .controls:not([hidden]) { align-self: start; margin: .5rem 0 0; }
+    .note { margin-top: .8rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sky { transition: opacity .28s; }
+    .portrait, .hand, .phone { transition: opacity .35s, transform .55s cubic-bezier(.2,.75,.3,1); }
+    .current .line { animation: enter .25s ease-out; }
+    /* Brief illustrations play once per visit and settle on the completed action. */
+    [data-scene="tap"] .held { animation: reveal .28s .85s backwards; }
+    [data-scene="tap"] .front { animation: reveal .28s .85s reverse both; }
+    [data-scene="tap"] .press { animation: tap 1.2s .85s ease-out both; }
+    [data-scene="sync"] .signal { animation: sync .72s .42s ease-in-out both; }
+    [data-scene="family"] .asleep { animation: reveal .28s .7s backwards; }
+    [data-scene="family"] .sleep { animation: log-nap .45s 1.2s ease-out backwards; }
+  }
+  @keyframes reveal { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes log-nap { from { opacity: 0; transform: scale(.82); } }
+  @keyframes enter { from { opacity: 0; transform: translateY(.3rem); } }
+  @keyframes tap {
+    0% { transform: scale(.5); opacity: 0; }
+    25%, 48% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1.85); opacity: 0; }
+  }
+  @keyframes sync {
+    0% { opacity: 0; }
+    25%, 80% { opacity: 1; }
+    100% { opacity: 0; transform: translate(27cqw, -3cqw); }
+  }
+  @media print { .nap { display: none; } }
+</style>

@@ -1,0 +1,45 @@
+---
+import { editorialMedia, landscapeSrcset, type EditorialArt } from '../data/editorialMedia';
+
+interface Props {
+  art: EditorialArt;
+  sizes: string;
+  priority?: boolean;
+  landscape?: boolean;
+  alt?: string;
+  class?: string;
+}
+
+const { art, sizes, priority = false, landscape = false, alt, ...attributes } = Astro.props;
+const { src, srcset, width, height, alt: description, focus, wideFocus } = editorialMedia[art];
+const phone = landscape && landscapeSrcset(art);
+const image = {
+  ...attributes, src, srcset, sizes, width, height,
+  alt: alt ?? description,
+  loading: priority ? 'eager' : 'lazy',
+  fetchpriority: priority ? 'high' : undefined,
+  style: { '--focus': focus, '--focus-wide': wideFocus },
+} as const;
+---
+
+{phone ? (
+  <picture>
+    <source media="screen and (width < 42rem)" srcset={phone} {sizes} width="940" height="627" />
+    <img {...image} />
+  </picture>
+) : <img {...image} />}
+
+<style>
+  picture { display: contents; }
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--focus);
+  }
+
+  @media (min-width: 48rem) {
+    img { object-position: var(--focus-wide); }
+  }
+</style>

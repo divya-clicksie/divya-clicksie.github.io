@@ -1,0 +1,362 @@
+---
+import ToolPage from '../../components/tools/ToolPage.astro';
+import StoreLinks from '../../components/StoreLinks.astro';
+
+const events = [
+  { id: 'feed', label: 'Last feed', example: '3 oz of formula' },
+  { id: 'wake', label: 'Last woke up', example: 'Napped for 40 minutes' },
+  { id: 'diaper', label: 'Last diaper change', example: 'Wet, changed into a fresh outfit' },
+];
+const notes = [
+  { id: 'comfort', label: 'What helps', example: 'A slow lap around the kitchen' },
+  { id: 'supplies', label: 'Where things are', example: 'Extra clothes in the blue bag' },
+  { id: 'contact', label: 'Who to call', example: 'Phone number and backup contact' },
+];
+const fields = [{ id: 'date', label: 'Handoff date' }, ...events, ...notes];
+---
+
+<ToolPage
+  title="Free caregiver handoff sheet for babies | Nubo"
+  description="Make a baby handoff sheet for a sitter, grandparent or night shift. Add the last feed, nap and diaper, then copy the note or print a blank sheet for free."
+  heading="Caregiver handoff sheet"
+  intro="Leave your sitter a note about the last feed, what helps your baby settle and where to find spare clothes. Copy it into a text or print a blank sheet."
+  ogImage="/images/caregiver-story-social.jpg"
+  ogImageAlt="A grandmother holds a smiling baby cheek to cheek."
+>
+  <section class="workspace container" aria-label="Make a handoff sheet">
+    <section id="editor" hidden aria-labelledby="edit-heading">
+      <div class="row">
+        <h2 id="edit-heading">Before you go</h2>
+        <button type="button" id="blank" class="text-link">Print blank sheet</button>
+      </div>
+      <p>Skip anything you don’t need. If the last bottle was yesterday, write “yesterday” next to the amount. <a class="text-link jump" href="#note-heading">Review your note</a></p>
+      <p id="storage-note"></p>
+      <p id="restored" hidden>Check the date and times. This sheet includes entries from your last visit.</p>
+      <label for="date">Handoff date</label>
+      <input id="date" type="date" max="9999-12-31" autocomplete="off" />
+      {events.map(({ id, label, example }) => (
+        <fieldset>
+          <legend>{label}</legend>
+          <div class="entry">
+            <input type="time" id={id + '-time'} aria-label={label + ' time'} autocomplete="off" />
+            <input type="text" id={id} aria-label={label + ' details'} placeholder={example} maxlength="160" autocomplete="off" />
+          </div>
+        </fieldset>
+      ))}
+      {notes.map(({ id, label, example }) => (
+        <label>
+          {label}
+          <textarea id={id} rows="2" placeholder={example} maxlength="300" autocomplete="off"></textarea>
+        </label>
+      ))}
+      <label class="remember" id="remember-option">
+        <input type="checkbox" id="remember" autocomplete="off" />
+        Save written details and contacts on this device too
+      </label>
+      <div class="row">
+        <button type="button" class="text-link" id="clear">Clear saved values</button>
+        <button type="button" class="text-link" id="reset">Start fresh</button>
+      </div>
+      <p role="status" id="storage-status"></p>
+    </section>
+
+    <section class="output" aria-labelledby="note-heading">
+      <noscript>
+        <p class="controls">Use your browser’s Print command for a blank sheet. Turn on JavaScript to fill it out here.</p>
+      </noscript>
+      <div class="paper">
+        <h2 id="note-heading" tabindex="-1">For the next shift</h2>
+        <dl id="sheet">
+          {fields.map(({ id, label }) => (
+            <div data-field={id}>
+              <dt>{label}</dt>
+              <dd></dd>
+            </div>
+          ))}
+        </dl>
+        <p class="print-only">Nubo Baby Tracker · www.nubotracker.com/tools/</p>
+      </div>
+      <div class="controls" id="actions" hidden>
+        <p id="review">Your entries will appear here. You can print the empty sheet now.</p>
+        <div class="buttons">
+          <button class="btn-primary" type="button" id="copy" disabled>Copy note</button>
+          <button class="btn-ghost" type="button" id="print">Print sheet</button>
+        </div>
+        <p id="copy-status" role="status"></p>
+        <label hidden id="manual">Select and copy this note
+          <textarea readonly rows="6" id="copy-text"></textarea>
+        </label>
+      </div>
+    </section>
+  </section>
+
+  <section class="next">
+    <div class="container">
+      <div>
+        <h2>Sharing updates while you’re out</h2>
+        <p>If your sitter logs a bottle in the free Nubo app, you can check the time and amount on your phone. You’ll each need to sign in and let your phones sync.</p>
+        <a class="text-link" href="/caregivers/#invite">See how to invite a caregiver</a>
+      </div>
+      <StoreLinks placement="tool" />
+    </div>
+  </section>
+
+  <section class="help container">
+    <h2>Using your handoff sheet</h2>
+    <h3>What should I leave for the sitter?</h3>
+    <p>If your baby’s halfway through a bottle, tell the sitter how much they’ve had so far and agree on who’ll write down the total. Add one thing that helps your baby settle and make sure the sitter knows how to reach you.</p>
+    <h3>Where does my note go?</h3>
+    <p>Your note stays in this browser. Nubo doesn’t receive it, and it won’t appear in the app. By default, the browser saves just the date and times if it can. Check the box to save the rest, including phone numbers.</p>
+    <p>Anyone using this browser could see a saved note. Choose <strong>Clear saved values</strong> to delete the saved copy and keep working here. <strong>Start fresh</strong> also clears the form.</p>
+    <h3>Can I send someone an empty sheet?</h3>
+    <p>Share <a class="text-link" href="/tools/caregiver-handoff-builder/?blank=1">this blank handoff sheet</a>. It opens without any saved entries. Anyone using that link can fill out a sheet without saving it in their browser.</p>
+    <p>Heading back to work? See <a class="text-link" href="/blog/caregiver/returning-to-work-baby-caregiver-handoff/">a sample morning handoff</a> or try the <a class="text-link" href="/tools/baby-log-totalizer/">printable daily baby log</a>.</p>
+    <p class="source">Based on the Nubo Team’s <a class="text-link" href="/blog/caregiver/grandma-baby-handoff-checklist/">handoff checklist for Grandma</a>, first published May 21, 2026. Reviewed December 20, 2026. <a class="text-link" href="/tools/methodology/">How our tools work</a></p>
+  </section>
+</ToolPage>
+
+<script>
+  import { track } from '../../components/tools/events';
+  const byId = (id: string) => document.getElementById(id)!;
+  const field = (id: string) => byId(id) as HTMLInputElement | HTMLTextAreaElement;
+  const editor = byId('editor');
+  const sheet = byId('sheet');
+  const rows = Array.from(sheet.querySelectorAll<HTMLElement>('[data-field]'));
+  const remember = byId('remember') as HTMLInputElement;
+  const copy = byId('copy') as HTMLButtonElement;
+  const blankSession = new URLSearchParams(location.search).get('blank') === '1';
+  const key = 'nubo:tools:v1:caregiver-handoff-builder';
+  const inputs = [...editor.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input:not([type=checkbox]), textarea')];
+  const routine = (input: HTMLInputElement | HTMLTextAreaElement) => input.type === 'date' || input.type === 'time';
+  let saving = !blankSession;
+  let started = false;
+  let completed = false;
+  let text = '';
+
+  function showStorage() {
+    byId('remember-option').hidden = !saving;
+    byId('clear').hidden = blankSession;
+    byId('storage-note').textContent = blankSession
+      ? 'This sheet won’t load an old note or save what you type. Copy or print it before you leave.'
+      : !saving ? 'Saving is off. Your edits stay on this page.'
+      : remember.checked ? 'This browser saves everything you enter, including contact details. Nothing is sent to Nubo.'
+      : 'Only the date and times are saved in this browser. Nothing you enter goes to Nubo.';
+  }
+
+  function restore() {
+    // A shared blank link must never touch a returning visitor’s saved note.
+    if (blankSession) return;
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      if (data?.version !== 1 || !data.inputs) return;
+      remember.checked = data.remember === true;
+      for (const input of inputs) {
+        const value = data.inputs[input.id];
+        if (typeof value === 'string' && (routine(input) || (remember.checked && value.length <= input.maxLength))) {
+          input.value = value;
+          if (!input.validity.valid) input.value = '';
+        }
+      }
+      byId('restored').hidden = !inputs.some(input => input.value);
+    } catch {
+      saving = false;
+      byId('storage-status').textContent = 'Saved entries couldn’t be read. You can still make a note here.';
+    }
+  }
+
+  function save() {
+    if (!saving) return;
+    const values = inputs.filter(input => input.value && input.validity.valid && (routine(input) || remember.checked));
+    try {
+      if (values.length === 0) localStorage.removeItem(key);
+      else localStorage.setItem(key, JSON.stringify({
+        version: 1, savedAt: Date.now(), remember: remember.checked,
+        inputs: Object.fromEntries(values.map(input => [input.id, input.value])),
+      }));
+    } catch {
+      saving = false;
+      byId('storage-status').textContent = 'This browser couldn’t update storage. Clear site data to remove any earlier entries.';
+    }
+  }
+
+  function clear(fresh: boolean) {
+    saving = false;
+    remember.checked = false;
+    byId('restored').hidden = true;
+    let message = fresh ? 'Started a blank sheet.' : 'Saved copy deleted. Your note is still here, but changes won’t be saved.';
+    if (fresh) {
+      for (const input of inputs) input.value = '';
+      started = completed = false;
+      update();
+    }
+    if (!blankSession) {
+      try {
+        localStorage.removeItem(key);
+        if (fresh) {
+          saving = true;
+          message += ' The old note was deleted.';
+        }
+      } catch {
+        message = 'Couldn’t clear browser storage. Clear site data in your browser settings to remove earlier entries.';
+      }
+    }
+    byId('storage-status').textContent = message;
+    showStorage();
+  }
+
+  function readEntry(id: string) {
+    const input = field(id);
+    const value = input.validity.valid ? input.value.trim() : '';
+    if (id === 'date') {
+      return value ? new Date(value + 'T12:00:00').toLocaleDateString('en-US', { dateStyle: 'long' }) : '';
+    }
+    const time = (document.getElementById(id + '-time') as HTMLInputElement | null)?.value;
+    if (!time) return value;
+    const [hour, minute] = time.split(':');
+    const clock = (Number(hour) % 12 || 12) + ':' + minute + (Number(hour) < 12 ? ' AM' : ' PM');
+    return [clock, value].filter(Boolean).join(' · ');
+  }
+
+  function update() {
+    const lines: string[] = [];
+    for (const row of rows) {
+      const value = readEntry(row.dataset.field!);
+      row.querySelector('dd')!.textContent = value;
+      if (value) lines.push(row.querySelector('dt')!.textContent + '\n' + value);
+    }
+    text = lines.length ? ['For the next shift', ...lines].join('\n\n') : '';
+    sheet.classList.toggle('filled', Boolean(text));
+    copy.disabled = !text;
+    byId('review').textContent = text ? 'Check the day, times and contact details before sharing.'
+      : 'Your entries will appear here. You can print the empty sheet now.';
+    byId('copy-status').textContent = '';
+    byId('manual').hidden = true;
+    field('copy-text').value = '';
+  }
+
+  editor.addEventListener('change', event => {
+    if (event.target instanceof HTMLInputElement) event.target.reportValidity();
+  });
+  editor.addEventListener('input', event => {
+    if (!started && event.target !== remember) {
+      started = true;
+      track('tool-start');
+    }
+    update();
+    save();
+    showStorage();
+    if (started && !completed && inputs.some(input => input.id !== 'date' && input.value.trim())) {
+      completed = true;
+      track('tool-complete');
+    }
+  });
+
+  copy.addEventListener('click', async () => {
+    const note = text;
+    try {
+      await navigator.clipboard.writeText(note);
+      byId('copy-status').textContent = 'Note copied.';
+      track('tool-copy');
+    } catch {
+      byId('manual').hidden = false;
+      field('copy-text').value = note;
+      field('copy-text').select();
+    }
+  });
+  byId('clear').addEventListener('click', () => clear(false));
+  byId('reset').addEventListener('click', () => clear(true));
+  function printSheet(blank: boolean) {
+    sheet.classList.toggle('printing-blank', blank);
+    track('tool-print');
+    window.print();
+  }
+  window.addEventListener('afterprint', () => sheet.classList.remove('printing-blank'));
+  byId('print').addEventListener('click', () => printSheet(false));
+  byId('blank').addEventListener('click', () => printSheet(true));
+  restore();
+  update();
+  showStorage();
+  editor.hidden = byId('actions').hidden = false;
+</script>
+
+<style>
+  [hidden] { display: none !important; }
+  h2 { font-size: clamp(1.6rem, 3vw, 2.35rem); }
+  .workspace { display: grid; gap: 2rem; padding-bottom: var(--section-space); }
+  #editor, .output, .next .container > * { min-width: 0; }
+  .row, .buttons { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: center; justify-content: space-between; }
+  .text-link { background: transparent; border: none; }
+  button.text-link { min-height: 44px; font-size: 1rem; }
+  #editor p, .controls p { color: var(--color-text-secondary); font-size: 1rem; line-height: 1.45; margin-top: .5rem; }
+  #storage-note { font-size: .9375rem; color: var(--color-brand-dark); }
+  p[role=status]:empty { margin: 0; }
+  #editor #restored { color: var(--color-brand-dark); font-weight: 650; }
+  fieldset, label { border: 0; display: block; margin-top: 1rem; min-width: 0; }
+  legend, label { font-weight: 650; font-size: 1rem; }
+  input:not([type=checkbox]), textarea {
+    color: var(--color-text);
+    background: white;
+    display: block;
+    border: 1px solid #86969d;
+    border-radius: .625rem;
+    padding: .625rem .75rem;
+    min-height: 48px;
+    margin-top: .25rem;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.4;
+    width: 100%;
+    min-width: 0;
+  }
+  input::placeholder, textarea::placeholder { color: #59666d; opacity: 1; }
+  #date { max-width: 15rem; }
+  textarea { resize: vertical; }
+  .entry { display: grid; gap: .25rem .625rem; }
+  .remember { display: flex; gap: .75rem; align-items: center; min-height: 44px; cursor: pointer; }
+  .remember input { flex: none; width: 1.375rem; height: 1.375rem; accent-color: var(--color-brand); }
+  .paper {
+    padding: clamp(1.25rem, 4vw, 2.25rem);
+    border-radius: var(--radius-xl);
+    color: var(--color-brand-dark);
+    background: var(--color-canvas);
+  }
+  .paper h2 { margin-bottom: .5rem; }
+  dt { font-family: var(--font-display); font-weight: 700; }
+  dd { color: var(--color-text); white-space: pre-wrap; overflow-wrap: anywhere; }
+  dl div { padding: .625rem 0; border-bottom: 1px solid #d3cbbd; }
+  dl:not(.filled) div { min-height: 3.625rem; }
+  .print-only { display: none; }
+  .buttons { margin-top: 1rem; gap: .75rem; }
+  .buttons > button { flex: 1 1 auto; padding: .75rem; }
+  .buttons > button:disabled { background: var(--color-bg-soft); color: var(--color-text-secondary); cursor: default; }
+  .next { background: var(--color-bg-soft); padding-block: var(--section-space); }
+  .next .container { display: grid; gap: 1.5rem; align-items: center; }
+  .next p { max-width: 56ch; margin-block: 1rem; }
+  .help { max-width: 48rem; padding-block: var(--section-space); }
+  .help h3 { font-size: 1.375rem; margin-top: 2rem; }
+  .help p { margin-top: .75rem; }
+  .help .source { color: var(--color-text-secondary); font-size: 1rem; margin-top: 2rem; }
+  @media (min-width: 25rem) {
+    .entry { grid-template-columns: 9.25rem minmax(0, 1fr); }
+  }
+  @media screen {
+    .filled div:has(dd:empty) { display: none; }
+  }
+  @media screen and (min-width: 52rem) {
+    .jump { display: none; }
+    .workspace { grid-template-columns: 1.12fr 1fr; column-gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+    .output { position: sticky; top: 1rem; }
+    .next .container { grid-template-columns: 1.6fr 1fr; }
+  }
+  @media print {
+    @page { margin: 15mm; }
+    .next, .help, #editor, .controls, .printing-blank dd, .filled:not(.printing-blank) div:has(dd:empty) { display: none; }
+    .workspace, .paper { display: block; padding: 0; background: white; color: black; }
+    .print-only { display: block; margin-top: 6mm; font-size: 10pt; }
+    h2 { font-size: 20pt; }
+    dl div { break-inside: avoid; padding-block: 3mm; border-color: #889498; font-size: 12pt; }
+    dl:not(.filled) div, dl.printing-blank div { min-height: 28mm; }
+  }
+</style>

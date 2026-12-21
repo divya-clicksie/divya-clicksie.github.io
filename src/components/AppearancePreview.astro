@@ -1,0 +1,168 @@
+---
+const modes = [
+  { id: 'colorful', name: 'Colorful', plan: 'Nubo Plus', note: 'Spot sleep, nursing and bottles by their colors.' },
+  { id: 'dark', name: 'Dark', plan: 'Free', note: 'Keep the background dark or follow your phone’s appearance settings.' },
+  { id: 'ember', name: 'Midnight Ember', plan: 'Nubo Plus', note: 'Set your night hours. Nubo switches back to your usual colors in the morning.' },
+];
+const entries = [
+  { kind: 'sleep', name: 'Sleep', last: 'Awoke 46m ago', today: '9h 55m sleep · 2 naps' },
+  { kind: 'nursing', name: 'Nursing', last: '38m ago · 35m', today: '35m · 1 feed' },
+  { kind: 'formula', name: 'Formula feed', last: '22m ago · 3 oz', today: '14.5 oz · 6 feeds' },
+];
+---
+
+<div class="comparison">
+  <div class="switcher" role="radiogroup" aria-label="Preview an appearance">
+    {modes.map(mode => (
+      <label>
+        <input type="radio" name="nubo-appearance-preview" value={mode.id} checked={mode.id === 'colorful'} />
+        <span>{mode.name}</span>
+        <small>{mode.plan}</small>
+      </label>
+    ))}
+  </div>
+  <ul aria-label="Ella’s Quick Actions">
+    {entries.map(entry => (
+      <li class={entry.kind}>
+        <div>
+          <span>{entry.name}</span>
+          <b>{entry.last}</b>
+          <small>Today · {entry.today}</small>
+        </div>
+        {entry.kind === 'nursing' ? (
+          <div class="sides">
+            <span><i class="left"></i>Left</span>
+            <span><i class="right"></i><u>Right</u></span>
+          </div>
+        ) : <i></i>}
+      </li>
+    ))}
+  </ul>
+  <div class="notes" aria-live="polite">
+    {modes.map(mode => <p class={mode.id}>{mode.note}</p>)}
+  </div>
+</div>
+
+<style>
+  .comparison {
+    container-type: inline-size;
+    --screen: #0b0201;
+    --tile: #210c09;
+    --ink: #ff826a;
+    --secondary: #f07963;
+    --icon: #fe7052;
+    --surface: linear-gradient(130deg, #3d1511, #1b0806);
+    --rim: #823427;
+  }
+  .switcher {
+    display: grid;
+    grid-template-columns: 1fr .8fr 1.5fr;
+    background: #11040377;
+    padding: 3px;
+    border: 1px solid #ffd8c63d;
+    border-radius: 1.25rem;
+  }
+  label {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: .2em;
+    padding: .55em 0;
+    min-height: 44px;
+    font: 650 clamp(.8125rem, 4.25cqw, 1.125rem)/1.2 var(--font-body);
+    border-radius: 1rem;
+    cursor: pointer;
+  }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  label small { font-size: .82em; font-weight: 500; }
+  label:hover { background: #ffffff12; }
+  label:has(:checked) { background: var(--accent); color: #390b06; }
+  label:has(:focus-visible) { outline: 2px solid white; outline-offset: 2px; }
+
+  .comparison:has([value="dark"]:checked) {
+    --screen: #000;
+    --tile: #1d1d20;
+    --ink: white;
+    --secondary: #b3b3bb;
+    --icon: #d3d3d8;
+    --surface: linear-gradient(135deg, #303034, #171719);
+    --rim: #414145;
+  }
+  .comparison:has([value="colorful"]:checked) {
+    --screen: #faf4e8;
+    --ink: white;
+    --secondary: white;
+    --surface: white;
+    --rim: transparent;
+  }
+  ul {
+    list-style: none;
+    margin: 2.5cqw 0;
+    padding: 3.6cqw;
+    display: grid;
+    gap: 2.3cqw;
+    background: var(--screen);
+    border-radius: 7cqw;
+    box-shadow: inset 0 0 0 1px #ffffff21, 0 .5rem 1rem #0002;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2.8cqw 4cqw;
+    min-height: 25cqw;
+    border-radius: 4cqw;
+    font: 500 clamp(.8125rem, 4cqw, 1.125rem)/1.22 var(--font-body);
+    color: var(--ink);
+    background: var(--tile);
+    box-shadow: inset 0 0 0 1px var(--rim), 0 .25em .75em #0002;
+  }
+  .sleep { --color: var(--color-sleep); --label: #b495fb; --symbol: url('/images/handoff/sleep.svg'); }
+  .nursing { --color: var(--color-nursing); --label: #ee80ba; }
+  .formula { --color: var(--color-formula); --label: #ff8677; --symbol: url('/images/handoff/bottle.svg'); }
+  .comparison:has([value="colorful"]:checked) li {
+    --tile: var(--color);
+    --icon: var(--color);
+    box-shadow: inset 0 .15em .35em #ffffff26, 0 .35em .85em #2314052b;
+  }
+  .comparison:has([value="dark"]:checked) li > div:first-child > span { color: var(--label); }
+  b { display: block; font-size: 1.26em; font-weight: 650; margin: .18em 0; }
+  li small { color: var(--secondary); font-size: .91em; font-weight: 400; }
+  .sides { display: flex; gap: 3.5cqw; text-align: center; font-size: .91em; }
+  .left { --symbol: url('/images/handoff/nursing-left.svg'); }
+  .right { --symbol: url('/images/handoff/nursing-right.svg'); }
+  .sides i { margin-bottom: .2em; }
+  u { text-underline-offset: .13em; }
+  i {
+    display: grid;
+    place-items: center;
+    width: 14cqw;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--rim);
+    box-shadow: 0 .23em .66em #0003;
+  }
+  i::before {
+    content: "";
+    width: 68%;
+    aspect-ratio: 1;
+    mask: var(--symbol) center / contain no-repeat;
+    background: var(--icon);
+  }
+  .notes {
+    text-wrap: balance;
+    text-align: center;
+    min-height: 2.7em;
+    font-size: clamp(.92rem, 4.5cqw, 1.125rem);
+    line-height: 1.35;
+  }
+  p { display: none; }
+  .comparison:has([value="colorful"]:checked) .colorful,
+  .comparison:has([value="dark"]:checked) .dark,
+  .comparison:has([value="ember"]:checked) .ember { display: block; }
+  @media (prefers-reduced-motion: no-preference) {
+    ul, li, li span, li small, i::before { transition: background-color .22s, color .22s, box-shadow .22s; }
+  }
+</style>

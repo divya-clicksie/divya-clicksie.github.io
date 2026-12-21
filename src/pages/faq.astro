@@ -2,380 +2,319 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import StoreLinks from '../components/StoreLinks.astro';
+import { amazonURL, links } from '../data/destinations';
+import {
+  onDevice, hasForecasts, forecastsQualifier, hasNursingControls, nursingQualifier, hasPlusSharing,
+  pumpingQualifier, hasImprints, imprintsQualifier, hasHuckleberryImport, huckleberryQualifier,
+} from '../data/productFacts';
 
-const title = 'FAQ | Nubo Baby Tracker | Common Questions Answered';
-const description = 'Frequently asked questions about the Nubo baby activity tracker. Learn about setup, battery life, caregiver sharing, app compatibility, and more.';
+const title = 'Nubo Baby Tracker FAQ | App, Sharing, Plus and Remote Help';
+const description = 'Find answers about free baby tracking, caregiver invites, Nubo Plus billing, switching phones, account deletion and pairing a Nubo Remote.';
 
-const faqs = [
+const groups = [
   {
-    q: "Who is Nubo best for?",
-    a: "Nubo is best for families who want baby tracking to be fast, shared, and forgiving. It works well for newborn parents managing night feeds, forgotten logs, hands-full moments, and multiple caregivers. You can use the free app on its own, add Nubo Plus for advanced tools, or add the quick-log device when opening your phone is inconvenient."
+    id: 'getting-started', label: 'Start', heading: 'Getting started',
+    questions: [
+      {
+        q: 'Is Nubo Baby Tracker free?',
+        a: 'Yes. Track feeds, sleep, diapers, medicine, growth and notes for free on iPhone and Android. Quick Log, English voice logging, cloud backup and unlimited caregivers are included. Nubo Plus and Nubo Remote are optional.',
+      },
+      {
+        q: 'Do I need an account or internet connection?',
+        a: `You can start on one phone without an account and log offline. Sign in to share with caregivers or to track pumping privately${onDevice(pumpingQualifier)}. Connect to the internet to sync updates with caregivers or back up to your cloud account.`,
+      },
+      {
+        q: 'Which phones and watches work?',
+        a: 'Nubo works on iOS 18 or later and Android 11 or later. A compatible Apple Watch running watchOS 11 or later can log feeds, sleep, diapers and activities for free with a paired iPhone. Live Activities on iPhone require Plus.',
+      },
+      {
+        q: 'Can I move logs from another tracker?',
+        a: `Import supported Nara Baby and Nubo CSV records free on iPhone and Android.${hasHuckleberryImport ? ` Huckleberry CSV import is free ${huckleberryQualifier || 'on iPhone and Android'}.` : ''} Check the baby, time zone, notes and duplicates first. Private pumping records require sign-in${onDevice(pumpingQualifier)}. Direct import from Baby Tracker by Nighp hasn’t been verified. CSV export from Nubo requires Plus.`,
+      },
+    ],
+    related: [['App compatibility', links.releases], ['Switching to Nubo', links.migration], ['Huckleberry vs Nubo', links.huckleberry]],
   },
   {
-    q: "How is Nubo different from other baby tracker apps?",
-    a: "Many baby tracker apps rely only on phone-based logging. Nubo combines a free baby tracker app, voice catch-up, caregiver sync, privacy-first design, and an optional device with dedicated event buttons. That means families can log in the app, say what happened later, share the timeline with caregivers, or tap the matching device button when their hands are full."
+    id: 'tracking', label: 'Logging', heading: 'Logging and sleep',
+    questions: [
+      {
+        q: 'What if I forgot a feed?',
+        a: 'Add it manually with the original time, or say “She had three ounces of formula at 2:14 AM” in the app. Check the time, amount and milk type before saving.',
+      },
+      {
+        q: 'How can I log a bottle quietly?',
+        a: 'Set your usual amount per tap in Quick Actions. With 1 oz per tap, tap Formula three times for a 3 oz bottle. Check the total against what your baby drank.',
+      },
+      {
+        q: 'Where does my voice go?',
+        a: 'Nubo processes English speech on your phone, even offline. A saved entry can include a transcript that syncs with caregivers once connected. Alexa uses Amazon’s voice service and requires a linked account, an internet connection and Nubo Plus.',
+      },
+      {
+        q: 'Can I track sleep from birth?',
+        a: 'Yes. Start a timer when your baby falls asleep and stop it when they wake. You can look back at the last wake, nap length and time awake between logged sleeps in Journal.',
+      },
+      ...(hasForecasts ? [{
+        q: `When can I see Sleep Forecasts${onDevice(forecastsQualifier)}?`,
+        a: 'Free estimates start at 3 months, or 3 months after the due date for babies born early. They end before 19 months from birth. At six months, for example, Nubo can estimate when to wind down once there’s enough similar sleep history.',
+      }, {
+        q: `Why might a sleep estimate be missing${onDevice(forecastsQualifier)}?`,
+        a: 'Stop the Sleep timer in Quick Actions on this phone when your baby wakes. A late edit, a timer stopped on another phone, too few similar days or unusual timing can leave no estimate. You can choose Pause today or hide estimates for that baby on this phone.',
+      }] : []),
+      {
+        q: 'Can Nubo answer medical questions?',
+        a: 'Nubo is for recording and reviewing daily routines. It isn’t a medical device or a source of medical advice. Take questions about your baby’s health to a qualified healthcare professional.',
+      },
+    ],
+    related: [['Tap example', links.quickLog], ['Voice example', links.voice], ['Sleep tracking', links.sleep], [hasForecasts ? 'How Sleep Forecasts work' : 'Reading sleep history', links.sleepGuide], ['Alexa setup', '/alexa/']],
   },
   {
-    q: "Does using Nubo mean more screen time?",
-    a: "No. Nubo is built to support caregiving, not compete with it. The optional device logs feeds, sleep, and diapers with dedicated event buttons, so you can mark the moment without unlocking, scrolling, or pulling your attention off the baby. When you do use the app, voice catch-up and Quick Log keep entries short. The goal is not more screen time, it is better caregiving coordination. The <a href=\"/device/\">device page</a> explains the screen-free approach."
+    id: 'sharing', label: 'Caregivers', heading: 'Caregivers and privacy',
+    questions: [
+      {
+        q: 'How do I share a baby profile across iPhone and Android?',
+        a: 'Each person signs in separately. The profile owner opens Caregivers, taps Add Caregiver and chooses Ongoing or Temporary access. Keep the invitation open and show the QR code only to the person you want to invite. They scan it in Nubo to join. Both phones need a connection to sync.',
+      },
+      {
+        q: 'How does Temporary Caregiver Access work?',
+        a: 'It’s free on iPhone and Android. As the profile owner, choose Temporary, set a duration and decide whether to share recent logs before showing the QR code. The time starts when the caregiver joins. Once the time is up, reopen Nubo on the same phone while online. Nubo removes the caregiver automatically. Their phone updates when it syncs.',
+      },
+      {
+        q: 'What can my sitter see?',
+        a: `With temporary access, you choose whether to share recent logs so your sitter can check the last feed, nap or diaper change. On iPhone, the option is called “Share logs from the last 24 hours.” With ongoing access, a sitter can see earlier shared logs, notes and saved voice transcripts.${hasNursingControls ? ` The owner can hide side details for nursing logged by others${onDevice(nursingQualifier)}. The sitter still sees the total nursing time. This changes the view in Nubo. Records can still sync.` : ''}`,
+      },
+      {
+        q: 'Can someone else log a bottle without seeing my pumping history?',
+        a: `Yes. Sign in${onDevice(pumpingQualifier)} to track pumping privately for free. Your partner can use their own account to log a 3 oz bottle of pumped milk. Caregivers see the bottle after sync. Your 4 oz pump session stays private, even if a caregiver has Plus.`,
+      },
+      {
+        q: 'How do I stop sharing with someone?',
+        a: `The profile owner can remove them in Caregivers. After sync, they stop receiving updates.${hasPlusSharing ? ' Plus shared through that connection also ends.' : ''} Removing access can’t recall a screenshot or file you already sent.`,
+      },
+      {
+        q: 'Do Messages and Care Vault have the same rules?',
+        a: 'You can receive Messages for free. Sending requires Plus for the profile owner. Messages go to all caregivers and stay visible for seven days. A signed-in owner needs Plus to edit and share Care Vault. Permitted caregivers get read-only access to the shared details.',
+      },
+    ],
+    related: [['Caregiver setup', '/caregivers/#invite'], ['Temporary access', '/caregivers/#temporary-caregiver-access'], ['Sharing a log with a nanny', '/blog/caregiver/how-to-share-baby-tracking-with-nanny/'], ['Private pumping', '/exclusive-pumping/'], ['Privacy overview', '/privacy/']],
   },
   {
-    q: "What does Nubo track?",
-    a: "The Nubo device has dedicated one-tap buttons for core newborn logs like feeds, sleep, and diapers. The free Nubo app supports a fuller baby timeline, including feeds, sleep, diapers, medicine, growth, notes, voice catch-up, and caregiver sharing. See the <a href=\"/device/\">device page</a> for what the device buttons cover, or the <a href=\"/app/\">app page</a> for the full timeline and advanced logs."
+    id: 'billing', label: 'Billing', heading: 'Nubo Plus and billing',
+    questions: [
+      {
+        q: 'Who needs to subscribe?',
+        a: hasPlusSharing
+          ? 'No one needs Plus for shared tracking. Any approved caregiver with a verified, active subscription linked to their Nubo account automatically shares Plus with approved caregivers on that baby’s profile after sync. It works from iPhone to Android and the other way around. The purchaser manages billing. Existing subscriptions keep renewing unless canceled separately.'
+          : 'No one needs Plus for shared tracking. If you want extras like Auto Reminders and CSV export, check Plus access in your app. The purchaser manages billing. Each store shows its price and renewal terms before you subscribe.',
+      },
+      {
+        q: 'Does the Plus Preview turn into a charge?',
+        a: 'No. Eligible users can get a one-time 14-day Preview when creating a profile after birth or confirming their baby’s arrival. Existing Plus access or a paired Remote can affect eligibility. Some older Previews last seven days. Preview ends automatically. A store subscription is separate.',
+      },
+      {
+        q: 'How do I cancel?',
+        a: 'Use the store account that paid for Plus. On iPhone, open Settings, tap your name, then Subscriptions. On Android, open Google Play, then Payments & subscriptions and Subscriptions. Select Nubo and cancel. Check the end date there. Deleting Nubo or your account doesn’t cancel billing.',
+      },
+      {
+        q: 'How do I restore a purchase?',
+        a: 'Use the same Apple or Google account that paid. Open the Plus screen in Nubo and choose Restore Purchases. If you switched platforms or still don’t see Plus, contact support before subscribing again. Restoring purchases is separate from restoring logs.',
+      },
+      {
+        q: 'What happens when Plus expires?',
+        a: `Your logs, daily tracking and free caregiver sync remain available.${hasPlusSharing ? ' Shared access from that subscription ends after sync.' : ''} Another valid source of Plus still applies. Without one, you lose Plus tools like Auto Reminders and CSV export. The owner can still read existing Care Vault entries.`,
+      },
+    ],
+    related: [['Compare plans', '/pricing/'], ['Apple billing help', 'https://support.apple.com/en-us/118428'], ['Google Play billing help', 'https://support.google.com/googleplay/answer/7018481?hl=en']],
   },
   {
-    q: "Do I need the app to use the Nubo device?",
-    a: "You can tap the Nubo device buttons right away to save logs, even before connecting the app. To view your timeline, sync history, invite caregivers, edit logs, or use trends and insights, you'll use the free Nubo app. The <a href=\"/device/\">device page</a> covers physical logging, and the <a href=\"/app/\">app page</a> covers the shared timeline."
+    id: 'account', label: 'Accounts', heading: 'Backups, exports and accounts',
+    questions: [
+      {
+        q: 'What if I lost my phone or changed phones?',
+        a: 'On a replacement phone, sign in to the same Nubo and cloud accounts. Check Backup & Restore in Settings for an existing backup in iCloud on iPhone or Google Drive on Android. The profile owner restores the backup. An invited caregiver can ask the owner to reconnect them. Signing in alone can’t recover local-only entries.',
+      },
+      {
+        q: 'Should I sign out to troubleshoot?',
+        a: 'Check your latest successful backup first. Signing out can clear local records and disconnect caregivers. If you’re unsure which entries are backed up, contact support before signing out or reinstalling.',
+      },
+      {
+        q: 'Can I keep a copy of my logs?',
+        a: 'You can save a visual summary from Journal. Exporting baby logs as a CSV spreadsheet requires Plus. Review the contents of any file before sending it outside Nubo.',
+      },
+      {
+        q: 'Can I ask about an import without uploading my file?',
+        a: 'Yes. Email Nubo support and mention which app you exported from. Leave the file out. Sending an in-app import support request uploads the CSV for troubleshooting, including any personal notes it contains.',
+      },
+      {
+        q: 'How do I delete my Nubo account?',
+        a: 'Review your cloud backups first. In Nubo Settings, choose Delete Account and read the confirmation. This affects profiles you own and your connections with caregivers. Check iCloud or Google Drive and files you exported separately. Manage store subscriptions in the store that billed you.',
+      },
+    ],
+    related: [['Where your baby’s logs go', '/blog/privacy/nubo-privacy-architecture/'], ['Backup and deletion policy', '/privacy-policy/#deletion'], ['Get account help', '/contact/']],
   },
+  ...(hasImprints ? [{
+    id: 'imprints', label: `Imprints${onDevice(imprintsQualifier)}`, heading: `Nubo Imprints${onDevice(imprintsQualifier)}`,
+    questions: [
+      {
+        q: `Where do I find Nubo Imprints${onDevice(imprintsQualifier)}?`,
+        a: 'Tap Imprints on your baby’s tab to see sample art. Add your baby’s birth date so Nubo can use your logs to create personal keepsakes after each eligible period ends. Earlier logs can count. You don’t need a Nubo Remote.',
+      },
+      {
+        q: `Which Imprints can I keep for free${onDevice(imprintsQualifier)}?`,
+        a: 'Save or share your original PNG for the latest eligible period for free. In-app samples are for viewing. Nubo Plus adds custom dates, design options, templates for your own words and print-ready PDFs.',
+      },
+      {
+        q: `What can a picture from Imprints${onDevice(imprintsQualifier)} reveal?`,
+        a: 'You choose who receives the file. Look for names, dates and routine totals first. For example, the Milk Bar design can show your total pumping time. Recipients may keep copies.',
+      },
+    ],
+    related: [[`Explore Nubo Imprints${onDevice(imprintsQualifier)}`, '/imprints/'], ['Sharing a picture', '/privacy/#imprints']],
+  }] : []),
   {
-    q: "Can I use Nubo without buying the device?",
-    a: "Yes. The Nubo app is free on iPhone and Android and can be used without the device. The device is optional and adds dedicated physical buttons for moments when opening your phone is inconvenient. Start from the <a href=\"/app/\">free app page</a> to download."
+    id: 'remote', label: 'Remote', heading: 'Nubo Remote setup and help',
+    questions: [
+      {
+        q: 'How do I pair a Nubo Remote?',
+        a: 'Turn on Bluetooth and give Nubo permission to use it. Open your baby’s profile in the app, start Remote setup and keep the Remote close to the phone. Choose your Remote and follow the prompts. Set the milk amount per press before logging bottles.',
+      },
+      {
+        q: 'Why can’t another caregiver see a Remote entry?',
+        a: 'There are two connections to check. The Remote saves the time of the button press until a paired phone is nearby. Turn on Bluetooth and open Nubo beside the Remote. Once the entry appears, the phones need internet access to share it with other caregivers.',
+      },
+      {
+        q: 'How do I reconnect or reset the Remote?',
+        a: 'Check Bluetooth permissions and try pairing nearby. If you removed the Remote, follow the pairing help in the app to clear the old Bluetooth connection and reset the Remote. Contact support if you’re still unable to pair. You don’t need to delete your Nubo account.',
+      },
+      {
+        q: 'How long does Nubo Plus last with my Remote?',
+        a: 'Nubo Plus is included for the life of your Remote. After pairing, the Remote automatically connects to nearby phones over Bluetooth in the background. Each phone only needs to connect once every 30 days. If a phone is away longer, Plus from the Remote pauses on that phone until it reconnects. The buttons, free app and any other Plus access still work.',
+      },
+      {
+        q: 'What battery does it take?',
+        a: 'The Remote uses a replaceable CR2032 coin battery. Follow the included guide and secure the battery cover. Keep the Remote and new or used batteries out of children’s reach.',
+      },
+      {
+        q: 'What comes with the Remote?',
+        a: 'Look for the magnetic mount, lanyard, milk volume sticker and guides. Check Amazon for the current package, pricing and availability. Use Your Orders on Amazon for delivery details or returns.',
+      },
+    ],
+    related: [['See the Remote', '/device/'], ['Buy on Amazon', amazonURL], ['Coin battery safety', 'https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Button-Cell-Coin-Battery-Information-Center']],
   },
-  {
-    q: "Does the Nubo device need Wi-Fi or internet?",
-    a: "No. The Nubo device does not use Wi-Fi and does not need an internet connection to save logs. It syncs to the app over Bluetooth when your phone is nearby."
-  },
-  {
-    q: "How does Nubo sync with the app?",
-    a: "Nubo syncs via Bluetooth Low Energy. When your phone is nearby, the app automatically pulls new activity data from the device. No Wi-Fi or internet connection is needed for syncing. For the full flow, read <a href=\"/blog/product/nubo-bluetooth-sync/\">how Nubo Bluetooth sync works</a>."
-  },
-  {
-    q: "What phones are compatible?",
-    a: "The Nubo app is available for iOS (iPhone) and Android. It requires Bluetooth Low Energy support, which is standard on any phone released in the last several years. Start from the <a href=\"/app/\">free app page</a> to choose App Store or Google Play."
-  },
-  {
-    q: "How long does the battery last?",
-    a: "Nubo uses a standard coin cell battery (CR2032) that lasts several months with typical use. An extra battery is included in the box. No charging cables needed. The <a href=\"/device/\">device page</a> has the box contents and setup overview."
-  },
-  {
-    q: "Is Nubo waterproof?",
-    a: "Nubo can handle light splashes and everyday surface messes. Wipe it clean with a dry or slightly damp cloth. Do not rinse it under water, put it in the dishwasher, or submerge it."
-  },
-  {
-    q: "Can multiple caregivers use Nubo?",
-    a: "Yes. Anyone can tap Nubo device buttons to log activities. In the app, you can invite caregivers like a partner, grandparents, or nanny so everyone sees the same activity log. Learn more on the <a href=\"/caregivers/\">caregiver page</a>."
-  },
-  {
-    q: "How does Nubo Plus work with the Nubo device?",
-    a: "The Nubo device works with the free app. Any phone that pairs with or syncs from the device gets a 30-day Nubo Plus access window, and each later sync refreshes that window. This is separate from App Store or Google Play Nubo Plus subscriptions. See the <a href=\"/pricing/\">pricing page</a> for the household math."
-  },
-  {
-    q: "How does the device give caregivers Nubo Plus access?",
-    a: "When a caregiver phone pairs with or syncs from the device, that phone gets a 30-day Nubo Plus access window. Each later sync refreshes the 30-day window. This is why the device can be a strong value for households with nannies, grandparents, doulas, or daycare staff. See the <a href=\"/pricing/\">pricing page</a> for the household math."
-  },
-  {
-    q: "What happens if a caregiver only visits occasionally?",
-    a: "Nubo Plus access lasts 30 days after that caregiver's most recent sync. If it lapses, it reactivates the next time that caregiver syncs with your device. The <a href=\"/caregivers/\">caregiver page</a> explains how occasional helpers fit into the shared timeline."
-  },
-  {
-    q: "Does Nubo Plus work for me if my partner buys the device?",
-    a: "Yes. Nubo Plus access follows device use. It does not depend on which caregiver bought the device or which Apple or Google account made the purchase."
-  },
-  {
-    q: "Can my partner use Nubo too?",
-    a: "Yes. The free app supports unlimited caregivers. Nubo Plus tools belong to the App Store or Google Play account that buys Nubo Plus. Caregivers on separate store accounts usually need their own Nubo Plus subscription, or the device can grant Nubo Plus access when they use it. The <a href=\"/pricing/\">pricing page</a> compares those setups."
-  },
-  {
-    q: "Is my baby's data private?",
-    a: "Your baby activity data is stored locally on your phone, backups use your own iCloud or Google Drive, and caregiver sharing is end-to-end encrypted. We do not sell baby activity data. We only share information as needed to provide the service, support the app, or process purchases through third-party platforms, as described in our <a href=\"/privacy-policy/\">privacy policy</a>. Read the plain-English <a href=\"/privacy/\">privacy overview</a> for more."
-  },
-  {
-    q: "What happens to my data if my Nubo Plus access ends?",
-    a: "Your baby history remains available in the free app. Nubo Plus adds advanced tools, but ending Nubo Plus access does not erase your logs. The <a href=\"/app/\">free app page</a> shows what remains useful without upgrading."
-  },
-  {
-    q: "Is the free tier actually useful?",
-    a: "Yes. The <a href=\"/app/\">free Nubo app</a> includes routine tracking, unlimited caregivers, child profiles, cloud backup, offline mode, voice logging, quick logs, and the core timeline. Nubo Plus and the device are optional upgrades."
-  },
-  {
-    q: "Do I need to create an account?",
-    a: "No account is required to use the device or app. If you want to share data with other caregivers, you can create an optional account with just an email address."
-  },
-  {
-    q: "Where can I buy Nubo?",
-    a: "Nubo is available on <a href=\"https://www.amazon.com/nubo-Newborn-Activity-Tracker-Color/dp/B0CJLNBG4P?maas=maas_adg_465D5CB69C73F660B7AD38831E2D680B_afap_abs&ref_=aa_maas&tag=maas\" target=\"_blank\" rel=\"noopener noreferrer\">Amazon</a>. Free shipping with Prime. The companion app is free on the App Store and Google Play. You can compare options on the <a href=\"/pricing/\">pricing page</a>."
-  },
-  {
-    q: "What if I have a second baby?",
-    a: "The app supports multiple child profiles, and the device can keep working for a future baby. A one-time device purchase can be especially useful for families planning beyond one newborn stage. Compare app, Nubo Plus, and device paths on the <a href=\"/pricing/\">pricing page</a>."
-  },
-  {
-    q: "Can I return the device?",
-    a: "Nubo is sold through Amazon, so returns follow Amazon's standard return policy. You can review device pricing and purchase reassurance on the <a href=\"/pricing/\">pricing page</a>."
-  },
-  {
-    q: "What comes in the box?",
-    a: "The Nubo device (with battery installed), a milk volume sticker, a magnetic mount sticker, an extra CR2032 battery, a lanyard, and setup and user guides. See the <a href=\"/device/\">device page</a> for the setup and box overview."
-  },
-  {
-    q: "How do I mount or carry Nubo?",
-    a: "Nubo has a built-in magnet. Use the included magnetic sticker to mount it on your fridge, crib, or anywhere convenient. You can also clip it to a bag or wear it with the included lanyard."
-  },
-  {
-    q: "Can I export my data?",
-    a: "Yes. Nubo Plus includes PDF and CSV export for your baby's activity data. This is helpful for pediatrician visits or keeping personal records. Your timeline stays available in the free app even if you do not use Nubo Plus. The <a href=\"/app/\">app page</a> covers the app-first tools in more detail."
-  },
-  {
-    q: "Is Nubo good for exclusive pumping?",
-    a: "Yes. Nubo separates the two records exclusive pumping families usually need: pumped milk bottles are baby feeds in the shared timeline, while Nubo Plus private pumping tracks milk output for the person who pumped. Caregivers can help log baby intake without seeing private pumping sessions. The <a href=\"/exclusive-pumping/\">exclusive pumping page</a> explains the setup."
-  },
-  {
-    q: "Can caregivers see my pumping data?",
-    a: "No. Nubo Plus includes a private pumping tracker for milk output. Pumping data is not in the shared baby log, not in caregiver sync, and not visible to partners, nannies, grandparents, or other collaborators. Read the <a href=\"/blog/privacy/pumping-tracker-private-data/\">exclusive pumping privacy guide</a> for the full design."
-  },
-  {
-    q: "Does Nubo predict when my baby should nap or sleep?",
-    a: "No, and that is a deliberate choice. Nubo shows you what you logged and helps you spot patterns. It does not tell you the precise time your baby should sleep. Infant sleep is variable and shaped by age, feeding, growth, illness, and temperament. A confident prediction can turn normal variation into something that feels like a failure. Nubo is designed to support your judgment, not replace it."
-  },
-  {
-    q: "Does Nubo have an AI medical advisor or health chatbot?",
-    a: "No. A chatbot cannot examine your baby, check breathing or hydration, or take responsibility for a missed urgent symptom. It can sound confident even when the answer is incomplete or wrong. For medical concerns, Nubo directs you to qualified professionals. Nubo is a tracker, not a doctor. Read <a href=\"/blog/product/why-nubo-does-not-predict-your-baby/\">why we made this choice</a> for the full reasoning."
-  },
-  {
-    q: "Is Nubo a medical device?",
-    a: "No. Nubo is a consumer wellness product designed to help parents track daily baby activities. It is not intended to diagnose, treat, cure, or prevent any medical condition. Always consult your pediatrician for medical advice."
-  },
-  {
-    q: "How do I get help or report an issue?",
-    a: "Email us at <a href=\"mailto:support@clicksie.io\">support@clicksie.io</a>. We typically respond within one business day. You can also visit our <a href=\"/contact/\">contact page</a>."
-  },
-  {
-    q: "How do I pair Nubo with my phone?",
-    a: "Open the Nubo app, tap Add Device, and hold Nubo close to your phone. The app will find it automatically via Bluetooth. The whole process takes about 30 seconds. No Wi-Fi or passwords needed. The <a href=\"/device/\">device page</a> has the setup overview."
-  },
-  {
-    q: "How do I reset Nubo?",
-    a: "First, remove Nubo from the app under Settings &gt; Devices. On iPhone, also open Bluetooth settings and choose \"Forget This Device\" for Nubo if it appears there. Then triple-click the + button on the device to reset pairing, or remove and reinsert the battery if needed. After that, open the Nubo app and tap Add Device again."
-  },
-  {
-    q: "Nubo isn't syncing with the app. What should I do?",
-    a: "Make sure Bluetooth is enabled on your phone and Nubo is within range (about 10 feet). Try closing and reopening the app. If it still won't sync, reset the device by removing and reinserting the battery, then re-pair. If the issue persists, email <a href=\"mailto:support@clicksie.io\">support@clicksie.io</a>."
-  },
-  {
-    q: "How do I replace the battery?",
-    a: "Slide open the battery cover on the back of the device and swap in a standard CR2032 coin cell. An extra battery is included in the box. No tools needed."
-  },
-  {
-    q: "Can I log activities manually in the app?",
-    a: "Yes. Open the app and tap the + button to add any activity with a custom time. This is useful if you forgot to tap the device or want to add a past event. See the <a href=\"/app/\">app page</a> for quick logging and catch-up options."
-  },
-  {
-    q: "Can I log by voice in the app?",
-    a: "Yes. Open Nubo and speak naturally, like 'Sophie had 4 ounces at 3pm, right side' or 'She napped from 1 to 2:30'. Nubo turns it into a structured log instantly. You can also pin free-form voice notes to any moment. In-app voice logging is free and unlimited, with no usage caps. See more on the <a href=\"/app/\">app page</a>."
-  },
-  {
-    q: "Does my voice get sent to the cloud?",
-    a: "In-app voice logging runs on your phone. Your audio stays local. Voice logging through Amazon Alexa runs on Amazon's servers, the same way every Alexa skill works."
-  },
-  {
-    q: "Do I need the Nubo device to use voice logging?",
-    a: "No. In-app voice logging works in the free Nubo app on its own. The device adds dedicated physical buttons for moments when your phone isn't within reach. The <a href=\"/compare/\">comparison page</a> shows where voice, Quick Log, and the device each fit."
-  }
 ];
-
 const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": faqs.map(faq => ({
-    "@type": "Question",
-    "name": faq.q,
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": faq.a.replace(/<[^>]*>/g, '')
-    }
-  }))
+  '@type': 'FAQPage', name: title, description, url: 'https://www.nubotracker.com/faq/',
+  mainEntity: groups.flatMap(group => group.questions.map(({ q, a }) => ({
+    '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a },
+  }))),
 };
 ---
 
 <BaseLayout title={title} description={description} jsonLd={jsonLd}>
   <Header />
-  <main>
-    <section class="page-hero">
+  <main id="main-content" data-placement="support">
+    <div class="opening">
       <div class="container">
-        <p class="overline">Baby tracker FAQ</p>
-        <h1>Frequently asked questions about the Nubo baby tracker app and device.</h1>
-        <p class="page-hero-sub">
-          Everything you need to know about Nubo. Can't find your answer?
-          <a href="/contact/" class="hero-link">Reach out to us</a>.
-        </p>
+        <h1>Nubo Baby Tracker FAQ</h1>
+        <a href="/contact/" class="text-link">Contact support <span aria-hidden="true">→</span></a>
       </div>
-    </section>
-
-    <section class="faq-paths" aria-label="Common next steps">
-      <div class="container faq-path-grid">
-        <a href="/device/"><span>Device</span><strong>Screen-free baby tracker</strong></a>
-        <a href="/app/"><span>App</span><strong>Free baby tracker app</strong></a>
-        <a href="/pricing/"><span>Pricing</span><strong>Free app, Nubo Plus, or device</strong></a>
-        <a href="/caregivers/"><span>Caregivers</span><strong>Baby tracker for caregivers</strong></a>
-        <a href="/privacy/"><span>Privacy</span><strong>Local-first baby data</strong></a>
-      </div>
-    </section>
-
-    <section class="faq-content">
-      <div class="container faq-inner">
-        {faqs.map((faq) => (
-          <details class="faq-item">
-            <summary class="faq-question">
-              <span>{faq.q}</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </summary>
-            <div class="faq-answer">
-              <p set:html={faq.a} />
+    </div>
+    <div class="container help">
+      <nav aria-label="FAQ topics">
+        {groups.map(({ id, label }) => <a class="text-link" href={`#${id}`}>{label}</a>)}
+      </nav>
+      <div>
+        {groups.map(({ id, heading, questions, related }, groupIndex) => (
+          <section id={id} aria-labelledby={`title-${id}`}>
+            <h2 id={`title-${id}`}>{heading}</h2>
+            {questions.map(({ q, a }, index) => (
+              <details open={groupIndex === 0 && index === 0}>
+                <summary>{q}</summary>
+                <p>{a}</p>
+                {groupIndex === 0 && index === 0 && <StoreLinks placement="support" />}
+              </details>
+            ))}
+            <div class="links">
+              {related.map(([label, href]) => {
+                const external = href.startsWith('https://');
+                return <a class="text-link" href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>{label}</a>;
+              })}
             </div>
-          </details>
+          </section>
         ))}
       </div>
-    </section>
-
-    <section class="faq-cta">
-      <div class="container faq-cta-inner">
-        <h2>Still have questions about newborn feeding, sleep, diaper, or caregiver tracking?</h2>
-        <p>We'd love to hear from you.</p>
-        <a href="/contact/" class="btn-primary">Contact us</a>
-      </div>
+    </div>
+    <section class="contact container">
+      <h2>Still need a hand?</h2>
+      <a class="text-link" href="mailto:support@clicksie.io">support@clicksie.io</a>
     </section>
   </main>
   <Footer />
 </BaseLayout>
 
-
 <style>
-  .faq-paths {
-    padding: 0 0 1rem;
-    background: #fff;
-  }
-
-  .faq-path-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 1rem;
-  }
-
-  .faq-path-grid a {
-    display: grid;
-    gap: 0.35rem;
-    min-height: 96px;
-    padding: 1rem;
-    border: 1px solid #e8e8e8;
-    border-radius: var(--radius-lg);
-    background: var(--color-bg-soft);
-    color: var(--color-text);
-    transition: border-color 0.2s ease, transform 0.2s ease;
-  }
-
-  .faq-path-grid a:hover {
-    border-color: var(--color-brand);
-    transform: translateY(-2px);
-  }
-
-  .faq-path-grid span {
-    color: var(--color-brand-dark);
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-  }
-
-  .faq-path-grid strong {
-    font-size: 0.95rem;
-    line-height: 1.35;
-  }
-
-  .faq-content {
-    padding: 4rem 0 2rem;
-  }
-
-  .faq-inner {
-    max-width: 720px;
-    margin: 0 auto;
-  }
-
-  .faq-item {
-    border-bottom: 1px solid #eee;
-  }
-
-  .faq-question {
+  .container { max-width: 72rem; }
+  .opening { background: var(--color-canvas); }
+  .opening .container, .contact, nav, .links { display: flex; align-items: center; flex-wrap: wrap; gap: 0 1.25rem; }
+  .opening .container, .contact { justify-content: space-between; padding-block: clamp(1.5rem, 3.5vw, 3.5rem); }
+  h1 { font-size: clamp(2rem, 8vw, 3.75rem); line-height: 1.07; letter-spacing: -.045em; }
+  h2 { font-size: clamp(1.75rem, 3.2vw, 2.55rem); line-height: 1.12; letter-spacing: -.035em; }
+  .text-link { display: inline-flex; min-height: 44px; align-items: center; gap: .5rem; font-size: 1rem; line-height: 1.4; padding-block: .5rem; }
+  .help { display: grid; grid-template-columns: minmax(0,1fr); gap: 1.5rem; padding-block: .625rem 2rem; }
+  .help section + section { margin-top: clamp(2.5rem, 4.5vw, 4rem); }
+  nav { padding-bottom: .625rem; border-bottom: 1px solid var(--color-border); align-self: start; }
+  .links { margin-top: .65rem; }
+  details { border-bottom: 1px solid var(--color-border); }
+  details:first-of-type { margin-top: 1rem; border-top: 1px solid var(--color-ink); }
+  summary {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.5rem 0;
-    cursor: pointer;
-    font-size: 1.0625rem;
-    font-weight: 600;
-    color: var(--color-text);
-    letter-spacing: 0;
     list-style: none;
-    gap: 1.5rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: .85rem;
+    padding-block: 1rem;
+    font: 700 clamp(1.18rem, 1.65vw, 1.4rem)/1.3 var(--font-display);
+    letter-spacing: -.02em;
   }
-
-  .faq-question::-webkit-details-marker {
-    display: none;
+  summary:hover, details[open] summary { color: var(--color-brand-dark); }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: '';
+    flex: none;
+    margin-right: .35rem;
+    width: .6rem;
+    height: .6rem;
+    border: solid var(--color-brand);
+    border-width: 0 .14rem .14rem 0;
+    transform: translateY(-.15rem) rotate(45deg);
   }
-
-  .faq-icon {
-    font-size: 1.5rem;
-    font-weight: 300;
-    color: var(--color-brand);
-    transition: transform 0.3s ease;
-    flex-shrink: 0;
-    line-height: 1;
+  details[open] summary::after { transform: translateY(.15rem) rotate(225deg); }
+  details :global(.store-links) { margin-bottom: 1.125rem; }
+  details p { max-width: 65ch; padding-bottom: 1rem; text-wrap: pretty; }
+  .contact { border-top: 1px solid var(--color-ink); }
+  .contact a { font-size: clamp(1.125rem, 2.3vw, 1.5rem); }
+  @media (max-width: 23rem) {
+    nav { column-gap: .85rem; }
+    .help { gap: 1rem; }
   }
-
-  details[open] .faq-icon {
-    transform: rotate(45deg);
+  @media (max-width: 53.124rem) { .container { max-width: 46rem; } }
+  @media (min-width: 53.125rem) {
+    .help { grid-template-columns: minmax(0,1fr) minmax(0,3fr); padding-block: 3rem; gap: min(6vw,5rem); }
+    nav { display: grid; padding-bottom: 0; border-top: 1px solid var(--color-ink); }
+    nav a { font-size: 1.0625rem; min-height: 52px; }
+    nav a + a { border-top: 1px solid var(--color-border); }
   }
-
-  .faq-answer {
-    padding: 0 0 1.5rem;
+  @media screen and (min-width: 53.125rem) and (min-height: 40rem) {
+    nav { position: sticky; top: 1rem; }
   }
-
-  .faq-answer p {
-    font-size: 0.9375rem;
-    color: #555;
-    line-height: 1.8;
-  }
-
-  .faq-answer a {
-    color: var(--color-brand);
-    font-weight: 600;
-    transition: color 0.2s;
-  }
-
-  .faq-answer a:hover {
-    color: var(--color-brand-dark);
-  }
-
-  .faq-cta {
-    padding: 4rem 0 6rem;
-  }
-
-  .faq-cta-inner {
-    text-align: center;
-    max-width: 480px;
-    margin: 0 auto;
-    background: var(--color-bg-soft);
-    border-radius: var(--radius-xl);
-    padding: 3rem;
-  }
-
-  .faq-cta-inner h2 {
-    font-size: 1.75rem;
-    font-weight: 700;
-    color: var(--color-text);
-    letter-spacing: 0;
-    margin-bottom: 0.5rem;
-  }
-
-  .faq-cta-inner p {
-    font-size: 1rem;
-    color: var(--color-text-secondary);
-    margin-bottom: 1.5rem;
-  }
-
-  @media (max-width: 768px) {
-    .page-hero { padding: 8rem 0 3rem; }
-    .faq-path-grid { grid-template-columns: 1fr; }
-    .faq-path-grid a { min-height: 0; }
-    .faq-question { font-size: 1rem; padding: 1.25rem 0; }
-    .faq-cta-inner { padding: 2rem; }
+  @media print {
+    nav, .links, .opening a, summary::after { display: none; }
+    .opening .container, .help, .contact { display: block; padding: 0; }
+    .help section + section { margin-top: 1.25rem; }
+    h1 { font-size: 23pt; margin-bottom: 1rem; }
+    h2 { font-size: 18pt; break-after: avoid; }
+    summary { font-size: 13pt; padding-block: .5rem; }
+    details { break-inside: avoid; }
+    details p { font-size: 11pt; line-height: 1.42; max-width: none; padding-bottom: .6rem; }
+    details::details-content { content-visibility: visible; }
   }
 </style>

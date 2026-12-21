@@ -1,0 +1,51 @@
+---
+import StoreLinks from '../StoreLinks.astro';
+import { media } from '../../data/discoveryMedia';
+import { platformsFor, qualifierFor } from '../../data/productFacts';
+
+interface Props {
+  source: 'naraImport' | 'huckleberryImport';
+}
+
+const { source } = Astro.props;
+const platforms = platformsFor(source);
+const screen = media[source === 'naraImport' ? 'nara-review' : 'huckleberry-iphone'];
+---
+
+{platforms.length > 0 && (
+  <figure>
+    {platforms.includes('ios') && (
+      <img {...screen} sizes="(min-width: 28rem) 260px, 75vw" loading="lazy" />
+    )}
+    <figcaption>
+      <slot />
+      <strong>Import free {qualifierFor(source) || 'on iPhone and Android'}</strong>
+      <StoreLinks placement="migration" platforms={platforms} />
+    </figcaption>
+  </figure>
+)}
+
+<style>
+  figure {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1rem, 3vw, 2rem);
+    margin: 1.75rem 0;
+    padding: clamp(1rem, 3vw, 1.625rem);
+    background: var(--color-bg-soft);
+    border-radius: 1.25rem;
+  }
+  img {
+    width: min(100%, 16.25rem);
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+  }
+  figcaption { flex: 1 1 17rem; line-height: 1.5; }
+  strong { display: block; margin: 1.125rem 0 .5rem; }
+  @media print {
+    img { width: 9rem; }
+    strong, figure :global(.store-links) { display: none; }
+  }
+</style>

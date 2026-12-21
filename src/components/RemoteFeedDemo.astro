@@ -1,0 +1,44 @@
+---
+import { media } from '../data/discoveryMedia';
+---
+
+<figure id="feed-example">
+  <video muted playsinline preload="none" width="540" height="720" poster="/images/remote/formula.jpg"
+    src="/images/remote/formula.mp4" aria-label="A thumb presses the bottle button on Nubo Remote. The small light beside the plus button blinks."></video>
+  <figcaption>
+    <span>Example after sync</span>
+    <strong>3&nbsp;oz at 2:14&nbsp;AM</strong>
+    <img {...media['handoff-partner']} sizes="(min-width: 48rem) 300px, 55vw" loading="lazy" decoding="async" />
+  </figcaption>
+</figure>
+
+<script>
+  const clip = document.querySelector<HTMLVideoElement>('#feed-example video');
+  if (clip && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < 0.75) return;
+      observer.disconnect();
+      // The poster and shared log tell the same story if playback is blocked.
+      clip.play().catch(() => {});
+    }, { threshold: 0.75 });
+    observer.observe(clip);
+  }
+</script>
+
+<style>
+  figure {
+    container-type: inline-size;
+    display: grid;
+    align-items: center;
+    grid-template-columns: 39% 1fr;
+    gap: 5%;
+    width: min(100%, 34rem);
+    justify-self: center;
+  }
+  video { width: 100%; height: auto; border-radius: 5cqw; box-shadow: 0 1rem 2rem #0003; }
+  figcaption { display: grid; gap: 2cqw; }
+  span { color: #a4ebe1; font-size: clamp(.85rem, 4cqw, 1.15rem); }
+  strong { font: 700 clamp(1.125rem, 5.65cqw, 2rem)/1.14 var(--font-display); letter-spacing: -.025em; text-wrap: balance; }
+  img { width: 100%; margin-top: 2cqw; border-radius: 3cqw; background: white; }
+  @media print { figure { display: none; } }
+</style>

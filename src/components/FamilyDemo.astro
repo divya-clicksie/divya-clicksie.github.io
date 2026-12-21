@@ -1,0 +1,757 @@
+---
+import { cards, chartForCard, charts, people, type Card } from '../scripts/family-demo/history';
+
+const icon = {
+  sleep: 'sleep', formula: 'bottle', left: 'nursing-left', right: 'nursing-right',
+  pee: 'pee', poop: 'poop', bath: 'bath', Bottles: 'bottle', Sleep: 'sleep', Diapers: 'diaper',
+};
+const labels = { left: 'Left', right: 'Right', pee: 'Pee', poop: 'Poop', formula: 'Formula', sleep: 'Sleep', bath: 'Bath' };
+// Each caregiver keeps the same profile photo, wallpaper and Live Activity order as phones move.
+const profiles = {
+  Mom: { avatar: 'night-smile', photo: '/images/editorial/nursing-secret', width: 800, height: 800, activities: ['sleep', 'feed', 'diaper'] },
+  Dad: { avatar: 'voice-newborn', photo: '/images/feed/live-wallpaper', width: 720, height: 1367, activities: ['feed', 'diaper', 'sleep'] },
+  Grandma: { avatar: 'why-life-signature', photo: '/images/editorial/handoff', width: 800, height: 800, activities: ['diaper', 'sleep', 'feed'] },
+};
+---
+
+<section id="caregivers" aria-labelledby="family-title">
+  <family-demo>
+    <div class="family-layout">
+      <div class="guide">
+        <p class="eyebrow">Try the family demo</p>
+        <h2 id="family-title">One baby. <em>Three phones.</em></h2>
+        <div class="hint">
+          <p data-hint>Tap Pee on Mom’s phone. Check Dad’s Lock Screen and Grandma’s chart.</p>
+          <p class="follow" data-next>Or choose any phone to start.</p>
+          <p data-mobile-hint>Tap Pee. Watch Dad and Grandma update.</p>
+        </div>
+        <div class="tools">
+          <button type="button" data-cmd="pause" aria-label="Pause tips" title="Pause tips">
+            <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor">
+              <path class="pause" d="M4 3h4v14H4zm8 0h4v14h-4z" />
+              <path class="play" d="M5 2L18 10 5 18Z" />
+            </svg>
+          </button>
+          <button type="button" data-cmd="undo" disabled>Undo</button>
+          <button type="button" data-cmd="reset" aria-label="Reset demo" title="Reset demo">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 9a7 7 0 1 1 1.2 5M3 4v5h5"/>
+            </svg><span>Reset demo</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="stage">
+        <svg class="sky" aria-hidden="true" viewBox="0 0 860 790" fill="#ffda94">
+          <path d="M66 26a28 28 0 1 0 32 39A36 36 0 1 1 66 26" transform="translate(-5 -16)"/>
+          <defs><path id="family-star" d="M0 -12Q1 0 10 0Q1 0 0 12Q-1 0-10 0Q-1 0 0-12"/></defs>
+          <use href="#family-star" x="108" y="28"/><use href="#family-star" x="29" y="111"/>
+          <use href="#family-star" x="826" y="86"/><use href="#family-star" x="810" y="48"/>
+          <use href="#family-star" x="12" y="695"/><use href="#family-star" x="847" y="676"/>
+          <g fill="none" stroke="#f6a49a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M0 21c-40-31-8-45 0-22 17-26 35-7 0 22Z" transform="translate(713 46) rotate(12)"/>
+            <path d="M0 12c-21-19-5-27 0-12 10-16 22-4 0 12Z" transform="translate(746 28) rotate(24)"/>
+          </g>
+        </svg>
+        <div class="phones">
+          {people.map(name => {
+            const { avatar, photo, width, height, activities } = profiles[name];
+            return (
+              <article data-owner={name} aria-label={`${name}’s phone`}>
+                <button type="button" data-person={name} class="owner">
+                  <img src={`/images/family-demo/${name.toLowerCase()}.svg`} alt="" width="40" height="40"/>
+                  {name}
+                </button>
+                <div class="frame">
+                  <div class="device">
+                    <div class="app">
+                      <div class="top">
+                        <span class="avatar"><img src={`/images/editorial/${avatar}-224.webp`} width="224" height="224" alt="" loading="lazy" /></span>
+                        <strong>Ella</strong>
+                        <button type="button" data-cmd="units"><span data-amount></span><span class="sr-only">, set the bottle amount per tap</span></button>
+                      </div>
+                    </div>
+                    <div class:list={['locked', { 'square-photo': width === height }]} hidden>
+                      <img class="wallpaper" src={`${photo}-${width}.webp`} alt="" width={width} height={height}
+                        srcset={`${photo}-400.webp 400w, ${photo}-${width}.webp ${width}w`} sizes="330px" loading="lazy"/>
+                      <span class="live-label">Live Activities · Plus</span>
+                      <div class="clock">
+                        <svg width="19" height="22" viewBox="0 0 20 24" aria-hidden="true" fill="currentColor">
+                          <rect x="2" y="10" width="16" height="13" rx="3"/>
+                          <path d="M5 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" stroke-width="2.5" fill="none"/>
+                        </svg>
+                        <span></span><time></time>
+                      </div>
+                      <div class="live" aria-label="Live Activities">
+                        {activities.map(item => (
+                          <button type="button" data-live={item}><span></span><strong></strong><small></small></button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                  <button type="button" data-person={name} class="bring" aria-label={`Bring ${name}’s phone forward`}></button>
+                </div>
+                <button type="button" data-cmd="lock">
+                  <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <rect x="4" y="10" width="16" height="12" rx="3"/>
+                    <path class="closed" d="M7 10V7a5 5 0 0 1 10 0v3"/>
+                    <path class="open" d="M7 10V7a5 5 0 0 1 10 0"/>
+                    <path d="M12 15v2"/>
+                  </svg>
+                  <span>Lock</span>
+                </button>
+                <span class="receipt" hidden></span>
+              </article>
+            );
+          })}
+        </div>
+        <div class="switcher" role="group" aria-label="Choose a phone">
+          {people.map(name => (
+            <button type="button" data-person={name}>
+              <span>
+                <img src={`/images/family-demo/${name.toLowerCase()}.svg`} alt="" width="28" height="28" />
+                {name}
+                <svg class="lock-icon" aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/>
+                </svg>
+                <svg class="book-icon" aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 5Q7 2 1 3v16q6-1 11 2 5-3 11-2V3q-6-1-11 2v16"/>
+                </svg>
+              </span>
+              <small></small>
+            </button>
+          ))}
+        </div>
+        <p class="sharing">Free sharing · iPhone Lock Screen with Plus</p>
+      </div>
+      <p class="disclosure">
+        This demo shows selected features with sample data. Changes reset on refresh.
+        Logging and caregiver sharing are free. Sign in and accept an invite to share. Updates sync when online.
+        Colorful mode and Live Activities are Plus features. Live Activities require a compatible iPhone.
+      </p>
+    </div>
+    <p class="fallback">Mom logs a feed. Once their phones sync, Dad and Grandma can see the same entry in Ella’s Journal.
+      <a href="/caregivers/">See how sharing works</a>
+    </p>
+    <p class="sr-only" role="status" data-status></p>
+
+    <template data-app>
+      <div class="quick">
+        {Object.entries(cards).map(([key, card]) => (
+          <div class="activity" data-card={key}>
+            <div class="row">
+              <button class="summary" data-cmd="history" type="button" aria-expanded="false">
+                <span>{card.name}</span><b></b><small></small>
+                {key === 'nursing' && <span class="privacy">Totals only</span>}
+              </button>
+              {card.actions.map(action => (
+                <button class="action" type="button" data-action={action}>
+                  <span class="circle"><i class={icon[action]} aria-hidden="true"></i></span>
+                  <span class:list={{ 'sr-only': card.actions.length === 1 }}>{labels[action]}</span>
+                </button>
+              ))}
+            </div>
+            <div class="history" hidden>
+              <div class="heading">Last 24 hours
+                {key === 'sleep' && <button type="button" data-cmd="earlier">Started earlier</button>}
+                <button type="button" data-cmd="collapse">Close</button>
+              </div>
+              <div class="entries"></div>
+              {chartForCard[key as Card] && <button type="button" class="to-chart" data-cmd="related">Open Journal ›</button>}
+            </div>
+          </div>
+        ))}
+      </div>
+      <div class="journal" hidden>
+        <div class="filters" role="group" aria-label="Journal charts">
+          {charts.map(chart => (
+            <button type="button" data-chart={chart}>
+              <i class={icon[chart]} aria-hidden="true"></i>{chart}
+            </button>
+          ))}
+        </div>
+        <div class="plot">
+          <div class="chart-title"><strong></strong><span>Last 7 days</span></div>
+          <div class="bars" role="group" aria-label="Choose a day">
+            {Array.from({ length: 7 }, (_, index) => (
+              <button type="button" data-day={index}>
+                <span class="column"><b></b></span><span class="weekday"></span>
+              </button>
+            ))}
+          </div>
+        </div>
+        <div class="totals"><span></span><strong></strong></div>
+        <div class="list-title"><button type="button" data-cmd="back">‹ Back</button><strong></strong></div>
+        <div class="entries"></div>
+        <button type="button" data-cmd="all"></button>
+      </div>
+      <div class="tabs" role="group" aria-label="App navigation">
+        <button type="button" data-tab="quick">
+          <i class="nubo" aria-hidden="true"></i>Quick Actions
+        </button>
+        <button type="button" data-tab="journal">
+          <svg viewBox="0 0 32 28" width="32" height="28" aria-hidden="true">
+            <g class="closed" stroke="currentColor" stroke-linejoin="round" stroke-width="2" fill="none">
+              <path d="M8 23V5a2 2 0 0 1 2-2h14v18H10a2 2 0 0 0 0 4h14m-2-4v4M12 3v18" />
+            </g>
+            <path class="open" fill="currentColor" d="M15 6Q10 2 2 4v19q8-2 13 2ZM17 6q5-4 13-2v19q-8-2-13 2Z" />
+          </svg>Journal
+        </button>
+      </div>
+    </template>
+    <template data-pager>
+      <div class="pager">
+        <button type="button" data-cmd="prev">‹ Prev</button>
+        <span aria-live="polite"></span>
+        <button type="button" data-cmd="next">Next ›</button>
+      </div>
+    </template>
+    <template data-record>
+      <button type="button" class="record">
+        <span><strong></strong><small></small></span><b></b>
+      </button>
+    </template>
+    <dialog aria-labelledby="demo-dialog-title">
+      <form>
+        <h3 id="demo-dialog-title"></h3>
+        <p class="message"></p>
+        <label>Start<input type="datetime-local" name="start" step="1" required /></label>
+        <label>End<input type="datetime-local" name="end" step="1" required /></label>
+        <label><span>Amount</span><input type="number" name="amount" required /></label>
+        <label>Amount per tap
+          <select name="increment">
+            <option value="15:oz">0.5 oz</option><option value="30:oz">1 oz</option><option value="60:oz">2 oz</option>
+            <option value="15:mL">15 mL</option><option value="30:mL">30 mL</option><option value="60:mL">60 mL</option>
+          </select>
+        </label>
+        <label>Minutes ago<input type="number" name="earlier" min="1" max="15" step="1" required /></label>
+        <p class="error" role="alert"></p>
+        <div class="choices">
+          <button type="button" data-cmd="delete">Delete</button>
+          <button type="button" data-cmd="cancel">Cancel</button>
+          <button type="submit">Save</button>
+        </div>
+      </form>
+    </dialog>
+  </family-demo>
+</section>
+
+<script>
+  import '../scripts/family-demo/demo';
+</script>
+
+<style>
+  family-demo {
+    display: block;
+    position: relative;
+    overflow: clip;
+    background: radial-gradient(ellipse at 73% 111%, #bc7770, #73415e 40%, transparent 73%), #35233f;
+    color: var(--color-canvas);
+    --gold: #ffda96;
+    --pale: #fcecdc;
+    --paper: #fff3f1;
+    --ink: #221f28;
+    --accent: #963954;
+    --line: #eed9d7;
+    --panel: #fff;
+    --muted: #62535d;
+    --diaper: var(--color-diaper);
+    --formula: #b54844;
+    --sleep: #7050aa;
+    --nursing: #a54373;
+    --bath: #08769f;
+    line-height: 1.35;
+  }
+  [data-owner="Dad"], dialog[data-theme="Dad"] {
+    color-scheme: dark;
+    --paper: #0b101a;
+    --panel: #202631;
+    --line: #3b4659;
+    --ink: #f5f7fd;
+    --muted: #bcc4d4;
+    --accent: #93d6ff;
+    --sleep: #c6abff;
+    --diaper: #f2bf8b;
+    --formula: #ff9c92;
+    --nursing: #ffa6cd;
+    --bath: #71d4fa;
+  }
+  [data-owner="Grandma"], dialog[data-theme="Grandma"] {
+    --paper: #e1f5f1;
+    --line: #c6e4de;
+    --ink: #123638;
+    --muted: #476265;
+    --accent: #006666;
+  }
+  family-demo [hidden], .ready .fallback { display: none; }
+  /* Keep the demo's responsive footprint while the phones initialize. */
+  family-demo:not(.ready) .family-layout { visibility: hidden; }
+  @media screen and (scripting: enabled) {
+    family-demo:not(.ready) .fallback { position: absolute; inset: 0 0 auto; }
+  }
+  @media (scripting: none) {
+    family-demo:not(.ready) .family-layout { display: none; }
+  }
+  .fallback { padding: 2rem var(--gutter); margin: auto; max-width: 45rem; }
+  .fallback a { text-decoration: underline; }
+  button {
+    appearance: none;
+    border: 0;
+    color: inherit;
+    background: none;
+    padding: 0;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:disabled { cursor: default; }
+  button:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; box-shadow: 0 0 0 1px var(--ink); }
+  .family-layout {
+    display: grid;
+    max-width: 84rem;
+    padding: clamp(2.2rem, 4vw, 4rem) clamp(.75rem, 3.6vw, 3.2rem) 1.75rem;
+    align-items: center;
+    justify-items: center;
+    margin-inline: auto;
+    gap: 1rem;
+  }
+  .guide { text-align: center; position: relative; z-index: 1; width: 100%; }
+  .eyebrow, .follow, .tools, .owner, .switcher, [data-cmd="lock"], .receipt { font-family: var(--font-display); font-weight: 700; }
+  .eyebrow { color: var(--gold); font-size: 1rem; }
+  h2 { font: 400 clamp(1.6rem, 7vw, 2.7rem)/1.1 var(--font-speech); letter-spacing: -.042em; margin: .45rem 0 .7rem; }
+  em { color: var(--gold); }
+  .hint { font-size: 1rem; text-wrap: pretty; margin: auto; max-width: 26rem; min-height: 5.9em; }
+  .hint .follow { margin-top: .4rem; color: var(--gold); font-size: .97em; }
+  .tools { display: flex; align-items: center; justify-content: center; gap: .6rem; font-size: .91rem; }
+  .tools button { min-height: 44px; padding-inline: .4rem; display: inline-flex; align-items: center; gap: .35rem; }
+  .tools button:disabled { opacity: .55; }
+  [data-cmd="pause"] { border-radius: 50%; width: 44px; justify-content: center; }
+  [data-cmd="pause"]:not(.paused) .play, .paused .pause { display: none; }
+  .tools button:hover:enabled { color: var(--gold); }
+  .disclosure { grid-column: 1/-1; text-align: center; max-width: 64rem; font-size: .84rem; line-height: 1.55; color: #fae8e3; text-wrap: pretty; }
+  .stage { width: min(100%, 21.5rem); container-type: inline-size; position: relative; }
+  .sky { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; display: none; }
+  .switcher, .sharing, [data-mobile-hint], .live-label, .pager, .list-title, [data-cmd="all"], [data-cmd="collapse"] { display: none; }
+  .phones { display: grid; justify-items: center; isolation: isolate; }
+  article {
+    position: relative; width: 100%; min-width: 0; grid-area: 1/1;
+    display: flex; flex-direction: column; align-items: center; gap: .55rem;
+  }
+  .owner { display: none; }
+  [data-owner="Mom"] { --rim: #ffc5b7; --ratio: 1.84; --row: max(25.8cqw, 4.55rem); }
+  [data-owner="Dad"] {
+    --rim: #90b8da; --ratio: 1.96; --row: max(27.4cqw, 4.75rem); --min-height: 34rem;
+    --radius: 10% / 5.2%;
+  }
+  [data-owner="Grandma"] {
+    --rim: #a3e2cf; --ratio: 1.76; --row: max(24.5cqw, 4.35rem); --min-height: 32rem;
+    --radius: 14% / 8%;
+  }
+  .frame {
+    isolation: isolate;
+    position: relative; width: 100%; padding: 5px;
+    border-radius: var(--radius, 13% / 7%); background: #17141a;
+    box-shadow: 0 0 0 2.5px var(--rim), inset 0 1px 2px #ffffff7d, 0 16px 36px #1a0a2147;
+  }
+  [data-owner="Dad"] .frame { width: 96.5%; }
+  .bring { position: absolute; inset: 0; border-radius: inherit; }
+  [data-slot="center"] { z-index: 2; }
+  [data-slot="center"] .bring { display: none; }
+  [data-cmd="lock"] {
+    order: -1; display: flex; align-items: center; justify-content: center; gap: .45rem;
+    min-height: 44px; min-width: 8.2rem; font-size: .99rem; border-radius: 2rem;
+    background: #39223873; border: 1px solid #ffffff69; position: relative;
+  }
+  [data-slot="center"] [data-cmd="lock"] { background: var(--pale); color: #3d263f; }
+  .is-locked .closed, article:not(.is-locked) [data-cmd="lock"] .open { display: none; }
+  .receipt { display: none; }
+  @container page (min-width: 48rem) {
+    .stage { width: min(100%, 55rem); }
+    .sky { display: block; }
+    article { width: 37%; justify-content: center; gap: 1.1rem; --offset: 0%; transform: translateX(var(--offset)); }
+    [data-slot="left"] { --offset: -88%; --tilt: -5deg; }
+    [data-slot="right"] { --offset: 88%; --tilt: 5deg; }
+    .owner {
+      display: flex; align-items: center; gap: .55rem;
+      font-size: clamp(1.2rem, 2.65cqw, 1.5rem); min-height: 44px;
+    }
+    .owner img { width: 1.75em; }
+    [data-cmd="lock"] { order: 1; }
+    article:not([data-slot="center"]) .frame { transform: rotate(var(--tilt)) scale(.74); }
+    article:not([data-slot="center"]) .owner { transform: translateY(8.4cqw) scale(.93); }
+    article:not([data-slot="center"]) [data-cmd="lock"] { transform: translateY(-8.4cqw); }
+    article:not([data-slot="center"]) .receipt:not([hidden]) {
+      display: block; position: absolute; bottom: 1cqw; color: #38233f; font-size: .92rem;
+      padding: .36rem .8rem; background: #ffdfac; border-radius: 2rem; pointer-events: none;
+    }
+    @media (hover: hover) {
+      article:not([data-slot="center"]) .frame:has(.bring:hover) { transform: rotate(var(--tilt)) scale(.765); }
+      .owner:hover { color: var(--gold); }
+      [data-cmd="lock"]:hover { box-shadow: 0 0 0 2px var(--gold); }
+    }
+  }
+  @container page (min-width: 65rem) {
+    .family-layout { grid-template-columns: minmax(0,1fr) 69%; gap: 2.5rem .75rem; }
+    .guide { text-align: left; padding-right: 1.2rem; }
+    h2 { font-size: clamp(2.6rem, 4.2vw, 3.95rem); margin: 1.2rem 0 1.5rem; }
+    em { display: block; }
+    .eyebrow { font-size: 1.2rem; }
+    .hint { margin: 0; font-size: clamp(1.19rem, 1.65vw, 1.44rem); min-height: 8.5em;
+      display: flex; flex-direction: column; justify-content: center; }
+    .hint .follow { font-size: .88em; margin-top: 1.15rem; }
+    .tools { justify-content: flex-start; font-size: .99rem; margin-left: -.6rem; }
+  }
+
+  .device {
+    aspect-ratio: 1 / var(--ratio);
+    min-height: var(--min-height, 32.75rem);
+    width: 100%;
+    container-type: inline-size;
+    border-radius: var(--radius, 11.9% / 6.5%);
+    overflow: hidden;
+    position: relative;
+    isolation: isolate;
+    background: var(--paper); color: var(--ink);
+    font-family: var(--font-body); line-height: 1.23;
+    font-variant-numeric: tabular-nums;
+  }
+  .app, .locked { position: absolute; inset: 0; display: flex; flex-direction: column; font-size: max(.86rem,4.6cqw); }
+  .top { display: flex; gap: 2.6cqw; align-items: center; padding: 2.7cqw 6cqw 1.7cqw; min-height: max(17.4cqw, 54px); }
+  .avatar { width: max(30px, 11.6cqw); aspect-ratio: 1; overflow: hidden; border-radius: 50%; background: var(--line);
+    box-shadow: 0 0 0 1.5px var(--panel), 0 0 0 2.5px var(--rim); }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  [data-owner="Dad"] .avatar img { transform: translate(6%, 0) scale(1.3); }
+  [data-owner="Grandma"] .avatar img { transform: translate(19%, 3%) scale(1.44); }
+  .top strong { font-size: 1.25em; }
+  [data-cmd="units"] { margin-left: auto; font-size: .91em; font-weight: 600; color: var(--accent); min-height: 44px; }
+  [data-cmd="units"]::after { content: '⌄'; margin-left: .32em; }
+  .quick { padding: 1cqw 4cqw 2cqw; overflow-y: auto; flex: 1; scrollbar-width: thin; scroll-padding-block: 6px; }
+  .activity + .activity { margin-top: 2.65cqw; }
+  .activity { border-radius: 4.6cqw; box-shadow: 0 3px 9px #32163424; }
+  [data-card="sleep"], .journal[data-view="Sleep"] { --tone: var(--sleep); }
+  [data-card="diaper"], .journal[data-view="Diapers"] { --tone: var(--diaper); }
+  [data-card="formula"], .journal[data-view="Bottles"] { --tone: var(--formula); }
+  [data-card="nursing"] { --tone: var(--nursing); }
+  [data-card="bath"] { --tone: var(--bath); }
+  /* Classic uses one profile color. Colorful keeps the event accents on dark cards. */
+  [data-owner="Grandma"] :is(.activity, .journal[data-view]) { --tone: #087377; }
+  .row { display: flex; align-items: center; min-height: var(--row); border-radius: inherit; color: white;
+    background: linear-gradient(180deg,#ffffff10,transparent 22%),var(--tone); padding: 0 3cqw 0 4cqw; gap: 2cqw; }
+  .summary { display: flex; flex: 1; min-width: 0; align-self: stretch; flex-direction: column; text-align: left; justify-content: center; gap: 1cqw; padding-block: 1.5cqw; }
+  .summary span { font-weight: 500; }
+  .summary b { font-size: 1.15em; font-weight: 630; line-height: 1.18; letter-spacing: -.025em; }
+  .summary small { font-size: max(.77rem, .84em); }
+  .summary:has(.privacy) { position: relative; padding-right: 26cqw; }
+  .summary .privacy { position: absolute; right: 1cqw; font-size: .88em; font-weight: 600; }
+  .action { flex: none; display: grid; justify-items: center; gap: 1cqw; font-size: .86em; font-weight: 550; border-radius: 3cqw; user-select: none; -webkit-touch-callout: none; }
+  .circle { width: max(44px,14.8cqw); aspect-ratio: 1; background: #fffdfe; color: var(--tone);
+    border-radius: 50%; display: grid; place-items: center; }
+  i { width: 64%; aspect-ratio: 1; display: inline-block; background: currentColor; mask: var(--icon) center / contain no-repeat; }
+  .bottle { --icon: url('/images/handoff/bottle.svg'); }
+  .sleep { --icon: url('/images/handoff/sleep.svg'); }
+  .nursing-left { --icon: url('/images/handoff/nursing-left.svg'); }
+  .nursing-right { --icon: url('/images/handoff/nursing-right.svg'); }
+  .diaper { --icon: url('/images/handoff/diaper.svg'); }
+  .pee { --icon: url('/images/handoff/pee.svg'); color: #a37e00; }
+  .poop { --icon: url('/images/handoff/poop.svg'); }
+  .bath { --icon: url('/images/handoff/bath.svg'); }
+  [data-owner="Dad"] .row { background: var(--panel); box-shadow: inset 0 0 0 1px #ffffff0f; }
+  [data-owner="Dad"] .summary span, [data-owner="Dad"] .action { color: var(--tone); font-weight: 600; }
+  [data-owner="Dad"] .summary small { color: var(--muted); }
+  [data-owner="Dad"] [data-action="pee"] { --tone: #ffdc67; }
+  [data-owner="Dad"] .pee { color: inherit; }
+  [data-owner="Dad"] .circle { background: color-mix(in srgb, var(--tone) 12%, var(--panel)); border: 1.5px solid currentColor; }
+  .action.running .circle { box-shadow: 0 0 0 2px var(--tone), 0 0 0 4px white; }
+  .action.running i { mask: none; border-radius: 17%; width: 35%; }
+  .action:active .circle { transform: scale(.94); }
+  .device button:focus-visible { outline-offset: -2px; outline-color: var(--accent); }
+  .row button:focus-visible { outline-color: white; box-shadow: 0 0 0 2px #25192a; }
+  .history { background: var(--panel); border-radius: 0 0 4.6cqw 4.6cqw; font-size: .94em; }
+  .activity:has(.history:not([hidden])) .row { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+  .heading, .record, .to-chart { padding-inline: 3.6cqw; min-height: 44px; }
+  .heading { display: flex; justify-content: space-between; align-items: center; color: var(--muted); }
+  .heading button, .record b, .to-chart { color: var(--tone); font-weight: 600; min-height: 44px; }
+  .record {
+    border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 1cqw;
+    width: 100%; text-align: left; padding-block: 2.2cqw; line-height: 1.26;
+  }
+  .record b { min-height: 0; }
+  .record strong { font-weight: 600; display: block; }
+  .record small { color: var(--muted); font-size: .91em; }
+  .entries.empty::after { display: block; text-align: center; padding: 4cqw; content: 'No entries yet'; color: var(--muted); }
+  .to-chart { display: block; width: 100%; border-top: 1px solid var(--line); }
+
+  .tabs { display: flex; align-items: stretch; border-top: 1px solid var(--line); background: var(--paper); padding: 0 5cqw 1.5cqw; }
+  .tabs button { flex: 1; display: flex; gap: .6cqw; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; font-size: max(.76rem,3.9cqw); color: var(--muted); min-height: max(3.3rem,17cqw); }
+  .tabs [aria-pressed="true"] { font-weight: 700; color: var(--accent); }
+  .tabs [aria-pressed="true"]::before { content: ''; position: absolute; top: 0; background: currentColor; width: 12.5cqw; height: 3px; border-radius: 3px; }
+  .nubo { width: 8.45cqw; --icon: url('/images/family-demo/nubo.svg'); }
+  [aria-pressed="true"] .nubo { --icon: url('/images/family-demo/nubo-active.svg'); }
+  .tabs svg { width: 9.65cqw; height: 8.45cqw; }
+  .tabs .open, .tabs [aria-pressed="true"] .closed { opacity: 0; }
+  .tabs [aria-pressed="true"] .open { opacity: 1; }
+
+  .journal { padding: 0 4cqw 2cqw; flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  .filters { display: grid; grid-template-columns: repeat(3,1fr); gap: 2cqw; }
+  .filters button { background: var(--panel); font-size: .9em; border: 1.5px solid transparent; border-radius: 3.3cqw;
+    display: grid; justify-items: center; align-content: center; color: var(--muted); gap: .65cqw; min-height: 19cqw; }
+  .filters [aria-pressed="true"] { color: var(--tone); font-weight: 600; background: color-mix(in srgb, var(--tone) 10%, var(--panel)); border-color: var(--tone); }
+  .filters i { width: 8.3cqw; }
+  .plot { background: var(--panel); border-radius: 4cqw; margin-top: 4cqw; padding: 4cqw 2cqw 2cqw; }
+  .chart-title, .totals { display: flex; justify-content: space-between; align-items: baseline; gap: .25em; }
+  .chart-title { padding-inline: 2cqw; }
+  .chart-title strong { font-size: 1.13em; }
+  .chart-title span { color: var(--muted); font-size: .87em; }
+  .bars { margin-top: 11cqw; display: flex; align-items: stretch; height: 43cqw; }
+  .bars button { flex: 1; display: flex; min-width: 0; flex-direction: column; justify-content: flex-end;
+    align-items: center; position: relative; font-size: max(.7rem,3.6cqw); color: var(--muted); padding-bottom: 9cqw; }
+  .column { position: relative; width: 58%; border-radius: 1.5cqw 1.5cqw 0 0; background: color-mix(in srgb, var(--tone) 56%, var(--panel)); }
+  .column b { color: var(--tone); position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); padding-bottom: 1.25cqw; white-space: nowrap; }
+  .weekday { position: absolute; bottom: 0; display: grid; place-items: center; height: 8cqw; width: 100%; white-space: nowrap; }
+  .bars [aria-pressed="true"] .column { background: var(--tone); }
+  .bars [aria-pressed="true"] .weekday { color: var(--tone); font-weight: 700; text-decoration: underline; text-underline-offset: .22em; }
+  .totals { padding: 4cqw 2cqw 2.5cqw; }
+  .totals strong { color: var(--tone); }
+  .journal .entries { min-height: 0; flex: 1; overflow-y: auto; background: var(--panel); border-radius: 3.5cqw; scrollbar-width: thin; font-size: .94em; }
+  .journal .record:first-child { border: 0; }
+  .journal .record b { font-size: 1.5em; font-weight: 400; }
+  @container (width < 17.5rem) {
+    .bars button { font-size: .66rem; }
+    .totals { font-size: .94em; }
+    .summary b { font-size: 1.07em; }
+    .summary small { font-size: .72rem; }
+  }
+
+  .locked { background: #100e11; color: white; justify-content: space-between; padding: 7cqw 3.5cqw; text-align: center; isolation: isolate; }
+  .wallpaper { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .78; }
+  .clock { display: grid; justify-items: center; gap: 2.4cqw; font-size: 4.9cqw; font-weight: 500; color: var(--clock-color, white); }
+  .clock time { font-size: 23cqw; line-height: .92; letter-spacing: -.06em; }
+  [data-owner="Mom"] .locked {
+    --portrait-top: calc(50% - 69cqw);
+    --clock-color: #ffe1d0;
+    background: linear-gradient(#431d39, #913e4c 48%, #461934);
+  }
+  [data-owner="Grandma"] .locked {
+    --portrait-top: calc(50% - 64cqw);
+    --clock-color: #ffecb4;
+    background: linear-gradient(#052e35, #105751 48%, #072b34);
+  }
+  /* Extend the two square portraits into the clock area without cropping faces. */
+  .square-photo .wallpaper {
+    inset: var(--portrait-top) 0 auto;
+    height: auto;
+    opacity: 1;
+    mask-image: linear-gradient(transparent 7%, black 42%, black 79%, transparent);
+  }
+  [data-owner="Mom"] .clock time { font-family: var(--font-display); font-weight: 700; letter-spacing: -.05em; }
+  [data-owner="Grandma"] .clock time { font: 400 23cqw/.92 var(--font-speech); letter-spacing: -.045em; }
+  .square-photo [data-live] { padding-block: 1.7cqw; }
+  .live { display: grid; gap: 2cqw; }
+  [data-live] { padding: 3cqw 1cqw; border-radius: 7cqw; background: linear-gradient(130deg,#ffffff14,transparent), var(--tile);
+    border: 1px solid #ffffff4a; box-shadow: inset 0 1px 3px #ffffff36; line-height: 1.2; font-size: 4.4cqw; }
+  [data-live="feed"] { --tile: #11684def; }
+  [data-live="diaper"] { --tile: #915813f7; }
+  [data-live="sleep"] { --tile: #604698f7; }
+  .live strong { display: block; font-size: 7.65cqw; margin-block: .8cqw; }
+  .live small { font-size: 3.95cqw; }
+
+  /* One stationary screen on mobile. Reserve the same space for each
+     caregiver, including when a card, a chart or a Lock Screen is open. */
+  @container page (width < 48rem) {
+    .family-layout {
+      --header: 74px;
+      --switch: 79px;
+      --note: 32px;
+      --bar: 50px;
+      --tabs: 49px;
+      --gap: 6px;
+      --screen: clamp(392px, 100svh - .875rem - var(--header) - var(--switch) - var(--note), 592px);
+      --card: calc((var(--screen) - var(--bar) - var(--tabs)) / 5 - var(--gap));
+      display: block; max-width: 27rem; padding: 0 clamp(7px, 3vw, 13px) 1.25rem;
+    }
+    .guide {
+      display: grid; grid-template-columns: 1fr auto; grid-template-rows: 44px auto;
+      align-items: center; text-align: left; min-height: var(--header); padding-left: 4px;
+    }
+    .eyebrow, .hint [data-hint], .hint .follow, .tools [data-cmd="pause"], .tools [data-cmd="reset"] span,
+    .tools [data-cmd="undo"]:disabled { display: none; }
+    h2 { font-size: clamp(1.16rem, 10vw - .77rem, 1.75rem); margin: 0; }
+    .tools { grid-area: 1 / 2; gap: 0; font-size: .8rem; }
+    .tools button { justify-content: center; min-width: 44px; padding: 0; }
+    .tools [data-cmd="undo"] { color: var(--gold); }
+    .hint {
+      grid-column: 1/-1; margin: 0; min-height: 0; padding-bottom: 6px;
+      font: 650 clamp(.75rem, 3.7vw, .93rem)/1.25 var(--font-display); color: var(--gold);
+    }
+    [data-mobile-hint] { display: block; }
+    .stage { width: 100%; }
+    /* No phone has the center slot until the first render. */
+    .phones { min-height: var(--screen); }
+    article:not([data-slot="center"]) { display: none; }
+    .frame, [data-owner="Dad"] .frame { width: 100%; padding: 0; background: none; box-shadow: none; border-radius: 0; }
+    .device { min-height: 0; height: var(--screen); aspect-ratio: auto; border-radius: 6.4cqw; }
+    .app, .locked { font-size: clamp(.84rem, 4.05cqw, 1rem); }
+    .top { padding: 0 5.15rem 0 3.5cqw; min-height: var(--bar); gap: 2cqw; }
+    .avatar { width: min(9cqw, 34px); }
+    [data-slot="center"] [data-cmd="lock"] {
+      position: absolute; z-index: 1; top: 0; right: 2cqw; min-width: 4.5rem; min-height: var(--bar);
+      border: none; background: none; gap: .25rem; color: var(--accent); font-size: .85rem;
+    }
+    [data-slot="center"].is-locked [data-cmd="lock"] { color: white; }
+
+    .quick {
+      display: grid; grid-template-rows: repeat(5, minmax(0,1fr)); gap: var(--gap);
+      padding: 0 2.5cqw var(--gap); overflow: visible; min-height: 0;
+    }
+    .activity + .activity { margin-top: 0; }
+    .activity { border-radius: 4cqw; }
+    .row { min-height: var(--card); height: 100%; gap: 1.8cqw; }
+    .summary { gap: .6cqw; padding-block: 0; }
+    .summary span { font-weight: 650; }
+    .summary b { font-size: 1.03em; }
+    .action { gap: .4cqw; min-width: 44px; min-height: 44px; align-content: center; }
+    .circle { width: min(13cqw, 48px); }
+    .row:has(.action + .action) .circle { width: min(11cqw, 44px); }
+    .tabs { padding: 0 5cqw; height: var(--tabs); flex: none; }
+    .tabs button { gap: 1px; font-size: .76rem; min-height: 0; }
+    .tabs svg { width: 24px; height: 21px; }
+    .nubo { width: 21px; }
+
+    /* The phone stays in place while the selected card takes the space of
+       its siblings. Long lists use pages so swiping still scrolls the site. */
+    .quick:has(.history:not([hidden])) { display: block; }
+    .quick:has(.history:not([hidden])) .activity:has(.history[hidden]) { display: none; }
+    .activity:has(.history:not([hidden])) .row { height: var(--card); }
+    .heading { font-size: .97em; }
+    [data-cmd="collapse"], [data-cmd="all"] { display: block; }
+    .record { padding-block: 1cqw; min-height: 44px; }
+    .record span { display: flex; align-items: center; justify-content: space-between; flex: 1; gap: 1cqw; }
+    .record small { text-align: right; }
+    .history .record span { display: block; }
+    .history .record small { display: block; text-align: left; }
+    .history .record:not(.on-page), .all-entries .record:not(.on-page) { display: none; }
+    .pager:not([hidden]), .all-entries .list-title {
+      display: flex; align-items: center; justify-content: space-between; padding-inline: 2cqw; font-size: .95em;
+    }
+    .pager button, .list-title button, [data-cmd="all"] { min-height: 44px; padding-inline: 2cqw; font-weight: 650; color: var(--tone); }
+    .pager button:disabled { opacity: .48; }
+
+    .journal { padding: 0 2.5cqw var(--gap); font-size: min(.95em, .91rem); }
+    .filters { gap: 1.5cqw; }
+    .filters button { min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 1cqw; font-weight: 550; }
+    .filters i { width: 5cqw; }
+    .plot { margin-top: var(--gap); padding: 7px 1.5cqw 4px; }
+    .chart-title strong { font-size: 1.04em; }
+    .chart-title span { font-size: .92em; }
+    .bars { margin-top: 1.15rem; height: clamp(48px, var(--screen) - 414px, 160px); }
+    .bars button { font-size: .88em; padding-bottom: 1.25rem; }
+    .column b { padding-bottom: .8cqw; }
+    .weekday { height: 1.15rem; }
+    .totals { padding: 6px 1.5cqw; }
+    .journal .entries { overflow: visible; flex: none; font-size: 1em; }
+    .journal .record b { display: none; }
+    .journal:not(.all-entries) :is(.pager, .record:nth-child(n+4)),
+    .journal:not(:has(.record:nth-child(4))) [data-cmd="all"],
+    .all-entries :is(.filters, .plot, .totals, [data-cmd="all"]) { display: none; }
+
+    .locked { padding: var(--bar) 2.75cqw 3cqw; text-shadow: 0 1px 5px #0009; }
+    .live-label {
+      display: flex; align-items: center; position: absolute; inset: 0 auto auto 5cqw; height: var(--bar);
+      font-size: .8rem; font-weight: 550;
+    }
+    .clock { gap: 2cqw; font-size: .96em; }
+    .clock svg { display: none; }
+    .clock time, [data-owner="Grandma"] .clock time { font-size: 15.5cqw; }
+    .live { gap: var(--gap); }
+    .live [data-live] {
+      border-radius: 4.5cqw; border: 0; text-align: left; padding: 1cqw 4cqw;
+      display: grid; grid-template-columns: 1fr auto; align-content: center; gap: .25rem;
+      min-height: clamp(50px, var(--screen) / 8, 76px); font-size: 1em; font-weight: 550;
+    }
+    .live strong { grid-area: 1 / 2 / 3; align-self: center; font-size: 1.35em; margin: 0; }
+    .live small { font-size: .88em; font-weight: 400; }
+
+    .switcher {
+      display: grid; grid-template-columns: .93fr .97fr 1.12fr; height: var(--switch);
+      gap: 1.6cqw; padding-top: 9px;
+    }
+    .switcher button {
+      position: relative; min-width: 0; font-size: clamp(.74rem,3.9cqw,.96rem);
+      background: #442a45; border: 1px solid #e5bcb888; border-radius: .95rem;
+      display: grid; justify-items: center; align-content: center; gap: 1.1cqw;
+    }
+    .switcher span { display: flex; align-items: center; gap: .75cqw; }
+    .switcher img { width: min(8cqw, 28px); height: auto; }
+    .switcher :not([data-screen="locked"]) > span .lock-icon,
+    .switcher :not([data-screen="journal"]) > span .book-icon { display: none; }
+    .switcher small { font: 650 clamp(.68rem,3.6cqw,.84rem)/1.25 var(--font-body); color: var(--gold); }
+    .switcher [aria-pressed="true"] { background: var(--pale); color: #35233f; }
+    .switcher [aria-pressed="true"] small { color: inherit; }
+    .switcher [aria-pressed="true"]::before {
+      content: ''; width: 8px; height: 8px; transform: rotate(45deg); position: absolute; top: -4px; background: inherit;
+    }
+    .switcher [data-person="Dad"][aria-pressed="true"] { background: #182536; border-color: #93d6ff; color: #cfeaff; }
+    .switcher [data-person="Grandma"][aria-pressed="true"] { background: #d1f5eb; color: #114f4f; }
+    .sharing { display: grid; place-items: center; min-height: var(--note); font-size: clamp(.71rem, 3.55cqw, .82rem); }
+    .disclosure { margin: .5rem auto 0; font-size: .78rem; }
+    @media (max-width: 350px) {
+      .family-layout { padding-inline: 7px; }
+      .switcher img { width: 22px; }
+    }
+    @media (max-height: 655px) {
+      .family-layout { --header: 62px; --switch: 66px; --note: 26px; --bar: 44px; --tabs: 44px; --gap: 4px; }
+      .guide { grid-template-rows: 40px auto; }
+      .hint { padding-bottom: 4px; font-size: .76rem; }
+      .summary small { display: none; }
+      .circle { width: 40px; }
+      .row:has(.action + .action) .circle { width: 33px; }
+      .action { font-size: .72rem; }
+      .plot, .totals { padding-block: 4px; }
+      .journal:not(.all-entries) .record:nth-child(3) { display: none; }
+      .journal:not(.all-entries):has(.record:nth-child(3)) [data-cmd="all"] { display: block; }
+      .history .record { padding-block: 0; }
+      .history:not([hidden]):has(.to-chart) { display: grid; grid-template-columns: 1fr auto; }
+      .heading, .history .entries { grid-column: 1/-1; }
+      .history .pager, .history .to-chart { border-top: 1px solid var(--line); font-size: .92em; padding-inline: 1.5cqw; }
+      .history .pager[hidden] + .to-chart { grid-column: 1/-1; }
+      .switcher { padding-top: 7px; }
+      .switcher img { width: 22px; }
+    }
+  }
+
+  dialog { margin: auto; padding: 1.5rem; background: var(--paper); color: var(--ink); border: 0; border-radius: 1.4rem;
+    width: min(24rem, 94vw); box-shadow: 0 20px 65px #22112340; font-size: 1rem; }
+  dialog::backdrop { background: #21132999; }
+  form, form label { display: grid; gap: 1rem; }
+  form label { gap: .4rem; font-weight: 600; min-width: 0; }
+  form h3 { font-size: 1.45rem; }
+  form input, form select { border: 1px solid var(--line); padding: .65rem; border-radius: .6rem; color: inherit; background: var(--panel); min-width: 0; width: 100%; font-weight: 400; }
+  .choices { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .3rem; }
+  .choices button { padding: .5rem .9rem; border-radius: 2rem; min-height: 44px; font-weight: 600; color: var(--accent); }
+  .choices [type="submit"] { background: var(--accent); color: var(--paper); }
+  .choices [data-cmd="delete"] { color: #a7302e; margin-right: auto; }
+  dialog[data-theme="Dad"] :is(.error, [data-cmd="delete"]) { color: #ff9c92; }
+  .message { white-space: pre-line; }
+  .error { color: #a7302e; }
+  .message:empty, .error:empty { display: none; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    article, .frame, .owner, [data-cmd="lock"] { transition: transform .36s cubic-bezier(.22,.68,.27,1); }
+    .column { transition: height .28s ease-out; }
+    .circle { transition: transform .12s; }
+    .tabs svg > * { transition: opacity .18s; }
+    .locked, .app, .receipt { animation: appear .19s ease-out; }
+    .changed { animation: highlight 1.8s ease-out; }
+    .inviting [data-owner="Mom"] [data-action="pee"] .circle { animation: invite 1.9s ease-in-out 2; }
+    @keyframes invite { 45% { box-shadow: 0 0 0 4px var(--diaper), 0 0 0 7px var(--gold); } }
+    @keyframes appear { from { opacity: 0; transform: translateY(4px); } }
+    @keyframes highlight { 8%,50% { box-shadow: 0 0 0 3px var(--gold), 0 3px 16px #6c311144; } }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .changed { outline: 3px solid var(--gold); }
+  }
+  @media print {
+    .family-layout { display: none; }
+    .ready .fallback { display: block; color: var(--ink); }
+  }
+</style>

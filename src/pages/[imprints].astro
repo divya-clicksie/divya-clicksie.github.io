@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import StoreLinks from '../components/StoreLinks.astro';
+import ImprintsPreview from '../components/ImprintsPreview.astro';
+import { onDevice, hasImprints, imprintsQualifier, imprintsPlatforms } from '../data/productFacts';
+import { media } from '../data/discoveryMedia';
+
+export function getStaticPaths() {
+  return hasImprints ? [{ params: { imprints: 'imprints' } }] : [];
+}
+
+const title = `Nubo Imprints${imprintsQualifier ? ' ' + imprintsQualifier : ''} | Turn Baby Logs Into Keepsake Art`;
+const description = `Turn sleep, feeding, diaper and growth logs into artwork with Nubo Imprints${onDevice(imprintsQualifier)}. Choose from dozens of designs. Create for free and customize with Nubo Plus.`;
+const jsonLd = {
+  '@type': 'WebPage',
+  name: title,
+  description,
+  url: 'https://www.nubotracker.com/imprints/',
+  about: { '@id': 'https://www.nubotracker.com/app/#app' },
+  primaryImageOfPage: { '@type': 'ImageObject', url: new URL(media['sleep-mandala'].src, Astro.site).href, caption: media['sleep-mandala'].alt },
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd} ogImage="/images/discovery/imprints/social.jpg">
+  <Header />
+  <main id="main-content" data-placement="imprints">
+    <ImprintsPreview hero />
+    <section class="start">
+      <div class="container">
+        <div>
+          <p class="overline">In Nubo Baby Tracker{onDevice(imprintsQualifier)}</p>
+          <h2>When can I make my own?</h2>
+          <p>Open your baby’s tab and tap <strong>Imprints</strong>. Explore samples right away or check <strong>Your keepsakes</strong> for art made from your own logs.</p>
+          <p>Add your baby’s birth date. Each design needs the right kind of logs and a completed period, like a week or month of your baby’s life. Earlier logs can count. You don’t need a Remote.</p>
+          <StoreLinks placement="imprints" platforms={imprintsPlatforms} />
+        </div>
+        <div class="answers">
+          <h3>What can I keep?</h3>
+          <p>Save or share your original PNG for the latest eligible period free. In-app samples are for viewing only.</p>
+          <p><a href="/pricing/#plus" class="text-link">Nubo Plus</a> adds custom dates, personalization on supported designs and print-ready PDFs.</p>
+          <h3>Who can I share it with?</h3>
+          <p>You choose who gets a copy. <a href="/privacy/#imprints" class="text-link">Check the picture first</a> for names, dates and personal details like pumping time. Recipients may keep copies.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer showStores={false} />
+</BaseLayout>
+
+<style>
+  .start { background: var(--color-canvas); }
+  .container { display: grid; gap: 2.5rem; max-width: 72rem; padding-block: var(--section-space); }
+  h2 { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.09; letter-spacing: -.04em; }
+  h3 { font-size: 1.5rem; line-height: 1.25; }
+  p + h3 { margin-top: 2rem; }
+  .start p:not(.overline) { margin: 1rem 0; max-width: 48ch; text-wrap: pretty; }
+  @media (min-width: 48rem) {
+    .container { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(3rem, 6vw, 5rem); }
+  }
+  @media print {
+    .container { padding-block: 1.5rem; break-inside: avoid; }
+  }
+</style>

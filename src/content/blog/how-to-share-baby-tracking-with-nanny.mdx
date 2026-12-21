@@ -1,107 +1,94 @@
 ---
-title: "How to Share Baby Tracking with Your Nanny"
-description: "Set up a baby tracking system your nanny will actually use. Compare paper, apps, and physical trackers for caregiver handoffs."
+title: "How to share baby tracking with your nanny"
+description: "Set up a nanny baby tracking app, agree on what to log and check which details a caregiver can see. Learn how to remove access after the last shift."
 datePublished: "2026-01-22"
-dateModified: "2026-01-22"
+dateModified: "2026-12-20"
 author: "Nubo Team"
 category: "caregiver"
 primaryKeyword: "nanny baby tracking app"
-excerpt: "You come home and ask 'how many times did she eat?' and the answer is a rough guess. Here's how to set up a nanny baby tracking system that actually works."
-tags: ["nanny baby tracking app", "share baby tracking with caregiver", "nanny communication baby log", "baby tracking for nannies", "caregiver sync", "baby handoff", "best baby tracker for nanny"]
+excerpt: "A short first-day checklist, a trial handoff and a way to check what your nanny sees before you leave for work."
+tags: ["nanny baby tracking app", "caregiver handoff", "caregiver access", "shared baby log"]
 ---
 
-You come home from work and ask the question: "How many times did she eat today?" Your nanny pauses. "I think... three? Maybe four. She had a big one around lunch."
+import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
+import { media } from '../../data/discoveryMedia';
+import Example from '../../components/editorial/Example.astro';
+import { onDevice, hasNursingControls, nursingQualifier, nursingPlatforms, pumpingQualifier, hasPlusSharing } from '../../data/productFacts';
 
-That is not a bad nanny. That is a human being who spent eight hours keeping a small person alive, and the details blurred the same way they blur for you on your days at home. A nanny baby tracking app, or any shared logging system, replaces the guesswork with a record. But it only works if the person doing the logging will actually use it.
+Your nanny is heading out. You’re taking over. The baby is rubbing both eyes and neither of you can remember whether the last nap ended at two or three.
 
-## Why verbal handoffs fail
+A nanny baby tracking app can take that question off the list. In Nubo Baby Tracker you can invite your nanny for free on iPhone or Android. You each sign in separately. Before the first shift, look at what you’ll be sharing, including the entries you made before your nanny joined.
 
-You need to know: when was the last feed, how long naps lasted, how many diapers, anything unusual. What you typically get: "She was great today! Ate well, napped okay." That tells you the baby survived, not whether the 3 PM nap was 20 minutes or 90, whether she has eaten enough to skip the next feed, or whether the afternoon was actually fine or your nanny is just being polite.
+## Agree on what to log
 
-That gap is not a communication failure. It is a format problem. Asking a person to remember timestamps from nine hours of childcare is asking them to do something you cannot do yourself. [Tracking needs a system](/blog/tracking/why-track-baby-sleep-feeds-diapers/), not just good intentions.
+Start with the questions you ask at the door. If “when did she wake up?” comes up more often than “how long did she sleep today?”, make the end of a nap a priority. Here’s a short first-day list to adapt together.
 
-## What your nanny actually needs to log
+- **Bottles.** Record the time, type of milk and amount the baby finished. Agree on ounces or milliliters.
+- **Naps.** Mark the start and end. If the baby is still asleep at handoff, tell the person taking over that the timer is running.
+- **Diapers.** Mark wet, dirty or both.
+- **Anything to pass along.** A quick “The spare clothes are in the red bag” can be more helpful than a detailed account of the walk.
 
-Before choosing a method, get specific about what information matters. Overcomplicating the list is the fastest way to get your nanny to stop logging entirely.
+Ask what’s easiest during a busy stretch. A caregiver who feeds a baby and then goes straight into a diaper change may prefer to record both afterward. If something needs your attention right away, agree how to reach you directly.
 
-**The essentials:**
-- Feed time and duration (breastmilk bottle, formula, or solids)
-- Volume in ounces for bottles
-- Nap start and end times
-- Diaper changes (wet, dirty, or both)
+## Invite your nanny to one baby profile
 
-**Nice to have, but not required:**
-- Which breast (if pumped milk)
-- Mood or fussiness notes
-- Tummy time or activity notes
+You’ll need the app on both phones and an internet connection. Each person uses their own sign-in. The owner creates the baby profile once. Your nanny joins that profile, even if you use different kinds of phones.
 
-Start with the essentials only. If your nanny is consistent with those after two weeks, add one more category. A nanny who logs four things reliably is infinitely more useful than one who was supposed to log eight and gave up on day three.
+1. **On your phone**, select your baby. In Settings, open Caregivers and choose Add Caregiver.
+2. **On your nanny’s phone**, choose the option to join as a caregiver. Scan the invitation QR code.
+3. **Back on your phone**, check who is joining and approve the request. Let the phones sync.
+4. **Try a handoff.** Ask your nanny to find the most recent feed. After the next real diaper change, have them log it and check it on your phone.
 
-## The main ways your nanny can log
+<FeatureDemo art="share-shift" title="Check the last bottle together" panels={[
+  { kind: 'screen', label: 'Your iPhone', image: media['handoff-owner'] },
+  { kind: 'screen', label: 'Your nanny’s Android', image: { ...media['handoff-partner'], alt: 'The same 3 oz bottle at 2:14 AM on your nanny’s Android after sync.' } },
+]} caption="In this example, your nanny can find the 3 oz bottle you logged at 2:14 a.m. before the shift began." />
 
-The method needs to work for the person doing the tracking, not for you. Your nanny will be logging events while a baby is crying, eating, or about to need something. The method has to survive that reality.
+A phone can keep logging offline. Other caregivers will see those entries after the phones reconnect and sync. If an update is missing at pickup, ask before adding the event again.
 
-### Paper log on the counter
+## Check what your nanny can see
 
-Print a daily sheet with columns for time, event type, and notes. Tape it to the fridge. No setup, no learning curve, no app store. Some nannies love it. It feels low-pressure.
+A shared profile includes earlier activity, new entries and notes. A caregiver can also add and update entries. Review the existing log before inviting anyone, especially if you’ve used notes as a personal journal. A saved voice entry can include a transcript.
 
-Where it breaks down: you come home and see "bot 3oz" in the 2 PM slot and nothing after that. Did the baby not eat again, or did your nanny forget to log the 4:30 bottle? Paper has no timestamps unless the nanny writes them, no totals unless someone does the arithmetic, and you only see it when you are physically in the kitchen.
+{hasNursingControls && (
+  <>
+    <h3>Do you want to share time on each side?</h3>
+    <p>The profile owner can limit the detail shown for nursing logged by others{onDevice(nursingQualifier)}. In Caregivers, select your nanny and open <strong>Sharing and access</strong>. Under <strong>Nursing logged by others</strong>, choose <strong>Hide details</strong>.</p>
+    <p>Your nanny still sees that the session lasted 14 minutes. Show details also displays eight minutes on the left and six on the right. This free setting controls the view in the app. Records can still sync to the phone.</p>
+    {nursingPlatforms.includes('ios') && <Example image="nursing-detail" second="nursing-total">One fictional session on iPhone with details shown, then hidden. The 14-minute total stays visible.</Example>}
+  </>
+)}
 
-### Shared phone app
+Sign in to [record your own pumping sessions](/exclusive-pumping/) free{onDevice(pumpingQualifier)}. Your output stays in your account. Your nanny records what the baby drank as a separate bottle on the shared timeline.
 
-You share access to a baby tracking app, and both of you see the same data in real time. Feeds, naps, diapers, all timestamped and totaled. You can check from your desk at lunch and know exactly how the day is going. If your nanny logs consistently, an app gives you more insight than any handoff conversation ever could.
+## Decide where to leave instructions
 
-Where it breaks down: setup friction. Your nanny needs to download the app, create an account, and learn the interface. Plenty of caregivers, especially older nannies or family members who help part-time, are not comfortable navigating a new app. And every time the nanny needs to log something, she is unlocking a phone, splitting attention between the baby and a screen.
+A note on today’s feed works for a detail like “Took a break halfway through.” A clinic number is something you may want in the same place every day. A printed contact sheet works, too.
 
-### Physical tracker on the counter
+If you use Care Vault, a signed-in profile owner needs Plus to edit and share it. Caregivers with access can read the shared information. Check [what sharing sends to connected phones](/privacy/#sharing) before adding personal details.
 
-A dedicated device sits in the nursery or on the kitchen counter. Your nanny taps a button to log a feed, a nap, or a diaper. The device syncs to a companion app over Bluetooth, so every event appears on your phone in real time. No separate login for the nanny. No app to install on her phone. No training beyond "press this button."
+You don’t need Plus to share the everyday log. {hasPlusSharing && <>A verified, active subscription linked to an approved caregiver’s account can also give the rest of the approved caregivers Plus for this baby after sync. The purchaser handles billing. <a href="/caregivers/#plus">Check how shared access works</a> if someone already subscribes.</>}
 
-Where it breaks down: the nanny cannot add detailed notes from the device itself. If you need to know that the baby refused the bottle and only ate 2 of the 4 ounces, that detail has to come verbally or through the app. The device handles the "what happened and when" part. The nuance still comes from conversation.
+## What if your nanny would rather leave the phone in a bag?
 
-### Comparison at a glance
+### A sheet on the counter
 
-| | Paper log | Shared app | Physical tracker |
-|---|---|---|---|
-| **Nanny effort** | Medium (pen, remember to write) | Medium-High (learn app, remember to log) | Low (one tap) |
-| **Parent visibility** | Low (only when home) | High (real-time from anywhere) | High (syncs to parent's app) |
-| **Real-time sync** | No | Yes | Yes |
-| **Learning curve** | None | Moderate | Almost none |
-| **Works with tech-averse caregivers** | Yes | Not always | Yes |
+[Fill in a handoff sheet](/tools/caregiver-handoff-builder/) before you leave. If you’re a nanny starting with a new family, try the [first shift checklist](/caregivers/#professionals).
 
-## How to pick the right method for your household
+Make columns for the time, the event and anything you should know at pickup. Ask how your nanny likes to mark a nap that’s still going. For example, “started 2:20” and an empty end-time box can be your signal to ask about it. You’ll see the sheet when you get home.
 
-The best tracking system for a multi-caregiver household is the one the caregiver will actually use without being reminded. That is it. That is the entire decision framework.
+### A shared app
 
-**Pick paper if** your nanny prefers it, you are home most of the time and can read the log same-day, and you do not need real-time visibility. It is also a good bridge for the first week while your nanny settles in.
+A phone can be useful when you’re away and your nanny wants to add a note. If they miss the moment, they can [catch up by voice in English](/app/#voice), check the entry and save it. The app is also where you’ll see the rest of the day in order.
 
-**Pick a shared app if** your nanny is comfortable with technology, you want real-time data while you are away, and both of you are willing to commit to the habit. This gives you the richest data.
+### A physical button
 
-**Pick a physical tracker if** you want real-time sync without asking your nanny to install anything, if your nanny is not tech-confident, or if simplicity is the priority. The Nubo device pairs with a companion app that supports QR-code caregiver invitations, so your nanny can be set up in seconds with no account creation. [See why the device is the best baby tracker for nannies and grandparents](/blog/caregiver/best-baby-tracker-for-nanny-grandparents/). And if you have a smart speaker, Nubo's Alexa skill adds another hands-free option: your nanny can say "Alexa, tell Newborn Tracker that she had 4 ounces of formula 10 minutes ago" without touching a device or a phone.
+With the optional [Nubo Remote](/device/), a caregiver can press a button for a routine event without opening the app. It still needs to reach a paired phone over Bluetooth. If yours is the only paired phone and you take it to work, the update can wait until you return. A handy button won’t solve a midday check-in on its own.
 
-**Pick more than one if** that matches your household. Plenty of families keep a paper backup on the fridge for quick reference and use a device or app for the real data. The point is not ideological purity. The point is captured information.
+## When the arrangement changes
 
-## Setting up the handoff conversation
+After a few shifts, check the log together. Which details did you actually use? If you both keep asking when the baby woke up, try making that the one entry you confirm at every handoff. If a field never comes up, drop it.
 
-Before your nanny's first day with the new system, have a five-minute conversation. Not a training session. A conversation.
+When the final shift ends, the profile owner can remove your nanny in Caregivers. Once that change syncs, future sharing stops. Check any screenshots or files you sent separately. Removing access can’t recall those copies.
 
-1. **Explain what you track and why.** "We log feeds, naps, and diapers so the pediatrician has real numbers, and so I can pick up where you left off without asking you twenty questions."
-2. **Show the system once.** If it is an app, walk through it together. If it is a device, demonstrate the tap. If it is paper, show where the sheet lives and what the columns mean.
-3. **Say this out loud:** "If you forget to log something, it is fine. Just estimate the time when you remember. An imperfect log is better than no log."
-4. **Ask what would make it easier for her.** You might learn the device needs to be in the kitchen instead of the nursery, or that she would rather use voice logging through Alexa while she is warming a bottle.
-
-The goal is buy-in, not compliance. A nanny who understands why the tracking matters will log more consistently than one who feels surveilled.
-
-## The first week reality check
-
-Your nanny will not log everything perfectly on day one. That is normal. Look at the data after the first week and ask: are the big-picture patterns visible? If yes, the system is working. If half the day is blank, the method is too cumbersome and you need to simplify.
-
-The benchmark is not perfection. The benchmark is: when the [pediatrician asks how many ounces she had yesterday](/blog/feeding/newborn-feeding-schedule/), can you answer with a number instead of "I think our nanny said it was a good day"?
-
-## It gets easier
-
-The first two weeks are the hardest. Your nanny is learning the baby, the baby is adjusting, and you are adjusting to not being the one in charge during the day. If you are also navigating the transition back to work, [the caregiver handoff guide](/blog/caregiver/returning-to-work-baby-caregiver-handoff/) has a first-week checklist and a daily info sheet template.
-
-But once the habit clicks, usually by week two or three, you stop having those anxious "how was today?" conversations entirely. You already know. You saw the log at lunch. You know she napped for 90 minutes, ate 15 ounces, and had her normal diaper count. The evening handoff becomes a real conversation about the baby instead of a forensic reconstruction of the day's events.
-
-If removing one more thing from that mental load sounds worthwhile, Nubo was built for exactly this: simple enough for any caregiver to use, detailed enough for any parent to trust.
+For a handoff you can keep on the fridge, try the [return-to-work daily information sheet](/blog/caregiver/returning-to-work-baby-caregiver-handoff/). If a grandparent takes over the next shift, [compare ways to log with different caregivers](/blog/caregiver/best-baby-tracker-for-nanny-grandparents/).

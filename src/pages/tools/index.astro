@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import EditorialPicture from '../../components/EditorialPicture.astro';
+import { collectionSchema } from '../../data/editorial';
+import { tools } from '../../data/tools';
+
+const title = 'Free baby log, caregiver handoff sheet & age calculator | Nubo';
+const description = 'Print a daily baby log, prepare a note for your sitter or calculate your baby’s age in weeks. Free tools for parents and caregivers, with no account required.';
+const jsonLd = collectionSchema('/tools/', title, description, tools);
+---
+<BaseLayout {title} {description} {jsonLd} stickyCtaVariant="none" ogImage="/images/family-social.jpg">
+  <Header />
+  <main id="main-content" data-placement="tool">
+    <header class="container">
+      <a href="/resources/" class="text-link">← Resources</a>
+      <h1>Free tools for baby care</h1>
+      <p>Use these on your phone or print a sheet to leave by the bottles. No account needed.</p>
+    </header>
+    <nav class="container" aria-label="Choose a free tool">
+      {tools.map(({ href, title, art, detail }, index) => (
+        <a {href}>
+          <div class="art"><EditorialPicture {art} alt="" priority={index === 0} sizes="(min-width: 75rem) 370px, (min-width: 48rem) 30vw, 92vw" /></div>
+          <h2>{title} <span aria-hidden="true">→</span></h2>
+          <p>{detail}</p>
+        </a>
+      ))}
+    </nav>
+    <aside>
+      <div class="container">
+        <div>
+          <h2>On a shared phone?</h2>
+          <p>Anyone using this browser may see your entries. <strong>Start fresh</strong> clears the open tool and its saved entries. For the daily log, that means every date.</p>
+          <a class="text-link" href="/tools/methodology/">How the tools work and save your entries →</a>
+        </div>
+        <div>
+          <h2>Taking turns?</h2>
+          <p>These sheets stay separate from the app. For one log that updates across phones, invite caregivers in Nubo for free.</p>
+          <a class="text-link" href="/caregivers/">See how to share a log →</a>
+        </div>
+      </div>
+    </aside>
+  </main>
+  <Footer />
+</BaseLayout>
+<style>
+  header { padding-block: clamp(1.25rem, 4vw, 3rem); }
+  h1 { font-size: clamp(2.125rem, 5vw, 4rem); margin-block: .75rem; }
+  p { max-width: 50ch; text-wrap: pretty; }
+  nav, aside .container { display: grid; gap: clamp(1.75rem, 3vw, 3rem); }
+  nav { padding-bottom: var(--section-space); }
+  .art { aspect-ratio: 1.5; overflow: hidden; position: relative; }
+  .art :global(img) { position: absolute; inset: 0; }
+  h2 { font-size: clamp(1.5rem, 2.2vw, 2rem); margin-bottom: .625rem; }
+  nav h2 { margin-top: 1rem; color: var(--color-brand-dark); }
+  nav a:hover h2 { text-decoration: underline; text-underline-offset: .18em; }
+  nav span { color: var(--color-accent); }
+  aside { background: var(--color-canvas); padding-block: var(--section-space); }
+  aside a { display: inline-block; margin-top: .875rem; }
+  @container page (min-width: 48rem) {
+    nav { grid-template-columns: repeat(3, 1fr); }
+    aside .container { grid-template-columns: 1fr 1fr; }
+    .art { aspect-ratio: 1.2; }
+  }
+</style>

@@ -1,0 +1,62 @@
+# What Nubo can promise
+
+[Decision memo](README.md) · Evidence checked December 18 Pacific / December 19 UTC, 2026. US storefronts. Source review, public pages and product-owner statements. No production purchase, private family record, instrumented app test or install was used.
+
+## Release status matters
+
+**Build target update.** Work from the newest app source, including the submitted or imminent release. Include all incoming features now in the candidate. The older storefront snapshot below records what visitors saw at audit time. Release checks govern public exposure only. Read [Imprints](11-imprints.md) for the specific iOS and Android build checks.
+
+[Apple lookup](https://itunes.apple.com/lookup?id=1667461158&country=us) and the [US App Store](https://apps.apple.com/us/app/baby-tracker-nubo-newborn-log/id1667461158) returned 3.5.2, December 1. The [Play listing](https://play.google.com/store/apps/details?id=com.clicksie.nuboapp) retrieved for this review showed October 24. Web snapshots can lag a rollout. A release-enabled flag is evidence of implementation. Distribution to a new customer still needs a check. Do not infer an Android version from the date.
+
+| Topic | What a parent should read | Evidence and boundary |
+|---|---|---|
+| Everyday care | “Log feeds, diapers and sleep for free. Invite everyone who helps, on iPhone or Android.” | [Free plan](https://www.nubotracker.com/pricing/) and [caregivers](https://www.nubotracker.com/caregivers/). Unlimited caregivers. Show sign-in for collaboration, distinguish local logging from sync. |
+| Voice | “Missed a bottle? Say when it happened and how much. Check the entry and save.” | Free in-app English voice on both. Limit offline and on-device language to the confirmed in-app flow. Sync resumes with a connection. Keep Siri and paid Alexa separate. |
+| Apple Watch | “Log feeds, sleep, diapers and activities from your wrist, free with a paired iPhone.” | Public iOS 3.5.2 release notes and Watch target. US listing shows watchOS 11 or later. Link current compatibility, avoid Android watch implications. |
+| Private pumping | “Sign in to track pumping and output for free. Your caregivers see a bottle you log for your baby, not your pumping history.” | Confirmed in iPhone release notes. Android source agrees, Play description still places it in the upgrade. Verify Play build before universal copy. Milk intake is a separate record. Deliberately shared files or keepsakes may contain personal information. |
+| Journal and growth | “See yesterday’s naps, feeds and time awake. Watch growth over time.” | iOS notes show past wake windows and shareable Journal summaries. WHO and Fenton charts appear on the listing. Distinguish advanced growth metrics in Plus. Never equate a retrospective gap with a forecast. |
+| Sleep Forecasts | “Free Sleep Forecasts estimate when to wind down from your baby’s recent sleep. For ages 3 through 18 months, once there’s a pattern.” | **Release check on each OS.** For babies born early, start three months after due date, end before 19 months from birth. May need a few days of logs. A qualifying wake and sufficient comparable history matter. No guarantee after a fixed number of nights. No feed forecasts, clinical advice or promised sleep results. |
+| Nursing visibility | “Choose who sees the time on each side. Other caregivers can still see how long the session lasted.” | **Release check.** Profile owner controls each caregiver’s view of nursing logged by others. Total only vs side detail. No promise of hiding the entire event, deleting old copies or preventing screenshots. This is separate from the pump log. |
+| Plus sharing | “One active Nubo Plus subscription automatically shares Plus with caregivers on the same baby profile, across iPhone and Android. The purchaser manages billing.” | **Release check in both directions.** Verified subscription, approved relationships and synchronization. No shared store password. Shared access is distinct from billing ownership and from permission to see records. Avoid promises about unrelated profiles, preview, lifetime, gifts or Remote-based grants propagating. |
+| Plus tools | “Add reminders, CSV export, deeper charts and Alexa with Plus.” | Also test Nubo Noticed observations, Daily Rhythm, Sleep Sounds, Care Vault, advanced growth and iPhone Live Activities separately. Watch logging is free. Android activity updates have their own implementation. Do not apply iPhone Live Activity pricing to Android. |
+| Messages and reference details | “Leave an update for the next caregiver.” | iOS listing says sending depends on profile owner Plus and updates stay seven days. Confirm effect of shared grants on owner access. Care Vault is a separate Plus reference feature. Android disclosure explicitly separates syncing to connected devices and who can view details. Avoid claiming that hidden content never reaches a device. |
+| Migration | “Bring supported Huckleberry or Nara Baby CSV records into Nubo. Review before importing.” | [Nara example](https://www.nubotracker.com/blog/tracking/free-nara-baby-alternative/) already public. Both repos contain both parsers. Confirm versions and free-state entry points with fixtures. Nubo CSV export requires Plus. No Nighp parser found. |
+| Optional hardware | “Nubo Remote logs with real buttons. It saves the time and syncs by Bluetooth when a paired phone is nearby.” | [Device](https://www.nubotracker.com/device/) and both entitlement services. A qualifying sync refreshes 30 days on that phone. No subscription required to use Remote. Keep this distinct from paid household sharing. |
+
+**If a build is pending** use verified platform wording or omit that benefit on generic pages. The fallback sleep line is “See when the last nap ended and how long it lasted.” The fallback sharing line is “Unlimited caregivers can use the free timeline on iPhone and Android.” Never make a newborn install depend on a forecast.
+
+## Two more reasons to come back
+
+Feature Imprints prominently on home, its own page and the comparison journey. Keep Monday observations on the app page and in the expanded price table.
+
+| Benefit | Evidence and suggested proof |
+|---|---|
+| “What changed this week?” | Both source trees include Monday access to Nubo Noticed for free accounts. Compare iOS `ChildInsights/Presentation/NuboNoticedController.swift` and `noticed_mondays` with Android `childinsights/domain/NuboNoticedBatch.kt`. Verify a Monday and a Tuesday after preview. If confirmed, explain Monday access versus Plus throughout the week. Show one real observation with its underlying logs. Never guarantee an insight appears each day. |
+| “Keep a picture of those early days.” | Nubo Imprints distinguishes saving the original image from paid custom or vector options. See iOS `PremiumFeature.swift` and `imprints.intro`, Android `strings_imprints.xml` and the iOS creative folder `aso/creative/nubo-imprints/`. Verify the exact export on each platform. Use a fictional sleep keepsake in a growth post that links to the app example. Review sensitive totals before sharing an image. |
+
+## Trace the implementation
+
+Paths below start in sibling repositories. The working trees contained edits, including active forecast work. These are reading references, not release tags. iOS main `f4ff6a9e`, Android master `a078437c`, growth main `c472328`, web main `cab8669`, positioning branch `dae1bc0`.
+
+- **iOS root** is `NuboIOS/Nubo/iOSApp/`. **Android root** is `NuboAndroid/app/src/main/java/com/clicksie/nuboapp/feature/`. Android strings below are in `app/src/main/res/values/`.
+- **Free and paid** live in iOS `Entitlement/Domain/Models/PremiumFeature.swift` around line 132 and Android `premium/domain/model/EntitlementModels.kt` around line 145. Both mark pumping and in-app sleep forecasts free. Check entitlements at the point of use as well. iOS `Pumping/PumpingFeature.swift`, `NuboTests/PumpingFeatureTests.swift` and Android `pumping/domain/model/PumpingAccessPolicy.kt` require an authenticated owner. Changes `c72a4675` and `3c3bcc4c`.
+- **Watch and voice** use `NuboIOS/NuboWatch/Presentation/NuboWatchApp.swift`, iOS `VoiceLogging/Data/Services/VoiceLoggingAccessPolicy.swift` and Android `voicelogging/domain/service/VoiceLoggingAccessPolicy.kt`. The iOS in-app and Siri checks differ. Verify the exact spoken phrase on both platforms before recording.
+- **Forecasts** were enabled for production builds in `f58ce937` on Dec 15 and `6c07247a` on Dec 16. Inspect iOS `Forecasts/Domain/SleepForecast.swift` lines 50–69, `SleepForecastCalculator.swift`, `SleepForecastLedger.swift`, Android `forecasts/domain/SleepForecastLedger.kt`, `sleep_forecasts.xml` and forecast gate tests. The guidance tells parents to stop the sleep timer on that phone when baby wakes. Test a late edit, sleep stopped by a partner, an insufficient history and a variable day. Do not imply both phones always generate the same estimate.
+- **Visibility** is in iOS `Collaboration/Domain/Models/SharingAccessPolicy.swift`, `Collaboration/Presentation/Views/SharingAccessView.swift`, `en.lproj/Localizable.strings` and Android `collaboration/data/service/SharingAccessPolicyWire.kt`, `sharing_access.xml`. Changes `17610887` and `8e5d2dec`, with grouped nursing updates `f9fcfb89` and `157de6e2`. Test a grouped feed, an edit, history and notifications.
+- **Subscription sharing** uses iOS `Entitlement/Data/Services/PlusSharingSyncService.swift`, `NuboTests/Entitlement/PlusSharingTests.swift`, Android `premium/data/sharing/PlusSharingSyncService.kt` and `PlusSharingGrant.kt`. Changes `cede5abd`, `b8bc14f4`, `e2206fbf`. Tests distinguish account-bound purchases, membership changes, withdrawal and independent access. A recipient with separate valid access should retain that source.
+- **Preview and hardware** use iOS `Entitlement/Data/Services/{PromotionalTrialService,DeviceEntitlementService}.swift`, Android `premium/data/local/PromotionalTrialService.kt` and `premium/domain/DeviceEntitlementService.kt`. Both current preview implementations have 14 days and a legacy 7-day path. Device windows use 30 days. Verify activation, expiry, no renewal and access afterward. Do not use the future Care activation story as evidence.
+- **File import** uses iOS `DataImport/{HuckleberryCSVParser,NaraBabyCSVParser,ExternalImportFlowView}.swift` and Android `dataimport/data/{ExternalImportParserRegistry,HuckleberryCsvParser,NaraBabyCsvParser}.kt`. Huckleberry changes `05719b24` and `9c2a3426`. Nubo’s own CSV is also recognized. Check [the migration tests](04-comparisons.md) before promising field coverage.
+
+## Resolve these numbers once
+
+| Question | Evidence | Decision |
+|---|---|---|
+| How much is Plus? | US Apple purchase rows read Monthly Premium $8.99 and Yearly Premium $39.99. Live site lists $39.99/year. The branch uses $59.99/year. | Reference the US Apple numbers with a date and storefront. Verify which SKUs are actually offered and the Play price. Reconcile legacy “Premium” labels with “Nubo Plus.” Do not publish the branch number or equate an annual equivalent with monthly billing. |
+| Is Free a trial? | Current pricing and terms say seven days of Preview. New source says 14. | Free continues. Show separate verified preview length, trigger, eligibility and what happens when it ends. Never make preview sound like an auto-renewing store trial. |
+| What does Remote cost? | Site displays $89 against $109. Repository guidance mentions $89.99. Amazon price was not verified. | Use “See price on Amazon” or “Buy on Amazon” until checked. Keep visible price, offers, gift copy and metadata aligned. Remove unsupported strikethroughs and payback claims. |
+
+## Sign-off record for each claim
+
+Record OS, storefront, public version and build, date, feature, entry point, signed-in state, free after preview vs subscriber, expected and observed result, cropped fictional screenshot and owner. Mark pass, fail or unavailable. Test on an updated installation and on a clean installation. Do not buy or cancel a real customer subscription to make marketing evidence. Use authorized test billing and verify storefront availability separately.
+
+Once confirmed, change one maintained feature record and every consumer in the same release. Include the store descriptions, support replies, social captions and `NuboIOS/aso/app-description-next-release.txt`, which still repeats paid pumping. A dated record on the site should show when each feature became public on each OS.

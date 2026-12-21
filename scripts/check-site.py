@@ -1,0 +1,375 @@
+"""Check a local Astro build, without network requests or extra Python packages."""
+
+import argparse
+import json
+import re
+import sys
+from collections import Counter
+from datetime import date, datetime, timezone
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import parse_qs, unquote, urljoin, urlsplit
+from xml.etree import ElementTree
+
+ORIGIN = "https://www.nubotracker.com"
+TEMPORARY_CHAT_URL = "https://chatgpt.com/?temporary-chat=true"
+REDIRECTS = {"/support/": "/contact/", "/how-it-works/": "/", "/feed/": "/feed.xml"}
+COMPARISON_ARTICLES = {
+    "/blog/tracking/free-huckleberry-alternative/": "huckleberry",
+    "/blog/tracking/free-nara-baby-alternative/": "nara",
+    "/blog/tracking/free-nighp-baby-tracker-alternative/": "nighp",
+}
+COMPARISON_BAR_PAGES = {"/", "/app/", *COMPARISON_ARTICLES}
+COMPARISON_APPS = {
+    "huckleberry": "1169136078", "nara": "1444639029", "nighp": "779656557",
+    "baby-connect": "326574411", "glow": "1077177456", "baby-plus": "1093774002",
+    "my-baby": "1439575933",
+}
+STORES = {
+    "ios": ("apps.apple.com", "id1667461158"),
+    "android": ("play.google.com", "com.clicksie.nuboapp"),
+}
+
+
+class Page(HTMLParser):
+    def __init__(self, html):
+        super().__init__()
+        self.ids = Counter()
+        self.targets = set()
+        self.main_links = set()
+        self.in_main = False
+        self.meta = {}
+        self.badges = []
+        self.placements = set()
+        self.feature_phones = {}
+        self.unprotected = []
+        self.headings = 0
+        self.comparisons = 0
+        self.drafts = []
+        self.title = ""
+        self.schemas = []
+        self.graph = []
+        self.capture = None
+        self.in_head = False
+        self.mentions_imprints = False
+        self.feed(html)
+        self.close()
+
+    def handle_starttag(self, tag, attributes):
+        attrs = dict(attributes)
+        if attrs.get("id"):
+            self.ids[attrs["id"]] += 1
+        if "data-placement" in attrs:
+            self.placements.add(attrs["data-placement"])
+        if "data-feature" in attrs and "data-phones" in attrs:
+            self.feature_phones[attrs["data-feature"]] = set(attrs["data-phones"].split())
+        if "data-compare-bar" in attrs:
+            self.comparisons += 1
+        if tag == "h1":
+            self.headings += 1
+        if tag == "head":
+            self.in_head = True
+        if tag == "main":
+            self.in_main = True
+        if tag == "title" and self.in_head:
+            self.capture = tag
+        if tag == "script" and attrs.get("type") == "application/ld+json":
+            self.capture = tag
+            self.schemas.append("")
+        for key in ("href", "src", "poster"):
+            if attrs.get(key):
+                self.targets.add(attrs[key])
+        srcset = attrs.get("srcset", "")
+        if srcset and "data:" not in srcset:
+            for source in srcset.split(","):
+                if source.strip():
+                    self.targets.add(source.split()[0])
+        if tag == "meta":
+            name = attrs.get("property") or attrs.get("name") or attrs.get("http-equiv")
+            self.meta[name] = attrs.get("content") or ""
+        if tag == "link" and attrs.get("rel") == "canonical":
+            self.meta["canonical"] = attrs.get("href")
+        if tag == "link" and attrs.get("rel") == "describedby":
+            self.meta["describedby"] = attrs.get("href")
+        if tag == "a" and attrs.get("target") == "_blank":
+            if not {"noopener", "noreferrer"} <= set(attrs.get("rel", "").split()):
+                self.unprotected.append(attrs.get("href"))
+        if self.in_main and tag == "a" and attrs.get("href"):
+            self.main_links.add(attrs["href"])
+        if tag == "a" and attrs.get("data-store"):
+            self.badges.append(attrs)
+        if tag == "a" and attrs.get("data-chatgpt") and attrs.get("href"):
+            self.drafts.append(attrs)
+
+    def handle_data(self, data):
+        if "Nubo Imprints" in data:
+            self.mentions_imprints = True
+        if self.capture == "title":
+            self.title += data
+        elif self.capture == "script":
+            self.schemas[-1] += data
+
+    def handle_endtag(self, tag):
+        if tag == "head":
+            self.in_head = False
+        if tag == "main":
+            self.in_main = False
+        if tag == self.capture:
+            self.capture = None
+
+
+def check(root, imprints):
+    errors = []
+    visibility = Path(__file__).resolve().parents[1] / "src/data/visibility.json"
+    show_compare_bar = json.loads(visibility.read_text(encoding="utf-8"))["showCompareBar"]
+    files = {f.relative_to(root).as_posix(): f for f in root.rglob("*") if f.is_file()}
+    pages = {"/" + name.removesuffix("index.html"): Page(f.read_text(encoding="utf-8"))
+             for name, f in files.items() if name.endswith(".html")}
+    if not pages:
+        sys.exit(f"No built HTML in {root}. Run npm run build first.")
+
+    def expect(condition, route, message):
+        if not condition:
+            errors.append(f"{route}  {message}")
+
+    for path in ["/contact/", "/faq/", "/pricing/", "/privacy-policy/", "/device/", "/compare/", "/compare/talli/",
+                 "/404.html", *COMPARISON_BAR_PAGES, *REDIRECTS]:
+        expect(path in pages, path, "missing page")
+    seen = {}
+    for page_path, page in pages.items():
+        canonical = ORIGIN + REDIRECTS.get(page_path, page_path)
+        expect(page.meta.get("canonical") == canonical, page_path, "incorrect canonical")
+        if page_path in REDIRECTS:
+            expected = "0; url=" + REDIRECTS[page_path]
+            expect(page.meta.get("refresh") == expected, page_path, "incorrect redirect")
+        else:
+            expect(page.headings == 1, page_path, "expected one h1")
+            noindex = "noindex" in page.meta.get("robots", "").lower()
+            expect(noindex == (page_path == "/404.html"), page_path, "incorrect noindex setting")
+            expect(page.comparisons == int(show_compare_bar and page_path in COMPARISON_BAR_PAGES), page_path,
+                   "incorrect comparison bar placement")
+            if page.comparisons:
+                expect("static-prompt" in page.ids and TEMPORARY_CHAT_URL in page.targets,
+                       page_path, "missing manual comparison")
+                choices = list(COMPARISON_APPS)
+                if page_path in COMPARISON_ARTICLES:
+                    choices.append(COMPARISON_ARTICLES[page_path])
+                expect(Counter(a["data-chatgpt"] for a in page.drafts) == Counter(choices),
+                       page_path, "incorrect app choices or article comparison link")
+                expect(len({a["href"] for a in page.drafts}) == len(COMPARISON_APPS),
+                       page_path, "article and picker prompts differ")
+            else:
+                expect("compare-dialog" not in page.ids and "static-prompt" not in page.ids,
+                       page_path, "unexpected comparison dialog or prompt")
+                expected = [COMPARISON_ARTICLES[page_path]] if page_path in COMPARISON_ARTICLES else []
+                expect([a["data-chatgpt"] for a in page.drafts] == expected,
+                       page_path, "incorrect article comparison link")
+            for key, value in (("title", page.title), ("description", page.meta.get("description"))):
+                previous = seen.setdefault((key, value), page_path)
+                expect(previous == page_path, page_path, f"same {key} as {previous}")
+                expect(value and page.meta.get(f"og:{key}") == page.meta.get(f"twitter:{key}") == value,
+                       page_path, f"missing or inconsistent {key}")
+            expect(page.schemas, page_path, "missing JSON-LD")
+            for schema in page.schemas:
+                try:
+                    page.graph.extend(json.loads(schema).get("@graph", []))
+                except ValueError as exc:
+                    errors.append(f"{page_path}  invalid JSON-LD: {exc}")
+            expect(page.meta.get("og:url") == canonical, page_path, "incorrect Open Graph URL")
+            expect(page.meta.get("twitter:card"), page_path, "missing twitter:card")
+            for key in ("image", "image:alt"):
+                value = page.meta.get(f"og:{key}")
+                expect(value and page.meta.get(f"twitter:{key}") == value,
+                       page_path, f"missing or inconsistent social {key}")
+            page.targets.update(page.meta.get(key, "") for key in ("og:image", "twitter:image"))
+        for element, count in page.ids.items():
+            expect(count == 1, page_path, f"duplicate #{element}")
+        for href in page.unprotected:
+            errors.append(f"{page_path}  unprotected new tab {href}")
+        for badge in page.badges:
+            url = urlsplit(badge.get("href", ""))
+            store = badge["data-store"]
+            host, app_id = STORES.get(store, ("", ""))
+            key = url.path.split("/")[-1] if store == "ios" else parse_qs(url.query).get("id", [""])[0]
+            expect(url.scheme == "https" and url.hostname == host and key == app_id
+                   and badge.get("target") == "_blank", page_path, f"incorrect {store} badge")
+        allowed_chats = {TEMPORARY_CHAT_URL}
+        for link in page.drafts:
+            code, href = link["data-chatgpt"], link["href"]
+            url = urlsplit(href)
+            query = parse_qs(url.query, keep_blank_values=True)
+            prompt = query.get("prompt", [""])[0]
+            expect(page_path in COMPARISON_BAR_PAGES and link.get("target") == "_blank"
+                   and href.startswith("https://chatgpt.com/?") and not url.fragment
+                   and len(href) < 2000 and query == {"temporary-chat": ["true"], "prompt": [prompt]}
+                   and "Apple ID 1667461158" in prompt
+                   and f"Apple ID {COMPARISON_APPS.get(code)}" in prompt,
+                   page_path, f"invalid ChatGPT draft for {code}")
+            allowed_chats.add(href)
+        for href in page.targets:
+            url = urlsplit(urljoin(ORIGIN + page_path, href))
+            if url.hostname == "chatgpt.com":
+                expect(href in allowed_chats, page_path, "unexpected ChatGPT URL")
+            if url.hostname != "www.nubotracker.com":
+                continue
+            dest = unquote(url.path)
+            expect(dest in pages or dest.lstrip("/") in files, page_path, f"missing {href}")
+            if url.fragment and dest in pages:
+                expect(unquote(url.fragment) in pages[dest].ids, page_path, f"missing {href}")
+
+    # Confirm that the public pages lead to usable tools and precise switching steps.
+    tools = {
+        "/tools/baby-age-calculator/": "/blog/product/what-to-expect-age-specific-guidance/",
+        "/tools/baby-log-totalizer/": "/guides/track-feeding-sleep-diapers-first-12-weeks/",
+        "/tools/caregiver-handoff-builder/": "/blog/caregiver/grandma-baby-handoff-checklist/",
+    }
+    for route, article in tools.items():
+        for source in ("/tools/", "/resources/", article):
+            expect(source in pages and route in pages[source].targets, source, f"missing link to {route}")
+        if route not in pages:
+            errors.append(f"{route}  missing tool")
+            continue
+        page = pages[route]
+        expect("/tools/methodology/" in page.targets, route, "missing method link")
+        expect("tool" in page.placements and {"ios", "android"} <= {b["data-store"] for b in page.badges},
+               route, "missing tool placement or store destination")
+        expect(any('"WebApplication"' in schema for schema in page.schemas), route, "missing tool schema")
+    for path, name in COMPARISON_ARTICLES.items():
+        expect(path in pages and "migration" in pages[path].placements, path, "missing switching action")
+        if name in ("nara", "huckleberry"):
+            heading = "import-from-nara-baby" if name == "nara" else "import-from-huckleberry"
+            expect("/app/" in pages and f"{path}#{heading}" in pages["/app/"].targets,
+                   "/app/", f"missing direct {name} instructions")
+
+    # The published app includes these features on both phones without preview flags.
+    if "/app/" in pages:
+        for feature in ("temporaryCaregiverAccess", "pumping", "nursing", "plusSharing",
+                        "forecasts", "huckleberryImport"):
+            expect(pages["/app/"].feature_phones.get(feature) == set(STORES),
+                   "/app/", f"expected {feature} on iPhone and Android")
+
+    # Protect shared article URLs, including retired headings with no internal links.
+    data = Path(__file__).resolve().parents[1] / "src/data/articleBookmarks.json"
+    for slug, mapping in json.loads(data.read_text(encoding="utf-8")).items():
+        matches = [p for p in pages if p.endswith(f"/{slug}/")]
+        expect(len(matches) == 1, slug, "expected one article")
+        for route in matches:
+            for heading, ids in mapping.items():
+                for anchor in [heading, *ids]:
+                    if anchor:
+                        expect(anchor in pages[route].ids, route, f"missing bookmark #{anchor}")
+
+    canonical_pages = set(pages) - set(REDIRECTS) - {"/404.html"}
+    for route in canonical_pages:
+        expect(pages[route].meta.get("describedby") == "/llms.txt", route, "missing llms.txt link")
+    robots = (root / "robots.txt").read_text(encoding="utf-8")
+    rules = [line.split("#", 1)[0].strip() for line in robots.splitlines()]
+    expect("User-agent: *" in rules and "Allow: /" in rules, "robots.txt", "missing wildcard access")
+    expect(not any(re.match(r"disallow:\s*\S", rule, re.I) for rule in rules),
+           "robots.txt", "unexpected crawler restriction")
+    expect(f"Sitemap: {ORIGIN}/sitemap-index.xml" in rules, "robots.txt", "missing sitemap index")
+    index = ElementTree.parse(root / "sitemap-index.xml")
+    urls = []
+    revisions = {}
+    for loc in index.iterfind(".//{*}loc"):
+        sitemap = ElementTree.parse(root / urlsplit(loc.text).path.lstrip("/"))
+        for item in sitemap.iterfind("{*}url"):
+            url = item.findtext("{*}loc")
+            urls.append(url)
+            try:
+                modified = datetime.fromisoformat(item.findtext("{*}lastmod", "").replace("Z", "+00:00")).date()
+            except ValueError:
+                errors.append(f"{url}  missing or invalid lastmod")
+                continue
+            expect(modified <= datetime.now(timezone.utc).date(), url, "future lastmod")
+            revisions[urlsplit(url).path] = modified.isoformat()
+    expect(Counter(urls) == Counter(ORIGIN + p for p in canonical_pages),
+           "sitemap", "expected one URL per canonical page")
+
+    posts = {p for p in canonical_pages if p.startswith("/blog/") and p.count("/") == 4}
+    linked = set()
+    for route in canonical_pages:
+        if route.startswith("/blog/") and route not in posts:
+            continue
+        for href in pages[route].main_links:
+            target = urlsplit(urljoin(ORIGIN + route, href))
+            if target.hostname == "www.nubotracker.com" and target.path != route:
+                linked.add(target.path)
+        for item in pages[route].graph:
+            if item.get("dateModified") and item.get("url") == ORIGIN + route:
+                expect(item["dateModified"] == revisions.get(route), route, "lastmod differs from JSON-LD")
+            if item.get("@type") == "Article":
+                expect(date.fromisoformat(item["datePublished"]) <= date.fromisoformat(item["dateModified"]),
+                       route, "article revised before publication")
+    for path in sorted(posts - linked):
+        errors.append(f"{path}  no internal link outside blog listings")
+    for post in posts:
+        category = post.rsplit("/", 2)[0] + "/"
+        expect(revisions.get("/blog/", "") >= revisions.get(category, "") >= revisions.get(post, ""),
+               post, "blog or category lastmod older than article")
+    feed = ElementTree.parse(root / "feed.xml")
+    expect(Counter(item.text for item in feed.iterfind("channel/item/link")) == Counter(ORIGIN + p for p in posts),
+           "/feed.xml", "expected one canonical link per article")
+    expect((root / "favicon.ico").read_bytes().startswith(b"\x00\x00\x01\x00"), "/favicon.ico", "invalid icon")
+    sellers = [line.strip() for line in (root / "app-ads.txt").read_text().splitlines()
+               if line.strip() and not line.startswith("#")]
+    expect(sellers == ["placeholder.example.com, placeholder, DIRECT, placeholder"],
+           "/app-ads.txt", "expected no authorized sellers")
+
+    art = "/imprints/" in pages
+    for name in ("llms.txt", "llms-full.txt"):
+        text = (root / name).read_text(encoding="utf-8")
+        expect(("Nubo Imprints" in text) == art, name, "availability differs from the site")
+        links = set(re.findall(r"\]\(([^)]+)\)", text))
+        other = "llms-full.txt" if name == "llms.txt" else "llms.txt"
+        for target in (other, "sitemap-index.xml"):
+            expect(f"{ORIGIN}/{target}" in links, name, f"missing {target}")
+        for href in links:
+            url = urlsplit(href)
+            expect(url.scheme == "https" and url.netloc, name, f"expected absolute HTTPS link {href}")
+            if url.hostname != "www.nubotracker.com":
+                continue
+            expect(url.path in canonical_pages or url.path.lstrip("/") in files, name, f"invalid {href}")
+            if url.fragment and url.path in pages:
+                expect(unquote(url.fragment) in pages[url.path].ids, name, f"missing anchor {href}")
+        if name == "llms-full.txt":
+            for missing in set(urls) - links:
+                errors.append(f"{name}  missing canonical URL {missing}")
+    if not art:
+        expect(not any(name.startswith("images/discovery/imprints/") for name in files),
+               "images", "unavailable examples were published")
+        for name, file in files.items():
+            if name.startswith("_astro/") and name.endswith((".js", ".css")):
+                expect(not name.startswith("_astro/_imprints_.")
+                       and "#print-dialog" not in file.read_text(encoding="utf-8"),
+                       name, "unavailable Imprints bundle")
+        for route, page in pages.items():
+            expect("imprints" not in page.ids and not page.mentions_imprints
+                   and not any("Nubo Imprints" in (value or "") for value in page.meta.values()),
+                   route, "unavailable Imprints content")
+    else:
+        for path in ("/", "/app/", "/imprints/"):
+            if path not in pages:
+                continue
+            for sample in ("sleep-mandala", "we-just-changed-you"):
+                expect(sample in pages[path].ids, path, f"missing #{sample}")
+                expect(f"/images/discovery/imprints/{sample}-1280.webp" in pages[path].targets,
+                       path, f"missing full artwork for {sample}")
+    if imprints:
+        expected = {"both": set(STORES), "off": set(), "ios": {"ios"}, "android": {"android"}}[imprints]
+        expect(art == bool(expected), "/imprints/", f"expected {imprints}")
+        if art:
+            actual = {a["data-store"] for a in pages["/imprints/"].badges}
+            expect(actual == expected, "/imprints/", f"expected {imprints}, got {sorted(actual)}")
+
+    if errors:
+        sys.exit("\n".join(sorted(set(errors))))
+    print(f"{len(pages)} HTML pages, {len(urls)} sitemap URLs, {len(REDIRECTS)} redirects. Checks passed.")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", nargs="?", type=Path, default=Path("dist"))
+    parser.add_argument("--imprints", choices=("off", "ios", "android", "both"))
+    args = parser.parse_args()
+    check(args.root, args.imprints)

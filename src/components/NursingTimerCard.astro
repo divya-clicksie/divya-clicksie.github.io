@@ -1,0 +1,86 @@
+---
+import QuickActionHistory from './QuickActionHistory.astro';
+
+interface Props {
+  sides?: { name: 'Left' | 'Right'; minutes: number; range: string }[];
+}
+const { sides = [
+  { name: 'Left', minutes: 15, range: '3:50 pm – 4:05 pm' },
+  { name: 'Right', minutes: 20, range: '4:05 pm – 4:25 pm' },
+] } = Astro.props;
+const total = sides.reduce((sum, side) => sum + side.minutes, 0);
+---
+
+<div class="nursing-card">
+  <div class="summary">
+    <div>
+      Nursing
+      <b>Just now · {total}m</b>
+      <span class="daily">Today · {total}m · 1 feed</span>
+    </div>
+    {sides.map(({ name, minutes }, index) => (
+      <div class="side">
+        <span class:list={['icon', name.toLowerCase()]} aria-hidden="true"></span>
+        <abbr title={name} class:list={{ last: index === sides.length - 1 }}>{name[0]}</abbr>: {minutes}m
+      </div>
+    ))}
+  </div>
+  <QuickActionHistory activity="nursing" rows={[...sides].reverse().map(({ range, name, minutes }) => ({
+    range, detail: `${name[0]}, ${minutes}m`,
+  }))} />
+</div>
+<p>The underline marks the side you used last.</p>
+
+<style>
+  .summary {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 4%;
+    align-items: center;
+    padding: 3% 4.5%;
+    border-radius: 1.1em 1.1em 0 0;
+    background: var(--color-nursing);
+    color: white;
+    font: 500 clamp(.875rem, 3.9cqw, 1.2rem)/1.25 var(--font-body);
+  }
+  b {
+    display: block;
+    font-size: min(1.32em, 5.2cqw);
+    font-weight: 650;
+    margin: .25em 0;
+  }
+  .daily, .side { font-size: .92em; }
+  .side { text-align: center; white-space: nowrap; }
+  .icon {
+    display: grid;
+    place-items: center;
+    width: min(4.15em, 15cqw);
+    aspect-ratio: 1;
+    margin: 0 auto .24em;
+    border-radius: 50%;
+    background: white;
+  }
+  .left { --icon: url('/images/handoff/nursing-left.svg'); }
+  .right { --icon: url('/images/handoff/nursing-right.svg'); }
+  .icon::before {
+    content: "";
+    width: 68%;
+    height: 68%;
+    background: var(--color-nursing);
+    mask: var(--icon) center / contain no-repeat;
+  }
+  abbr { text-decoration: none; }
+  .last {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: .14em;
+    font-weight: 700;
+  }
+  p {
+    margin-top: 1em;
+    text-align: center;
+    text-wrap: balance;
+    font-size: clamp(.9375rem, 4cqw, 1.125rem);
+    line-height: 1.35;
+  }
+</style>

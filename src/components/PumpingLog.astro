@@ -1,0 +1,111 @@
+---
+import type { HomeDemo } from '../data/homeDemos';
+
+interface Props {
+  panel: Extract<HomeDemo['panels'][number], { kind: 'pumping' | 'feeds' }>;
+}
+const { panel } = Astro.props;
+
+function clock(minutes: number) {
+  const hour = Math.floor(minutes / 60);
+  return `${hour % 12 || 12}:${String(minutes % 60).padStart(2, '0')} ${hour < 12 ? 'AM' : 'PM'}`;
+}
+---
+
+<section class="day-log">
+  <h3>{panel.label}</h3>
+  {panel.kind === 'pumping' ? (
+    <ul class="card sessions">
+      {panel.sessions.map(({ start, minutes, left, right }) => (
+        <li class="session">
+          <span class="icon" aria-hidden="true"></span>
+          <div class="details">
+            <div class="summary">Pump Session <b class="total">{left + right} oz</b></div>
+            <div class="info">{clock(start)} · {minutes} min</div>
+            <div class="sides">Left {left} oz <span>Right {right} oz</span></div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <div class="card bottles">
+      <div class="summary">
+        <span class="icon" aria-hidden="true"></span>
+        Bottle
+        <b class="total">{panel.bottles.reduce((sum, feed) => sum + feed.ounces, 0)} oz</b>
+      </div>
+      <ul>
+        {panel.bottles.map(({ start, ounces }) => (
+          <li class="feed">
+            {clock(start)}
+            <span class="amount">{ounces} oz</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+</section>
+
+<style>
+  h3 {
+    margin-bottom: .45rem;
+    font: 700 clamp(1rem, 4.6cqw, 1.25rem)/1.25 var(--font-display);
+  }
+  ul { list-style: none; padding: 0; }
+  .card {
+    --log-color: var(--color-pumped-ink);
+    --icon: url('/images/handoff/pump.svg');
+    --indent: 2.85em;
+    padding: 0 4.5%;
+    background: white;
+    border-radius: 1.1em;
+    color: var(--color-ink);
+    font: 400 clamp(.9375rem, 4.25cqw, 1.2rem)/1.25 var(--font-body);
+  }
+  .session, .summary, .feed {
+    display: flex;
+    align-items: center;
+  }
+  .summary { font-weight: 600; }
+  .icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.15em;
+    height: 2.15em;
+    border-radius: 50%;
+    margin-right: .7em;
+    background: color-mix(in srgb, var(--log-color) 11%, white);
+  }
+  .icon::before {
+    content: "";
+    width: 1.65em;
+    height: 1.65em;
+    background: var(--log-color);
+    mask: var(--icon) center / contain no-repeat;
+  }
+  .session { padding-block: .65em; }
+  .session + .session, .feed { border-top: 1px solid #e3e6e8; }
+  .details { flex: 1; }
+  .total, .amount { margin-left: auto; white-space: nowrap; }
+  .total { font-weight: 600; color: var(--log-color); }
+  .info, .sides {
+    color: var(--color-text-secondary);
+    font-size: max(.8125rem, .87em);
+    margin-top: .15em;
+  }
+  .sides span {
+    border-left: 1px solid var(--color-border);
+    margin-left: .45em;
+    padding-left: .7em;
+  }
+  .bottles {
+    --log-color: var(--color-formula-ink);
+    --icon: url('/images/handoff/bottle.svg');
+    padding-bottom: .3em;
+  }
+  .bottles .summary { padding-block: .5em; }
+  .bottles ul { margin-left: var(--indent); }
+  .feed { padding-block: .4em; font-size: .94em; }
+  .amount { color: var(--color-text-secondary); }
+</style>

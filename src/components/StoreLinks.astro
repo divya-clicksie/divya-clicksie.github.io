@@ -1,0 +1,52 @@
+---
+import { appStoreURL, playStoreURL } from '../data/destinations';
+
+interface Props {
+  placement: string;
+  platforms?: readonly ('ios' | 'android')[];
+  align?: 'start' | 'center';
+}
+
+const { placement, platforms = ['ios', 'android'], align = 'start' } = Astro.props;
+const stores = [
+  { platform: 'ios', label: 'Download on the App Store', href: appStoreURL, src: '/images/appstore-badge.webp' },
+  { platform: 'android', label: 'Get it on Google Play', href: playStoreURL, src: '/images/playstore-badge.webp' },
+] as const;
+---
+
+{platforms.length > 0 && (
+  <div class:list={['store-links', { centered: align === 'center' }]} data-placement={placement}>
+    {stores.filter(({ platform }) => platforms.includes(platform)).map(({ platform, label, href, src }) => (
+      <a href={href} data-store={platform} aria-label={label} target="_blank" rel="noopener noreferrer">
+        <img src={src} alt={label} width="480" height="168"
+          loading={placement === 'hero' ? 'eager' : 'lazy'} decoding="async" />
+      </a>
+    ))}
+  </div>
+)}
+
+<style>
+  .store-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+  }
+
+  .store-links.centered { justify-content: center; }
+
+  .store-links a {
+    display: grid;
+    place-items: center;
+    flex: 1 1 126px;
+    max-width: var(--store-badge-width, 164px);
+    min-height: 44px;
+    border-radius: .5rem;
+  }
+
+  .store-links img { width: 100%; }
+
+  @media (hover: hover) {
+    .store-links a:hover { outline: 1px solid currentColor; outline-offset: 1px; }
+  }
+</style>

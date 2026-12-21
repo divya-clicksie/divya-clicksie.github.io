@@ -1,0 +1,378 @@
+{
+  "baby-care-at-a-glance-shared-live-activity": {
+    "a-calmer-handoff-starts-with-the-last-few-facts": ["the-point-is-less-to-remember"]
+  },
+  "baby-tracking-for-grandparents": {
+    "a-small-log-for-a-short-visit": ["what-grandparents-actually-need-to-track"],
+    "ask-what-works-at-their-house": ["the-generational-tech-gap-is-real-and-it-is-not-their-fault", "the-simplest-setup-wins"],
+    "when-grandpa-likes-a-button": ["the-gift-angle"],
+    "leave-room-for-a-story": ["it-is-not-about-the-technology"]
+  },
+  "best-baby-tracker-for-nanny-grandparents": {
+    "try-a-handoff-before-choosing-a-tracker": ["why-the-caregiver-question-is-different-from-the-parent-question", "the-simplest-test"],
+    "paper-phone-or-buttons": ["the-three-methods-through-the-caregiver-lens", "comparison-at-a-glance"],
+    "a-paper-log-for-occasional-shifts": ["paper-log-on-the-counter"],
+    "a-shared-app-when-youre-apart": ["shared-phone-app"],
+    "a-physical-button-for-a-familiar-spot": ["physical-device-on-the-counter", "what-makes-the-nubo-device-the-best-fit-for-multi-caregiver-homes"],
+    "what-if-each-person-chooses-differently": ["nanny-vs-grandparent-same-problem-different-shape"]
+  },
+  "co-parenting-newborn-tracking": {
+    "what-would-help-the-next-person": ["the-communication-failures-that-cause-conflict", "what-data-actually-needs-to-be-shared"],
+    "one-bottle-two-phones": ["how-real-time-sync-prevents-the-most-common-arguments"],
+    "what-if-tracking-feels-like-being-checked-up-on": ["this-is-not-about-control"],
+    "try-one-shift-before-changing-the-whole-routine": ["building-the-habit-together"]
+  },
+  "free-huckleberry-alternative": {
+    "is-there-a-free-alternative-to-huckleberry-sweetspot": ["where-huckleberry-may-be-the-better-fit"],
+    "what-stays-free-for-parents-and-caregivers": ["the-short-answer-which-app-fits-your-day", "why-try-nubo-when-huckleberry-is-also-free", "try-the-routine-before-you-decide"],
+    "import-from-huckleberry": ["move-huckleberry", "how-to-import-huckleberry-data-into-nubo"]
+  },
+  "free-nara-baby-alternative": {
+    "is-nara-baby-free-after-seven-days": ["the-short-answer-which-app-fits-your-family"],
+    "pregnancy-journals-and-pumping-privacy": ["what-changes-after-the-switch", "ready-to-try-a-day-in-nubo"],
+    "import-from-nara-baby": ["how-to-import-a-nara-baby-csv-into-nubo", "bring-your-nara-history-into-nubo", "which-nara-baby-records-transfer", "an-overnight-sleep-log-on-the-same-android-phone"]
+  },
+  "free-nighp-baby-tracker-alternative": {
+    "does-baby-tracker-require-a-subscription-to-remove-ads": ["the-short-answer-which-app-fits-your-family"],
+    "what-does-baby-tracker-plus-include": ["compare-the-paid-extras-only-if-you-need-them"],
+    "how-do-parents-share-logs-on-iphone-and-android": ["what-feels-different-in-everyday-use"],
+    "siri-and-in-app-voice-logging": ["do-i-need-siri-for-voice-logging"],
+    "can-i-transfer-baby-tracker-records-to-nubo": ["try-one-ordinary-day"]
+  },
+  "grandma-baby-handoff-checklist": {
+    "": ["why-the-grandma-handoff-gets-messy-so-fast"],
+    "details-to-keep-for-the-next-visit": ["the-five-entries-to-add-before-grandmas-first-full-day"],
+    "who-to-call": ["1-pediatrician", "2-emergency-contact"],
+    "where-to-find-important-records": ["3-insurance-plan"],
+    "what-changed-since-last-time": ["4-medication-allergy-or-dietary-restriction"],
+    "what-helps-the-baby-settle": ["5-a-custom-care-note-called-what-helps-her-settle"],
+    "using-care-vault-for-the-details-that-last": [
+      "what-care-vault-is-actually-for",
+      "what-grandma-sees-and-what-stays-under-the-primary-caregivers-control",
+      "why-this-setup-is-better-than-a-notes-app-and-a-text-thread",
+      "how-privacy-and-sharing-work-in-plain-english",
+      "where-care-vault-fits-in-the-full-nubo-setup",
+      "the-real-promise-of-care-vault"
+    ],
+    "before-the-front-door-closes": ["a-10-minute-setup-before-you-leave-your-infant-with-grandma"]
+  },
+  "how-to-share-baby-tracking-with-nanny": {
+    "": ["why-verbal-handoffs-fail"],
+    "agree-on-what-to-log": ["what-your-nanny-actually-needs-to-log", "setting-up-the-handoff-conversation"],
+    "what-if-your-nanny-would-rather-leave-the-phone-in-a-bag": [
+      "the-main-ways-your-nanny-can-log",
+      "comparison-at-a-glance",
+      "how-to-pick-the-right-method-for-your-household"
+    ],
+    "a-sheet-on-the-counter": ["paper-log-on-the-counter"],
+    "a-shared-app": ["shared-phone-app"],
+    "a-physical-button": ["physical-tracker-on-the-counter"],
+    "when-the-arrangement-changes": ["the-first-week-reality-check", "it-gets-easier"]
+  },
+  "returning-to-work-baby-caregiver-handoff": {
+    "if-youd-like-an-update-before-pickup": ["real-time-visibility-changes-everything"],
+    "after-week-one": ["it-does-get-easier"]
+  },
+  "baby-allergen-introduction-tracker": {
+    "if-your-baby-is-reacting-to-food-now": ["what-if-my-baby-reacts", "what-counts-as-a-mild-allergic-reaction-in-a-baby"],
+    "when-should-a-baby-try-common-allergens": ["the-science-has-flipped", "frequently-asked-questions"],
+    "how-long-should-you-wait-between-foods": ["the-wait-window-rule", "how-long-should-i-wait-between-introducing-new-allergens"],
+    "which-foods-belong-in-the-record": ["the-top-9-allergens-and-how-to-serve-them", "what-are-the-top-9-baby-allergens"],
+    "a-food-journal-that-helps-at-the-next-visit": [
+      "what-to-track-for-each-introduction",
+      "tracking-allergens-paper-apps-and-dedicated-tools",
+      "the-pediatrician-payoff"
+    ]
+  },
+  "cluster-feeding-what-it-is": {
+    "what-a-cluster-can-look-like": ["what-cluster-feeding-actually-is"],
+    "when-does-cluster-feeding-end": ["when-cluster-feeding-happens", "it-ends"],
+    "is-it-cluster-feeding-or-low-milk-supply": ["how-to-tell-cluster-feeding-from-low-milk-supply", "when-to-actually-worry"],
+    "make-the-next-stretch-easier": ["surviving-a-cluster-the-practical-stuff"],
+    "how-much-do-you-need-to-record": ["tracking-through-a-cluster-when-your-hands-are-full"]
+  },
+  "exclusive-pumping-tracker": {
+    "why-exclusive-pumping-needs-two-logs": ["what-not-to-mix-together"],
+    "where-paper-apps-and-devices-fit": ["a-simple-ep-tracking-setup"]
+  },
+  "how-to-track-breastfeeding-without-phone": {
+    "a-nursing-log-can-be-one-line": ["the-paper-log", "what-you-actually-need-to-log"],
+    "choose-a-way-to-start-switch-and-stop": [
+      "the-main-ways-to-log-a-nursing-session",
+      "the-real-answer-is-a-combination",
+      "breastfeeding-tracking-compared",
+      "when-to-use-more-than-one-method"
+    ],
+    "if-a-button-by-your-chair-would-help": ["the-physical-tracker"],
+    "when-the-phone-is-back-in-reach": ["the-phone-app", "one-handed-logging-at-3am"]
+  },
+  "is-my-newborn-eating-enough": {
+    "": ["when-to-call-your-pediatrician"],
+    "1-what-happens-during-a-feed": ["4-your-baby-is-content-after-feeds"],
+    "2-how-often-is-your-newborn-feeding": ["3-feeding-frequency-and-duration-are-in-range", "is-it-normal-for-my-newborn-to-want-to-eat-every-hour"],
+    "3-how-many-wet-and-dirty-diapers-have-you-seen": ["2-wet-diapers-are-following-the-day-by-day-pattern"],
+    "4-how-is-your-babys-weight-changing": [
+      "1-weight-gain-is-on-track",
+      "my-breastfed-baby-isnt-gaining-weight-as-fast-as-my-friends-formula-fed-baby-is-that-a-problem"
+    ],
+    "questions-to-ask-before-the-next-feed": ["frequently-asked-questions"],
+    "should-i-wake-my-newborn-to-eat": ["should-i-wake-my-newborn-to-feed"]
+  },
+  "newborn-feeding-schedule": {
+    "how-often-should-a-newborn-eat": ["feeding-frequency-chart-by-age"],
+    "hunger-and-fullness-cues-to-watch-for": [
+      "hunger-cues-what-your-baby-is-actually-telling-you",
+      "early-cues-feed-now-this-is-the-easy-window",
+      "mid-cues-you-have-a-few-minutes",
+      "late-cues-the-window-has-closed-soothe-first"
+    ],
+    "how-long-should-each-feed-take": ["how-long-should-each-feeding-take", "how-do-i-know-if-my-baby-is-getting-enough-breast-milk"],
+    "what-to-tell-your-babys-clinician": ["what-to-track-and-what-to-bring-to-the-pediatrician"],
+    "is-it-normal-to-nurse-again-after-an-hour": ["frequently-asked-questions", "is-it-normal-for-my-newborn-to-eat-every-hour"],
+    "when-can-i-stop-waking-my-baby-at-night": ["night-feeds-when-do-they-end", "should-i-wake-my-newborn-to-feed"]
+  },
+  "best-baby-shower-gifts-for-new-parents": {
+    "": [
+      "a-sound-machine-with-a-red-night-light",
+      "blackout-curtains-or-portable-shades",
+      "a-swaddle-set-two-different-styles",
+      "a-nursing-pillow-the-firm-kind",
+      "a-postpartum-recovery-kit",
+      "what-not-to-buy-and-what-to-do-instead"
+    ],
+    "a-diaper-caddy-they-can-move-around": ["a-diaper-caddy-for-every-room"],
+    "a-water-bottle-you-can-open-with-one-hand": ["an-insulated-water-bottle-with-a-one-hand-lid"],
+    "a-second-set-of-something-on-their-list": ["feeding", "a-hands-free-pumping-bra", "a-bottle-prep-system-or-formula-pitcher"],
+    "if-theyre-working-out-nights-and-handoffs": ["sleep-and-recovery", "tracking-and-organization"],
+    "would-a-physical-tracker-make-a-good-gift": ["a-baby-tracking-system"],
+    "if-theyd-love-a-keepsake": ["a-baby-memory-journal-with-daily-log-pages"],
+    "if-what-they-need-most-is-dinner": ["a-meal-delivery-service-or-freezer-meal-prep"],
+    "if-you-have-time-to-give": ["self-care-for-parents", "a-note-on-timing", "the-real-gift"]
+  },
+  "nubo-privacy-architecture": {
+    "": ["why-baby-data-is-uniquely-sensitive"],
+    "before-you-save": ["tracking-methods-through-a-privacy-lens", "the-alexa-skill-voice-in-encrypted-pipeline-out"],
+    "on-your-phone": ["layer-1-local-first-storage", "the-nubo-device-bluetooth-only"],
+    "on-a-caregivers-phone": [
+      "layer-2-end-to-end-encrypted-caregiver-sync",
+      "layer-4-conflict-resolution-without-server-access",
+      "the-encryption-standard"
+    ],
+    "in-a-backup": ["layer-3-encrypted-backup"],
+    "what-about-app-and-website-analytics": ["what-nubo-does-not-do"],
+    "when-someone-stops-helping": ["asking-the-right-questions", "your-babys-data-should-be-boring"]
+  },
+  "pumping-tracker-private-data": {
+    "": ["pumping-data-is-your-data-not-your-babys", "what-you-can-rely-on"],
+    "what-this-looks-like-on-two-phones": ["the-difference-between-pumped-milk-fed-and-milk-output"],
+    "how-to-keep-a-private-note-private": ["what-private-to-you-actually-means", "what-the-tool-intentionally-does-not-do"],
+    "can-a-caregiver-with-nubo-plus-see-my-pump-log": ["does-sharing-a-plan-change-who-sees-my-output", "if-your-subscription-lapses"],
+    "what-if-i-share-something-myself": ["your-pumping-data-never-touches-nubos-servers"]
+  },
+  "what-data-does-baby-tracking-app-collect": {
+    "which-information-does-the-app-ask-for": ["types-of-data-baby-tracking-apps-collect", "questions-to-ask-before-installing-any-baby-app"],
+    "how-to-read-the-store-labels": ["what-free-baby-apps-often-cost", "how-to-read-an-app-privacy-policy-without-a-law-degree"],
+    "a-practical-check-before-you-share-a-log": ["tracking-methods-through-a-privacy-lens", "what-nubo-does-differently"],
+    "a-question-you-can-send-to-support": ["the-real-question"]
+  },
+  "fenton-preemie-growth-charts": {
+    "which-age-is-on-the-chart": [
+      "what-corrected-age-means-and-why-it-changes-everything",
+      "the-before-and-after-what-corrected-age-charting-reveals"
+    ],
+    "what-does-the-fenton-chart-compare": [
+      "why-standard-growth-charts-get-preemies-wrong",
+      "how-the-fenton-growth-chart-works",
+      "built-from-actual-preterm-birth-data",
+      "sex-specific-curves",
+      "three-measurements-seven-percentile-lines"
+    ],
+    "what-does-a-percentile-mean": ["when-to-worry-and-when-to-breathe"],
+    "when-does-the-chart-change": ["the-transition-from-fenton-to-who-at-50-weeks"],
+    "keeping-a-copy-in-nubo": ["lms-method-for-precise-z-scores", "tracking-preemie-growth-at-home"],
+    "questions-for-the-next-visit": ["the-right-chart-makes-the-right-conversation-possible"]
+  },
+  "midnight-ember-night-mode": {
+    "set-a-schedule-for-midnight-ember": ["how-midnight-ember-works"],
+    "does-a-red-screen-help-you-sleep": [
+      "the-problem-is-the-wavelength-not-the-brightness",
+      "what-amber-blocking-actually-does-to-sleep",
+      "the-math-that-matters-at-3am",
+      "checking-the-app-should-not-cost-you-sleep"
+    ]
+  },
+  "nubo-bluetooth-sync": {
+    "": ["where-the-event-goes-the-sync-explained", "the-device-stays-out-of-your-way"],
+    "what-the-buttons-do": ["what-each-button-does"],
+    "when-the-phone-is-out-of-range": ["the-caregiver-hub-one-device-many-phones", "why-you-want-every-caregivers-phone-paired"],
+    "how-close-should-the-phone-be": ["real-world-range-what-20-to-40-feet-actually-means"]
+  },
+  "nubo-ecosystem-how-it-works": {
+    "": [
+      "why-most-parents-stop-tracking",
+      "auto-reminders-that-reschedule-themselves",
+      "a-day-in-the-life-of-the-ecosystem"
+    ],
+    "at-breakfast-hand-over-the-morning": ["live-activities-the-app-you-do-not-have-to-open", "multi-caregiver-sync-one-timeline-every-perspective"],
+    "for-a-nap-at-home-try-a-button": ["the-nubo-device-the-always-on-physical-logger"],
+    "during-dinner-ask-alexa": ["alexa-hands-free-logging-when-tapping-is-not-an-option"],
+    "when-the-week-ends": ["the-compound-effect-more-data-less-effort"]
+  },
+  "phone-hand-mode-one-handed": {
+    "move-the-button-with-phone-hand": ["the-thumb-zone-is-smaller-than-you-think", "what-phone-hand-mode-does", "micro-fumbles-add-up"],
+    "when-you-have-no-hands-free": ["multiple-input-surfaces-one-solved-problem"]
+  },
+  "smart-averages-baby-tracking": {
+    "a-week-with-one-missing-day": ["why-simple-averages-lie", "a-week-in-practice"],
+    "what-smart-average-changes": ["how-smart-averages-fix-the-math"],
+    "what-to-do-with-a-gap": ["the-real-number-matters-at-the-pediatrician", "gaps-happen-less-when-logging-is-easier"]
+  },
+  "vaccine-tracker-immunization-record": {
+    "how-to-find-your-childs-official-record": ["when-the-record-matters-most", "the-paper-card-problem"],
+    "how-to-add-a-vaccine-to-nubo": ["what-a-digital-vaccine-tracker-actually-solves", "vaccines-are-app-territory"],
+    "what-if-the-names-dont-match": ["the-complexity-nobody-warns-you-about"]
+  },
+  "what-to-expect-age-specific-guidance": {
+    "": ["why-generic-advice-breaks-down-so-fast"],
+    "where-to-find-what-to-expect": ["how-what-to-expect-works-inside-nubo"],
+    "day-five-when-the-question-is-about-diapers": ["day-5-and-week-6-are-not-the-same-problem", "day-5-milk-transition-weight-dip-diaper-context"],
+    "week-six-when-dinner-keeps-getting-interrupted": ["week-6-cluster-feeding-a-shifting-rhythm-a-fussier-evening"],
+    "what-to-do-with-the-information": ["why-this-matters-when-confidence-is-scarce", "the-right-sentence-at-the-right-time"]
+  },
+  "why-nubo-does-not-predict-your-baby": {
+    "": [
+      "prediction-can-become-pressure",
+      "ai-medical-advice-is-a-different-category-of-risk",
+      "what-nubo-will-and-will-not-do",
+      "the-kind-of-technology-parents-deserve"
+    ],
+    "what-a-newborns-sleep-log-can-tell-you": ["parents-need-confidence-not-dependency", "evidence-based-is-not-the-same-as-prediction-based"]
+  },
+  "baby-sleep-regressions-every-age": {
+    "": ["what-is-a-sleep-regression"],
+    "what-changed-besides-sleep": [
+      "is-it-a-regression-or-something-else",
+      "illness",
+      "teething",
+      "schedule-problems",
+      "environment-changes",
+      "hunger"
+    ],
+    "when-do-sleep-regressions-happen": ["the-regression-timeline-at-a-glance"],
+    "around-4-months-naps-suddenly-seem-short": ["the-4-month-sleep-regression", "what-causes-it", "what-it-looks-like", "what-helps"],
+    "around-8-months-leaving-the-room-gets-harder": ["the-8-month-sleep-regression", "what-causes-it-1", "what-it-looks-like-1", "what-helps-1"],
+    "around-12-months-the-usual-nap-doesnt-happen": ["the-12-month-sleep-regression", "what-causes-it-2", "what-it-looks-like-2", "what-helps-2"],
+    "around-18-months-bedtime-comes-with-opinions": ["the-18-month-sleep-regression", "what-causes-it-3", "what-it-looks-like-3", "what-helps-3"],
+    "how-long-does-a-sleep-regression-last": ["how-long-it-lasts", "how-long-it-lasts-1", "how-long-it-lasts-2", "how-long-it-lasts-3"],
+    "a-small-plan-for-tonight": ["how-tracking-data-makes-regressions-less-scary", "surviving-a-regression-the-short-version"]
+  },
+  "contact-napping-newborn": {
+    "": ["why-babies-contact-nap", "you-will-miss-this-but-not-yet"],
+    "whats-a-safe-place-for-a-nap": ["keeping-contact-naps-safe"],
+    "what-if-my-baby-wakes-every-time": ["when-and-how-to-transition"],
+    "can-the-nap-log-wait": ["tracking-when-you-are-pinned"]
+  },
+  "eat-play-sleep-routine-newborns": {
+    "": ["where-eat-play-sleep-comes-from", "why-it-does-not-work-in-the-first-month"],
+    "what-the-routine-might-look-like": ["what-the-cycle-actually-looks-like"],
+    "eat-when-your-baby-is-hungry": ["eat"],
+    "play-can-be-a-few-quiet-minutes": ["play", "the-play-window-is-too-short"],
+    "sleep-when-the-baby-is-ready": ["sleep", "the-play-window-is-too-long"],
+    "two-different-mornings-with-the-same-baby": [
+      "common-failure-points-and-what-to-do",
+      "the-schedule-shifts-every-day",
+      "a-sample-day-at-10-weeks",
+      "what-if-it-is-not-working"
+    ],
+    "what-if-the-baby-keeps-falling-asleep-while-feeding": ["baby-falls-asleep-during-the-feed"],
+    "whats-worth-writing-down": ["how-tracking-reveals-the-real-pattern"]
+  },
+  "how-many-hours-should-newborn-sleep": {
+    "what-the-numbers-mean-at-different-ages": ["newborn-sleep-by-age", "why-newborns-vary-so-much"],
+    "what-if-my-baby-seems-to-sleep-all-day": [
+      "my-baby-seems-to-sleep-all-day",
+      "when-to-worry",
+      "frequently-asked-questions",
+      "can-a-newborn-sleep-too-much"
+    ],
+    "what-if-it-feels-like-they-barely-sleep": ["my-baby-barely-sleeps"],
+    "how-do-days-and-nights-change": ["the-day-versus-night-split", "when-do-babies-start-sleeping-longer-stretches-at-night"],
+    "do-i-need-to-time-every-nap": ["should-i-track-every-nap-to-hit-the-daily-total"]
+  },
+  "newborn-wake-windows-by-age": {
+    "wake-windows-by-age": ["wake-window-chart-by-age", "why-wake-windows-matter-more-than-a-schedule", "when-wake-windows-shift"],
+    "how-to-count-a-wake-window": ["what-is-a-wake-window"],
+    "how-to-spot-sleepy-cues": [
+      "how-to-spot-sleepy-cues-before-the-meltdown",
+      "early-cues-start-the-wind-down",
+      "late-cues-you-are-probably-past-the-window",
+      "the-overtired-trap-and-how-to-escape-it"
+    ],
+    "how-much-history-is-useful": ["how-tracking-helps-you-find-the-real-window", "quick-reference-putting-it-all-together"]
+  },
+  "catch-up-baby-logging-after-the-fact": {
+    "": ["why-catch-up-logging-matters-more-than-you-think"],
+    "try-one-sentence": [
+      "the-catch-up-playbook",
+      "1-voice-logging-with-a-past-tense-sentence",
+      "what-to-look-for-in-a-tracker-that-handles-catch-up-well",
+      "how-nubo-does-it"
+    ],
+    "what-if-youd-rather-keep-the-room-quiet": ["2-the-smart-timestamp-shortcut", "3-the-pen-and-paper-bridge"],
+    "when-you-missed-a-nap": ["why-this-matters-for-the-data-you-actually-use"]
+  },
+  "free-baby-tracker-no-paywalls": {
+    "what-happens-when-the-plus-preview-ends": ["ask-what-happens-after-the-introduction-ends"],
+    "what-your-family-can-still-do": ["check-the-tasks-your-household-repeats", "sharing-matters-more-than-a-long-feature-list"],
+    "when-plus-makes-a-difference": ["know-what-is-optional-and-what-is-essential"],
+    "a-quick-test-before-switching-trackers": ["a-five-minute-test-before-you-switch"]
+  },
+  "newborn-diaper-output-normal": {
+    "": ["wet-vs-dirty-diapers-what-counts"],
+    "wet-and-dirty-diapers-in-the-first-week": ["normal-newborn-diaper-output-by-day-and-week"],
+    "when-to-call-now": ["when-to-call-your-pediatrician"],
+    "what-the-colors-can-mean": ["the-newborn-poop-color-guide"],
+    "yellow-tan-brown-or-green": ["breastfed-vs-formula-fed-differences"],
+    "what-changes-after-the-first-week": ["when-diaper-frequency-changes"],
+    "a-handoff-that-avoids-double-counting": ["one-less-thing-to-count-in-your-head"]
+  },
+  "physical-baby-tracker-vs-app": {
+    "compare-the-same-morning-three-ways": ["the-three-approaches-parents-use-today", "the-full-comparison"],
+    "paper-works-when-the-page-travels-with-the-baby": ["paper-logs", "who-should-stick-with-paper"],
+    "an-app-helps-when-people-need-to-see-the-same-entry": ["phone-apps", "who-should-use-an-app"],
+    "a-physical-button-helps-when-the-phone-stays-in-another-room": ["physical-tracking-devices", "who-should-use-a-physical-device"],
+    "try-one-handoff-before-buying-anything": ["who-should-use-both", "the-decision-framework"]
+  },
+  "what-to-bring-newborn-pediatrician-visit": {
+    "a-quick-packing-checklist": ["the-physical-checklist", "the-30-second-version"],
+    "what-happens-at-the-first-visit": ["what-the-doctor-measures-so-you-know-what-to-expect"],
+    "which-notes-help-most": ["the-data-that-actually-matters"],
+    "feeding": ["feeding-data"],
+    "diapers": ["diaper-data"],
+    "sleep-and-waking": ["sleep-data"],
+    "growth-and-vaccines": ["growth-data-for-preemie-families", "vaccine-history"],
+    "if-more-than-one-person-logged-the-day": ["how-each-tracking-method-performs-in-the-waiting-room", "sharing-data-with-specialists"],
+    "first-week": ["the-first-week-visit-3-to-5-days"],
+    "an-early-follow-up-or-two-week-check": ["the-two-week-visit"],
+    "one-month": ["the-one-month-visit"]
+  },
+  "why-track-baby-sleep-feeds-diapers": {
+    "what-a-short-log-can-tell-you": ["what-you-actually-learn-from-tracking"],
+    "what-to-write-down-in-the-first-weeks": ["the-first-90-days-matter-most"],
+    "pick-a-method-that-fits-the-handoff": [
+      "how-to-track-and-how-to-pick-a-method",
+      "pen-and-paper",
+      "phone-app",
+      "physical-tracker",
+      "comparison-at-a-glance"
+    ],
+    "how-to-know-when-to-stop": ["when-you-can-stop"]
+  },
+  "track-feeding-sleep-diapers-first-12-weeks": {
+    "a-sample-night-shift": ["why-track-at-all"],
+    "the-first-week-at-home": ["what-to-track", "a-realistic-first-12-weeks-workflow", "week-1-survival-mode", "what-about-pen-and-paper"],
+    "weeks-two-to-four-make-one-handoff-easier": ["weeks-2-4-build-the-habit"],
+    "weeks-five-to-eight-leave-room-for-gaps": ["the-phone-problem", "weeks-5-8-share-with-caregivers"],
+    "weeks-nine-to-twelve-decide-what-to-keep": ["weeks-9-12-use-the-data", "tips-from-parents-whove-been-there", "bottom-line"]
+  }
+}

@@ -2,193 +2,360 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import AttentionLine from '../components/AttentionLine.astro';
-import AppCarousel from '../components/AppCarousel.astro';
-import AppFeatureComparison from '../components/AppFeatureComparison.astro';
+import StoreLinks from '../components/StoreLinks.astro';
+import { appSchema } from '../data/appSchema';
+import { appStoreURL, playStoreURL, phoneRequirements } from '../data/destinations';
+import { media } from '../data/discoveryMedia';
+import { directory } from '../data/featureDirectory';
+import OptionalFullPrint from '../components/imprints/OptionalFullPrint.astro';
 
 const title = 'Free Baby Tracker App for iPhone and Android | Nubo';
-const description = 'Download the free Nubo baby tracker app for iPhone and Android. Log feeds, sleep, diapers, voice catch-up, and caregiver sync with no ads.';
-const appStoreURL = 'https://apps.apple.com/us/app/nubo-baby-tracker/id1667461158';
-const playStoreURL = 'https://play.google.com/store/apps/details?id=com.clicksie.nuboapp';
-
-const faqItems = [
-  {
-    q: 'Is Nubo really a free baby tracker app?',
-    a: 'Yes. The free Nubo app covers everyday baby tracking for feeds, sleep, diapers, medicine, growth, notes, voice catch-up, caregiver sync, offline mode, and private storage. Nubo Plus and the Nubo device are optional upgrades.'
-  },
-  {
-    q: 'Does Nubo work on iPhone and Android?',
-    a: 'Yes. Nubo is cross-platform compatible. Parents and caregivers can use iPhone or Android and still share the same baby timeline.'
-  },
-  {
-    q: 'Can I log baby events after they happen?',
-    a: 'Yes. Use voice catch-up in the app to say what happened later, such as a bottle around noon or a wet diaper after a nap, and Nubo files it into the timeline.'
-  },
-  {
-    q: 'Can I use Nubo for exclusive pumping?',
-    a: 'Yes. Log pumped milk bottles as baby feeds in the shared timeline, and use Nubo Plus private pumping to track milk output separately. Caregivers can see baby intake, not your private pumping logs.'
-  },
-  {
-    q: 'Can I see a caregiver\'s log on my iPhone Lock Screen?',
-    a: 'Yes. With Nubo Plus on iPhone, Live Activities show recent feed and diaper information on the Lock Screen. The view updates when another caregiver logs an event or a Nubo device event syncs to the shared timeline.'
-  }
-];
-
-const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'MobileApplication',
-    name: 'Nubo Baby Tracker',
-    operatingSystem: 'iOS, Android',
-    applicationCategory: 'HealthApplication',
-    url: 'https://www.nubotracker.com/app/',
-    description,
-    image: 'https://www.nubotracker.com/images/appscreens/01_onetouch.webp',
-    featureList: [
-      'One-tap quick logs for routine baby care',
-      'On-device voice catch-up in the app',
-      'Feeds, sleep, diapers, growth, vaccines, allergens, milestones, medication, and notes',
-      'Unlimited caregivers across iOS and Android',
-      'Nubo Plus Live Activities on iPhone for recent feeds, diapers, and active timers',
-      'End-to-end encrypted caregiver sharing',
-      'Offline mode and private cloud backup'
-    ],
-    offers: [
-      { '@type': 'Offer', name: 'Nubo free app', price: '0', priceCurrency: 'USD', url: appStoreURL },
-      { '@type': 'Offer', name: 'Nubo Plus', price: '39.99', priceCurrency: 'USD', url: appStoreURL }
-    ],
-    installUrl: [appStoreURL, playStoreURL],
-    downloadUrl: [appStoreURL, playStoreURL]
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqItems.map((faq) => ({
-      '@type': 'Question',
-      name: faq.q,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.a
-      }
-    }))
-  }
-];
+const description = 'Browse Nubo Baby Tracker features by phone and plan. See what’s free and what Plus adds for feeding, sleep, caregiver sharing, growth, imports and more.';
+const prints = [
+  { id: 'sleep-mandala', name: 'Sleep Mandala' },
+  { id: 'we-just-changed-you', name: 'We Just Changed You' },
+] as const;
 ---
 
-<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+<BaseLayout title={title} description={description} jsonLd={appSchema} stickyCtaVariant="none">
   <Header />
-  <main>
-    <section class="app-hero">
-      <div class="container app-hero-inner">
-        <div>
-          <p class="overline">All-in-one baby tracker</p>
-          <h1>Free baby tracker app for newborn feeds, sleep, and diapers.</h1>
-          <p>Log feeds, sleep, diapers, medicine, growth, and notes with quick taps. Remembered something later? Say it in plain English. Sharing care with another parent, grandparent, or nanny? Keep every caregiver on the same timeline, then compare the optional <a href="/device/" class="text-link">screen-free baby tracker device</a> if phone logging starts to get in the way.</p>
-          <div class="hero-store-links" aria-label="Download Nubo app">
-            <a href={appStoreURL} target="_blank" rel="noopener noreferrer"><img src="/images/appstore-badge.webp" alt="Download on the App Store" width="160" height="56" /></a>
-            <a href={playStoreURL} target="_blank" rel="noopener noreferrer"><img src="/images/playstore-badge.webp" alt="Get it on Google Play" width="160" height="56" /></a>
-          </div>
+  <main id="main-content" data-placement="app">
+    <div class="container">
+      <header class="intro" id="features">
+        <h1>Nubo app features</h1>
+        <p>Logging feeds, naps and diapers is free, no matter how many people help. Choose your phone below to see which features you can use.</p>
+        <StoreLinks placement="app" />
+        <a class="text-link" id="app-feature-comparison-title" href="/pricing/#compare-plans">Compare plans and prices <span aria-hidden="true">→</span></a>
+      </header>
+
+      <form role="search" aria-label="Find app features" id="filters" hidden>
+        <label class="search">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="7.5" /><path d="m16 16 5 5" />
+          </svg>
+          <input type="search" aria-label="Search features" placeholder="Search features" autocomplete="off" />
+        </label>
+        <select aria-label="Filter by plan" id="plan">
+          <option value="">All plans</option>
+          <option value="Free">Free</option>
+          <option value="Plus">Plus extras</option>
+        </select>
+        <select aria-label="Filter by phone" id="phone">
+          <option value="">All phones</option>
+          <option value="ios">iPhone</option>
+          <option value="android">Android</option>
+        </select>
+        <div class="results" hidden>
+          <span role="status"></span>
+          <button type="reset">Clear filters</button>
         </div>
-        <AppCarousel />
-      </div>
-    </section>
+      </form>
 
-    <AttentionLine lead="Baby care changes fast. Nubo keeps up." variant="plain" />
+      <div class="directory">
+        <nav aria-label="Feature topics" id="topics">
+          <details open>
+            <summary>Browse by topic</summary>
+            {directory.map(topic => (
+              <a href={`#${topic.id}`}>
+                <img src={topic.thumbnail} alt="" width="40" height="40" loading="lazy" />
+                {topic.title}
+              </a>
+            ))}
+          </details>
+          <a class="back" href="#features">Back to top <span aria-hidden="true">↑</span></a>
+        </nav>
 
-    <section class="live-activity-section" aria-labelledby="live-activity-title">
-      <div class="container live-activity-grid">
-        <div>
-          <p class="overline">Nubo Plus on iPhone</p>
-          <h2 id="live-activity-title">See the last feed or diaper at a glance.</h2>
-          <p>"When did the baby last feed?" The answer can be on your Lock Screen, without opening the app. Nubo Live Activities show recent care details alongside active sleep and nursing timers.</p>
-          <p>When another caregiver logs an event, or a Nubo device log syncs, the shared timeline and your Live Activity update. It is a quick way to get oriented before you take over care.</p>
-          <a href="/blog/caregiver/baby-care-at-a-glance-shared-live-activity/" class="text-link">Read how it helps with handoffs &rarr;</a>
-        </div>
-        <img src="/images/appscreens/04_liveactivities.webp" alt="Nubo iPhone Lock Screen showing the time since the baby's last feed and diaper" width="642" height="1389" loading="lazy" decoding="async" />
-      </div>
-    </section>
-
-    <div class="feature-table-section container">
-      <AppFeatureComparison />
-    </div>
-
-    <section class="proof-section" id="app-downloads">
-      <div class="container">
-        <div class="store-links store-links-centered" aria-label="Download Nubo app">
-          <a href={appStoreURL} target="_blank" rel="noopener noreferrer"><img src="/images/appstore-badge.webp" alt="Download on the App Store" width="160" height="56" loading="lazy" /></a>
-          <a href={playStoreURL} target="_blank" rel="noopener noreferrer"><img src="/images/playstore-badge.webp" alt="Get it on Google Play" width="160" height="56" loading="lazy" /></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="faq-section">
-      <div class="container">
-        <div class="section-intro">
-          <p class="overline">App questions</p>
-          <h2>Quick answers about the Nubo app.</h2>
-        </div>
-        <div class="app-faq-grid">
-          {faqItems.map((faq) => (
-            <article>
-              <h3>{faq.q}</h3>
-              <p>{faq.a}</p>
-            </article>
+        <div class="listing">
+          {directory.map(topic => (
+            <section id={topic.id} data-topic aria-labelledby={`heading-${topic.id}`}>
+              <div class="heading">
+                <h2 id={`heading-${topic.id}`}>{topic.title}</h2>
+                <a href="#features">Top <span aria-hidden="true">↑</span></a>
+              </div>
+              {topic.entries.map(({ key, id, title, availability, platforms, benefits, intro, highlights, link }) => (
+                <article id={id} data-feature={key} data-phones={platforms.join(' ')}
+                  data-plans={benefits.map(([plan]) => plan).join(' ')}>
+                  <h3>{title}</h3>
+                  <span class:list={['availability', { exclusive: platforms.length === 1 }]}>{availability}</span>
+                  {intro && <p>{intro}</p>}
+                  {highlights && (
+                    <ul class="highlights">
+                      {highlights.map(({ name, detail }) => <li><strong>{name}.</strong> {detail}</li>)}
+                    </ul>
+                  )}
+                  {benefits.map(([plan, detail]) => (
+                    <p><strong class="badge" data-plan={plan}>{plan === 'Remote' ? 'Sold separately' : plan}</strong>{' '}{detail}</p>
+                  ))}
+                  {link && <a href={link[1]} class="more"
+                    {...(link[1].startsWith('https:') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                    {link[0]} <span aria-hidden="true">→</span>
+                  </a>}
+                  {key === 'imprints' && (
+                    <p data-gallery>
+                      View sample prints{' '}
+                      {prints.map(({ id, name }, index) => (
+                        <>{index > 0 && ' and '}<a class="more" id={id} href={media[id].src} data-full={name} data-alt={media[id].alt}>{name}</a></>
+                      ))}
+                    </p>
+                  )}
+                </article>
+              ))}
+            </section>
           ))}
         </div>
       </div>
+
+      <section id="releases">
+        <h2>Phone requirements</h2>
+        <div class="versions">
+          <div>
+            <h3>iPhone</h3>
+            <p>Requires {phoneRequirements.ios}.</p>
+            <a class="more" href={appStoreURL} target="_blank" rel="noopener noreferrer">View on the App Store <span aria-hidden="true">↗</span></a>
+          </div>
+          <div>
+            <h3>Android</h3>
+            <p>Requires {phoneRequirements.android}.</p>
+            <a class="more" href={playStoreURL} target="_blank" rel="noopener noreferrer">View on Google Play <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section id="app-downloads">
+      <div class="container">
+        <div>
+          <h2>Get Nubo Baby Tracker</h2>
+          <p>Start free on iPhone or Android. Nubo Plus and Nubo Remote are optional.</p>
+        </div>
+        <StoreLinks placement="closing" />
+      </div>
     </section>
   </main>
-  <Footer />
+  <OptionalFullPrint />
+  <Footer showStores={false} />
 </BaseLayout>
 
-<style>
-  .app-hero { padding: 10rem 0 5rem; background: var(--color-bg-ivory); overflow: hidden; }
-  .app-hero-inner { display: grid; grid-template-columns: 1fr 0.75fr; gap: 4rem; align-items: center; }
-  .app-hero-inner > div, .section-intro, .app-faq-grid article { min-width: 0; }
-  .app-hero h1 { font-size: clamp(2.35rem, 5vw, 4rem); line-height: 1.08; margin-bottom: 1rem; overflow-wrap: break-word; }
-  .app-hero p, .app-faq-grid p { color: var(--color-text-secondary); line-height: 1.7; }
-  .hero-store-links { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; margin-top: 2rem; }
-  .hero-store-links img { height: 52px; width: auto; border-radius: 0; box-shadow: none; }
-  .hero-trust { margin-top: 1rem; font-weight: 800; color: var(--color-brand-dark) !important; }
-  :global(.app-hero + .attention-line) { padding-top: 0; padding-bottom: 3.5rem; background: var(--color-bg-ivory); }
+<script>
+  const filters = document.querySelector<HTMLFormElement>('#filters')!;
+  const search = filters.querySelector('input')!;
+  const phone = filters.querySelector<HTMLSelectElement>('#phone')!;
+  const plan = filters.querySelector<HTMLSelectElement>('#plan')!;
+  const results = filters.querySelector<HTMLElement>('.results')!;
+  const status = results.querySelector('span')!;
+  const topics = document.querySelector<HTMLDetailsElement>('#topics details')!;
+  const wide = matchMedia('(min-width: 56rem)');
+  const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-topic]'), section => ({
+    section,
+    anchor: topics.querySelector<HTMLAnchorElement>(`a[href="#${section.id}"]`)!,
+    rows: Array.from(section.querySelectorAll<HTMLElement>('[data-feature]'), row => ({
+      row,
+      text: [section.querySelector('h2')!.textContent, row.textContent, row.dataset.phones].join(' ').toLowerCase(),
+    })),
+  }));
 
-  .live-activity-section { padding: 5rem 0; background: var(--color-bg-soft); }
-  .live-activity-grid { display: grid; grid-template-columns: 1fr minmax(220px, 340px); align-items: center; gap: 4rem; }
-  .live-activity-grid h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin-bottom: 1.25rem; }
-  .live-activity-grid p { color: var(--color-text-secondary); line-height: 1.7; margin-bottom: 1rem; }
-  .live-activity-grid img { width: 100%; height: auto; border-radius: var(--radius-xl); box-shadow: 0 16px 38px rgba(31, 41, 55, 0.12); }
+  let activeTopic: HTMLAnchorElement | undefined;
+  function markTopic() {
+    const current = groups.find(({ section }) => !section.hidden && section.getBoundingClientRect().bottom > 120);
+    if (current?.anchor === activeTopic) return;
+    activeTopic?.removeAttribute('aria-current');
+    activeTopic = current?.anchor;
+    activeTopic?.setAttribute('aria-current', 'location');
+  }
+  window.addEventListener('scroll', markTopic, { passive: true });
+  window.addEventListener('resize', markTopic);
 
-  .feature-table-section, .faq-section, .proof-section { padding: 5rem 0; }
-  .feature-table-section { background: #fff; }
-
-  .proof-section { scroll-margin-top: 1rem; }
-  .proof-section, .faq-section { background: var(--color-bg-soft); }
-  .store-links { display: flex; gap: 0.75rem; flex-wrap: wrap; }
-  .store-links-centered { justify-content: center; align-items: center; }
-  .store-links img { height: 48px; width: auto; }
-
-  .app-faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-  .app-faq-grid article { background: #fff; border: 1px solid #e8e8e8; border-radius: var(--radius-xl); padding: 1.75rem; }
-  .app-faq-grid h3 { font-size: 1.125rem; line-height: 1.3; margin-bottom: 0.75rem; color: var(--color-text); }
-
-  @media (max-width: 980px) {
-    .app-hero { padding: 8rem 0 4rem; }
-    .app-hero-inner { grid-template-columns: 1fr; }
-    .live-activity-grid { gap: 2rem; }
-    .app-faq-grid { grid-template-columns: 1fr 1fr; }
+  function update() {
+    const terms = search.value.toLowerCase().trim().split(/\s+/);
+    let count = 0;
+    for (const { section, anchor, rows } of groups) {
+      const before = count;
+      for (const { row, text } of rows) {
+        row.hidden = !row.dataset.phones!.includes(phone.value)
+          || !row.dataset.plans!.includes(plan.value)
+          || !terms.every(term => text.includes(term));
+        if (!row.hidden) count++;
+      }
+      section.hidden = anchor.hidden = count === before;
+    }
+    topics.hidden = count === 0;
+    markTopic();
+    results.hidden = !(search.value || phone.value || plan.value);
+    status.textContent = count ? `${count} feature${count === 1 ? '' : 's'}` : 'No matching features';
   }
 
-  @media (max-width: 640px) {
-    .app-hero { padding-top: 7rem; }
-    .app-hero h1 { font-size: clamp(2rem, 10vw, 2.45rem); overflow-wrap: anywhere; }
-    .app-hero .overline { font-size: 0.72rem; letter-spacing: 0.04em; overflow-wrap: anywhere; }
-    .app-hero p, .section-intro h2, .section-sub { overflow-wrap: anywhere; }
-    .live-activity-section { padding: 4rem 0; }
-    .live-activity-grid { grid-template-columns: 1fr; }
-    .live-activity-grid img { max-width: 300px; justify-self: center; }
-    .feature-table-section, .faq-section, .proof-section { padding: 4rem 0; }
-    .app-faq-grid { grid-template-columns: 1fr; }
-    .hero-store-links img { height: 46px; }
-    .store-links a, .store-links img { width: 100%; height: auto; }
+  function syncPlanURL() {
+    const url = new URL(location.href);
+    if (plan.value) url.searchParams.set('plan', plan.value.toLowerCase());
+    else url.searchParams.delete('plan');
+    history.replaceState(history.state, '', url);
+  }
+
+  function clear() {
+    search.value = phone.value = plan.value = '';
+    syncPlanURL();
+    update();
+  }
+  const initialPlan = new URLSearchParams(location.search).get('plan')?.toLowerCase();
+  if (initialPlan === 'plus' || initialPlan === 'free') {
+    plan.value = initialPlan === 'plus' ? 'Plus' : 'Free';
+    update();
+  }
+  plan.addEventListener('change', syncPlanURL);
+  filters.addEventListener('input', update);
+  filters.addEventListener('submit', event => event.preventDefault());
+  filters.addEventListener('reset', () => { clear(); search.focus(); });
+  filters.hidden = false;
+  topics.open = wide.matches;
+  wide.addEventListener('change', () => { topics.open = wide.matches; });
+  topics.addEventListener('click', event => {
+    if (!wide.matches && (event.target as Element).closest('a')) topics.open = false;
+  });
+
+  // A link from the header or browser history may point into filtered-out results.
+  function revealTarget() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.closest('[hidden]')) {
+      clear();
+      target.scrollIntoView();
+    }
+  }
+  document.querySelectorAll<HTMLAnchorElement>('#site-header a[href^="/app/#"]').forEach(link => {
+    link.addEventListener('click', () => {
+      if (document.getElementById(link.hash.slice(1))?.closest('[hidden]')) clear();
+    });
+  });
+  window.addEventListener('hashchange', revealTarget);
+  window.addEventListener('pageshow', () => { update(); revealTarget(); });
+</script>
+
+<style>
+  [hidden] { display: none !important; }
+  .intro { display: grid; gap: .625rem; padding-block: clamp(1.75rem, 4vw, 3.25rem) 1.5rem; }
+  h1 { font-size: clamp(2.25rem, 5.2vw, 4rem); letter-spacing: -.05em; }
+  h2 { font-size: clamp(1.75rem, 3.25vw, 2.5rem); letter-spacing: -.04em; }
+  h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
+  .intro p { color: var(--color-text-secondary); }
+  .intro .text-link { justify-self: start; font-size: 1rem; }
+  #filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .625rem;
+    font-size: 1rem;
+  }
+  .search { position: relative; grid-column: 1 / -1; }
+  .search svg { position: absolute; left: 1rem; top: calc(50% - 11px); color: var(--color-brand); pointer-events: none; }
+  input, select {
+    width: 100%;
+    min-height: 3rem;
+    border: 1px solid #98a6ab;
+    background: white;
+    border-radius: .75rem;
+    color: var(--color-ink);
+    padding: .5rem .75rem;
+    min-width: 0;
+  }
+  select { cursor: pointer; font-weight: 550; }
+  input { padding-left: 3rem; }
+  input::placeholder { color: var(--color-text-secondary); }
+  .results { grid-column: 1 / -1; display: flex; align-items: center; gap: 1rem; font-weight: 600; }
+  .results button, .back, .heading a, .more {
+    color: var(--color-brand);
+    font-size: .9375rem;
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: .22em;
+    text-decoration-thickness: 1px;
+  }
+  .results button { border: none; background: transparent; min-height: 44px; }
+  .results button:hover, .more:hover, .back:hover, .heading a:hover { color: var(--color-brand-dark); }
+  .directory { padding-block: .5rem 2rem; }
+  .directory:has(#topics details[hidden]) { display: none; }
+  #topics { margin-bottom: 1rem; }
+  summary { min-height: 44px; padding: .625rem 0; color: var(--color-brand-dark); font-weight: 650; font-size: 1rem; }
+  #topics details a {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding-block: .425rem;
+    font: 700 1.0625rem/1.3 var(--font-display);
+    letter-spacing: -.015em;
+  }
+  #topics img { border-radius: 50%; width: 2.5rem; height: 2.5rem; object-fit: cover; flex: none; }
+  #topics details a:hover { text-decoration: underline; text-underline-offset: .2em; color: var(--color-brand-dark); }
+  .back { display: none; }
+  .listing { min-width: 0; }
+  .heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .625rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--color-brand);
+  }
+  .heading a { flex: none; padding-block: .5rem; }
+  [data-topic]:not(:last-child) { margin-bottom: 2rem; }
+  article {
+    padding-block: 1.375rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+  article:target, section:target .heading { background: var(--color-bg-soft); box-shadow: 0 0 0 .5rem var(--color-bg-soft); }
+  .availability { display: block; font-size: .9rem; color: var(--color-text-secondary); margin-top: .25rem; }
+  .exclusive { color: var(--color-brand-dark); font-weight: 700; }
+  .highlights { margin-block: 1rem; padding-left: 1.25rem; max-width: 72ch; font-size: 1.03125rem; line-height: 1.56; }
+  .highlights li + li { margin-top: .625rem; }
+  .highlights li::marker { color: var(--color-brand); }
+  article p { max-width: 72ch; margin-top: .625rem; font-size: 1.03125rem; line-height: 1.56; text-wrap: pretty; }
+  .badge {
+    display: inline-block;
+    vertical-align: .06em;
+    margin-right: .25rem;
+    border-radius: .375rem;
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    padding: .14rem .52rem;
+    font: 700 .875rem/1.4 var(--font-body);
+  }
+  .badge[data-plan="Free"] { background: #e0f3ed; color: #165e52; }
+  .badge[data-plan="Plus"] { background: #eee8fa; color: #5c3894; }
+  .more { display: inline-block; margin-top: .625rem; }
+  [data-gallery] .more { display: inline; }
+  #releases { border-top: 1px solid var(--color-brand); padding-block: 2.5rem; }
+  #app-downloads p { margin-top: .5rem; }
+  .versions, #app-downloads .container { display: grid; gap: 1.5rem; }
+  .versions { margin-top: 1.5rem; font-size: 1rem; }
+  .versions h3 { margin-bottom: .375rem; }
+  #app-downloads { background: var(--color-canvas); padding-block: var(--section-space); }
+  #app-downloads p { max-width: 48ch; }
+  @media (min-width: 40rem) {
+    #filters { grid-template-columns: minmax(0, 1fr) 10rem 10rem; gap: 1rem; }
+    .search { grid-column: auto; }
+    .versions { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 56rem) {
+    .intro { grid-template-columns: 1fr 21rem; column-gap: 2rem; }
+    .intro :global(.store-links) { grid-area: 1 / 2 / 4; align-self: center; }
+    .intro p { max-width: 55ch; }
+    .directory { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); padding-block: 2.75rem; }
+    #topics { align-self: start; position: sticky; top: calc(var(--compare-height, 0px) + 1rem); max-height: calc(100dvh - var(--compare-height, 0px) - 2rem); overflow: auto; padding: .25rem; }
+    summary { display: none; }
+    #topics details a { min-height: 3.625rem; }
+    #topics a[aria-current] { color: var(--color-brand-dark); background: var(--color-bg-soft); border-radius: 2rem; }
+    .heading a { display: none; }
+    .back { display: inline-flex; gap: .35rem; align-items: center; margin-top: .75rem; min-height: 44px; }
+    article { padding-block: 1.65rem; }
+    #app-downloads .container { grid-template-columns: 1fr 21rem; align-items: center; }
+  }
+  @media (max-width: 22rem) {
+    h1 { font-size: 9vw; }
+    .heading h2 { font-size: 7.25vw; }
+    select { padding-inline: .375rem; }
+    #filters { gap: .375rem; }
+  }
+  @media print {
+    #filters, #topics, .heading a { display: none; }
+    .directory { display: block; }
+    article { padding-block: .75rem; break-inside: avoid; }
+    .heading { break-after: avoid; }
   }
 </style>

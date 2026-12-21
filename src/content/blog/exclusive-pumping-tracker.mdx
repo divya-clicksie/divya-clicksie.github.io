@@ -1,82 +1,69 @@
 ---
-title: "Exclusive Pumping Tracker: What to Log"
+title: "What to log when you’re exclusively pumping"
 description: "An exclusive pumping tracker should separate baby intake from milk output. Here is what to log, what to keep private, and why."
 datePublished: "2026-06-11"
-dateModified: "2026-06-21"
+dateModified: "2026-12-20"
 author: "Nubo Team"
 category: "feeding"
 primaryKeyword: "exclusive pumping tracker"
-excerpt: "Exclusive pumping creates two records: what your baby drank and what you pumped. The safest tracking setup keeps those records separate."
+excerpt: "A 4 oz pump session and a 3 oz bottle answer different questions. Here’s how to record both."
 tags: ["exclusive pumping tracker", "exclusive pumping", "EP mom", "pumping tracker app", "milk output tracker", "pumped milk bottle log"]
 ---
 
-An exclusive pumping tracker has to answer two different questions without mashing them together: what did the baby drink, and what did you pump? Those sound similar when you are living in bottles, flanges, parts, labels, and alarms. They are not the same record.
+import PumpingExample from '../../components/editorial/PumpingExample.astro';
+import { onDevice, pumpingQualifier } from '../../data/productFacts';
 
-Baby intake belongs to the baby timeline. Milk output belongs to the person who pumped. That separation is the heart of a sane EP tracking setup.
+At the end of a night of bottles, flanges and alarms, you might remember “four ounces” perfectly. Was that what you pumped, what went in the bottle or what your baby drank?
+
+An **exclusive pumping tracker** is useful when it keeps the answers separate. In Nubo Baby Tracker, sign in to record your output privately for free{onDevice(pumpingQualifier)}. A caregiver can log the bottle in the shared baby timeline.
 
 ## Why exclusive pumping needs two logs
 
 Exclusive pumping creates a loop. You pump milk, store it, warm it, feed it, wash parts, and do it again. If another caregiver is helping, they may feed a bottle you pumped earlier while you are sleeping, working, or pumping the next session.
 
-That means a single "milk" number is not enough. A 4 ounce bottle says what the baby consumed. A 4 ounce pumping session says what your body produced. One helps the family coordinate feeding. The other helps you understand your own output over time.
+Say you pump 4 oz and an hour later your baby drinks 3 oz. Your partner can check the bottle log to see how much your baby drank. You can look back at your pump sessions to see how your output changes over time.
 
-This distinction is also practical. The American Academy of Pediatrics explains that expressed milk should be labeled with the date and time it was pumped, and that safe storage depends on where and how long it is stored ([HealthyChildren.org](https://www.healthychildren.org/English/ages-stages/baby/breastfeeding/Pages/Storing-and-Preparing-Expressed-Breast-Milk.aspx)). That label is about the milk. A baby tracker log is about the feeding event. They work together, but they are not interchangeable.
+<PumpingExample caption="With separate sign-ins, your partner sees only the bottle after sync. Both entries are fictional." />
+
+There’s a third place to keep a date. The [CDC recommends labeling milk with the date it was expressed](https://www.cdc.gov/breastfeeding/breast-milk-preparation-and-storage/handling-breastmilk.html). Write that on the bag or bottle so the person reaching into the fridge can see it.
 
 ## What to log for the baby
 
-For baby intake, keep the log simple:
+Ask each caregiver to use the same units and log what your baby finished.
 
 | Baby feed detail | Why it matters |
 | --- | --- |
 | Time | Helps everyone know when the next bottle may be coming |
-| Amount | Gives a clear 24-hour intake picture |
+| Amount | Helps you add up what was logged in 24 hours |
 | Type | Pumped milk, formula, or combination |
 | Notes | Spit-up, slow feeding, unfinished bottle, or unusual fussiness |
 
-This is the part caregivers need. If a partner gives a 3 ounce pumped milk bottle at 6:20 a.m., that belongs in the shared baby log. If a nanny gives another bottle at noon, that belongs there too.
+This is the part caregivers need. If a partner gives a 3 oz bottle of pumped milk at 6:20 a.m., that belongs in the shared baby log. If a nanny gives another bottle at noon, that belongs there too.
 
-Nubo handles this as a baby event. Pumped milk bottles can be logged in the shared timeline, so everyone helping with the baby can see intake history without asking, "when did she last eat?"
+Agree on who enters the bottle. Someone else warming it, feeding it and washing it can make it surprisingly easy for two people to record the same feed.
 
 ## What to log for you
 
-For pumping output, track what helps you see your own pattern without turning your body into a public dashboard:
+Choose the details that help you remember your day. Use your own [pumping record](/exclusive-pumping/) for anything you’d like to keep private.
 
 | Pumping detail | Why it matters |
 | --- | --- |
-| Time | Shows whether long gaps affect comfort or output |
+| Time | Lets you look back at the gaps between sessions |
 | Duration | Helps you understand session length |
 | Volume | Shows output by session and day |
 | Side | Useful if one side tends to produce differently |
 | Notes | Clogged duct concern, flange change, pain, stress, or skipped session |
 
-La Leche League notes that many pumping parents pump every 2 to 3 hours when separated from the baby, and that exclusive expressers often need a regular schedule in the early days ([La Leche League International](https://llli.org/news/life-as-an-exclusive-expresser/)). That does not mean every EP mom has the same rhythm. It means your own pattern matters.
+You don’t need to share your pumping record for someone else to feed your baby. A partner can check the bottle history without seeing your session times or amounts.
 
-Nubo's private pumping tool is built around that boundary. The baby bottle can be shared. Your pumping session stays private.
-
-## What not to mix together
-
-The most common EP tracking mistake is trying to make one number do every job.
+## Why the difference isn’t a freezer total
 
 If you pumped 5 ounces at 2 a.m. and the baby drank 3 ounces at 4 a.m., those are not a 2 ounce surplus unless you know exactly which milk was fed, what was stored, what was discarded, and what was already in the fridge. A stash total has more moving parts than a simple output log.
 
-That is why Nubo does not currently calculate freezer stash. It tracks baby intake and private pumping output separately. That is less flashy than a magic stash number, but it avoids confusing personal body data with shared baby care data.
+Treat your output log and a freezer inventory as separate records. If you keep an inventory, update it when you put milk away, use it or discard it.
 
 ## Where paper, apps, and devices fit
 
-Paper works when you are the only person looking at the log. It can be a great scratchpad for pump times on the nightstand. The problem starts when someone else feeds the baby from a different room and the bottle never makes it onto the same sheet.
+Paper can be a great scratchpad for a pump time on the nightstand. An app can put a whole day’s sessions in one place. A caregiver using a [Nubo Remote](/device/) can log the baby’s pumped milk bottle with a button and sync it to a paired phone. That button records a feed.
 
-A phone app is better for review and totals. It lets you see feeding history, add notes, and correct missed entries. A physical tracker helps with the caregiver side: someone can tap a bottle feed without learning a full app workflow in the moment.
-
-For an EP household, the best setup often uses more than one surface. Baby bottles go into the shared timeline as they happen. Pumping output goes into your private record when you have a quiet minute.
-
-## A simple EP tracking setup
-
-Start with this:
-
-- Log every pumped milk bottle as a baby feed.
-- Log pumping sessions separately as personal output.
-- Keep bottle labels and storage dates on the milk itself.
-- Let caregivers see intake, diapers, sleep, and notes.
-- Keep pump volume, side, and session details private.
-
-If you already use Nubo for feeding, sleep, and diapers, the EP workflow fits naturally: the baby timeline answers "what happened with the baby," while private pumping answers "what happened with my output." For the privacy architecture behind that choice, read [why Nubo keeps pumping data private](/blog/privacy/pumping-tracker-private-data/).
+If the next step is going back to work, run through a [sample day with your caregiver](/blog/caregiver/exclusive-pumping-return-to-work/). Before inviting anyone, check [what stays private](/blog/privacy/pumping-tracker-private-data/).

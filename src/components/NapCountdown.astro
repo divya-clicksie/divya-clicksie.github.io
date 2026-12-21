@@ -1,0 +1,72 @@
+---
+// Minutes past midnight in the two sample screenshots. Only the clock moves.
+const lastWake = 9 * 60 + 55;
+const nextNap = 11 * 60 + 55;
+---
+
+<div class="countdown" data-nap-countdown>
+  <div class="heading">
+    <label for="example-time">Next nap countdown<span class="sr-only">, time in the example</span></label>
+    <span>At <span data-clock>11:10 AM</span></span>
+  </div>
+  <input id="example-time" type="range" min={lastWake} max={nextNap} step="5" value={11 * 60 + 10} hidden />
+  <div class="times">
+    <span>Time awake <strong data-awake>1h 15m</strong></span>
+    <span><span data-next>Nap in about</span> <strong data-remaining>45 min</strong></span>
+  </div>
+</div>
+
+<script>
+  const example = document.querySelector<HTMLElement>('[data-nap-countdown]');
+  if (example) {
+    const slider = example.querySelector('input')!;
+    const clock = example.querySelector<HTMLElement>('[data-clock]')!;
+    const awake = example.querySelector<HTMLElement>('[data-awake]')!;
+    const next = example.querySelector<HTMLElement>('[data-next]')!;
+    const remaining = example.querySelector<HTMLElement>('[data-remaining]')!;
+    const duration = (minutes: number) => {
+      const hours = Math.floor(minutes / 60);
+      const rest = minutes % 60;
+      if (!hours) return minutes + ' min';
+      return rest ? `${hours}h ${rest}m` : `${hours}h`;
+    };
+    function update() {
+      const now = slider.valueAsNumber;
+      const elapsed = now - Number(slider.min);
+      const left = Number(slider.max) - now;
+      const time = `${Math.floor(now / 60)}:${String(now % 60).padStart(2, '0')} AM`;
+      clock.textContent = time;
+      awake.textContent = duration(elapsed);
+      next.textContent = left ? 'Nap in about' : 'Next nap';
+      remaining.textContent = left ? duration(left) : 'Around now';
+      const forecast = left ? `in about ${left} minutes` : 'around now';
+      slider.setAttribute('aria-valuetext', `${time}, ${elapsed} minutes awake, next nap ${forecast}`);
+    }
+    slider.addEventListener('input', update);
+    update();
+    slider.hidden = false;
+  }
+</script>
+
+<style>
+  .countdown {
+    margin: 1.25rem 4% 0;
+    padding-top: 1rem;
+    border-top: 1px solid #cfc1e4;
+    color: var(--color-ink);
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .heading, .times { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .5rem; }
+  .heading { align-items: baseline; font-weight: 650; }
+  label { font: 700 1.125rem/1.3 var(--font-display); color: var(--color-sleep); }
+  input { display: block; width: 100%; height: 44px; accent-color: var(--color-sleep); cursor: pointer; }
+  input[hidden] { display: none; }
+  .times { color: var(--color-text-secondary); }
+  strong { display: block; font: 700 1.5rem/1.2 var(--font-display); color: var(--color-ink); }
+  .times > span:last-child { text-align: right; }
+  @media print {
+    input { display: none; }
+    .countdown, label, strong { font-size: 10pt; }
+  }
+</style>

@@ -1,0 +1,5 @@
+---
+import Bookmarks from './Bookmarks.astro';
+---
+
+<h2 {...Astro.props}><Bookmarks heading={Astro.props.id} /><slot /></h2>

@@ -1,29 +1,23 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Heading2 from '../../components/editorial/Heading2.astro';
+import Heading3 from '../../components/editorial/Heading3.astro';
+import ArticleTable from '../../components/editorial/ArticleTable.astro';
 import GuideLayout from '../../layouts/GuideLayout.astro';
 
 export async function getStaticPaths() {
   const guides = await getCollection('guides');
-  return guides.map((guide) => ({
+  return guides.map(guide => ({
     params: { slug: guide.slug },
     props: { guide },
   }));
 }
 
+interface Props { guide: CollectionEntry<'guides'> }
 const { guide } = Astro.props;
-const { Content } = await guide.render();
-const { title, description, datePublished, dateModified, author, heroImage, ogImage, tags } = guide.data;
+const { Content, headings } = await guide.render();
 ---
 
-<GuideLayout
-  title={title}
-  description={description}
-  datePublished={datePublished}
-  dateModified={dateModified}
-  author={author}
-  heroImage={heroImage}
-  ogImage={ogImage}
-  tags={tags}
->
-  <Content />
+<GuideLayout guide={guide} headings={headings}>
+  <Content components={{ h2: Heading2, h3: Heading3, table: ArticleTable }} />
 </GuideLayout>

@@ -1,45 +1,43 @@
 ---
-title: "One-Handed at 3am: How Phone Hand Mode Works"
-description: "Baby in one arm, phone in the other. Phone Hand mode moves every button to your thumb side so you can log feeds and diapers without fumbling."
+title: "One-handed baby tracking with Phone Hand in Nubo"
+description: "Choose where the buttons on your Quick Actions cards sit, put the events you use most within reach and catch up when you have a free hand."
 datePublished: "2026-03-22"
-dateModified: "2026-03-22"
+dateModified: "2026-12-20"
 author: "Nubo Team"
 category: "product"
-primaryKeyword: "one handed baby tracker app"
-excerpt: "Your thumb reaches one side of the screen. Every important button is on the other. Phone Hand mode fixes that with a single toggle."
-tags: ["one handed baby tracker app", "baby app one hand", "baby tracker UX design", "quick action baby tracker", "Phone Hand mode"]
+primaryKeyword: "one-handed baby tracker"
+excerpt: "Always holding the bottle in your right hand? Move the button to the left and bring your favorite cards to the top."
+tags: ["one-handed baby tracker", "Quick Actions", "Phone Hand", "voice logging"]
 ---
 
-You are holding a baby in your left arm. The phone is in your right hand. Your thumb naturally reaches the right side of the screen. Every important button in the app is on the left.
+import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
+import PhoneHandPreview from '../../components/PhoneHandPreview.astro';
 
-So you do the thing: you shift the baby, stretch your thumb across the glass, and fumble. Maybe you hit the wrong button. Maybe you accidentally start a nursing timer when you meant to log a diaper. Maybe you just give up and decide to remember the feed time later. You will not remember it later.
+You write with your right hand. You also hold the bottle in your right hand. At the end of a feed, it’s your **left** thumb that has to reach the button on your phone.
 
-This is the one-handed baby tracker app problem, and it is not a design oversight in most apps. It is that most apps were never designed for someone holding a baby.
+If you’re setting up a one-handed baby tracker, start by noticing which hand is actually free at the end of the feed. In [Nubo Baby Tracker](/app/) you can put the action button on that side of each Quick Actions card. This setting is free on iPhone and Android.
 
-## The thumb zone is smaller than you think
+## Move the button with Phone Hand
 
-Phone ergonomics research maps a "thumb zone" for one-handed use: the arc your thumb can comfortably sweep without shifting your grip. On modern phones (6+ inches), that zone covers roughly a third of the screen. The bottom corner on the side of your dominant hand is easy. The opposite top corner is essentially unreachable.
+1. Open **Settings** and go to **App Preferences**.
+2. Find **Quick Actions** and choose **Phone Hand**.
+3. Pick **Left** or **Right** for the hand that usually holds the phone.
+4. Return to your cards and check where the round button sits. You can see the change without logging anything.
 
-Most app interfaces place primary actions in a top nav bar, a centered toolbar, or scattered across the full screen width. That layout assumes two-handed use. For a parent with a baby on one arm and a phone in the other, these placements turn simple taps into acrobatics.
+<FeatureDemo art="onehand" title="" caption="Switch hands to see how the buttons move on each card. Phone Hand is free. These iPhone screenshots show Colorful mode with Nubo Plus.">
+  <PhoneHandPreview />
+</FeatureDemo>
 
-The result is not just annoyance. It is missed logs. If logging a feed requires stretching to an awkward corner of the screen three times, it becomes easier to skip it entirely. The data gap is not because you forgot. It is because the interface made it too hard.
+Phone Hand changes the position of those action buttons. The rest of the app keeps its usual layout. If you need to scroll to reach the card itself, there’s a separate setting for that.
 
-## What Phone Hand mode does
+## Bring a favorite card to the top
 
-Phone Hand mode in the Nubo app takes a different approach. Toggle it once in settings, pick right-handed or left-handed, and the entire interface shifts.
+Open **Manage Events** to reorder the cards or hide ones you don’t use. For the first week home, you might put nursing and diaper changes first. If someone else starts giving a bottle during your evening break, show them how to put that card near the top on their phone.
 
-Right-handed mode moves action buttons, quick-action cards, and tap targets to the right side of the screen, inside the natural thumb arc. Left-handed mode mirrors everything to the left. The toggle is one tap, and it persists across sessions.
+When several people take turns, read the card before you log. If it already shows the amount and time you remember, check the [shared timeline](/caregivers/) to see if your partner added that feed.
 
-The quick action cards on the home screen are context-aware. They show the next likely event based on recent history: a feed button with a live elapsed timer if it has been a few hours since the last bottle, a diaper button if the pattern suggests one is due. These cards use 44-point tap targets, the minimum Apple recommends for reliable touch input, so even a slightly off-center tap registers.
+## When you have no hands free
 
-The difference: logging a diaper goes from "unlock phone, open app, find diaper button on the wrong side, stretch, tap, confirm" to "unlock phone, tap the card already waiting on your thumb side." Two seconds. One thumb.
+The feed can come first. Once you’ve put the bottle down, use the manual action to enter an earlier time. Or use the voice action to say what happened in English, [check the suggested entry](/blog/tracking/catch-up-baby-logging-after-the-fact/) and save it. Both are free. In Quick Actions you can keep both actions available or choose the one you prefer.
 
-## Multiple input surfaces, one solved problem
-
-The one-handed logging problem has a few solutions in the Nubo ecosystem, each for a different moment. The [physical device](/blog/tracking/physical-baby-tracker-vs-app/) is a button on the nightstand or changing table: no phone needed, no thumb zone issue, just a press. The Alexa skill is entirely voice-based: "Alexa, tell Newborn Tracker she had four ounces." No hands required at all. Phone Hand mode solves it for the times you need the app, specifically, but only have one hand free.
-
-## Micro-fumbles add up
-
-Moving a tap target two inches closer to your thumb sounds trivial. It is not. At 3am with dilated pupils and half a brain still asleep, every extra reach is a micro-fumble. A micro-fumble turns a one-second interaction into a five-second interaction. Multiply that by the eight to twelve logging events in a typical newborn day, and the small friction becomes the reason parents stop tracking by week three.
-
-Phone Hand mode does not add features. It repositions the features you already use so they land where your thumb already is. That is the entire point. The best one-handed baby tracker app UX is the one that never asks you to use two hands.
+If you usually feed in a dark room, try the [free dark appearance](/blog/product/midnight-ember-night-mode/) while you have the settings open. Check that you can tell the bottle amount and the time apart at a glance.
