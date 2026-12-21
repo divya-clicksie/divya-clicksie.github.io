@@ -33,7 +33,7 @@ const groups = [
         a: `Import supported Nara Baby and Nubo CSV records free on iPhone and Android.${hasHuckleberryImport ? ` Huckleberry CSV import is free ${huckleberryQualifier || 'on iPhone and Android'}.` : ''} Check the baby, time zone, notes and duplicates first. Private pumping records require sign-in${onDevice(pumpingQualifier)}. Direct import from Baby Tracker by Nighp hasn’t been verified. CSV export from Nubo requires Plus.`,
       },
     ],
-    related: [['App compatibility', links.releases], ['Switching to Nubo', links.migration]],
+    related: [['App compatibility', links.releases], ['Switching to Nubo', links.migration], ['Huckleberry vs Nubo', links.huckleberry]],
   },
   {
     id: 'tracking', label: 'Logging', heading: 'Logging and sleep',
@@ -66,7 +66,7 @@ const groups = [
         a: 'Nubo is for recording and reviewing daily routines. It isn’t a medical device or a source of medical advice. Take questions about your baby’s health to a qualified healthcare professional.',
       },
     ],
-    related: [['Tap example', links.quickLog], ['Voice example', links.voice], ['Sleep tracking', links.sleep], ['Alexa setup', '/alexa/']],
+    related: [['Tap example', links.quickLog], ['Voice example', links.voice], ['Sleep tracking', links.sleep], [hasForecasts ? 'How Sleep Forecasts work' : 'Reading sleep history', links.sleepGuide], ['Alexa setup', '/alexa/']],
   },
   {
     id: 'sharing', label: 'Caregivers', heading: 'Caregivers and privacy',
@@ -96,7 +96,7 @@ const groups = [
         a: 'You can receive Messages for free. Sending requires Plus for the profile owner. Messages go to all caregivers and stay visible for seven days. A signed-in owner needs Plus to edit and share Care Vault. Permitted caregivers get read-only access to the shared details.',
       },
     ],
-    related: [['Caregiver setup', '/caregivers/#invite'], ['Temporary access', '/caregivers/#temporary-caregiver-access'], ['Private pumping', '/exclusive-pumping/'], ['Privacy overview', '/privacy/']],
+    related: [['Caregiver setup', '/caregivers/#invite'], ['Temporary access', '/caregivers/#temporary-caregiver-access'], ['Sharing a log with a nanny', '/blog/caregiver/how-to-share-baby-tracking-with-nanny/'], ['Private pumping', '/exclusive-pumping/'], ['Privacy overview', '/privacy/']],
   },
   {
     id: 'billing', label: 'Billing', heading: 'Nubo Plus and billing',
@@ -150,7 +150,7 @@ const groups = [
         a: 'Review your cloud backups first. In Nubo Settings, choose Delete Account and read the confirmation. This affects profiles you own and your connections with caregivers. Check iCloud or Google Drive and files you exported separately. Manage store subscriptions in the store that billed you.',
       },
     ],
-    related: [['Backup and deletion policy', '/privacy-policy/#deletion'], ['Get account help', '/contact/']],
+    related: [['Where your baby’s logs go', '/blog/privacy/nubo-privacy-architecture/'], ['Backup and deletion policy', '/privacy-policy/#deletion'], ['Get account help', '/contact/']],
   },
   ...(hasImprints ? [{
     id: 'imprints', label: `Imprints${onDevice(imprintsQualifier)}`, heading: `Nubo Imprints${onDevice(imprintsQualifier)}`,

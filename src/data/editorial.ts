@@ -10,6 +10,9 @@ interface Topic {
   label: string;
   heading: string;
   intro: string;
+  question: string;
+  example: string;
+  shortcuts: [label: string, href: string][];
   lead: string;
   link: string;
   action: string;
@@ -19,32 +22,56 @@ interface Topic {
 export const topics: Record<Category, Topic> = {
   sleep: {
     label: 'Sleep',
-    heading: 'Naps, nights and time awake',
+    heading: 'Baby sleep, naps and time awake',
     intro: 'Count sleep across midnight, look back at wake times and plan a handoff after a short nap.',
+    question: 'How long was that stretch of sleep?',
+    example: 'If your baby slept from 11:40 p.m. to 1:10 a.m., that’s 20 minutes before midnight and 70 after. When you trade shifts, “slept an hour and a half, up at 1:10” gives your partner both pieces of the story.',
+    shortcuts: [
+      ['Add up a day’s naps', '/tools/baby-log-totalizer/'],
+      ['Make sense of a sudden change at bedtime', '/blog/sleep/baby-sleep-regressions-every-age/'],
+    ],
     lead: 'newborn-wake-windows-by-age',
     link: '/app/#sleep',
     action: 'See sleep tracking in Nubo',
   },
   feeding: {
     label: 'Feeding',
-    heading: 'From the first feed to first foods',
+    heading: 'Baby feeding, from milk to first foods',
     intro: 'Keep track of nursing, bottles and first foods. See how a shared bottle log fits alongside your own pumping record.',
+    question: 'What goes in the bottle log?',
+    example: 'Say you made a 4 oz bottle at 6 and there’s an ounce left. A note that says “drank 3 oz at 6” saves the next person from guessing what the number on the bottle meant. If you’re unsure how much was left, mark the amount as an estimate.',
+    shortcuts: [
+      ['Check what to ask about milk intake', '/blog/feeding/is-my-newborn-eating-enough/'],
+      ['Bring a day of notes to the first checkup', '/blog/tracking/what-to-bring-newborn-pediatrician-visit/'],
+    ],
     lead: 'cluster-feeding-what-it-is',
     link: '/exclusive-pumping/',
     action: 'See how private pumping works',
   },
   caregiver: {
     label: 'Caregivers',
-    heading: 'When someone else takes over',
+    heading: 'Baby care handoffs for parents and caregivers',
     intro: 'Plan a shift with a partner, grandparent or nanny. Find checklists for the first day and simple ways to keep each other up to date.',
+    question: 'What would help at the door?',
+    example: 'Try a handoff you can say while finding your keys. “She finished a bottle at 8, woke up at 9:15 and had a wet diaper just now. The spare pajamas are in the blue bag.” Ask what else your caregiver wants to know before you go.',
+    shortcuts: [
+      ['Set up a shared log with your nanny', '/blog/caregiver/how-to-share-baby-tracking-with-nanny/'],
+      ['Write or print today’s handoff', '/tools/caregiver-handoff-builder/'],
+    ],
     lead: 'baby-tracking-for-grandparents',
     link: '/caregivers/',
     action: 'Invite a caregiver and check access',
   },
   tracking: {
     label: 'Tracking',
-    heading: 'What’s worth writing down?',
+    heading: 'Baby tracking apps and daily logs',
     intro: 'Choose what to log, catch up on a missed entry, compare baby trackers or gather notes for a checkup.',
+    question: 'What’s worth writing down?',
+    example: 'Start with a question you asked twice yesterday. If it was “Which side did we finish on?”, try keeping just the time and side for a few feeds. When two people take turns, see whether each of you can find the last entry without asking the other.',
+    shortcuts: [
+      ['Try a printable baby log', '/tools/baby-log-totalizer/'],
+      ['Compare Huckleberry and Nubo for a shared log', '/blog/tracking/free-huckleberry-alternative/'],
+    ],
     lead: 'catch-up-baby-logging-after-the-fact',
     link: '/compare/',
     action: 'Compare baby tracking apps',
@@ -53,22 +80,40 @@ export const topics: Record<Category, Topic> = {
     label: 'Privacy',
     heading: 'Who can see your baby’s log?',
     intro: 'Follow an entry from your phone to a caregiver’s screen. Check what changes when you turn on backups, share a profile or save a file.',
+    question: 'What can a photo of a log reveal?',
+    example: 'Before texting a screenshot of the last bottle, check the name at the top and any notes below it. If your sitter only needs the time and amount, a short message may be enough. A copy saved on another phone can stay there after sharing ends.',
+    shortcuts: [
+      ['Follow a Nubo entry from phone to backup', '/blog/privacy/nubo-privacy-architecture/'],
+      ['Set an end time for a sitter’s access', '/caregivers/#temporary-caregiver-access'],
+    ],
     lead: 'pumping-tracker-private-data',
     link: '/privacy/',
     action: 'Check how Nubo handles your data',
   },
   product: {
     label: 'Using Nubo',
-    heading: 'A closer look at Nubo',
+    heading: 'Using Nubo Baby Tracker and the Remote',
     intro: 'Try a shortcut, read a chart or see how the optional Nubo Remote gets a button press onto your phone.',
+    question: 'Where did the feed get logged?',
+    example: 'If Grandma taps the Remote while you’re at work, a paired phone nearby picks up the entry over Bluetooth. Your phones then need an internet connection to share it. Before entering the same bottle again, ask which phone was at home.',
+    shortcuts: [
+      ['Check how the Remote syncs', '/blog/product/nubo-bluetooth-sync/'],
+      ['Check your iPhone Lock Screen with Nubo Plus', '/blog/caregiver/baby-care-at-a-glance-shared-live-activity/'],
+    ],
     lead: 'phone-hand-mode-one-handed',
     link: '/app/',
     action: 'Explore Nubo Baby Tracker',
   },
   gifts: {
     label: 'Gifts',
-    heading: 'Gifts for the newborn weeks',
+    heading: 'Baby shower gifts for the newborn weeks',
     intro: 'Choose a gift that fits the family’s routine, from a freezer meal to a button for recording a late-night feed.',
+    question: 'What if the parents already have the gear?',
+    example: 'Offer something they can accept with a one-word reply. “I can leave dinner at the door on Tuesday or Thursday. Which is better?” Ask about food preferences first and use a container they can keep. If they’d like company, offer to fold laundry while they feed the baby.',
+    shortcuts: [
+      ['Plan a morning helping with the baby', '/blog/caregiver/grandma-baby-handoff-checklist/'],
+      ['Compare a paper log, an app and a physical button', '/blog/tracking/physical-baby-tracker-vs-app/'],
+    ],
     lead: 'best-baby-shower-gifts-for-new-parents',
     link: '/gift/',
     action: 'Consider Nubo Remote as a gift',

@@ -6,6 +6,14 @@ The Google domain property is active and connected to Plausible. [Search Console
 
 After deployment, check the existing sitemap for 78 canonical URLs. The new build adds nine pages and drops the support redirect from the sitemap. The redirect stays active. Confirm the new URLs in Search Console after Google reads the updated file. Bing verification is unknown.
 
+### Pre-deployment changes
+
+- The [sitemap date helper](scripts/sitemap-dates.mjs) reads each article’s and guide’s `dateModified`. A listing inherits the latest relevant revision. Update the corresponding static page date in the helper when the main content changes. A rebuild alone leaves dates unchanged.
+- Every blog post has a link from outside the blog listings. Each topic page has a worked example and related guides or tools.
+- The [Googlebot 404 report](https://search.google.com/search-console/settings/crawl-stats/drilldown?resource_id=sc-domain%3Anubotracker.com&response=2) included 243 sample requests. Local fixes cover 196 of those requests, including 170 for `/app-ads.txt`, 20 for `/favicon.ico` and six for `/feed/`. These are historical requests. Check the live responses after deployment.
+- The app has no authorized ad sellers. The declaration uses the [IAB placeholder record](https://iabtechlab.com/wp-content/uploads/2022/04/Ads.txt-1.1.pdf#page=9). Review it if the app ever sells ad inventory.
+- Subscribe with `/feed.xml`. The old `/feed/` address points browsers to it by immediate HTML refresh and advertises RSS for readers that support autodiscovery. GitHub Pages does not provide a server redirect here.
+
 The older setup guide below includes initial account setup for reference. The [site reference](nubo_static_site_implementation_brief.md) describes the current build.
 
 **Site:** nubotracker.com  
@@ -49,28 +57,13 @@ Within a few days the Coverage report will show how many pages are indexed, disc
 
 ### 3. Request indexing for key pages
 
-New and recently updated pages sit in a crawl queue that can take weeks. Use URL Inspection to jump the queue for the pages that matter most.
+After deployment, inspect the live canonical addresses in Search Console. Check the last crawl and the Google-selected canonical. Prioritize the three articles last crawled July 19, then the ten discovered articles. Use **Request indexing** once for priority pages that are live, crawlable and still missing. [Google sets quotas and does not guarantee inclusion](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl).
 
-In GSC: **URL Inspection** > paste URL > **Request Indexing**.
-
-Do these in order:
-
-**Product pages (do first):**
-- `https://www.nubotracker.com/`
-- `https://www.nubotracker.com/device/`
-- `https://www.nubotracker.com/app/`
-- `https://www.nubotracker.com/pricing/`
-- `https://www.nubotracker.com/how-it-works/`
-- `https://www.nubotracker.com/caregivers/`
-- `https://www.nubotracker.com/faq/`
-- `https://www.nubotracker.com/privacy/`
-
-**Content pages (do second, over the following days):**
-- `https://www.nubotracker.com/blog/`
-- `https://www.nubotracker.com/guides/`
-- High-traffic or recently published blog posts individually
-
-Google allows approximately 10 URL inspection requests per day.
+| December 17 report | Pages to inspect |
+| --- | --- |
+| Crawled articles | [Sleep regressions](https://www.nubotracker.com/blog/sleep/baby-sleep-regressions-every-age/), [sharing with a nanny](https://www.nubotracker.com/blog/caregiver/how-to-share-baby-tracking-with-nanny/), [returning to work](https://www.nubotracker.com/blog/caregiver/returning-to-work-baby-caregiver-handoff/) |
+| Discovered articles | [Huckleberry comparison](https://www.nubotracker.com/blog/tracking/free-huckleberry-alternative/), [wake windows](https://www.nubotracker.com/blog/sleep/newborn-wake-windows-by-age/), [cluster feeding](https://www.nubotracker.com/blog/feeding/cluster-feeding-what-it-is/), [milk intake](https://www.nubotracker.com/blog/feeding/is-my-newborn-eating-enough/), [privacy](https://www.nubotracker.com/blog/privacy/nubo-privacy-architecture/), [Bluetooth](https://www.nubotracker.com/blog/product/nubo-bluetooth-sync/), [sleep forecasts](https://www.nubotracker.com/blog/product/why-nubo-does-not-predict-your-baby/), [sharing a newborn log](https://www.nubotracker.com/blog/caregiver/co-parenting-newborn-tracking/), [Live Activities](https://www.nubotracker.com/blog/caregiver/baby-care-at-a-glance-shared-live-activity/), [age-based guidance](https://www.nubotracker.com/blog/product/what-to-expect-age-specific-guidance/) |
+| Crawled categories | [Caregivers](https://www.nubotracker.com/blog/caregiver/), [feeding](https://www.nubotracker.com/blog/feeding/), [privacy](https://www.nubotracker.com/blog/privacy/), [gifts](https://www.nubotracker.com/blog/gifts/) |
 
 ### 4. Connect to Plausible
 
@@ -80,7 +73,7 @@ Once GSC is verified, link it to Plausible so search keyword data appears inside
 
 Check these monthly:
 
-- **Coverage** — look specifically for pages in the "Crawled but not currently indexed" state. This means Google visited the page but chose not to index it, usually a signal of thin or duplicate content. Blog posts with very short word counts are the most likely candidates.
+- **Page indexing**. Compare discovery, last crawl and indexing status against the updated sitemap. [Google’s report](https://support.google.com/webmasters/answer/7440203) cannot establish a content quality problem from the status alone.
 - **Core Web Vitals** — check mobile and desktop separately. The site is Astro static output so it should score well, but this confirms it and catches any regressions.
 - **Rich results** — every page has JSON-LD structured data. This report confirms whether Google is parsing the `FAQPage`, `Product`, `MobileApplication`, `Article`, and `Organization` markup correctly and whether any enhancements are eligible.
 - **Links** — shows which external sites link to you (useful for understanding which content earns backlinks) and your internal link structure.
@@ -114,7 +107,7 @@ https://www.nubotracker.com/sitemap-index.xml
 
 ### 3. Request indexing for key pages
 
-Bing has a **URL Submission** tool. In Bing Webmaster Tools: **URL Inspection** > paste URL > **Request Indexing**. Do the same 8 product pages listed in the Google section above.
+Bing has a **URL Submission** tool. In Bing Webmaster Tools: **URL Inspection** > paste URL > **Request Indexing**. Prioritize missing canonical pages from the updated sitemap.
 
 Bing also has a URL Submissions API for automated real-time submission, but for a stable marketing site the manual approach is fine.
 
@@ -173,7 +166,7 @@ No further action needed.
 
 - [x] Verify site in Google Search Console (use Domain property type)
 - [x] Submit `sitemap-index.xml` in GSC
-- [ ] Request indexing for 8 key product pages in GSC
+- [ ] Inspect the highest-priority canonical pages after release
 - [ ] Add site to Bing Webmaster Tools (use GSC import if available)
 - [ ] Confirm sitemap is registered in Bing
 - [ ] Request indexing for key pages in Bing URL Inspection
@@ -181,7 +174,7 @@ No further action needed.
 
 ### Do over the following days
 
-- [ ] Request indexing for blog and guide pages in GSC (10 per day limit)
+- [ ] Check the affected articles and categories in GSC and request indexing where needed
 - [ ] Check GSC Coverage report once sitemap is processed
 
 ### Ongoing (monthly)

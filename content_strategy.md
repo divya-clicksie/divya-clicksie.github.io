@@ -1549,6 +1549,8 @@ These are natural minis (500-700 words). Interleave between full posts for publi
 
 [2026-12-20] DONE. Added a caregiver article on staying connected with a baby in the NICU. Covered family calls, the timing of shared updates, Bluetooth restrictions, hospital approval for staff voice logging and a link to the Fenton chart guide. Checked parent guidance from Wolfson Children’s and London Health Sciences Centre. Local changes only.
 
+[2026-12-20] REVISED LOCALLY. Added a worked example and two next steps to each of the seven blog categories. Linked the first 12 weeks guide and related posts to feeding, sleep, caregiver, privacy and tracking resources. Kept the existing article URLs and publication dates. Deployment and Google recrawling are pending.
+
 ---
 
 ## Summary Tracker

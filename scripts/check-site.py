@@ -5,6 +5,7 @@ import json
 import re
 import sys
 from collections import Counter
+from datetime import date, datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urljoin, urlsplit
@@ -12,7 +13,7 @@ from xml.etree import ElementTree
 
 ORIGIN = "https://www.nubotracker.com"
 TEMPORARY_CHAT_URL = "https://chatgpt.com/?temporary-chat=true"
-REDIRECTS = {"/support/": "/contact/", "/how-it-works/": "/"}
+REDIRECTS = {"/support/": "/contact/", "/how-it-works/": "/", "/feed/": "/feed.xml"}
 COMPARISON_ARTICLES = {
     "/blog/tracking/free-huckleberry-alternative/": "huckleberry",
     "/blog/tracking/free-nara-baby-alternative/": "nara",
@@ -35,6 +36,8 @@ class Page(HTMLParser):
         super().__init__()
         self.ids = Counter()
         self.targets = set()
+        self.main_links = set()
+        self.in_main = False
         self.meta = {}
         self.badges = []
         self.placements = set()
@@ -45,6 +48,7 @@ class Page(HTMLParser):
         self.drafts = []
         self.title = ""
         self.schemas = []
+        self.graph = []
         self.capture = None
         self.in_head = False
         self.mentions_imprints = False
@@ -65,6 +69,8 @@ class Page(HTMLParser):
             self.headings += 1
         if tag == "head":
             self.in_head = True
+        if tag == "main":
+            self.in_main = True
         if tag == "title" and self.in_head:
             self.capture = tag
         if tag == "script" and attrs.get("type") == "application/ld+json":
@@ -88,6 +94,8 @@ class Page(HTMLParser):
         if tag == "a" and attrs.get("target") == "_blank":
             if not {"noopener", "noreferrer"} <= set(attrs.get("rel", "").split()):
                 self.unprotected.append(attrs.get("href"))
+        if self.in_main and tag == "a" and attrs.get("href"):
+            self.main_links.add(attrs["href"])
         if tag == "a" and attrs.get("data-store"):
             self.badges.append(attrs)
         if tag == "a" and attrs.get("data-chatgpt") and attrs.get("href"):
@@ -104,6 +112,8 @@ class Page(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "head":
             self.in_head = False
+        if tag == "main":
+            self.in_main = False
         if tag == self.capture:
             self.capture = None
 
@@ -162,7 +172,7 @@ def check(root, imprints):
             expect(page.schemas, page_path, "missing JSON-LD")
             for schema in page.schemas:
                 try:
-                    json.loads(schema)
+                    page.graph.extend(json.loads(schema).get("@graph", []))
                 except ValueError as exc:
                     errors.append(f"{page_path}  invalid JSON-LD: {exc}")
             expect(page.meta.get("og:url") == canonical, page_path, "incorrect Open Graph URL")
@@ -260,11 +270,51 @@ def check(root, imprints):
     expect(f"Sitemap: {ORIGIN}/sitemap-index.xml" in rules, "robots.txt", "missing sitemap index")
     index = ElementTree.parse(root / "sitemap-index.xml")
     urls = []
+    revisions = {}
     for loc in index.iterfind(".//{*}loc"):
         sitemap = ElementTree.parse(root / urlsplit(loc.text).path.lstrip("/"))
-        urls.extend(item.text for item in sitemap.iterfind(".//{*}loc"))
+        for item in sitemap.iterfind("{*}url"):
+            url = item.findtext("{*}loc")
+            urls.append(url)
+            try:
+                modified = datetime.fromisoformat(item.findtext("{*}lastmod", "").replace("Z", "+00:00")).date()
+            except ValueError:
+                errors.append(f"{url}  missing or invalid lastmod")
+                continue
+            expect(modified <= datetime.now(timezone.utc).date(), url, "future lastmod")
+            revisions[urlsplit(url).path] = modified.isoformat()
     expect(Counter(urls) == Counter(ORIGIN + p for p in canonical_pages),
            "sitemap", "expected one URL per canonical page")
+
+    posts = {p for p in canonical_pages if p.startswith("/blog/") and p.count("/") == 4}
+    linked = set()
+    for route in canonical_pages:
+        if route.startswith("/blog/") and route not in posts:
+            continue
+        for href in pages[route].main_links:
+            target = urlsplit(urljoin(ORIGIN + route, href))
+            if target.hostname == "www.nubotracker.com" and target.path != route:
+                linked.add(target.path)
+        for item in pages[route].graph:
+            if item.get("dateModified") and item.get("url") == ORIGIN + route:
+                expect(item["dateModified"] == revisions.get(route), route, "lastmod differs from JSON-LD")
+            if item.get("@type") == "Article":
+                expect(date.fromisoformat(item["datePublished"]) <= date.fromisoformat(item["dateModified"]),
+                       route, "article revised before publication")
+    for path in sorted(posts - linked):
+        errors.append(f"{path}  no internal link outside blog listings")
+    for post in posts:
+        category = post.rsplit("/", 2)[0] + "/"
+        expect(revisions.get("/blog/", "") >= revisions.get(category, "") >= revisions.get(post, ""),
+               post, "blog or category lastmod older than article")
+    feed = ElementTree.parse(root / "feed.xml")
+    expect(Counter(item.text for item in feed.iterfind("channel/item/link")) == Counter(ORIGIN + p for p in posts),
+           "/feed.xml", "expected one canonical link per article")
+    expect((root / "favicon.ico").read_bytes().startswith(b"\x00\x00\x01\x00"), "/favicon.ico", "invalid icon")
+    sellers = [line.strip() for line in (root / "app-ads.txt").read_text().splitlines()
+               if line.strip() and not line.startswith("#")]
+    expect(sellers == ["placeholder.example.com, placeholder, DIRECT, placeholder"],
+           "/app-ads.txt", "expected no authorized sellers")
 
     art = "/imprints/" in pages
     for name in ("llms.txt", "llms-full.txt"):

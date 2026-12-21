@@ -5,8 +5,8 @@ const guides = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    datePublished: z.string(),
-    dateModified: z.string(),
+    datePublished: z.string().date(),
+    dateModified: z.string().date(),
     author: z.string().default('Nubo Team'),
     heroImage: z.string().optional(),
     ogImage: z.string().optional(),
@@ -20,8 +20,8 @@ const blog = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    datePublished: z.string(),
-    dateModified: z.string(),
+    datePublished: z.string().date(),
+    dateModified: z.string().date(),
     author: z.string().default('Nubo Team'),
     category: z.enum(['sleep', 'feeding', 'tracking', 'caregiver', 'privacy', 'product', 'gifts']),
     primaryKeyword: z.string(),

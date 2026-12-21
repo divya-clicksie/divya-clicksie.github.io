@@ -7,6 +7,7 @@ import sitemap from '@astrojs/sitemap';
 import mdx from '@astrojs/mdx';
 import { hasImprints } from './src/data/productFacts.ts';
 import { feedEditor } from './src/dev/feedEditor.mjs';
+import { withLastmod } from './scripts/sitemap-dates.mjs';
 
 // Static builds copy public/ even when a page has no generated path. Only ship
 // release examples actually used by this build. Never alter the source assets.
@@ -55,7 +56,8 @@ export default defineConfig({
   vite: { define: { 'import.meta.env.NUBO_HAS_IMPRINTS': JSON.stringify(hasImprints) } },
   integrations: [
     sitemap({
-      filter: (page) => !['/how-it-works/', '/support/'].includes(new URL(page).pathname),
+      filter: (page) => !['/how-it-works/', '/support/', '/feed/'].includes(new URL(page).pathname),
+      serialize: withLastmod,
     }),
     mdx(),
     feedEditor,

@@ -1,0 +1,16 @@
+---
+// GitHub Pages serves directory indexes as HTML. Keep the XML at a .xml URL.
+const feed = '/feed.xml';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="refresh" content={`0; url=${feed}`} />
+    <meta name="robots" content="noindex,follow" />
+    <link rel="canonical" href={new URL(feed, Astro.site)} />
+    <link rel="alternate" type="application/rss+xml" href={feed} title="Nubo blog" />
+    <title>Nubo blog RSS feed</title>
+  </head>
+  <body><a href={feed}>Open the Nubo blog RSS feed</a></body>
+</html>
