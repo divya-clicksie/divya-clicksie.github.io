@@ -58,7 +58,7 @@ export const homePosts = [
     'A lock between two milk bottles illustrates how Nubo keeps per-side pumping amounts private from caregivers.',
     '/app/#privacy', 'What caregivers can see', { feature: 'pumping' }),
   post('sleep-mandala', 'ocean', 'Free Nubo Imprints', ['Turn your baby’s', 'logs into artwork.'],
-    `See how a week of sleep takes shape${onDevice(qualifierFor('imprints'))}. Once you have enough logs, save the latest completed design as a PNG for free.`,
+    `Nubo creates new artwork for each week and month of your baby’s life. Export and share them for free${onDevice(qualifierFor('imprints'))}.`,
     'Three Nubo Imprints turn Ella’s sleep, diaper changes and growth logs into keepsake prints.',
     '/imprints/', 'Explore Nubo Imprints', { feature: 'imprints' }),
   post('handoff', 'teal', 'Free caregiver sharing', ['Grandma’s here.', 'Your turn to rest.'],

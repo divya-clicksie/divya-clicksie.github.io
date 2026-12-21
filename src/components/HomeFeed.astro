@@ -7,6 +7,20 @@ const { posts, initialCount } = Astro.props;
 ---
 
 <section class="feed" id="features" aria-label="Nubo features">
+  <script is:inline>
+    // Native lazy loading can fetch several rows while the hero is still loading.
+    // Only defer artwork when we can reliably restore it as the feed approaches.
+    if ('IntersectionObserver' in window) {
+      const feed = document.getElementById('features');
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        feed.classList.remove('defer-art');
+        observer.disconnect();
+      }, { rootMargin: '800px 0px' });
+      observer.observe(feed);
+      feed.classList.add('defer-art');
+    }
+  </script>
   {posts.map((post, index) => (
     <>
       {index === initialCount && (
@@ -43,6 +57,7 @@ const { posts, initialCount } = Astro.props;
     flex-wrap: wrap;
     --columns: 1;
   }
+  .defer-art :global(.front .art img[loading="lazy"]) { display: none; }
   /* Keep every feature available if the button script can't run. */
   .more:not([hidden]) ~ :global(article) { display: none; }
   .more {

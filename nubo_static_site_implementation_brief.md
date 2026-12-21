@@ -4,7 +4,7 @@ Reviewed December 19, 2026. The site at [www.nubotracker.com](https://www.nubotr
 
 ## Work from the current product
 
-Check the [feature record](src/data/productFacts.ts), [store links and release dates](src/data/destinations.ts), [comparison sources](src/data/competitorFacts.ts) and [editorial guidance](content_strategy.md) before drafting. Old plans, historical price tables, test configurations and proposed campaigns cannot establish current access. Keep instructions, screenshots, accessible text, navigation, comparison rows and discovery summaries consistent.
+Check the [feature record](src/data/productFacts.ts), [store links and phone requirements](src/data/destinations.ts), [comparison sources](src/data/competitorFacts.ts) and [editorial guidance](content_strategy.md) before drafting. Old plans, historical price tables, test configurations and proposed campaigns cannot establish current access. Keep instructions, screenshots, accessible text, navigation, comparison rows and discovery summaries consistent.
 
 - **Nubo Baby Tracker** is free on iPhone and Android. Everyday logging works on a single phone without an account. Show the benefit of inviting caregivers, the need to sign in for sharing and the connection required to sync. Avoid claims about instant updates or which tracker is fastest.
 - **Private pumping** uses the signed-in person's account. Follow the platform qualifier. Pumping output and a bottle taken by the baby are different entries. Keep them separate in text and illustrations. Access to Plus never grants a caregiver more visibility.
@@ -15,13 +15,7 @@ Check the [feature record](src/data/productFacts.ts), [store links and release d
 
 ## Work locally
 
-Use the repository's existing npm workflow with Node 20. Run `npm ci` on a fresh checkout with the lockfile. Start the requested dev build and use the URL Astro prints. A plain `npm run dev` or `npm run build` uses verified platform availability. The optional local candidate shows the incoming release.
-
-```sh
-NUBO_CANDIDATE=1 npm run dev
-NUBO_CANDIDATE=1 npm run build
-npm run preview
-```
+Use the repository's existing npm workflow with Node 20. Run `npm ci` on a fresh checkout with the lockfile. Start the requested dev build and use the URL Astro prints. A plain `npm run dev` or `npm run build` includes the released features on both platforms. The candidate flags below only simulate partial Imprints availability for local tests.
 
 Test a partial Imprints rollout with `NUBO_CANDIDATE_IMPRINTS=ios`, `android` or `off` alongside `NUBO_CANDIDATE=1`. A partial build names the available platform and limits that feature's store buttons. The rest of the app stays available on both platforms. Keep the GitHub Actions guard. End local release checks with an ordinary build so `dist/` uses verified availability.
 

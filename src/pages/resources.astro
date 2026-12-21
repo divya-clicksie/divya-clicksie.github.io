@@ -1,219 +1,110 @@
 ---
-import { getCollection, getEntry } from 'astro:content';
-import PrintImage from '../components/imprints/PrintImage.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import StoreLinks from '../components/StoreLinks.astro';
-import ReadingList from '../components/editorial/ReadingList.astro';
-import StoryPicture from '../components/editorial/StoryPicture.astro';
-import TopicLinks from '../components/editorial/TopicLinks.astro';
-import { articlePreview, collectionSchema, readingItem, selectArticles } from '../data/editorial';
+import EditorialPicture from '../components/EditorialPicture.astro';
+import { collectionSchema } from '../data/editorial';
 import { tools } from '../data/tools';
-import { links } from '../data/destinations';
-import { onDevice, hasImprints, imprintsQualifier } from '../data/productFacts';
-import { media } from '../data/discoveryMedia';
 
-const title = 'Baby tracking tools, guides and app comparisons | Nubo';
-const description = 'Start a newborn log, choose a baby tracker, move your history or set up a handoff with a caregiver. Find Nubo setup help and answers about privacy.';
-const entry = await getEntry('guides', 'track-feeding-sleep-diapers-first-12-weeks');
-if (!entry) throw new Error('Missing first 12 weeks guide in Resources');
-const guide = readingItem(entry);
-const preview = articlePreview(guide.slug);
-const related = selectArticles(await getCollection('blog'), [
-  'catch-up-baby-logging-after-the-fact',
-  'why-nubo-does-not-predict-your-baby',
-  'grandma-baby-handoff-checklist',
-  'what-to-bring-newborn-pediatrician-visit',
-]);
-const questions = [
-  { title: 'What should I ask on my first day with a family?', href: '/caregivers/#professionals' },
-  { title: 'What stays free in Nubo?', href: links.free },
-  { title: 'How do I invite a caregiver?', href: '/caregivers/#invite' },
-  { title: 'Can I bring my old logs?', href: links.migration },
-  { title: 'How does private pumping work?', href: '/exclusive-pumping/' },
-  { title: 'Who can see my data?', href: '/privacy/' },
-];
-const comparisons = [
-  { title: 'Huckleberry vs Nubo', href: links.huckleberry, detail: 'Sleep tools and shared access' },
-  { title: 'Nara Baby vs Nubo', href: links.nara, detail: 'Family plans and importing a CSV' },
-  { title: 'Baby Tracker by Nighp vs Nubo', href: links.nighp, detail: 'Nighp’s Group Plus, voice and switching' },
+const title = 'Parenting blog, free baby tools and app help | Nubo resources';
+const description = 'Browse articles on feeding and sleep, open a free baby log or age calculator, and find help with Nubo Baby Tracker and Nubo Remote.';
+const collections = [
+  {
+    id: 'guides', title: 'Parenting blog', href: '/blog/', art: 'tummy',
+    shortcuts: [
+      { title: 'Feeding', href: '/blog/feeding/' },
+      { title: 'Sleep', href: '/blog/sleep/' },
+      { title: 'First 12 weeks guide', href: '/guides/track-feeding-sleep-diapers-first-12-weeks/' },
+    ],
+  },
+  {
+    id: 'tools', title: 'Free tools', href: '/tools/', art: 'bag',
+    shortcuts: tools,
+  },
+  {
+    id: 'app-help', title: 'Using Nubo', href: '/blog/product/', art: 'using-nubo',
+    shortcuts: [
+      { title: 'Getting started', href: '/faq/#getting-started' },
+      { title: 'Invite a caregiver', href: '/caregivers/#invite' },
+      { title: 'Set up Nubo Remote', href: '/faq/#remote' },
+    ],
+  },
+] as const;
+const more = [
+  { title: 'Compare apps', href: '/compare/' },
+  { title: 'FAQ', href: '/faq/' },
+  { title: 'Support', href: '/contact/' },
 ];
 const jsonLd = collectionSchema('/resources/', title, description, [
-  guide, ...tools, ...related, ...questions, ...comparisons,
-  ...(hasImprints ? [{ title: `Nubo Imprints${onDevice(imprintsQualifier)}`, href: '/imprints/' }] : []),
+  ...collections.flatMap(group => [group, ...group.shortcuts]), ...more,
 ]);
 ---
 
-<BaseLayout title={title} description={description} jsonLd={jsonLd} ogImage={preview?.src} ogImageAlt={preview?.alt}>
+<BaseLayout {title} {description} {jsonLd} ogImage="/images/family-social.jpg" stickyCtaVariant="none">
   <Header />
   <main id="main-content" data-placement="resources">
-    <section class="intro">
-      <div class="container">
-        <div class="answer">
-          <p class="label">Nubo resources</p>
-          <h1>What should I write down for the next shift?</h1>
-          <p>Start with the last feed. If it was a bottle, note the time and how much your baby drank. A single line can be enough.</p>
-          <blockquote>“7:30 a.m. Drank 2 oz, then fell asleep.”</blockquote>
-          <a class="text-link" href={guide.href}>Read the guide to the first 12 weeks&nbsp;<span aria-hidden="true">→</span></a>
-        </div>
-        {guide.cover && (
-          <div class="portrait">
-            <StoryPicture cover={guide.cover} sizes="(min-width: 80rem) 560px, (min-width: 48rem) 44vw, 92vw" priority />
-          </div>
-        )}
-      </div>
-    </section>
-
-    <nav class="container shortcuts" aria-label="On this page">
-      <a href="#tools">Free tools</a>
-      <a href="#guides">Care articles</a>
-      <a href="#app-help">Using Nubo</a>
-      <a href="#compare">Compare apps</a>
-      <a href="/faq/">FAQ</a>
-    </nav>
-
-    <section class="help" id="tools">
-      <div class="container split compare">
-        <div>
-          <h2>Free baby logs and tools</h2>
-          <p>Print a sheet for the kitchen or fill it in on your phone. No account needed.</p>
-          <a class="text-link" href="/tools/">Explore all free tools →</a>
-        </div>
-        <ul>
-          {tools.map(({title, href, detail}) => (
-            <li>
-              <h3><a href={href}>{title} <span aria-hidden="true">→</span></a></h3>
-              <p>{detail}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-
-    <section id="guides" class="container split reading">
-      <div>
-        <h2>Help with everyday care</h2>
-        <a class="text-link" href="/guides/">See the newborn guide&nbsp;<span aria-hidden="true">→</span></a>
-      </div>
-      <ReadingList items={related} compact />
-    </section>
-
-    <section id="app-help" class="help">
-      <div class="container split">
-        <div>
-          <h2>Using Nubo Baby Tracker</h2>
-          <p>Track feeds, sleep and diapers for free on iPhone and Android. Nubo Remote is optional.</p>
-          <StoreLinks placement="resources" />
-        </div>
-        <ul>
-          {questions.map(({ title, href }) => (
-            <li><a href={href}>{title} <span aria-hidden="true">→</span></a></li>
-          ))}
-        </ul>
-      </div>
-    </section>
-
-    <section id="compare" class="container split compare">
-      <div>
-        <h2>Which baby tracker fits your family?</h2>
-        <a class="text-link" href="/compare/">Compare all four apps&nbsp;<span aria-hidden="true">→</span></a>
-      </div>
-      <ul>
-        {comparisons.map(({ title, href, detail }) => (
-          <li>
-            <h3><a href={href}>{title} <span aria-hidden="true">→</span></a></h3>
-            <p>{detail}</p>
-          </li>
+    <div class="container">
+      <h1>Resources for parents</h1>
+      <nav class="directory" aria-label="Resources">
+        {collections.map(({ id, title, href, art, shortcuts }, index) => (
+          <section {id}>
+            <h2>
+              <a {href}>
+                <span class="photo">
+                  <EditorialPicture {art} alt="" priority={index === 0} sizes="(min-width: 80rem) 374px, (min-width: 48rem) 29vw, 36vw" />
+                </span>
+                {title}&nbsp;<span aria-hidden="true">→</span>
+              </a>
+            </h2>
+            <ul>
+              {shortcuts.map(link => (
+                <li><a href={link.href}>{link.title}</a></li>
+              ))}
+            </ul>
+          </section>
         ))}
-      </ul>
-    </section>
-
-    {hasImprints && (
-      <section class="art">
-        <div class="container split">
-          <figure>
-            <PrintImage print={media['we-just-changed-you']} sizes="(min-width: 540px) 270px, 62vw" />
-            <figcaption>We Just Changed You · Sample Imprint</figcaption>
-          </figure>
-          <div>
-            <p class="label">Nubo Imprints{onDevice(imprintsQualifier)}</p>
-            <h2>How do I turn my logs into art?</h2>
-            <p>On your baby’s tab, open <strong>Imprints</strong>. Explore the samples or look under <strong>Your keepsakes</strong> for art made from your own logs.</p>
-            <p>Some designs use a week of logs, others a month. Once you’ve logged enough and that week or month ends, you can save the latest print as a PNG for free.</p>
-            <a class="text-link" href="/imprints/">Explore Imprints{onDevice(imprintsQualifier)}&nbsp;<span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-      </section>
-    )}
-
-    <section class="container library">
-      <h2>Browse the blog by topic</h2>
-      <TopicLinks includeAll={false} />
-      <a class="text-link" href="/blog/">All Nubo articles&nbsp;<span aria-hidden="true">→</span></a>
-    </section>
-
-    <aside class="support" aria-label="Nubo support">
-      <div class="container">
-        <h2>Still looking for an answer?</h2>
-        <a class="text-link" href="/faq/">Frequently asked questions</a>
-        <a class="text-link" href="/contact/">Contact Nubo support</a>
-      </div>
-    </aside>
+      </nav>
+      <nav class="more" id="compare" aria-label="More resources">
+        {more.map(({ href, title }) => (
+          <a class="text-link" {href}>{title}&nbsp;<span aria-hidden="true">→</span></a>
+        ))}
+      </nav>
+    </div>
   </main>
-  <Footer showStores={false} />
+  <Footer />
 </BaseLayout>
 
 <style>
-  .intro, .art { background: var(--color-canvas); }
-  .intro .container, .split { display: grid; gap: clamp(1.375rem, 4vw, 4rem); }
-  .intro .container { padding-block: clamp(1.75rem, 4vw, 3.5rem); align-items: center; }
-  .label { font-size: 1rem; font-weight: 650; color: var(--color-brand); margin-bottom: .75rem; }
-  h1 { max-width: 17ch; font-size: clamp(2.25rem, 4.75vw, 4rem); line-height: 1.05; letter-spacing: -.045em; }
-  h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.12; }
-  p { line-height: 1.55; max-width: 48ch; text-wrap: pretty; }
-  h1 + p, h2 + p, .art p + p { margin-block: 1rem; }
-  blockquote { font: italic clamp(1.45rem, 2.125vw, 1.875rem)/1.35 var(--font-speech); margin-block: 1.25rem .5rem; text-wrap: pretty; }
-  .portrait { aspect-ratio: 3 / 2; }
-  .shortcuts, .support .container { display: flex; flex-wrap: wrap; gap: 0 clamp(1rem, 3vw, 2.5rem); align-items: center; }
-  .shortcuts { padding-block: 1rem; }
-  .shortcuts a, .text-link { display: inline-block; min-height: 2.75rem; padding-block: .65rem; line-height: 1.4; color: var(--color-brand); font-weight: 650; }
-  .shortcuts a { font-size: 1rem; text-decoration: underline; text-underline-offset: .2rem; }
-  .shortcuts a:hover, li a:hover { color: var(--color-brand-dark); }
-  .split, .library { padding-block: clamp(2rem, 5vw, 4.5rem); }
-  h2 + .text-link { margin-top: .5rem; }
-  .reading { padding-top: clamp(1.25rem, 3vw, 2.25rem); }
-  .help, .support { background: var(--color-bg-soft); }
+  main { background: var(--color-canvas); }
+  .container { padding-block: clamp(1.5rem, 4vw, 3.5rem) 1.5rem; }
+  h1 { font-size: clamp(min(8.75vw, 2rem), 4.5vw, 3.75rem); letter-spacing: -.045em; margin-bottom: clamp(1.375rem, 3vw, 2.5rem); }
+  .directory { display: grid; gap: clamp(1.5rem, 2.5vw, 2.25rem); }
+  section { position: relative; padding-left: 43%; }
+  .photo { display: block; position: absolute; inset: 0 auto 0 0; width: 38%; max-height: 46cqw; margin-block: auto; overflow: hidden; border-radius: var(--radius-xl); }
+  h2 { font-size: clamp(1.25rem, 5.65vw, 1.875rem); }
+  h2 a, li a, .more a { display: block; min-height: 2.75rem; padding-block: .625rem; }
+  h2 span[aria-hidden] { color: var(--color-accent); }
   ul { list-style: none; }
   li { border-top: 1px solid var(--color-border); }
-  li a { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1rem; font-weight: 650; line-height: 1.3; }
-  li a:hover { color: var(--color-brand); text-decoration: underline; text-underline-offset: .2em; }
-  li span { color: var(--color-brand); }
-  .compare li { position: relative; padding-block: 1.25rem; }
-  .compare li a { padding: 0; font-weight: 700; }
-  .compare li a::after { content: ""; position: absolute; inset: 0; }
-  .compare h3 { font-size: clamp(1.35rem, 2.25vw, 1.625rem); }
-  .compare li p { font-size: 1.0625rem; color: var(--color-text-secondary); margin-top: .25rem; }
-  .library { padding-top: 1.25rem; }
-  .art + .library { padding-top: var(--section-space); }
-  .library h2 { margin-bottom: 1.5rem; }
-  .library a { margin-top: .75rem; }
-  .art .container { align-items: center; }
-  .art figure { justify-self: center; width: min(270px, 62vw); }
-  .art figcaption { font-size: .9375rem; margin-top: .75rem; text-align: center; color: var(--color-text-secondary); }
-  .support { padding-block: 2rem; }
-  .support h2 { font-size: clamp(1.5rem, 2.5vw, 1.875rem); margin-right: auto; width: 100%; }
-  @container page (16rem <= width <= 26rem) {
-    .shortcuts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  li a { color: var(--color-brand); font-size: clamp(1rem, 1.4vw, 1.125rem); font-weight: 550; line-height: 1.45; }
+  a:hover, a:focus-visible { color: var(--color-brand-dark); text-decoration: underline; text-underline-offset: .18em; }
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 clamp(.875rem, 4vw, 3rem);
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+    font-size: 1rem;
   }
   @container page (min-width: 48rem) {
-    .intro .container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .portrait { aspect-ratio: 6/5; }
-    .split { grid-template-columns: 2fr 3fr; gap: clamp(2.75rem, 6vw, 6rem); }
-    .support h2 { width: auto; }
-  }
-  @media print {
-    .portrait, .shortcuts, .support { display: none; }
-    .intro .container, .split { display: block; }
+    .directory { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    section { padding-left: 0; }
+    .photo { position: relative; width: 100%; aspect-ratio: 4 / 3; margin-bottom: 1.25rem; }
+    .photo :global(img) { position: absolute; inset: 0; }
+    h2 { font-size: clamp(1.45rem, 2.5vw, 2rem); }
+    h2 a { padding-block: 0 1rem; }
+    li a { padding-block: .75rem; }
+    .more { font-size: 1.125rem; }
   }
 </style>

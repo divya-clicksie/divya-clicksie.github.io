@@ -1,12 +1,11 @@
 ---
+import RemoteBuyButton from './RemoteBuyButton.astro';
+
 const scenes = [
   { id: 'home', label: 'Mom · First day back at work', title: '“Did she fall', accent: 'asleep?”', line: 'At home, Ella drifts off in Grandma’s arms.' },
   { id: 'tap', label: 'Grandma · 10:32 AM', title: 'One little', accent: 'tap.', line: 'Grandma presses the Sleep button on Nubo Remote.' },
-  { id: 'sync', label: 'Grandma · At home', title: 'Her phone', accent: 'stays locked.', line: 'Nubo syncs in the background while Grandma keeps rocking Ella.' },
-  { id: 'family', label: 'Mom and Dad · 10:36 AM', title: '“She’s been asleep', accent: 'since 10:32.”', line: 'After sync, Mom’s Live Activity updates. Dad sees the nap in the free app.' },
-  { id: 'mom', label: 'Mom · At work', title: 'One quick', accent: 'glance.', line: 'Mom sees Ella’s nap on her Lock Screen without picking up her phone.' },
-  { id: 'work', label: 'Mom · Back to work', title: '“I didn’t even', accent: 'have to ask.”', line: 'Mom keeps typing. Grandma keeps rocking.' },
-  { id: 'close', label: 'Nubo Remote', title: 'One tap.', accent: 'A little closer.', line: 'Even when you’re apart.' },
+  { id: 'sync', label: 'Grandma · At home', title: 'Her phone', accent: 'stays locked.', line: 'Grandma’s paired phone syncs over Bluetooth and shares the nap over the internet.' },
+  { id: 'family', label: 'Mom · 10:36 AM', title: '“I didn’t even', accent: 'have to ask.”', line: 'Mom’s Lock Screen shows the nap timer Grandma started. Dad sees it in the free app.' },
 ];
 const phones = ['Mom', 'Grandma', 'Dad'];
 ---
@@ -32,11 +31,9 @@ const phones = ['Mom', 'Grandma', 'Dad'];
         srcset="/images/remote/grandma-ella-480.webp 480w, /images/remote/grandma-ella-800.webp 800w, /images/remote/grandma-ella-1080.webp 1080w"
         sizes="(min-width: 72rem) 440px, (min-width: 48rem) 37vw, 78vw" alt="" width="800" height="800" loading="lazy" />
       {/* Two stills from the same desk, side by side in one image. */}
-      {['glance', 'desk'].map(shot => (
-        <img class:list={['portrait', shot]} src="/images/remote/mom-at-work-960.webp"
-          srcset="/images/remote/mom-at-work-960.webp 960w, /images/remote/mom-at-work-1760.webp 1760w"
-          sizes="(min-width: 72rem) 880px, (min-width: 48rem) 74vw, 156vw" alt="" width="1760" height="880" loading="lazy" />
-      ))}
+      <img class="portrait desk" src="/images/remote/mom-at-work-960.webp"
+        srcset="/images/remote/mom-at-work-960.webp 960w, /images/remote/mom-at-work-1760.webp 1760w"
+        sizes="(min-width: 72rem) 880px, (min-width: 48rem) 74vw, 156vw" alt="" width="1760" height="880" loading="lazy" />
       <svg class="sky" viewBox="0 0 540 460" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
         <g transform="translate(72 66) rotate(-12)" stroke="#ba642c">
           <circle r="22" fill="#ffce74" stroke="none"/>
@@ -70,8 +67,7 @@ const phones = ['Mom', 'Grandma', 'Dad'];
                 </div>
                 {role === 'Mom' && (
                   <div class="activity">
-                    <div class="wake">Ella · Last wake<b>18m ago</b></div>
-                    <div class="asleep">Ella is sleeping<b>Asleep for 4m</b>Since 10:32 AM</div>
+                    <div class="asleep">Ella · Nap timer<b>4m elapsed</b>Since 10:32 AM</div>
                   </div>
                 )}
               </>
@@ -109,10 +105,13 @@ const phones = ['Mom', 'Grandma', 'Dad'];
       </button>
     </div>
     <div class="note">
-      <p class="pairing">A nearby paired phone can sync over Bluetooth with Nubo in the background. It needs internet access to share the nap with invited caregivers.</p>
+      <p class="pairing">Before work, Mom invites Grandma to Ella’s timeline. Grandma pairs her phone with the Remote.</p>
+      <p class="saved">The Remote saves the time, even if Grandma’s phone is in another room.</p>
+      <p class="sharing">Grandma keeps her phone nearby with Bluetooth on and Nubo running in the background.</p>
       <noscript>Grandma presses Sleep at 10:32 AM. After sync, Dad sees Ella’s nap in the free app and Mom sees it on her iPhone’s active Sleep Live Activity with Nubo Plus.</noscript>
-      <p class="access">Mom’s iPhone already has a Sleep Live Activity running with Nubo Plus. Her phone stays on the desk.</p>
+      <p class="access">Mom has a Sleep Live Activity running on her iPhone with Nubo Plus.</p>
     </div>
+    <div class="purchase" data-placement="nap-demo"><RemoteBuyButton /></div>
   </div>
 </section>
 
@@ -223,9 +222,11 @@ const phones = ['Mom', 'Grandma', 'Dad'];
     text-align: center;
     text-wrap: balance;
   }
-  .note p { grid-area: 1/1; }
-  .access, :is([data-scene="family"], [data-scene="mom"]) .pairing { visibility: hidden; }
-  :is([data-scene="family"], [data-scene="mom"]) .access { visibility: visible; }
+  .note p { grid-area: 1/1; visibility: hidden; }
+  [data-scene="home"] .pairing, [data-scene="tap"] .saved,
+  [data-scene="sync"] .sharing, [data-scene="family"] .access { visibility: visible; }
+  .nap:not([data-scene="family"]) .purchase { display: none; }
+  .purchase { grid-column: 1 / -1; text-align: center; }
   .stage {
     position: relative;
     container-type: inline-size;
@@ -242,10 +243,7 @@ const phones = ['Mom', 'Grandma', 'Dad'];
   }
   .sunlight { background: linear-gradient(#fff7dc, #ffcf9a); }
   .portrait { opacity: 0; box-shadow: 0 2cqw 5cqw #69311521; }
-  .glance, .desk { object-fit: cover; object-position: left; }
-  .desk { object-position: right; }
-  [data-scene="home"] :is(.desk, .grandma), [data-scene="close"] .grandma,
-  [data-scene="mom"] .glance, [data-scene="work"] .desk { opacity: 1; }
+  [data-scene="home"] :is(.desk, .grandma) { opacity: 1; }
   /* Keep the split crop while the opening portraits fade out on the next step. */
   [data-scene="home"] .sunlight { visibility: hidden; }
   :is([data-scene="home"], [data-scene="tap"]) :is(.desk, .grandma) {
@@ -368,7 +366,6 @@ const phones = ['Mom', 'Grandma', 'Dad'];
   }
   .activity > div { grid-area: 1/1; }
   .activity b { display: block; font-size: 3.9cqw; margin-block: .7cqw; }
-  .wake { opacity: 0; }
   /* Dad's Quick Actions capture, with the nap enlarged for this story. */
   .clock {
     position: absolute;
@@ -425,7 +422,6 @@ const phones = ['Mom', 'Grandma', 'Dad'];
     [data-scene="tap"] .front { animation: reveal .28s .85s reverse both; }
     [data-scene="tap"] .press { animation: tap 1.2s .85s ease-out both; }
     [data-scene="sync"] .signal { animation: sync .72s .42s ease-in-out both; }
-    [data-scene="family"] .wake { animation: reveal .28s .7s reverse both; }
     [data-scene="family"] .asleep { animation: reveal .28s .7s backwards; }
     [data-scene="family"] .sleep { animation: log-nap .45s 1.2s ease-out backwards; }
   }

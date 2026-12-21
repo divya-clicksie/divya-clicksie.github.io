@@ -217,12 +217,9 @@ The lead runs this sequentially from the repository root after integration. Thes
   run_dir=$(mktemp -d "$PWD/tmp/website-revamp-XXXXXX")
   echo "$run_dir"
   npm run build
-  python3 scripts/check-site.py dist --imprints off
+  python3 scripts/check-site.py dist --imprints both
 
-  NUBO_CANDIDATE=1 npm run build -- --outDir "$run_dir/both"
-  python3 scripts/check-site.py "$run_dir/both" --imprints both
-
-  for platform in ios android
+  for platform in ios android off
   do
     NUBO_CANDIDATE=1 NUBO_CANDIDATE_IMPRINTS="$platform" npm run build -- --outDir "$run_dir/$platform"
     python3 scripts/check-site.py "$run_dir/$platform" --imprints "$platform"
@@ -230,7 +227,7 @@ The lead runs this sequentially from the repository root after integration. Thes
 )
 ```
 
-Run locally outside GitHub Actions. The both-platform case deliberately leaves `NUBO_CANDIDATE_IMPRINTS` unset. The candidate flag exposes other pending capabilities too. Inspect forecasts, access sharing, pumping qualifiers, imports and all conditional links in each relevant state. Verify no disabled gallery route, artwork, index entry or claim leaks into default output. Keep `dist/` as the normal public build.
+Run locally outside GitHub Actions. The both-platform case deliberately leaves `NUBO_CANDIDATE_IMPRINTS` unset. Only the local Imprints override changes availability. Inspect forecasts, access sharing, pumping qualifiers, imports and all conditional links in each relevant state. Verify no disabled gallery route, artwork, index entry or claim leaks into the off build. Keep `dist/` as the normal public build.
 
 The checker covers many routes, internal references, historical bookmarks, badges, redirects, sitemap parity and Imprints. Add focused regression coverage where valuable. It does not judge the design, interaction quality or accuracy of the claims.
 

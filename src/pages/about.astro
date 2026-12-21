@@ -4,13 +4,12 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import StoreLinks from '../components/StoreLinks.astro';
 import EditorialPicture from '../components/EditorialPicture.astro';
-import { links, appStoreURL, playStoreURL, reviewedOn } from '../data/destinations';
+import { links, appStoreURL, playStoreURL } from '../data/destinations';
 import { media } from '../data/discoveryMedia';
 import { hasImprints, imprintsQualifier, hasForecasts, forecastsQualifier, onDevice } from '../data/productFacts';
 
 const title = 'About Nubo Baby Tracker | Why Divya Built Nubo';
 const description = 'Read why Divya built Nubo Baby Tracker for the feed you remember an hour later, and how the team behind the free iPhone and Android app writes its guides.';
-const checked = new Date(reviewedOn).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 const jsonLd = {
   '@type': 'AboutPage', name: title, description, url: 'https://www.nubotracker.com/about/',
   about: [{ '@id': 'https://www.nubotracker.com/#organization' }, { '@id': 'https://www.nubotracker.com/app/#app' }],
@@ -87,7 +86,7 @@ const jsonLd = {
         <div>
           <img src="/apple-touch-icon.png" width="72" height="72" loading="lazy" alt="" />
           <h2>Find Nubo by Clicksie LLC</h2>
-          <p>Look for these names in your store. We checked the <a class="text-link" href={links.releases}>US listings</a> on <time datetime={reviewedOn}>{checked}</time>.</p>
+          <p>Look for these names in your store. <a class="text-link" href={links.releases}>Check phone requirements</a>.</p>
         </div>
         <div>
           <a class="listing" href={appStoreURL} target="_blank" rel="noopener noreferrer">

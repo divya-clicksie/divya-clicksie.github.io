@@ -2,6 +2,15 @@
 
 Current local implementation, December 20, 2026. [BaseLayout](src/layouts/BaseLayout.astro) loads the approved cookieless Plausible script. It disables automatic outbound, file and form measurements. The dashboard configuration is separate and requires account access. Check the event names in the dashboard before interpreting a missing count.
 
+## Before switching traffic
+
+The December 20 dashboard review found that both **App Download** and **Device Purchase** end with `Outbound Link: Click`. The new site disables that automatic event. Both funnels will stop counting completions. The dedicated goals below were absent and the custom property list was empty.
+
+1. In [Goals](https://plausible.io/nubotracker.com/settings/goals), create `App Store Click`, `Google Play Click` and `Amazon Device Click` with those exact names. Add the card and tool goals below for detailed reporting.
+2. In [Custom properties](https://plausible.io/nubotracker.com/settings/properties), register `placement`, `card`, `position`, `sampled` and `choice`.
+3. In [Funnels](https://plausible.io/nubotracker.com/settings/funnels), keep the original funnels for historical reporting. Create separate funnels from **Visited App** to each app store goal and **Visited Device** to the Amazon goal. Track direct homepage badge clicks separately with `placement=hero` on the homepage.
+4. After release, compare the goals against real traffic. These measure visits to store links. Amazon review clicks currently share the device goal. The Alexa skill has no dedicated goal. The new homepage family demo does not send the previous handoff events.
+
 ## Homepage cards on Plausible Business
 
 1. In **Site Settings → Goals → Add goal → Custom event**, add the four names below exactly. Keep their default display names. Check for existing `App Store Click`, `Google Play Click` and `Amazon Device Click` goals before adding any missing ones. Leave automatic outbound, file and form tracking off. [Custom event setup](https://plausible.io/docs/custom-event-goals)
@@ -22,13 +31,11 @@ Current local implementation, December 20, 2026. [BaseLayout](src/layouts/BaseLa
 
 For popularity, use all `card-open` events grouped by `card`. For the **open rate**, filter both goals to `sampled=yes` and divide total `card-open` events by total `card-impression` events for the same card, position and dates. Show the sample size alongside the rate. A missing denominator means the rate is unknown. A visible heading measures an opportunity to read. It cannot prove attention.
 
-Use all loads for demo usage per open. In the current lineup the eight cards with controls are `voice-review` (Quick Log), `widget-home`, `ember-night`, `vault`, `watch`, `milestones`, `sounds` and `sleep-mandala` (Imprints). The voice example is `voice-newborn`. It and `handoff` are view-only examples.
-
-Only compare link clicks among cards with a details link. The current 15 are `nursing-clock`, `widget-home`, `privacy-hands`, `ember-night`, `nursing-secret`, `live-glance`, `growth-door`, `preview-days`, `night-feed-hero`, `backup`, `plus-team`, `alexa-hands`, `why-life-signature`, `safe-wait` and `sleep-mandala`. Repeat clicks can exceed opens.
+Use all loads for demo usage per open. Compare interactions only for cards with controls, and link clicks only for cards with a details link. Check the rendered lineup before comparing periods. Repeat clicks can exceed opens.
 
 ### Measure store interest
 
-In **Site Settings → Funnels**, create a sequential funnel from `/` to `card-open` to `App Store Click`. Create a second ending in `Google Play Click`. Also compare the direct path from `/` to each store without requiring a card open. For a single feature, add a separate [property-filtered goal](https://plausible.io/docs/custom-props/for-custom-events) for `card-open` with `card=voice-newborn` or `card=handoff` and use that goal for the middle step. The store events do not carry a card ID. Applying a card filter to every step could exclude the store clicks.
+In **Site Settings → Funnels**, create a sequential funnel from `/` to `card-open` to `App Store Click`. Create a second ending in `Google Play Click`. Also compare the direct path from `/` to each store without requiring a card open. For a single feature, add a separate [property-filtered goal](https://plausible.io/docs/custom-props/for-custom-events) for `card-open` with `card=ember-night` or `card=handoff` and use that goal for the middle step. The store events do not carry a card ID. Applying a card filter to every step could exclude the store clicks.
 
 Other useful [sequential funnels](https://plausible.io/docs/funnel-analysis) include a blog entry → `/app/` → store, `tool-complete` → store, a comparison article → a store click with `placement=migration`, and `/` → `/device/` → `Amazon Device Click`. Use the dashboard's journeys view to explore other paths. A sequence shows an association with a store click. It proves neither causation nor installation.
 
@@ -44,8 +51,7 @@ Run `node scripts/home-card-report.mjs` for the last 28 days or pass two dates i
 | --- | --- |
 | Did a visitor choose a store? | `App Store Click`, `Google Play Click` |
 | Did they open the installation picker or visit pricing or comparisons? | `Download Intent Click`, `Decision Support Click` |
-| Did they choose voice or taps and check the other phone? | `demo-start` (voice), `demo-taps`, `demo-partner`, `demo-reset` |
-| Did they open setup or approve the fictional example? | `demo-setup`, `demo-connected` (website simulation only) |
+| Did they approve the caregiver example? | `demo-connected` (website simulation only) |
 | Did they explore the keepsake? | `imprint-open`, `imprint-design`, `imprint-full` |
 | How did they use the comparison bar when enabled? | `compare-open`, `compare-select`, `compare-article`, `compare-copy`, `compare-external` |
 | Did they choose the Remote? | `Amazon Device Click` |
@@ -73,7 +79,7 @@ Register the exact custom goals below in Plausible when dashboard access is avai
 
 Start and completion count once until a fresh form or page load. A blank print can happen before either. Separate print requests from completion rates. Filter existing store events by placement `migration` for links next to the switching steps, `app` for the feature directory introduction, `compare` for the comparison hub and `tool` for the three tools. The general article footer retains `article`.
 
-Browser verification on December 20 intercepted the configured Plausible script’s requests locally. Tool actions, homepage partner view and both store destinations produced the expected events. This confirms browser behavior only. Dashboard goals, production delivery, first downloads and retention remain unverified.
+The preflight browser test intercepted requests from the configured Plausible script. Each canonical URL sent one pageview. Both app stores, Amazon, card events and the age calculator produced events. The test sent no data to Plausible. Production delivery of the new build remains unverified.
 
 ## Archived setup notes
 

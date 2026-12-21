@@ -6,7 +6,7 @@ import Footer from '../components/Footer.astro';
 import StoreLinks from '../components/StoreLinks.astro';
 import EditorialPicture from '../components/EditorialPicture.astro';
 import { media } from '../data/discoveryMedia';
-import { links, releases } from '../data/destinations';
+import { links } from '../data/destinations';
 import { onDevice, hasImprints, imprintsQualifier, hasNursingControls, nursingQualifier, pumpingQualifier } from '../data/productFacts';
 
 const platforms = pumpingQualifier || 'on iPhone or Android';
@@ -65,7 +65,7 @@ const screenSizes = '(min-width: 64rem) 448px, (min-width: 48rem) 42vw, (min-wid
         <h2>What stays private?</h2>
         <div>
           <h3>Is private pumping free?</h3>
-          <p>Yes, with sign-in {platforms}. <a href={links.releases}>Nubo {releases.ios.version} for iPhone</a> includes free private pumping. Check your app version if you still see an upgrade prompt.</p>
+          <p>Yes. Sign in {platforms} to track pumping for free. Your sessions stay out of the shared baby timeline.</p>
 
           <h3>Does Plus change who sees my output?</h3>
           <p>No. A caregiver’s access to Nubo Plus doesn’t give them access to your pumping history. Your private pump log can back up to your own cloud account separately from caregiver sync.</p>

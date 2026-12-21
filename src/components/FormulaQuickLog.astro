@@ -1,9 +1,6 @@
 ---
 import QuickActionHistory from './QuickActionHistory.astro';
 
-interface Props { chooseHand?: boolean }
-const { chooseHand } = Astro.props;
-
 const feeds = [
   { range: '2:30 pm', ounces: 1 },
   { range: '1:30 pm', ounces: 2.5 },
@@ -25,13 +22,6 @@ const total = today.reduce((sum, feed) => sum + feed.ounces, 0);
       </svg>
     </button>
   </div>
-  {chooseHand && (
-    <fieldset>
-      <legend class="sr-only">Preview Phone Hand</legend>
-      <label><input name="phone-hand" type="radio" value="left" checked /> Left hand</label>
-      <label><input name="phone-hand" type="radio" value="right" /> Right hand</label>
-    </fieldset>
-  )}
   <div class="summary">
     <div>
       Formula feed
@@ -121,30 +111,6 @@ const total = today.reduce((sum, feed) => sum + feed.ounces, 0);
 
 <style>
   formula-quick-log { display: grid; }
-  fieldset {
-    display: flex;
-    gap: .5rem;
-    margin-block: .5rem 1rem;
-    border: 0;
-    min-width: 0;
-  }
-  label {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: .4em;
-    flex: 1;
-    min-height: 44px;
-    border: 1px solid var(--accent);
-    border-radius: 2rem;
-    font-size: clamp(.875rem, 4cqw, 1rem);
-    cursor: pointer;
-  }
-  input { accent-color: var(--shade); }
-  label:has(:checked) { background: var(--accent); color: var(--shade); }
-  label:has(:focus-visible) { outline: 2px solid white; outline-offset: 2px; }
-  fieldset:has([value="left"]:checked) + .summary { flex-direction: row-reverse; }
-  fieldset:has([value="left"]:checked) + .summary .log { margin-inline: 4.5% 0; }
   .heading {
     display: flex;
     align-items: center;

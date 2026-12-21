@@ -1,11 +1,8 @@
-import { reviewedOn } from './destinations';
-
 // Server-side Astro data. Render individual facts, never serialize the ledger.
-// "release" means corroborated by source matching the storefront version.
-// "launch" is approved for the site that ships after the incoming app update.
-// "pending" stays limited to local candidate builds.
+// "listed" refers to store listings. "release" includes features confirmed
+// for the published app independently of the store description.
 export type Platform = 'ios' | 'android';
-type Status = 'listed' | 'release' | 'launch' | 'pending' | 'unconfirmed' | 'unsupported';
+type Status = 'listed' | 'release' | 'unconfirmed' | 'unsupported';
 type Verification = Record<Platform, Status>;
 type Access = 'Free' | 'Plus' | 'Remote' | 'Mixed';
 
@@ -16,16 +13,14 @@ interface Feature {
   caveat: string;
   source: string;
   verification: Verification;
-  reviewedOn: string;
 }
 
 const both: Verification = { ios: 'listed', android: 'listed' };
 const released: Verification = { ios: 'release', android: 'release' };
-const launch: Verification = { ios: 'launch', android: 'launch' };
 const iphone: Verification = { ios: 'listed', android: 'unsupported' };
 
 // Keep one independent platform decision for artwork and Plus export options.
-const imprints: Verification = { ...launch };
+const imprints: Verification = { ...released };
 
 function feature(
   name: string,
@@ -35,7 +30,7 @@ function feature(
   source: string,
   verification: Verification,
 ): Feature {
-  return { name, benefit, access, caveat, source, verification, reviewedOn };
+  return { name, benefit, access, caveat, source, verification };
 }
 
 export const productFacts = {
@@ -63,18 +58,18 @@ export const productFacts = {
     'Sign in, accept the invitation and connect to sync the shared timeline.', 'US store descriptions and caregiver plan', both),
   temporaryCaregiverAccess: feature('Temporary Caregiver Access',
     'Invite a babysitter for the evening or grandparents for the weekend. Choose how long they have access. You can share recent logs so they know when your baby last ate, slept or had a diaper change.', 'Free',
-    'Once the time is up, Nubo removes them automatically when you reopen the app and sync.', 'Temporary caregiver access release plan for iPhone and Android', launch),
+    'Once the time is up, Nubo removes them automatically when you reopen the app and sync.', 'Temporary caregiver access on iPhone and Android', released),
   handoff: feature('Caregiver handoff', 'When you take over, check Quick Actions for the latest feed, nap and diaper change after sync. Read Caregiver Messages for important updates.', 'Mixed',
     'Live Activities require a compatible iPhone. Sending messages requires Plus for the profile owner.', 'Quick Actions, Live Activities and Caregiver Messages', released),
   pumping: feature('Private pumping', 'Track pumping sessions and milk output in your own account.', 'Free',
-    'Sign in first. A bottle your baby drinks is a separate shared entry.', 'Pumping access policy and iPhone 3.5.2 release notes',
-    { ios: 'listed', android: 'launch' }),
+    'Sign in first. A bottle your baby drinks is a separate shared entry.', 'Pumping access policy and iPhone release notes',
+    { ios: 'listed', android: 'release' }),
   nursing: feature('Nursing details', 'Choose which caregivers see time on each side for nursing logged by others.', 'Free',
     'The profile owner sets access. Total time stays visible.', 'Sharing Access policy',
-    launch),
+    released),
   plusSharing: feature('Shared Nubo Plus', 'One active Nubo Plus subscription covers all approved caregivers on the same baby profile.', 'Plus',
     'Access follows a verified subscriber after sync. The purchaser manages billing. Record visibility stays separate.', 'Plus sharing grants and sync',
-    launch),
+    released),
   watch: feature('Apple Watch', 'Log feeds, sleep, diapers and activities from your wrist.', 'Free',
     'Requires a compatible Apple Watch paired with an iPhone.', 'US App Store compatibility and release notes', iphone),
   voice: feature('In-app voice logging', 'Say what happened in English, review the entry and save it.', 'Free',
@@ -86,7 +81,7 @@ export const productFacts = {
     'Link your account and stay connected. Alexa uses Amazon’s service.', 'Skill setup and Plus feature checks', released),
   forecasts: feature('Sleep Forecasts', 'From ages 3 through 18 months, Nubo learns your baby’s sleep patterns and uses their last wake-up to estimate when to wind down for the next nap.', 'Free',
     'For babies born early, start three months after the due date. Estimates end before 19 months from birth and need a recent wake on this phone and enough similar sleep.', 'Sleep Forecasts eligibility and wake rules',
-    launch),
+    released),
   sleepHistory: feature('Sleep history', 'Look back at naps and time awake between logged sleeps.', 'Free',
     'Gaps reflect logged sleep sessions.', 'US store release notes', both),
   noticedMonday: feature('Nubo Noticed on Mondays', 'Read available observations free on Mondays.', 'Free',
@@ -119,7 +114,7 @@ export const productFacts = {
     'Sound controls are separate from sleep logging.', 'Sleep Sounds access', released),
   huckleberryImport: feature('Huckleberry CSV import', 'Review supported Huckleberry records before adding them.', 'Free',
     'Check the child and time zone. Keep the original export.', 'Huckleberry parser and import preview',
-    { ios: 'release', android: 'pending' }),
+    released),
   naraImport: feature('Nara Baby CSV import', 'Review supported Nara Baby records before adding them.', 'Free',
     'Some entries can become notes. Sign in to include private pumping data.', 'Nara Baby parser and import preview', { ios: 'listed', android: 'release' }),
   nuboImport: feature('Nubo CSV import', 'Bring supported Nubo records into the app.', 'Free',
@@ -158,7 +153,7 @@ export type Capability = keyof typeof productFacts;
 const platforms: Platform[] = ['ios', 'android'];
 
 // Build time only. A local preview must never change the Pages workflow.
-export const isCandidate = process.env.NUBO_CANDIDATE === '1' && process.env.GITHUB_ACTIONS !== 'true';
+const isCandidate = process.env.NUBO_CANDIDATE === '1' && process.env.GITHUB_ACTIONS !== 'true';
 const previewImprints = isCandidate ? process.env.NUBO_CANDIDATE_IMPRINTS : undefined;
 
 export function platformsFor(key: Capability): Platform[] {
@@ -168,7 +163,7 @@ export function platformsFor(key: Capability): Platform[] {
       return previewImprints === platform;
     }
     const status = verification[platform];
-    return status === 'listed' || status === 'release' || status === 'launch' || (isCandidate && status === 'pending');
+    return status === 'listed' || status === 'release';
   });
 }
 

@@ -38,6 +38,7 @@ class Page(HTMLParser):
         self.meta = {}
         self.badges = []
         self.placements = set()
+        self.feature_phones = {}
         self.unprotected = []
         self.headings = 0
         self.comparisons = 0
@@ -56,6 +57,8 @@ class Page(HTMLParser):
             self.ids[attrs["id"]] += 1
         if "data-placement" in attrs:
             self.placements.add(attrs["data-placement"])
+        if "data-feature" in attrs and "data-phones" in attrs:
+            self.feature_phones[attrs["data-feature"]] = set(attrs["data-phones"].split())
         if "data-compare-bar" in attrs:
             self.comparisons += 1
         if tag == "h1":
@@ -227,6 +230,13 @@ def check(root, imprints):
             heading = "import-from-nara-baby" if name == "nara" else "import-from-huckleberry"
             expect("/app/" in pages and f"{path}#{heading}" in pages["/app/"].targets,
                    "/app/", f"missing direct {name} instructions")
+
+    # The published app includes these features on both phones without preview flags.
+    if "/app/" in pages:
+        for feature in ("temporaryCaregiverAccess", "pumping", "nursing", "plusSharing",
+                        "forecasts", "huckleberryImport"):
+            expect(pages["/app/"].feature_phones.get(feature) == set(STORES),
+                   "/app/", f"expected {feature} on iPhone and Android")
 
     # Protect shared article URLs, including retired headings with no internal links.
     data = Path(__file__).resolve().parents[1] / "src/data/articleBookmarks.json"

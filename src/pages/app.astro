@@ -4,18 +4,13 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import StoreLinks from '../components/StoreLinks.astro';
 import { appSchema } from '../data/appSchema';
-import { releases, reviewedOn } from '../data/destinations';
+import { appStoreURL, playStoreURL, phoneRequirements } from '../data/destinations';
 import { media } from '../data/discoveryMedia';
 import { directory } from '../data/featureDirectory';
+import OptionalFullPrint from '../components/imprints/OptionalFullPrint.astro';
 
-const FullPrint = import.meta.env.NUBO_HAS_IMPRINTS
-  ? (await import('../components/imprints/FullPrint.astro')).default
-  : null;
 const title = 'Free Baby Tracker App for iPhone and Android | Nubo';
 const description = 'Browse Nubo Baby Tracker features by phone and plan. See what’s free and what Plus adds for feeding, sleep, caregiver sharing, growth, imports and more.';
-const displayDate = (date: string) => new Date(date + 'T00:00:00Z').toLocaleDateString('en-US', {
-  month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC',
-});
 const prints = [
   { id: 'sleep-mandala', name: 'Sleep Mandala' },
   { id: 'we-just-changed-you', name: 'We Just Changed You' },
@@ -112,17 +107,16 @@ const prints = [
 
       <section id="releases">
         <h2>Phone requirements</h2>
-        <p>US store listings checked <time datetime={reviewedOn}>{displayDate(reviewedOn)}</time></p>
         <div class="versions">
           <div>
             <h3>iPhone</h3>
-            <p>Requires iOS 18 or later.</p>
-            <a class="more" href={releases.ios.url} target="_blank" rel="noopener noreferrer">Version {releases.ios.version} · {displayDate(releases.ios.date)} <span aria-hidden="true">↗</span></a>
+            <p>Requires {phoneRequirements.ios}.</p>
+            <a class="more" href={appStoreURL} target="_blank" rel="noopener noreferrer">View on the App Store <span aria-hidden="true">↗</span></a>
           </div>
           <div>
             <h3>Android</h3>
-            <p>Requires Android 11 or later.</p>
-            <a class="more" href={releases.android.url} target="_blank" rel="noopener noreferrer">Version {releases.android.version} · {displayDate(releases.android.date)} <span aria-hidden="true">↗</span></a>
+            <p>Requires {phoneRequirements.android}.</p>
+            <a class="more" href={playStoreURL} target="_blank" rel="noopener noreferrer">View on Google Play <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>
@@ -138,7 +132,7 @@ const prints = [
       </div>
     </section>
   </main>
-  {FullPrint && <FullPrint />}
+  <OptionalFullPrint />
   <Footer showStores={false} />
 </BaseLayout>
 
@@ -241,7 +235,7 @@ const prints = [
   h1 { font-size: clamp(2.25rem, 5.2vw, 4rem); letter-spacing: -.05em; }
   h2 { font-size: clamp(1.75rem, 3.25vw, 2.5rem); letter-spacing: -.04em; }
   h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
-  .intro p, #releases > p { color: var(--color-text-secondary); }
+  .intro p { color: var(--color-text-secondary); }
   .intro .text-link { justify-self: start; font-size: 1rem; }
   #filters {
     display: grid;
@@ -327,7 +321,7 @@ const prints = [
   .more { display: inline-block; margin-top: .625rem; }
   [data-gallery] .more { display: inline; }
   #releases { border-top: 1px solid var(--color-brand); padding-block: 2.5rem; }
-  #releases > p, #app-downloads p { margin-top: .5rem; }
+  #app-downloads p { margin-top: .5rem; }
   .versions, #app-downloads .container { display: grid; gap: 1.5rem; }
   .versions { margin-top: 1.5rem; font-size: 1rem; }
   .versions h3 { margin-bottom: .375rem; }

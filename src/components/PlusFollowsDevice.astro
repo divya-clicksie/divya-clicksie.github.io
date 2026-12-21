@@ -1,22 +1,78 @@
 ---
-import { links } from '../data/destinations';
+import { links, prices } from '../data/destinations';
+import RemoteBuyButton from './RemoteBuyButton.astro';
+
+const annualCents = Math.round(Number(prices.ios.yearly.slice(1)) * 100);
+const remotePrice = prices.remote.amazon;
+const roundedCost = (cents: number) => '$' + Math.round(cents / 100);
+const fourYearSavings = 4 * annualCents - remotePrice * 100;
 ---
 
-<section class="access" id="remote-access" aria-labelledby="remote-plus-title">
+<section class="access" id="remote-access" aria-labelledby="remote-plus-title" data-placement="remote-access">
   <div class="container">
-    <p class="overline">Included with Nubo Remote</p>
-    <h2 id="remote-plus-title">Nubo Plus for the life of your Remote</h2>
-    <p>Every caregiver who pairs their phone with your Remote gets <a href={links.plus} class="text-link">Nubo&nbsp;Plus</a>.</p>
+    <div class="intro">
+      <p class="overline">See how much you save</p>
+      <h2 id="remote-plus-title">Nubo Plus is included for the life of your Remote.</h2>
+      <p>The free Nubo app lets you track feeds, naps and diapers for each child.</p>
+      <p>Your Remote unlocks <a class="text-link" href={links.plus}>Nubo Plus</a> on each paired phone, including reminders that reset every time you log a bottle.</p>
+    </div>
+    <div class="comparison">
+      <h3>Nubo Plus subscription</h3>
+      <p class="detail">{prices.ios.yearly} a year in the US App Store. Totals rounded to the nearest dollar.</p>
+      <dl>
+        <div>
+          <dt>1 child · 2 years</dt>
+          <dd>{roundedCost(2 * annualCents)}</dd>
+        </div>
+        <div>
+          <dt>2 children · <span>4 years total</span></dt>
+          <dd>{roundedCost(4 * annualCents)}</dd>
+        </div>
+      </dl>
+      <div class="offer">
+        <h3>Nubo Remote · Pay once</h3>
+        <strong>${remotePrice}</strong>
+      </div>
+      <p>Plus included without a subscription.</p>
+      {fourYearSavings > 0 && <p class="savings">Save {roundedCost(fourYearSavings)} over four years.</p>}
+      <RemoteBuyButton />
+    </div>
   </div>
 </section>
 
 <style>
-  .access { background: var(--color-brand-light); padding-block: clamp(2.5rem, 5vw, 4.5rem); text-align: center; }
-  h2 { font-size: clamp(1.875rem, 3.5vw, 3rem); line-height: 1.1; letter-spacing: -.04em; }
-  h2 + p { margin-top: 1rem; text-wrap: balance; }
-  @media print {
-    .access { break-inside: avoid; padding-block: 1rem; border-block: 1px solid var(--color-border); }
-    h2 { font-size: 17pt; }
-    p { margin-bottom: .5rem; }
+  .access { background: var(--color-brand-light); }
+  .container {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+    max-width: 74rem;
+    padding-block: clamp(2rem, 4vw, 3.75rem);
   }
+  h2 { font-size: clamp(1.625rem, 7.75vw, 2.75rem); line-height: 1.1; letter-spacing: -.04em; }
+  .intro p:not(.overline) { margin-top: .75rem; text-wrap: pretty; }
+  .detail { font-size: .9375rem; color: var(--color-text-secondary); }
+  .comparison {
+    background: white;
+    padding: clamp(1rem, 3vw, 2rem);
+    border-radius: var(--radius-2xl);
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+  h3, .offer strong { font-size: clamp(1.25rem, 2vw, 1.5rem); }
+  .comparison p { margin-top: .25rem; }
+  dl { margin: 1rem 0; padding-bottom: 1rem; border-bottom: 1px solid var(--color-border); }
+  dl div, .offer { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; }
+  dl div + div { margin-top: .5rem; }
+  dt span { white-space: nowrap; }
+  dd, .offer strong { white-space: nowrap; font-weight: 700; }
+  .offer, .savings { color: var(--color-brand-dark); font-weight: 700; }
+  .comparison :global(.remote-buy) { margin-top: 1.25rem; width: 100%; }
+  @media (max-width: 22rem) {
+    .offer h3 { font-size: 1.0625rem; }
+  }
+  @media (min-width: 56rem) {
+    .container { grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); }
+  }
+  @media print { .access { break-inside: avoid; } }
 </style>

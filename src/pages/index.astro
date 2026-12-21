@@ -4,7 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import StoreLinks from '../components/StoreLinks.astro';
 import HomeFeed from '../components/HomeFeed.astro';
-import NightShiftDemo from '../components/NightShiftDemo.astro';
+import FamilyDemo from '../components/FamilyDemo.astro';
 import VoiceLoggingDemo from '../components/VoiceLoggingDemo.astro';
 import { lineup } from '../data/homeLineup';
 import OptionalImprints from '../components/imprints/OptionalImprints.astro';
@@ -19,13 +19,20 @@ const description = 'Track feeds, sleep and diaper changes with Nubo. Invite unl
 const screenSizes = '(min-width: 64rem) 448px, (min-width: 48rem) 42vw, (min-width: 32rem) 448px, 90vw';
 const portraits = ['embrace', 'embrace-02', 'embrace-03', 'embrace-04'].map(name => {
   const base = `/images/editorial/${name}`;
-  const srcset = (crop: string, widths: number[]) =>
-    widths.map(width => `${base}-${crop}-${width}.webp ${width}w`).join(', ');
+  const srcset = (crop: string, widths: number[], format: 'avif' | 'webp') =>
+    widths.map(width => `${base}-${crop}-${width}.${format} ${width}w`).join(', ');
+  const wide = '(min-width: 35.5rem)';
+  const wideWidths = [960, 1280, 1536];
+  const tallWidths = [480, 800];
   return {
-    wide: { media: '(min-width: 35.5rem)', srcset: srcset('wide', [960, 1280, 1536]) },
+    sources: [
+      { media: wide, type: 'image/avif', srcset: srcset('wide', wideWidths, 'avif') },
+      { media: wide, type: 'image/webp', srcset: srcset('wide', wideWidths, 'webp') },
+      { type: 'image/avif', srcset: srcset('tall', tallWidths, 'avif') },
+    ],
     tall: {
       src: `${base}-tall-800.webp`,
-      srcset: srcset('tall', [480, 800]),
+      srcset: srcset('tall', tallWidths, 'webp'),
       alt: 'Two parents kiss their sleeping newborn’s cheeks under two tiny golden hearts.',
     },
   };
@@ -37,9 +44,9 @@ const portraits = ['embrace', 'embrace-02', 'embrace-03', 'embrace-04'].map(name
   <main id="main-content">
     <section class="welcome">
       <template id="family-portraits">
-        {portraits.map(({ wide, tall }) => (
+        {portraits.map(({ sources, tall }) => (
           <picture class="family">
-            <source {...wide} sizes="100vw" />
+            {sources.map(source => <source {...source} sizes="100vw" />)}
             <img {...tall} sizes="100vw" loading="eager" fetchpriority="high" />
           </picture>
         ))}
@@ -54,7 +61,7 @@ const portraits = ['embrace', 'embrace-02', 'embrace-03', 'embrace-04'].map(name
       </script>
       <noscript>
         <picture class="family">
-          <source {...portraits[0].wide} sizes="100vw" />
+          {portraits[0].sources.map(source => <source {...source} sizes="100vw" />)}
           <img {...portraits[0].tall} sizes="100vw" loading="eager" fetchpriority="high" />
         </picture>
       </noscript>
@@ -87,7 +94,7 @@ const portraits = ['embrace', 'embrace-02', 'embrace-03', 'embrace-04'].map(name
       </div>
     </section>
 
-    <NightShiftDemo />
+    <FamilyDemo />
 
     <section class="after-demo" aria-labelledby="after-demo-title">
       <div>

@@ -34,7 +34,7 @@ const phrases = [
           <path d={`M${8 + i * 11} ${100 - height / 2}v${height} M${552 - i * 11} ${100 - height / 2}v${height}`} />
         ))}
       </svg>
-      <video muted playsinline controls preload="none" width="588" height="1280"
+      <video muted playsinline controls {...{ loading: 'lazy' }} preload="none" width="588" height="1280"
         poster="/images/voice-demo/morning.webp" src="/images/voice-demo/morning.mp4"
         aria-label="Voice logging demonstration" aria-describedby="voice-description">
         <a href="/images/voice-demo/morning.mp4">Watch the voice logging demo</a>

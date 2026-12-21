@@ -1,0 +1,8 @@
+---
+// Keep the viewer script out of builds that omit the print gallery.
+const FullPrint = import.meta.env.NUBO_HAS_IMPRINTS
+  ? (await import('./FullPrint.astro')).default
+  : null;
+---
+
+{FullPrint && <FullPrint />}

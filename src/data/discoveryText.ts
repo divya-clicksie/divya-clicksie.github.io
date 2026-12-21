@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { tools } from './tools';
 import { comparisonRows } from './appFeatureComparison';
-import { alexaURL, amazonURL, appStoreURL, links, playStoreURL, prices, productNames, releases, reviewedOn } from './destinations';
+import { alexaURL, amazonURL, appStoreURL, links, playStoreURL, prices, productNames, phoneRequirements } from './destinations';
 import { articleLink, latestFirst, postData, topics } from './editorial';
 import {
   hasForecasts, forecastsQualifier, hasHuckleberryImport, huckleberryQualifier,
@@ -31,9 +31,7 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
       ...(full ? [
         entry('How Nubo works', '/blog/product/nubo-ecosystem-how-it-works/', 'Quick Log, in-app voice, Apple Watch, Nubo Remote and the Alexa skill all add entries to the same baby timeline. Daily tracking and sharing work without a subscription or extra hardware.'),
       ] : []),
-      entry(`US store releases checked ${reviewedOn}`, links.releases, full
-        ? `iPhone ${releases.ios.version} (${releases.ios.date}) requires iOS 18 or later. Android ${releases.android.version} (${releases.android.date}) requires Android 11 or later.`
-        : 'Minimum versions are iOS 18 and Android 11.'),
+      entry('Phone requirements', links.releases, `iPhone requires ${phoneRequirements.ios}. Android phones require ${phoneRequirements.android}.`),
       '',
       '## Daily tracking and sharing',
       '',
@@ -125,13 +123,13 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
         '## Pricing, sharing and renewal',
         '',
         entry('Free and Nubo Plus', '/pricing/', 'Check your store for current prices and renewal terms.'),
-        entry('US App Store prices', '/pricing/#store-price', `On ${prices.ios.checked}, the US App Store listed Monthly Premium at ${prices.ios.monthly} ${prices.ios.currency} per month and Yearly Premium at ${prices.ios.yearly} ${prices.ios.currency} per year for Nubo Plus. Google Play and regional offers can differ.`),
+        entry('US App Store prices', '/pricing/#store-price', `The US App Store lists Monthly Premium at ${prices.ios.monthly} ${prices.ios.currency} per month and Yearly Premium at ${prices.ios.yearly} ${prices.ios.currency} per year for Nubo Plus. Google Play and regional offers can differ.`),
         entry('Family cost', '/pricing/#family', 'Two parents and a sitter can share the same baby’s timeline across iPhone and Android for $0 per year.'),
       ] : [
         '## Plans and optional extras',
         '',
         entry('Free and Nubo Plus', '/pricing/', 'Reminders, Home Screen widgets and single-event rhythm charts are free. Plus adds Auto Reminders, combined Daily Rhythm charts, CSV export, advanced growth metrics and iPhone Live Activities.'),
-        entry('US App Store prices', '/pricing/#store-price', `On ${prices.ios.checked}, Plus was listed as Premium at ${prices.ios.monthly}/month or ${prices.ios.yearly}/year. Google Play and regional prices can differ.`),
+        entry('US App Store prices', '/pricing/#store-price', `Nubo Plus is listed as Premium at ${prices.ios.monthly}/month or ${prices.ios.yearly}/year. Google Play and regional prices can differ.`),
         entry('Plus Preview', links.afterPlus, productFacts.preview.benefit),
       ]),
       ...(hasPlusSharing ? [

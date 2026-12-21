@@ -11,7 +11,7 @@ const { variant } = Astro.props;
 const platforms = Astro.url.pathname === '/imprints/' ? imprintsPlatforms : undefined;
 ---
 
-<aside class="mobile-sticky-cta" data-mobile-sticky-cta data-placement="sticky" hidden
+<aside class="mobile-sticky-cta" data-mobile-sticky-cta data-after-hero={Astro.url.pathname === '/device/'} data-placement="sticky" hidden
   aria-label={variant === 'device' ? 'Buy Nubo Remote' : 'Get Nubo Baby Tracker'}>
   {variant === 'device' ? (
     <RemoteBuyButton />
@@ -23,13 +23,15 @@ const platforms = Astro.url.pathname === '/imprints/' ? imprintsPlatforms : unde
 <script>
   const bar = document.querySelector<HTMLElement>('[data-mobile-sticky-cta]');
   if (bar && 'IntersectionObserver' in window) {
-    // Keep the reading area clear on the way down. Offer the action when
-    // someone scrolls back, unless an in-page action or the footer is visible.
+    // On the Remote page, keep the purchase action available after the intro.
+    // Other pages only show the bar on the way back up.
+    const hero = bar.hasAttribute('data-after-hero') ? document.querySelector('main #remote') : null;
     const inView = new Set<Element>();
     let lastY = window.scrollY;
     let returning = false;
     const update = () => {
-      bar.hidden = !returning || window.scrollY < 420 || inView.size > 0;
+      const ready = hero ? hero.getBoundingClientRect().bottom <= 0 : returning && window.scrollY >= 420;
+      bar.hidden = !ready || inView.size > 0;
     };
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
@@ -38,9 +40,10 @@ const platforms = Astro.url.pathname === '/imprints/' ? imprintsPlatforms : unde
       }
       update();
     });
-    const targets = 'main .store-links, main a[href*="apps.apple.com"], main a[href*="play.google.com"], main a[href*="B0CJLNBG4P"], footer';
+    const targets = hero ? 'main .remote-buy, footer' : 'main .store-links, main a[href*="apps.apple.com"], main a[href*="play.google.com"], main a[href*="B0CJLNBG4P"], footer';
     document.querySelectorAll(targets).forEach(target => observer.observe(target));
-    window.addEventListener('scroll', () => {
+    if (hero) observer.observe(hero);
+    else window.addEventListener('scroll', () => {
       const y = Math.max(0, window.scrollY);
       if (Math.abs(y - lastY) < 24 && y > 420) return;
       returning = y < lastY;

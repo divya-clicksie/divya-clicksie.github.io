@@ -38,8 +38,8 @@ const cards = example === 'huckleberry' || example === 'nara' ? [] : illustratio
       {android && ' The import preview shown here is from Android.'}
       <details>
         <summary>How we checked</summary>
-        We ran Nubo’s free import on December 19, 2026 in a signed-out iPhone 17 simulator
-        (iOS 27.2, US English, Nubo 3.5.2 development build) with a new local profile.
+        We tested Nubo’s free import in a development build on an iPhone simulator set to US English.
+        We used a new local profile and stayed signed out.
         {example === 'huckleberry' && ' We supplied the name and birth date separately.'}
         {android && ' In a separate Android import test, a sleep from 11:15 PM to 1:45 AM came through as 150 minutes.'}
         We tested Nubo’s importer using a sample file. We didn’t test the other app or a live account.

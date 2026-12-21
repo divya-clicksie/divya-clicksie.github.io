@@ -180,10 +180,21 @@ const graph = {
     <script is:inline async src="https://plausible.io/js/pa-JoZ6LWPbsMH48HXPxzh_Z.js"></script>
     <script>
       import { sendGoal } from '../scripts/plausible';
+      import { amazonURL, amazonReviewsURL, amazonCustomerReviewURL, alexaURL } from '../data/destinations';
+
+      // The reviews link shares the product URL, including its attribution query.
+      // Match the entire destination locally and send only the fixed event name.
+      const amazonGoals = new Map([
+        [amazonURL, 'Amazon Device Click'],
+        [amazonReviewsURL, 'Amazon Review Click'],
+        [amazonCustomerReviewURL, 'Amazon Review Click'],
+        [alexaURL, 'Alexa Skill Click'],
+      ]);
 
       const placements = new Set([
         'hero', 'demo', 'pricing', 'article', 'app', 'imprints', 'compare', 'closing',
         'footer', 'sticky', 'header', 'support', 'remote', 'resources', 'tool', 'migration', 'content',
+        'testimonial', 'reviews', 'setup',
       ]);
       const actions = new Set([
         'demo-start', 'demo-taps', 'demo-setup', 'demo-connected', 'demo-partner', 'demo-reset', 'imprint-open', 'imprint-design',
@@ -222,7 +233,7 @@ const graph = {
         let action;
         if (hostname === 'apps.apple.com' && pathname.endsWith('/id1667461158')) action = 'App Store Click';
         else if (hostname === 'play.google.com' && searchParams.get('id') === 'com.clicksie.nuboapp') action = 'Google Play Click';
-        else if (hostname === 'www.amazon.com' && pathname.includes('/B0CJLNBG4P')) action = 'Amazon Device Click';
+        else if (hostname === 'www.amazon.com') action = amazonGoals.get(link.href);
         else if (origin === location.origin && pathname === '/imprints/' && location.pathname !== '/imprints/') action = 'imprint-open';
         else if (origin === location.origin && pathname === '/app/' && hash === '#app-downloads') action = 'Download Intent Click';
         else if (origin === location.origin && pathname === '/caregivers/' && hash === '#invite' && link.closest('[data-handoff]')) action = 'demo-setup';
