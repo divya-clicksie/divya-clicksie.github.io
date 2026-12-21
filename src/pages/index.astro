@@ -17,23 +17,30 @@ import { onDevice, pumpingQualifier } from '../data/productFacts';
 const title = 'Nubo Baby Tracker | Free Feed, Sleep & Diaper Tracking';
 const description = 'Track feeds, sleep and diaper changes with Nubo. Invite unlimited caregivers to share one timeline for free across iPhone and Android.';
 const screenSizes = '(min-width: 64rem) 448px, (min-width: 48rem) 42vw, (min-width: 32rem) 448px, 90vw';
-const portraits = ['embrace', 'embrace-02', 'embrace-03', 'embrace-04'].map(name => {
-  const base = `/images/editorial/${name}`;
-  const srcset = (crop: string, widths: number[], format: 'avif' | 'webp') =>
-    widths.map(width => `${base}-${crop}-${width}.${format} ${width}w`).join(', ');
+const desktop = 'screen and (min-width: 68.75rem)';
+const portraits = [
+  { mobile: 'embrace', scene: 'morning', alt: 'Two parents smile at their newborn yawning on the sofa.' },
+  { mobile: 'embrace-02', scene: 'socks', alt: 'A baby watches Dad dangle a tiny yellow sock while the family folds laundry.' },
+  { mobile: 'embrace-03', scene: 'book', alt: 'A baby reaches for a picture book as the family reads together at bedtime.' },
+  { mobile: 'embrace-04', scene: 'kitchen', alt: 'Mom holds a sleeping baby on her shoulder while Dad makes toast.' },
+].map(({ mobile, scene, alt }) => {
+  const srcset = (name: string, widths: number[], format: 'avif' | 'webp') =>
+    widths.map(width => `/images/editorial/${name}-${width}.${format} ${width}w`).join(', ');
   const wide = '(min-width: 35.5rem)';
   const wideWidths = [960, 1280, 1536];
   const tallWidths = [480, 800];
   return {
+    alt,
     sources: [
-      { media: wide, type: 'image/avif', srcset: srcset('wide', wideWidths, 'avif') },
-      { media: wide, type: 'image/webp', srcset: srcset('wide', wideWidths, 'webp') },
-      { type: 'image/avif', srcset: srcset('tall', tallWidths, 'avif') },
+      { media: desktop, type: 'image/avif', sizes: 'min(50vw, 44.375rem)', srcset: srcset(`family-${scene}`, [768, 1536], 'avif') },
+      { media: desktop, type: 'image/webp', sizes: 'min(50vw, 44.375rem)', srcset: srcset(`family-${scene}`, [768, 1536], 'webp') },
+      { media: wide, type: 'image/avif', sizes: '100vw', srcset: srcset(`${mobile}-wide`, wideWidths, 'avif') },
+      { media: wide, type: 'image/webp', sizes: '100vw', srcset: srcset(`${mobile}-wide`, wideWidths, 'webp') },
+      { type: 'image/avif', sizes: '100vw', srcset: srcset(`${mobile}-tall`, tallWidths, 'avif') },
     ],
     tall: {
-      src: `${base}-tall-800.webp`,
-      srcset: srcset('tall', tallWidths, 'webp'),
-      alt: 'Two parents kiss their sleeping newborn’s cheeks under two tiny golden hearts.',
+      src: `/images/editorial/${mobile}-tall-800.webp`,
+      srcset: srcset(`${mobile}-tall`, tallWidths, 'webp'),
     },
   };
 });
@@ -44,25 +51,35 @@ const portraits = ['embrace', 'embrace-02', 'embrace-03', 'embrace-04'].map(name
   <main id="main-content">
     <section class="welcome">
       <template id="family-portraits">
-        {portraits.map(({ sources, tall }) => (
-          <picture class="family">
-            {sources.map(source => <source {...source} sizes="100vw" />)}
-            <img {...tall} sizes="100vw" loading="eager" fetchpriority="high" />
+        {portraits.map(({ sources, tall, alt }) => (
+          <picture class="family" data-desktop-alt={alt}>
+            {sources.map(source => <source {...source} />)}
+            <img {...tall} alt="Two parents kiss their sleeping newborn’s cheeks under two tiny golden hearts."
+              sizes="100vw" loading="eager" fetchpriority="high" />
           </picture>
         ))}
       </template>
-      <script is:inline>
+      <script is:inline define:vars={{ desktop }}>
         // Pick once before paint. Only the selected picture loads, even when the viewport changes.
         {
           const template = document.getElementById('family-portraits');
           const pictures = template.content.children;
-          template.replaceWith(pictures[Math.floor(Math.random() * pictures.length)]);
+          const picture = pictures[Math.floor(Math.random() * pictures.length)];
+          const image = picture.querySelector('img');
+          const mobileAlt = image.alt;
+          const layout = matchMedia(desktop);
+          const updateAlt = () => {
+            image.alt = layout.matches ? picture.dataset.desktopAlt : mobileAlt;
+          };
+          updateAlt();
+          layout.addEventListener('change', updateAlt);
+          template.replaceWith(picture);
         }
       </script>
       <noscript>
         <picture class="family">
-          {portraits[0].sources.map(source => <source {...source} sizes="100vw" />)}
-          <img {...portraits[0].tall} sizes="100vw" loading="eager" fetchpriority="high" />
+          {portraits[0].sources.map(source => <source {...source} />)}
+          <img {...portraits[0].tall} alt="Two parents with their newborn." sizes="100vw" loading="eager" fetchpriority="high" />
         </picture>
       </noscript>
       <div class="opening">
@@ -313,6 +330,39 @@ const portraits = ['embrace', 'embrace-02', 'embrace-03', 'embrace-04'].map(name
     .family::after {
       background: linear-gradient(90deg, #2b1835bb, #2b183599 42%, transparent 60%);
     }
+  }
+  @media screen and (min-width: 68.75rem) {
+    .welcome {
+      display: grid;
+      grid-template-columns: min(39vw, 35rem) min(50vw, 44.375rem);
+      gap: min(5vw, 4.5rem);
+      justify-content: center;
+      align-items: center;
+      padding-block: 2.875rem;
+      background: #301d38;
+    }
+    .welcome > :global(noscript), .family { grid-area: 1 / 2; }
+    .family {
+      position: static;
+      display: block;
+      height: min(39vw, 31.75rem);
+      border-radius: 2.25rem;
+      overflow: hidden;
+    }
+    .family img { object-position: center; }
+    .family::after { content: none; }
+    .opening {
+      grid-area: 1 / 1;
+      width: auto;
+      min-height: 0;
+      padding: 0;
+      gap: 1.25rem;
+      --store-badge-width: 12.3125rem;
+    }
+    .opening h1 { font-size: min(5.2vw, 4.625rem); }
+    .opening .lead { font-size: 1.3125rem; }
+    .rating, .optional { font-size: 1.0625rem; }
+    .trust { font-size: 1rem; }
   }
   @media (35.5rem <= width < 48rem) {
     .opening { min-width: min(56%, 20rem); padding: 1rem 2.75vw; gap: .75rem; }
