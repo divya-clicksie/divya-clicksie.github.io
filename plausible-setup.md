@@ -1,20 +1,27 @@
 # Nubo conversion measurement
 
-Current local implementation, December 20, 2026. [BaseLayout](src/layouts/BaseLayout.astro) loads the approved cookieless Plausible script. It disables automatic outbound, file and form measurements. The dashboard configuration is separate and requires account access. Check the event names in the dashboard before interpreting a missing count.
+[BaseLayout](src/layouts/BaseLayout.astro) loads the approved cookieless Plausible script. Automatic outbound, file and form measurement stays off so each store link sends one explicit event.
 
-## Before switching traffic
+## Configured marketplace funnels
 
-The December 20 dashboard review found that both **App Download** and **Device Purchase** end with `Outbound Link: Click`. The new site disables that automatic event. Both funnels will stop counting completions. The dedicated goals below were absent and the custom property list was empty.
+The [Plausible funnels](https://plausible.io/nubotracker.com/settings/funnels) for `nubotracker.com` use these sequential steps. Each completion measures a click. Purchases, installations and skill activations happen outside the website.
 
-1. In [Goals](https://plausible.io/nubotracker.com/settings/goals), create `App Store Click`, `Google Play Click` and `Amazon Device Click` with those exact names. Add the card and tool goals below for detailed reporting.
-2. In [Custom properties](https://plausible.io/nubotracker.com/settings/properties), register `placement`, `card`, `position`, `sampled` and `choice`.
-3. In [Funnels](https://plausible.io/nubotracker.com/settings/funnels), keep the original funnels for historical reporting. Create separate funnels from **Visited App** to each app store goal and **Visited Device** to the Amazon goal. Track direct homepage badge clicks separately with `placement=hero` on the homepage.
-4. After release, compare the goals against real traffic. These measure visits to store links. Amazon review clicks currently share the device goal. The Alexa skill has no dedicated goal. The new homepage family demo does not send the previous handoff events.
+| Funnel | Pageview goal | Click goal |
+| --- | --- | --- |
+| App page to App Store | Visited App (`/app/`) | `App Store Click` |
+| App page to Google Play | Visited App (`/app/`) | `Google Play Click` |
+| Device page to Amazon buy link | Visited Device (`/device/`) | `Amazon Device Click` |
+| Device page to Amazon reviews | Visited Device (`/device/`) | `Amazon Review Click` |
+| Alexa page to skill listing | Visited Alexa (`/alexa/`) | `Alexa Skill Click` |
+
+Use [Goals](https://plausible.io/nubotracker.com/settings/goals) for sitewide counts, including visitors who went straight from the homepage to a store. The registered [custom property](https://plausible.io/nubotracker.com/settings/properties) `placement` distinguishes links such as `hero`, `footer`, Alexa `setup`, the Amazon review list (`reviews`) and the individual review (`testimonial`). `Download Intent Click` and `Decision Support Click` are also configured for earlier steps.
+
+Keep **App Download** and **Device Purchase** for historical comparisons only. They end with the generic `Outbound Link: Click`. Use the deployment of the updated tracking code as the start of the Amazon split and Alexa reporting. Earlier device counts can include review traffic.
 
 ## Homepage cards on Plausible Business
 
-1. In **Site Settings → Goals → Add goal → Custom event**, add the four names below exactly. Keep their default display names. Check for existing `App Store Click`, `Google Play Click` and `Amazon Device Click` goals before adding any missing ones. Leave automatic outbound, file and form tracking off. [Custom event setup](https://plausible.io/docs/custom-event-goals)
-2. In **Site Settings → Custom Properties**, add `card`, `position`, `sampled` and `placement`. Include `choice` for the comparison bar when enabled. [Property setup](https://plausible.io/docs/custom-props/props-dashboard)
+1. In **Site Settings → Goals → Add goal → Custom event**, add the four names below exactly. Keep their default display names. Leave automatic outbound, file and form tracking off. [Custom event setup](https://plausible.io/docs/custom-event-goals)
+2. In **Site Settings → Custom Properties**, add `card`, `position` and `sampled`. Include `choice` for the comparison bar when enabled. [Property setup](https://plausible.io/docs/custom-props/props-dashboard)
 3. After deployment, open a card on the live site. On the dashboard, select **Goals → card-open → Properties → card**. Look for the matching ID and check the position. Repeat with an interactive example and a details link. Impressions only appear on sampled loads.
 4. Annotate the deployment date. Keep the lineup steady for the first 28 complete days. Check usage after the first week. [Each impression and action counts toward usage](https://plausible.io/docs/content-impressions-tracking).
 
@@ -54,7 +61,9 @@ Run `node scripts/home-card-report.mjs` for the last 28 days or pass two dates i
 | Did they approve the caregiver example? | `demo-connected` (website simulation only) |
 | Did they explore the keepsake? | `imprint-open`, `imprint-design`, `imprint-full` |
 | How did they use the comparison bar when enabled? | `compare-open`, `compare-select`, `compare-article`, `compare-copy`, `compare-external` |
-| Did they choose the Remote? | `Amazon Device Click` |
+| Did they follow a link to the Remote product listing? | `Amazon Device Click` |
+| Did they open the Amazon reviews or a specific review? | `Amazon Review Click` |
+| Did they open the Alexa skill listing? | `Alexa Skill Click` |
 
 Use only the fixed codes documented for each event. A typed app name that is not a known match has the single bucket `custom`. Never use element text, raw input, a destination URL, a prompt, a child identifier or a care record as a property. The site retains only [the approved Instagram campaign](https://www.nubotracker.com/app/?utm_source=instagram&utm_medium=organic_social&utm_campaign=profile) and canonical page paths. Choosing an app opens ChatGPT with a draft in the external link. Count `compare-external` as a link activation. It cannot tell us whether anyone submitted the prompt.
 
@@ -79,7 +88,7 @@ Register the exact custom goals below in Plausible when dashboard access is avai
 
 Start and completion count once until a fresh form or page load. A blank print can happen before either. Separate print requests from completion rates. Filter existing store events by placement `migration` for links next to the switching steps, `app` for the feature directory introduction, `compare` for the comparison hub and `tool` for the three tools. The general article footer retains `article`.
 
-The preflight browser test intercepted requests from the configured Plausible script. Each canonical URL sent one pageview. Both app stores, Amazon, card events and the age calculator produced events. The test sent no data to Plausible. Production delivery of the new build remains unverified.
+The preflight browser test intercepted requests from the configured Plausible script. Each canonical URL sent one pageview. Both app stores, the Remote product listing, both review links, the Alexa skill, cards and the age calculator produced their expected events. The test sent no data to Plausible. Production delivery of the new build remains unverified.
 
 ## Archived setup notes
 
