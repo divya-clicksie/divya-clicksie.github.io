@@ -17,6 +17,7 @@ type Panel =
   | { kind: 'appearance' }
   | { kind: 'sounds' }
   | { kind: 'milestones' }
+  | { kind: 'allergens' }
   | { kind: 'rhythm' }
   | { kind: 'growth' }
   | { kind: 'intelligence'; rows: [action: string, result: string][] }
@@ -119,7 +120,7 @@ export const homeDemos = {
   vault: demo('', { kind: 'vault' }),
   reading: demo('Three times before lunch', example('Reading', ['The Yellow Duck', '11:15 AM', 'Asked for the duck book again!'])),
   bath: demo('Last night’s bath', example('Shared timeline', ['Bath', '7:05 PM', 'Yesterday · Logged by Sam'])),
-  'safe-wait': demo('First tastes', example('Allergen SafeStart', ['Yogurt', 'Dec 6'], ['Egg', 'Dec 13', '7 days later'])),
+  'safe-wait': demo('Choose an allergen', { kind: 'allergens' }),
   'children-more': profiles(['Bath', '7:05 PM', 'Logged by Sam']),
   medicine: demo('Looking up a dose', example('Medicine log', ['Acetaminophen', '2:14 AM', 'December 6'])),
   'expect-grin': demo('Found those toes', example('Playtime', ['Peekaboo', '3:30 PM', 'Pulled off both socks and giggled.'])),

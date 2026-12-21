@@ -21,6 +21,7 @@ const openLabels: Record<string, string> = {
   'remote-nap': 'See a nap example',
   sounds: 'Try Gentle Shush',
   milestones: 'Watch the milestone rings',
+  'safe-wait': 'See the egg example',
   rhythm: 'See sleep and wake windows',
   'privacy-hands': 'How we protect your data',
 };
@@ -352,6 +353,8 @@ const sizes = 'auto, (min-width: 60rem) 34vw, (min-width: 40rem) 50vw, 100vw';
   .handoff .front { min-height: 33rem; }
   .message-note .front { min-height: clamp(34.5rem, calc(115cqw + 9.5rem), 43.5rem); }
   .vault .front { min-height: 34rem; }
+  .safe-wait .front { --photo: min(91cqw, 30rem); min-height: clamp(41.25rem, calc(95cqw + 18.5rem), 44.75rem); }
+  .safe-wait .back { gap: .5rem; }
   .milestones .front { min-height: 37rem; }
   .rhythm .front { min-height: 33.5rem; }
   .growth-door .front { min-height: clamp(34rem, calc(110cqw + 11.5rem), 44rem); }

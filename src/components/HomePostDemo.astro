@@ -11,6 +11,7 @@ import WatchPreview from './WatchPreview.astro';
 import AppearancePreview from './AppearancePreview.astro';
 import SleepSoundMixer from './SleepSoundMixer.astro';
 import MilestoneRings from './MilestoneRings.astro';
+import AllergenPreview from './AllergenPreview.astro';
 import GrowthChart from './GrowthChart.astro';
 import SleepRhythm from './SleepRhythm.astro';
 import ImprintCarousel from './imprints/ImprintCarousel.astro';
@@ -57,6 +58,8 @@ const { art, demo, intelligence } = Astro.props;
         <SleepSoundMixer />
       ) : panel.kind === 'milestones' ? (
         <MilestoneRings />
+      ) : panel.kind === 'allergens' ? (
+        <AllergenPreview />
       ) : panel.kind === 'rhythm' ? (
         <SleepRhythm />
       ) : panel.kind === 'growth' ? (
