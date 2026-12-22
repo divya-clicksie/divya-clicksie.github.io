@@ -14,18 +14,13 @@ const title = 'Free Baby Tracker App for iPhone and Android | Nubo';
 const description = hasForecasts
   ? 'Track feeds, sleep and diapers, get free nap and bedtime predictions from 3 months, and share with unlimited caregivers on iPhone and Android.'
   : 'Explore Nubo’s free daily tracking, caregiver sharing, growth, CSV import and export, and extras with Nubo Plus.';
-const featureList = directory.flatMap(topic => topic.entries.flatMap(entry =>
-  entry.benefits.map(([plan, detail]) =>
-    `${entry.title}. ${entry.availability}. ${plan === 'Remote' ? 'Sold separately' : plan}. ${detail}`,
-  ),
-));
 const prints = [
   { id: 'sleep-mandala', name: 'Sleep Mandala' },
   { id: 'we-just-changed-you', name: 'We Just Changed You' },
 ] as const;
 ---
 
-<BaseLayout title={title} description={description} jsonLd={{ ...appSchema, featureList }} stickyCtaVariant="none">
+<BaseLayout title={title} description={description} jsonLd={appSchema} stickyCtaVariant="none">
   <Header />
   <main id="main-content" data-placement="app">
     <div class="container">

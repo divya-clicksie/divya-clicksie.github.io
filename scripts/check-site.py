@@ -42,6 +42,7 @@ class Page(HTMLParser):
         self.badges = []
         self.placements = set()
         self.feature_phones = {}
+        self.feature_entries = {}
         self.unprotected = []
         self.headings = 0
         self.comparisons = 0
@@ -63,6 +64,7 @@ class Page(HTMLParser):
             self.placements.add(attrs["data-placement"])
         if "data-feature" in attrs and "data-phones" in attrs:
             self.feature_phones[attrs["data-feature"]] = set(attrs["data-phones"].split())
+            self.feature_entries[attrs["id"]] = (attrs.get("data-plans", "").split(), attrs["data-phones"].split())
         if "data-compare-bar" in attrs:
             self.comparisons += 1
         if tag == "h1":
@@ -317,9 +319,34 @@ def check(root, imprints):
            "/app-ads.txt", "expected no authorized sellers")
 
     art = "/imprints/" in pages
+    summary_features = {}
+    feature_entries = pages["/app/"].feature_entries
     for name in ("llms.txt", "llms-full.txt"):
         text = (root / name).read_text(encoding="utf-8")
         expect(("Nubo Imprints" in text) == art, name, "availability differs from the site")
+        directory = text.partition("\n## Nubo feature directory\n")[2].split("\n## ", 1)[0]
+        rows = re.findall(rf"^- \[(.+?)\]\({re.escape(ORIGIN)}/app/#([^\s)]+)\) (.+)$", directory, re.M)
+        expect(Counter(anchor for _, anchor, _ in rows) == Counter(feature_entries.keys()),
+               name, "feature entries differ from the app directory")
+        descriptions = {}
+        for title, anchor, detail in rows:
+            # Full entries can end with a related guide link.
+            detail = re.sub(r" \[[^\]]+\]\(https://[^)]+\)$", "", detail)
+            descriptions[anchor] = f"{title} {detail}"
+            plans, phones = feature_entries.get(anchor, ([], []))
+            phone_names = " and ".join({"ios": "iPhone", "android": "Android"}[phone] for phone in phones)
+            if plans:
+                availability = phone_names + (" only" if len(phones) == 1 else "")
+                expect(detail.startswith(f"({availability}). "), name, f"incorrect phones for #{anchor}")
+                for plan in plans:
+                    label = "Sold separately" if plan == "Remote" else plan
+                    expect(f"{label}. " in detail, name, f"missing {label} for #{anchor}")
+            else:
+                expect(detail.startswith(f"(Planned for {phone_names}). "), name, f"incorrect planned status for #{anchor}")
+        if name == "llms.txt":
+            summary_features = descriptions
+        else:
+            expect(descriptions == summary_features, name, "feature details differ from llms.txt")
         links = set(re.findall(r"\]\(([^)]+)\)", text))
         other = "llms-full.txt" if name == "llms.txt" else "llms.txt"
         for target in (other, "sitemap-index.xml"):
@@ -335,6 +362,12 @@ def check(root, imprints):
         if name == "llms-full.txt":
             for missing in set(urls) - links:
                 errors.append(f"{name}  missing canonical URL {missing}")
+    expected_features = [description for anchor, description in summary_features.items()
+                         if feature_entries.get(anchor, ([], []))[0]]
+    for route in ("/", "/app/", "/pricing/"):
+        schemas = [item for item in pages[route].graph if item.get("@id") == f"{ORIGIN}/app/#app"]
+        expect(len(schemas) == 1 and schemas[0].get("featureList") == expected_features,
+               route, "app schema features differ from the released directory entries")
     if not art:
         expect(not any(name.startswith("images/discovery/imprints/") for name in files),
                "images", "unavailable examples were published")

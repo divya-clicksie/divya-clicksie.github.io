@@ -1,0 +1,30 @@
+import { directory } from './featureDirectory';
+
+type Feature = (typeof directory)[number]['entries'][number];
+
+function details(entry: Feature): string {
+  return [entry.intro, ...entry.benefits.map(([plan, detail]) =>
+    `${plan === 'Remote' ? 'Sold separately' : plan}. ${detail}`,
+  )].filter(Boolean).join(' ');
+}
+
+// Upcoming entries describe planned integrations and have no released benefits.
+export const featureList = directory.flatMap(topic => topic.entries
+  .filter(entry => entry.benefits.length > 0)
+  .map(entry => `${entry.title} (${entry.availability}). ${details(entry)}`),
+);
+
+export function featureDirectoryText(site: URL | undefined, full: boolean): string[] {
+  const app = new URL('/app/', site);
+  const link = (label: string, path: string) => `[${label}](${new URL(path, app).href})`;
+
+  return directory.flatMap(topic => [
+    `### ${topic.title}`,
+    '',
+    ...topic.entries.map(entry => {
+      const more = full && entry.link ? ` ${link(...entry.link)}` : '';
+      return `- ${link(entry.title, `#${entry.id}`)} (${entry.availability}). ${details(entry)}${more}`;
+    }),
+    '',
+  ]);
+}
