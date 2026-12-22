@@ -1,0 +1,210 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { brandLogoGuidance, companyDescription, facts, mediaContact, mediaGroups, mediaGuidance, medicalNote, pressLinks, priceNote, shortDescription } from '../data/pressKit';
+import { designPrinciples, founderCredit, founderQuote, founderStory, philosophyIntro } from '../data/nuboStory';
+
+const title = 'Nubo Baby Tracker Press Kit | Media Resources & Product Images';
+const description = 'Official Nubo press kit for journalists and reviewers. Download logos, Nubo Remote photos, app screenshots, demo videos, product facts and the founder story.';
+const jsonLd = {
+  '@type': 'CollectionPage', name: title, description,
+  about: [{ '@id': 'https://www.nubotracker.com/#organization' }, { '@id': 'https://www.nubotracker.com/app/#app' }],
+};
+const mediaMail = `mailto:${mediaContact}?subject=Nubo%20press%20inquiry`;
+---
+
+<BaseLayout {title} {description} {jsonLd} ogImage="/images/remote/social.jpg" stickyCtaVariant="none">
+  <Header />
+  <main id="main-content">
+    <header class="intro">
+      <div class="container hero">
+        <div>
+          <p class="overline">Media resources</p>
+          <h1>Nubo press kit</h1>
+          <p>Product facts, high-resolution images and the story behind a second memory for tired parents.</p>
+          <div class="actions">
+            <a class="btn-primary" href="/press-kit.zip" download="Nubo-Press-Kit.zip">Download press kit (ZIP)</a>
+            <a class="text-link" href={mediaMail}>Media inquiries →</a>
+          </div>
+        </div>
+        <img src="/images/remote/remote-angle.webp" width="1401" height="922" alt="Angled view of the white and teal Nubo Remote with dedicated care logging buttons." fetchpriority="high" />
+      </div>
+    </header>
+    <nav class="section-nav container" aria-label="Press kit sections">
+      <a href="#about">About Nubo</a>
+      <a href="#facts">Product facts</a>
+      <a href="#images">Media assets</a>
+      <a href="#contact">Media contact</a>
+    </nav>
+
+    <section class="container overview" id="about">
+      <div>
+        <h2>About Nubo</h2>
+        <p class="label">Short description</p>
+        <p>{shortDescription}</p>
+        <p class="label">Company description</p>
+        <p>{companyDescription}</p>
+      </div>
+      <div class="founder">
+        <h2>Why Divya built Nubo</h2>
+        <figure>
+          <blockquote>{founderQuote}</blockquote>
+          <figcaption>{founderCredit}</figcaption>
+        </figure>
+        <p>{founderStory}</p>
+        <a class="text-link" href="/about/">Read the founder story →</a>
+      </div>
+      <section class="philosophy" id="philosophy">
+        <h2>Our design philosophy</h2>
+        <p>{philosophyIntro}</p>
+        <div class="principles">
+          {designPrinciples.map(principle => (
+            <section>
+              <h3>{principle.title}</h3>
+              <p>{principle.description}</p>
+              <a class="text-link" href={principle.href}>{principle.link} →</a>
+            </section>
+          ))}
+        </div>
+      </section>
+    </section>
+
+    <section class="facts-section" id="facts">
+      <div class="container">
+        <h2>Product facts</h2>
+        <dl>
+          {facts.map(fact => (
+            <div class="fact">
+              <dt>{fact.label}</dt>
+              <dd>{fact.value} <a class="text-link" href={fact.href}>{fact.link} →</a></dd>
+            </div>
+          ))}
+        </dl>
+        <p class="fine-print">{priceNote} {medicalNote}</p>
+      </div>
+    </section>
+
+    <section class="container media" id="images">
+      <div class="media-heading">
+        <div>
+          <h2>Media assets</h2>
+          <p>{mediaGuidance}</p>
+        </div>
+        <a class="btn-ghost" href="/press-kit.zip" download="Nubo-Press-Kit.zip">Download all assets (ZIP)</a>
+      </div>
+      {mediaGroups.map(group => (
+        <section class="asset-group" aria-label={group.title}>
+          <h3>{group.title}</h3>
+          {group.folder === 'logos' && <p class="logo-guidance">{brandLogoGuidance}</p>}
+          <div class:list={['assets', group.folder === 'logos' && 'logos']}>
+            {group.assets.map(asset => (
+              <figure class="asset">
+                <div class:list={['preview', group.folder === 'logos' && 'logo', asset.background === 'dark' && 'dark']}>
+                  {asset.poster ? (
+                    <video src={asset.src} poster={asset.poster} width={asset.width} height={asset.height} muted playsinline controls preload="none" aria-label={asset.title} aria-describedby={asset.filename + '-caption'} />
+                  ) : (
+                    <img src={asset.src} width={asset.width} height={asset.height} alt={group.folder === 'logos' ? asset.title : asset.caption} loading="lazy" />
+                  )}
+                </div>
+                <figcaption>
+                  <h4>{asset.title}</h4>
+                  <p id={asset.filename + '-caption'}>{asset.caption}</p>
+                  <div class="file-links">
+                    <a class="text-link" href={asset.src} download={asset.filename} aria-label={`Download ${asset.title} (${asset.filename.split('.').at(-1)?.toUpperCase()})`}>Download {asset.filename.split('.').at(-1)?.toUpperCase()}</a>
+                    {asset.alternate && <a class="text-link" href={asset.alternate.src} download={asset.alternate.filename} aria-label={`Download ${asset.title} (SVG)`}>SVG</a>}
+                    <span>{asset.width} × {asset.height} px{asset.duration && ` · ${asset.duration}`}</span>
+                  </div>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      ))}
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="container overview">
+        <div>
+          <h2>Media contact</h2>
+          <p>For interviews, product review inquiries, images for print or questions about Nubo, email the Clicksie team.</p>
+          <a class="text-link email" href={mediaMail}>{mediaContact}</a>
+        </div>
+        <div>
+          <h2>Official links</h2>
+          <ul class="official-links">
+            {pressLinks.map(({ href, label }) => {
+              const external = href.startsWith('https://');
+              return <li><a class="text-link" {href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>{label}{external && <span aria-hidden="true"> ↗</span>}</a></li>;
+            })}
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer showStores={false} />
+</BaseLayout>
+
+<style>
+  .intro, .facts-section, .contact-section { background: var(--color-canvas); }
+  .hero { display: grid; gap: 2rem; align-items: center; padding-block: clamp(2rem, 5vw, 4.5rem); }
+  .hero > img { width: min(100%, 31rem); margin-inline: auto; }
+  h1 { font-size: clamp(2.5rem, 6.5vw, 5rem); line-height: 1.05; }
+  h2 { font-size: clamp(1.85rem, 3.25vw, 2.7rem); margin-bottom: 1rem; }
+  h3 { font-size: 1.5rem; }
+  h4 { font-size: 1.125rem; }
+  p { max-width: 65ch; text-wrap: pretty; }
+  .hero p:not(.overline) { font-size: clamp(1.125rem, 2vw, 1.375rem); max-width: 42ch; margin-top: 1rem; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1.5rem; }
+  .section-nav { display: flex; flex-wrap: wrap; gap: .375rem 1.5rem; border-bottom: 1px solid var(--color-border); padding-block: .5rem; }
+  .section-nav a { color: var(--color-brand-dark); font-weight: 650; display: inline-flex; align-items: center; min-height: 44px; }
+  .section-nav a:hover { text-decoration: underline; }
+  .overview { display: grid; gap: 2rem; padding-block: var(--section-space); }
+  .label { font-weight: 700; color: var(--color-brand-dark); margin-top: 1.3rem; margin-bottom: .375rem; }
+  .founder { border-top: 1px solid var(--color-border); padding-top: 1.75rem; }
+  blockquote { font: italic clamp(1.55rem, 3vw, 2.1rem)/1.35 var(--font-speech); }
+  .founder figcaption { margin-top: .75rem; font-weight: 650; color: var(--color-brand-dark); }
+  .founder p { margin-block: 1.25rem .75rem; }
+  .philosophy { border-top: 1px solid var(--color-border); padding-top: clamp(1.75rem, 3.5vw, 3rem); }
+  .principles { display: grid; gap: 1.75rem; margin-top: 1.5rem; }
+  .principles h3 { color: var(--color-brand-dark); }
+  .principles p { margin-block: .65rem; }
+  .principles a { display: inline-flex; align-items: center; min-height: 44px; }
+  .facts-section .container, .media { padding-block: var(--section-space); }
+  .fact { display: grid; gap: .3rem; border-top: 1px solid var(--color-border); padding-block: 1.1rem; }
+  .fact:last-child { border-bottom: 1px solid var(--color-border); }
+  dt { font-weight: 700; color: var(--color-brand-dark); }
+  dd { margin: 0; max-width: 76ch; }
+  .fine-print { font-size: .9rem; color: var(--color-text-secondary); margin-top: 1rem; max-width: 85ch; }
+  .media-heading { display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
+  .asset-group + .asset-group { margin-top: 2.75rem; }
+  .asset-group h3 { margin-bottom: 1rem; }
+  .assets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1.5rem; }
+  .logo-guidance { margin-block: -.375rem 1rem; color: var(--color-text-secondary); }
+  .assets.logos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; }
+  .asset { min-width: 0; margin: 0; }
+  .asset:only-child { max-width: 25rem; }
+  .preview { background: var(--color-bg-soft); border: 1px solid var(--color-border); border-radius: .5rem; display: flex; align-items: center; justify-content: center; height: 15rem; padding: 1rem; }
+  .preview img, .preview video { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+  .preview.logo { background: var(--color-canvas); height: clamp(8rem, 14vw, 11rem); padding: clamp(.875rem, 2vw, 1.5rem); }
+  .preview.logo img { max-width: min(100%, 19rem); max-height: 100%; }
+  .preview.dark { background: var(--color-brand); }
+  .asset figcaption { padding-top: .875rem; }
+  .asset p { margin-top: .375rem; font-size: .925rem; color: var(--color-text-secondary); }
+  .file-links { display: flex; flex-wrap: wrap; gap: 0 .85rem; align-items: center; margin-top: .25rem; font-size: .875rem; }
+  .file-links a { min-height: 44px; display: inline-flex; align-items: center; }
+  .file-links span { color: var(--color-text-secondary); }
+  .email { display: inline-flex; align-items: center; min-height: 44px; margin-top: .5rem; font-size: 1.2rem; }
+  .official-links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; list-style: none; padding: 0; }
+  .official-links a { display: inline-flex; align-items: center; min-height: 44px; }
+  @container page (min-width: 48rem) {
+    .hero, .overview { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); }
+    .founder { border-top: 0; border-left: 1px solid var(--color-border); padding-top: 0; padding-left: clamp(2rem, 4vw, 4rem); }
+    .philosophy { grid-column: 1 / -1; }
+    .principles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 2.5rem); }
+    .fact { grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr); gap: 1rem; }
+  }
+  @container page (min-width: 64rem) {
+    .assets.logos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+  }
+</style>

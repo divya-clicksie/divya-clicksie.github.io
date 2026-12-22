@@ -15,11 +15,11 @@ import { withLastmod } from './scripts/sitemap-dates.mjs';
 const releaseAssets = {
   name: 'nubo-release-assets',
   hooks: {
-    // Astro 4 applies the page slash rule to .txt endpoints during development.
+    // Astro 4 applies the page slash rule to file endpoints during development.
     // Keep the same file URLs as the generated site without changing page routing.
     'astro:server:setup': ({ server }) => {
       server.middlewares.use((req, _res, next) => {
-        if (req.url) req.url = req.url.replace(/^(\/llms(?:-full)?\.txt)(?=\?|$)/, '$1/');
+        if (req.url) req.url = req.url.replace(/^(\/llms(?:-full)?\.txt|\/press-kit\.zip)(?=\?|$)/, '$1/');
         next();
       });
     },
