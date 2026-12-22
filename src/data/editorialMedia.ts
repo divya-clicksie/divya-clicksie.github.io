@@ -34,7 +34,7 @@ export const editorialMedia = {
   'onehand': picture('onehand', 'A baby holds a parent’s left thumb. The phone in the parent’s right hand shows Nubo Quick Actions.', '50% 34%'),
   'using-nubo': picture('using-nubo', 'A baby holds a parent’s thumb beside a phone showing Nubo Quick Actions on an orange blanket.', '60% 44%'),
   'share-shift': picture('share-shift', 'Two parents lean close to their baby in the warm light of a window.', '50% 53%'),
-  'why-life-signature': picture('why-life-signature', 'A parent holds a newborn close, the baby’s fist resting in their open palm.', '50% 80%', '50% 76%'),
+  'why-life-signature': picture('why-life-signature', 'A mother smiles at her baby, whose little hand rests in her palm.', '50% 80%', '50% 76%'),
   'why-life-pillars': picture('why-life-pillars', 'Two generations of caregivers cuddle a sleeping newborn together.', '50% 65%', '54% 58%'),
   'laugh-socks': picture('laugh-socks', 'A laughing baby kicks off a yellow sock.', '50% 33%', '50% 33%', 627),
   'live-shift': picture('live-shift', 'A parent glances at a phone with a baby tucked against one shoulder.', '50% 56%'),

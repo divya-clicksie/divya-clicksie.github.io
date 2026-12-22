@@ -52,7 +52,7 @@ export const homePosts = [
     }),
   post('why-life-signature', 'berry', 'Nubo Intelligence', ['One nap', 'or two?'],
     'She woke for five minutes, then settled again. Nubo can group both stretches of sleep you logged into one nap and still show the break.',
-    'A parent nuzzles a newborn’s cheek, holding the baby’s tiny fist in their palm.',
+    'A mother smiles at her baby, whose little hand rests in her palm.',
     '/app/#sleep-tracking', 'Sleep tracking', { feature: 'sleepHistory' }),
   post('share-unlimited', 'teal', 'Free temporary caregiver access', ['Share the log', 'for a few hours'],
     'Invite Grandma or a sitter for four hours. Choose whether to share the last 24 hours of logs so they can check the last bottle or nap.',
