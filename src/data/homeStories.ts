@@ -17,7 +17,7 @@ export const homeStories = [
     title: 'One feed at a time',
     intro: 'When the days blur together, it helps to have a place to put the little details.',
     chapters: [
-      chapter('Logging those first feeds', 'noaccount', 'nursing-clock', 'voice-review'),
+      chapter('Logging those first feeds', 'nursing-clock', 'voice-review', 'voice-newborn'),
       chapter('When sleep comes in short stretches', 'nap', 'why-life-signature', 'ember-night', 'rhythm'),
       chapter('What stays private when I share?', 'pump-sides', 'nursing-secret', 'privacy-hands'),
       chapter('Questions for the first checkup', 'voice-whisper', 'diapers', 'journal'),

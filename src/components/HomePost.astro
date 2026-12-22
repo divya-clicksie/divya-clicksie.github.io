@@ -29,6 +29,8 @@ const openLabels: Record<string, string> = {
 };
 const openLabel = openLabels[art] ?? 'See an example';
 const linksToListing = href.startsWith('/app/#');
+// The feeding cards have homepage artwork of their own.
+const usesEditorialArt = art in editorialMedia && art !== 'voice-newborn' && art !== 'voice-review';
 const original = (width: number) => `/images/feed/${art}-${width}.webp`;
 const sources = [400, 720, 940].map(width => `${original(width)} ${width}w`).join(', ');
 const sizes = 'auto, (min-width: 60rem) 34vw, (min-width: 40rem) 50vw, 100vw';
@@ -45,7 +47,7 @@ const sizes = 'auto, (min-width: 60rem) 34vw, (min-width: 40rem) 50vw, 100vw';
             </div>
           ))}
         </div>
-      ) : art in editorialMedia ? (
+      ) : usesEditorialArt ? (
         <>
           <EditorialPicture art={art as EditorialArt} alt={alt} sizes={sizes} />
           {art === 'watch' && <img class="wrist-screen" src={media['watch-home'].src} width="416" height="496" alt="" loading="lazy" />}
