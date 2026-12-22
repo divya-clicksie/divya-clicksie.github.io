@@ -8,7 +8,7 @@ import SharingDemo from '../components/SharingDemo.astro';
 import StoreLinks from '../components/StoreLinks.astro';
 import { media } from '../data/discoveryMedia';
 import {
-  onDevice, hasNursingControls, nursingPlatforms, nursingQualifier, hasPlusSharing, pumpingQualifier,
+  onDevice, productFacts, hasNursingControls, nursingPlatforms, nursingQualifier, hasPlusSharing, pumpingQualifier,
 } from '../data/productFacts';
 
 const title = 'Free Shared Baby Tracker for Both Parents and Caregivers | Nubo';
@@ -63,11 +63,11 @@ const syncedBottle = { ...media['handoff-partner'], alt: 'On Grandma’s Android
       <div class="story">
         <p class="kicker">Free on iPhone and Android</p>
         <h2 id="temporary-title">Temporary Caregiver Access</h2>
-        <p>Just need a sitter for the evening? Choose <strong>Temporary</strong> when you add a caregiver. Set the duration before showing the QR code. The clock starts when they join.</p>
+        <p>Your sitter may need to know when your baby last ate. You decide whether to share earlier logs. Choose <strong>Temporary</strong> and set the duration before showing the QR code.</p>
       </div>
       <div class="story">
-        <p><strong>Choose whether to share recent logs.</strong> Sharing lets your sitter check when your baby last ate, woke up or had a diaper change. On iPhone, turn off <strong>Share logs from the last 24 hours</strong> to skip past entries.</p>
-        <p>When the time is up, connect to the internet and reopen Nubo on the phone you used to invite them. Nubo removes them automatically, and their phone updates when it syncs.</p>
+        <p>On iPhone, leave <strong>Share logs from the last 24 hours</strong> on to include recent feeds, naps and diaper changes. Turn it off to share only new entries.</p>
+        <p>{productFacts.temporaryCaregiverAccess.caveat}</p>
       </div>
     </section>
 

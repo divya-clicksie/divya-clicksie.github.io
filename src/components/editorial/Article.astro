@@ -34,6 +34,7 @@ const comparison = comparisonChoices.find(choice => choice.article === Astro.url
 const contents = comparison
   ? [{ slug: 'comparison-table', text: 'Compare prices and features' }, ...chapters]
   : chapters.length >= 4 && next ? chapters : [];
+const authorPath = author === 'Nubo Team' ? '/resources/#editorial' : '/about/';
 const jsonLd = {
   '@type': 'Article',
   '@id': url + '#article',
@@ -41,8 +42,15 @@ const jsonLd = {
   mainEntityOfPage: url,
   headline: title,
   description,
+  ...(comparison && {
+    abstract: data.excerpt,
+    about: [
+      { '@type': 'MobileApplication', '@id': new URL('/app/#app', Astro.site).href, name: 'Nubo Baby Tracker' },
+      { '@type': 'MobileApplication', name: comparison.name },
+    ],
+  }),
   articleSection: section,
-  author: { '@type': author === 'Nubo Team' ? 'Organization' : 'Person', name: author, url: new URL('/about/', Astro.site).href },
+  author: { '@type': author === 'Nubo Team' ? 'Organization' : 'Person', name: author, url: new URL(authorPath, Astro.site).href },
   publisher: { '@id': new URL('/#organization', Astro.site).href },
   datePublished,
   dateModified,
@@ -74,7 +82,7 @@ const jsonLd = {
             </nav>
             <h1><Bookmarks heading="" />{title}</h1>
             {(cover || comparison) && data.excerpt && <p class="standfirst">{data.excerpt}</p>}
-            <a class="byline" href="/about/">By {author}</a>
+            <a class="byline" href={authorPath}>By {author}</a>
           </div>
           {comparison && (
             <nav class="topics" aria-label="In this comparison">
@@ -89,7 +97,7 @@ const jsonLd = {
       <div class="container measure body">
         {contents.length > 0 && (
           <details class:list={['contents', { 'mobile-contents': comparison }]}>
-            <summary>{comparison ? 'Prices, features and switching' : 'In this article'}</summary>
+            <summary>{comparison ? 'Our pick, prices and switching' : 'In this article'}</summary>
             <nav aria-label="In this article">
               {contents.map(({ slug, text }) => <a href={`#${slug}`}>{text}</a>)}
             </nav>

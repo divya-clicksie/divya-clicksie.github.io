@@ -5,7 +5,7 @@ import {
 } from './productFacts';
 
 // A price review and a Nubo release check can happen on different days.
-export const checked = '2026-12-20';
+export const checked = '2026-12-22';
 export const country = 'US';
 export const comparisons = {
   huckleberry: { name: 'Huckleberry', url: links.huckleberry },
@@ -18,12 +18,27 @@ export const rivals = Object.keys(comparisons) as Rival[];
 
 export const sources = {
   nuboStore: prices.ios.url,
+  nuboRemote: links.remote,
   nuboFree: links.free,
   nuboSharing: '/caregivers/',
   nuboSleep: links.sleep,
   nuboPrivacy: '/exclusive-pumping/',
   nuboWatch: links.watch,
   nuboMigration: links.migration,
+  htracking: 'https://huckleberry.zendesk.com/hc/en-us/articles/4533227079315-What-other-events-can-I-track-in-the-app-besides-sleep',
+  hbasic: 'https://huckleberry.zendesk.com/hc/en-us/articles/1500007701041-Is-the-app-free',
+  hwidgets: 'https://huckleberry.zendesk.com/hc/en-us/articles/15265962112787-iOS-Widgets-Frequently-Asked-Questions-FAQ',
+  hphoto: 'https://huckleberry.zendesk.com/hc/en-us/articles/43377273904787-How-do-I-upload-an-image-in-AI-logging',
+  hsolids: 'https://huckleberrycare.com/product/solids',
+  hcharts: 'https://huckleberry.zendesk.com/hc/en-us/articles/4409238549907-How-can-I-update-my-reports-to-show-only-the-categories-I-track',
+  hdark: 'https://huckleberry.zendesk.com/hc/en-us/articles/8157787748243-Can-I-make-the-app-darker-so-it-s-not-so-bright-at-night',
+  playAds: 'https://support.google.com/googleplay/android-developer/answer/9859455?hl=en',
+  hreports: 'https://huckleberry.zendesk.com/hc/en-us/articles/46453238820115-What-s-the-difference-between-basic-reports-free-and-Enhanced-Reports',
+  hsiri: 'https://huckleberry.zendesk.com/hc/en-us/articles/27296217547155-How-to-use-Siri-with-Huckleberry',
+  hoffline: 'https://huckleberry.zendesk.com/hc/en-us/articles/4499354970643-Can-I-use-the-app-offline',
+  hreminders: 'https://huckleberry.zendesk.com/hc/en-us/articles/360051424173-How-do-I-set-up-Reminders',
+  hgrowth: 'https://huckleberry.zendesk.com/hc/en-us/articles/4416129629971-What-growth-charts-do-you-use-to-determine-percentiles',
+  bprivacy: 'https://www.nighp.com/babytracker/babytracker_pp.html',
   hprice: 'https://huckleberrycare.com/pricing',
   hfree: 'https://huckleberrycare.com/product/free',
   hadj: 'https://huckleberry.zendesk.com/hc/en-us/articles/46612619365139-My-baby-is-2-months-old-why-don-t-I-have-SweetSpot-yet',
@@ -35,6 +50,8 @@ export const sources = {
   happ: 'https://apps.apple.com/us/app/huckleberry-baby-tracker/id1169136078',
   hplay: 'https://play.google.com/store/apps/details?id=com.huckleberry_labs.app',
   nfaq: 'https://nara.com/pages/nara-baby-app-faqs',
+  nfamily: 'https://nara.com/pages/nara-baby-tracker-family',
+  nscreens: 'https://screensdesign.com/apps/nara-baby-pregnancy-tracker/',
   napp: 'https://apps.apple.com/us/app/nara-baby-pregnancy-tracker/id1444639029',
   nplay: 'https://play.google.com/store/apps/details?id=com.naraorganics.nara',
   bapp: 'https://apps.apple.com/us/app/baby-tracker-newborn-log/id779656557',
@@ -78,7 +95,7 @@ export const offers = {
   },
   nara: { monthly: usd(nara), lifetime: usd(9999) },
   nighp: { removeAds: usd(499), monthly: usd(nighp), yearly: usd(4999), twelvePayments: usd(nighp * 12) },
-  nubo: prices.ios,
+  nubo: { ...prices.ios, remote: `$${prices.remote.amazon}` },
 } as const;
 
 const pump = pumpingQualifier || 'on iPhone and Android';
@@ -150,7 +167,7 @@ export const rows: Row[] = [
       huckleberry: cell('Free', 'Both', 'hfree',
         'Shared account.', 'Try a sample entry and see what appears on the other phone.', 'We couldn’t confirm what you can hide.'),
       nara: cell('Paid', 'Both', 'nfaq',
-        'Full family access.', 'Check a sample pumping entry together.', 'We couldn’t confirm what you can hide.'),
+        'Full family access.', 'Pumping sessions are shared with invited caregivers.'),
       nighp: cell('Mixed', 'Both', 'bapp',
         'Group sync.', 'Tracks pumping amounts and nursing time per side.', 'Check which details appear on a second phone.'),
     },
@@ -164,8 +181,8 @@ export const rows: Row[] = [
         'Both paid.', 'Apple Watch and AI logging in Plus and Premium.'),
       nara: cell('Paid', 'iOS', 'nfaq',
         'Both in the plan.', 'Apple Watch and Siri. Siri needs internet.'),
-      nighp: cell('Unknown', 'iOS', 'bapp',
-        'Apple Watch and Siri.', 'Spoken Quick Log needs iOS 26 with Apple Intelligence.', 'Check which plan includes Quick Log on your iPhone.'),
+      nighp: { ...cell('Paid', 'iOS', 'bfaq',
+        'Paid Apple Watch and Siri Shortcuts.', 'Spoken Quick Log needs iOS 26 with Apple Intelligence.', 'Check which plan includes Quick Log on your iPhone.'), detailSource: 'bapp' },
     },
   },
   {
@@ -205,7 +222,7 @@ function planRows(pair: Rival): { id: string; label: string; values: Partial<Rec
     return [...subscriptions, {
       id: 'lifetime', label: 'Lifetime access',
       values: {
-        nubo: cell('Unknown', 'iOS', 'nuboStore', 'No lifetime plan listed.', ''),
+        nubo: cell('Remote', 'Both', 'nuboRemote', `${offers.nubo.remote} (with Remote)`, ''),
         nara: cell('Paid', 'Both', 'nfaq', `${offers.nara.lifetime} once`, 'for the life of the app.'),
       },
     }];

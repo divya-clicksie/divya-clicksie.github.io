@@ -27,9 +27,9 @@ const profiles = {
         </p>
         <h2 id="family-title">One baby. <em>Three caregivers.</em></h2>
         <div class="hint">
-          <p data-hint>Tap Pee on Mom’s phone. Check Dad’s Lock Screen and Grandma’s chart.</p>
-          <p class="follow" data-next>Or choose any phone to start.</p>
-          <p data-mobile-hint>Tap Pee. Watch Dad and Grandma update.</p>
+          <p data-hint>When did Ella last have a bottle?</p>
+          <p class="follow" data-next>Tap the words “Formula feed” on Mom’s phone to see the last 24 hours.</p>
+          <p data-mobile-hint>When was Ella’s last bottle? Tap “Formula feed” to check.</p>
         </div>
         <div class="tools">
           <button type="button" data-cmd="pause" aria-label="Pause tips" title="Pause tips">
@@ -136,7 +136,7 @@ const profiles = {
         Colorful mode and Live Activities are Plus features. Live Activities require a compatible iPhone.
       </p>
     </div>
-    <p class="fallback">Mom logs a feed. Once their phones sync, Dad and Grandma can see the same entry in Ella’s Journal.
+    <p class="fallback">When did Ella last have a bottle? In Quick Actions, the Formula feed card shows the last 24 hours, even across midnight. Once their phones sync, Dad and Grandma can see the bottle Mom logged.
       <a href="/caregivers/">See how sharing works</a>
     </p>
     <p class="sr-only" role="status" data-status></p>
@@ -407,6 +407,14 @@ const profiles = {
     .hint .follow { font-size: .88em; margin-top: 1.15rem; }
     .tools { justify-content: flex-start; font-size: .99rem; margin-left: -.6rem; }
   }
+  @media screen and (min-width: 60rem) {
+    family-demo {
+      background: radial-gradient(ellipse at 73% 111%, #a85e64, #73415e 40%, transparent 73%), #35233f;
+    }
+    .family-layout { padding-inline: var(--gutter); padding-bottom: 2.75rem; }
+    .hint { font-size: clamp(1.125rem, 1.42vw, 1.25rem); line-height: 1.5; }
+    .disclosure { font-size: .9375rem; color: var(--color-canvas); }
+  }
 
   .device {
     aspect-ratio: 1 / var(--ratio);
@@ -597,7 +605,7 @@ const profiles = {
       margin: 0 auto; min-height: 0; padding-bottom: 1rem;
       font: 650 clamp(.75rem, 3.7vw, .93rem)/1.25 var(--font-display); color: var(--gold);
     }
-    [data-mobile-hint] { display: block; }
+    [data-mobile-hint] { display: grid; align-items: center; min-height: 2.5em; text-wrap: balance; }
     .stage { width: 100%; }
     /* No phone has the center slot until the first render. */
     .phones {
@@ -755,8 +763,8 @@ const profiles = {
     .tabs svg > * { transition: opacity .18s; }
     .locked, .app, .receipt { animation: appear .19s ease-out; }
     .changed { animation: highlight 1.8s ease-out; }
-    .inviting [data-owner="Mom"] [data-action="pee"] .circle { animation: invite 1.9s ease-in-out 2; }
-    @keyframes invite { 45% { box-shadow: 0 0 0 4px var(--diaper), 0 0 0 7px var(--gold); } }
+    .inviting [data-owner="Mom"] [data-card="formula"] .summary { animation: invite 1.9s ease-in-out 2; }
+    @keyframes invite { 45% { box-shadow: 0 0 0 3px var(--gold); } }
     @keyframes appear { from { opacity: 0; transform: translateY(4px); } }
     @keyframes highlight { 8%,50% { box-shadow: 0 0 0 3px var(--gold), 0 3px 16px #6c311144; } }
   }

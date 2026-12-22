@@ -72,8 +72,8 @@ const prints = [
                 <h2 id={`heading-${topic.id}`}>{topic.title}</h2>
                 <a href="#features">Top <span aria-hidden="true">↑</span></a>
               </div>
-              {topic.entries.map(({ key, id, title, availability, platforms, benefits, intro, highlights, link }) => (
-                <article id={id} data-feature={key} data-phones={platforms.join(' ')}
+              {topic.entries.map(({ key, id, title, availability, platforms, benefits, intro, highlights, link, aliases }) => (
+                <article id={id} data-feature={key} data-aliases={aliases} data-phones={platforms.join(' ')}
                   data-plans={benefits.map(([plan]) => plan).join(' ')}>
                   <h3>{title}</h3>
                   <span class:list={['availability', { exclusive: platforms.length === 1 }]}>{availability}</span>
@@ -137,6 +137,8 @@ const prints = [
 </BaseLayout>
 
 <script>
+  import { featureMatcher, featureQuery } from '../scripts/featureSearch';
+
   const filters = document.querySelector<HTMLFormElement>('#filters')!;
   const search = filters.querySelector('input')!;
   const phone = filters.querySelector<HTMLSelectElement>('#phone')!;
@@ -145,18 +147,24 @@ const prints = [
   const status = results.querySelector('span')!;
   const topics = document.querySelector<HTMLDetailsElement>('#topics details')!;
   const wide = matchMedia('(min-width: 56rem)');
-  const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-topic]'), section => ({
+  const listing = document.querySelector<HTMLElement>('.listing')!;
+  const groups = Array.from(listing.querySelectorAll<HTMLElement>('[data-topic]'), section => ({
     section,
     anchor: topics.querySelector<HTMLAnchorElement>(`a[href="#${section.id}"]`)!,
-    rows: Array.from(section.querySelectorAll<HTMLElement>('[data-feature]'), row => ({
-      row,
-      text: [section.querySelector('h2')!.textContent, row.textContent, row.dataset.phones].join(' ').toLowerCase(),
-    })),
+    score: 0,
+    rows: Array.from(section.querySelectorAll<HTMLElement>('[data-feature]'), row => {
+      const match = featureMatcher(
+        row.querySelector('h3')!.textContent!, row.dataset.aliases ?? '', section.querySelector('h2')!.textContent!,
+        [row.dataset.phones, ...Array.from(row.children, child => child.textContent)].join(' '),
+      );
+      return { row, match, score: 0 };
+    }),
   }));
+  let ordered = groups;
 
   let activeTopic: HTMLAnchorElement | undefined;
   function markTopic() {
-    const current = groups.find(({ section }) => !section.hidden && section.getBoundingClientRect().bottom > 120);
+    const current = ordered.find(({ section }) => !section.hidden && section.getBoundingClientRect().bottom > 120);
     if (current?.anchor === activeTopic) return;
     activeTopic?.removeAttribute('aria-current');
     activeTopic = current?.anchor;
@@ -166,18 +174,26 @@ const prints = [
   window.addEventListener('resize', markTopic);
 
   function update() {
-    const terms = search.value.toLowerCase().trim().split(/\s+/);
+    const terms = featureQuery(search.value);
     let count = 0;
-    for (const { section, anchor, rows } of groups) {
-      const before = count;
-      for (const { row, text } of rows) {
-        row.hidden = !row.dataset.phones!.includes(phone.value)
-          || !row.dataset.plans!.includes(plan.value)
-          || !terms.every(term => text.includes(term));
+    for (const group of groups) {
+      group.score = 0;
+      for (const entry of group.rows) {
+        const { row } = entry;
+        const available = row.dataset.phones!.includes(phone.value) && row.dataset.plans!.includes(plan.value);
+        entry.score = available ? entry.match(terms) : 0;
+        row.hidden = entry.score === 0;
+        group.score = Math.max(group.score, entry.score);
         if (!row.hidden) count++;
       }
-      section.hidden = anchor.hidden = count === before;
+      group.section.hidden = group.anchor.hidden = group.score === 0;
+      const rows = [...group.rows].sort((a, b) => b.score - a.score);
+      group.section.append(...rows.map(entry => entry.row));
     }
+    // Keep keyboard order, the topic list and scroll highlighting in sync.
+    ordered = [...groups].sort((a, b) => b.score - a.score);
+    listing.append(...ordered.map(group => group.section));
+    topics.append(...ordered.map(group => group.anchor));
     topics.hidden = count === 0;
     markTopic();
     results.hidden = !(search.value || phone.value || plan.value);

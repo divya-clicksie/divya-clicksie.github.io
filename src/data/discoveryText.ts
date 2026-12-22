@@ -1,7 +1,9 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { tools } from './tools';
+import { apps, appName, comparisonHeading, groups, paidPlans, privacyDefinitions, recommendation, reviewed, statuses } from './featureMatrix';
 import { comparisonRows } from './appFeatureComparison';
+import { checked, comparisons, rivals } from './competitorFacts';
 import { alexaURL, amazonURL, appStoreURL, links, playStoreURL, prices, productNames, phoneRequirements } from './destinations';
 import { articleLink, latestFirst, postData, topics } from './editorial';
 import {
@@ -18,10 +20,21 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
     const entry = (label: string, path: string, body = '') => `- ${link(label, path)}${body ? ' ' + body : ''}`;
     const qualified = (label: string, qualifier: string) => label + onDevice(qualifier);
     const pumpingOn = pumpingQualifier || 'on iPhone and Android';
+    const posts = await getCollection('blog');
+    const switching = {
+      huckleberry: hasHuckleberryImport ? `Free import of supported Huckleberry CSV records ${huckleberryQualifier || 'on iPhone and Android'}.` : '',
+      nara: `Free Nara Baby CSV import on iPhone and Android. Sign in ${pumpingOn} to include private pumping records.`,
+      nighp: 'A direct NIGHP import has not been verified.',
+    };
     const lines = [
       `# ${productNames.app}`,
       '',
       `> ${link(productNames.app, '/')} is a free iPhone and Android app from Clicksie LLC. Track feeds, sleep and diaper changes on one timeline with unlimited caregivers. Nubo Plus is an optional app upgrade. Nubo Remote is a separate Bluetooth device with dedicated buttons for logging care.`,
+      '',
+      '## Nubo’s design philosophy',
+      '',
+      entry('Designing a second memory for tired parents', '/blog/product/designing-a-second-memory-for-tired-parents/', 'Nubo remembers logged feeds, naps and diaper changes, calculates elapsed time and helps parents share details with the next caregiver. The goal is to reduce the mental load of tracking so parents can focus on their baby.'),
+      entry('When was the last feed?', '/app/#last-feed', 'In Quick Actions, parents can see the last logged feed and review the past 24 hours across midnight. A missing entry does not mean a feed was missed.'),
       '',
       '## App and downloads',
       '',
@@ -63,7 +76,7 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
         ? 'Each caregiver signs in separately. The profile owner approves the request to join. Both phones need internet access to sync.'
         : 'Each caregiver signs in separately. After syncing online, an approved caregiver on Android can stop a nap timer started on iPhone.'),
       entry(productFacts.temporaryCaregiverAccess.name, '/caregivers/#temporary-caregiver-access', full
-        ? `${productFacts.temporaryCaregiverAccess.benefit} The clock starts when they join. When time runs out, reopen Nubo online on the phone you used to invite them. Their phone updates when it syncs.`
+        ? `${productFacts.temporaryCaregiverAccess.benefit} ${productFacts.temporaryCaregiverAccess.caveat}`
         : 'Give a sitter free access for a set time. When time is up, reopen Nubo on the phone you used to invite them and sync to remove access.'),
       ...(full ? [
         entry('Shared timers', links.sharing, 'A caregiver can scan the owner’s QR code to join. After sync, a grandparent on Android can stop a nap timer started by a parent on iPhone.'),
@@ -82,9 +95,9 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
       '',
       '## Sleep, daily patterns and Nubo Intelligence',
       '',
-      entry(productFacts.intelligence.name, links.intelligenceGuide, full
-        ? 'Nubo suggests a bottle amount based on recent feeds of the same type. Adjust it to match what your baby drank. Nubo Noticed can highlight changes in daily totals when there are enough logs to compare.'
-        : 'Nubo suggests bottle amounts from recent logs and highlights changes in your baby’s routine.'),
+      entry(productFacts.intelligence.name, links.intelligenceGuide, productFacts.intelligence.benefit),
+      entry('Why Nubo doesn’t have an AI chatbot', '/blog/product/why-nubo-doesnt-have-an-ai-chatbot/', 'Nubo avoids freeform chat because medical answers can be incorrect or miss a child’s circumstances. Nubo Noticed uses calculated values and prewritten text. A small language model interprets voice commands on your phone, and you can check entries before saving.'),
+      entry('Feed timing', '/app/#auto-reminders', 'Nubo shows the last recorded feed and does not predict the next feed time. With Auto Reminders in Nubo Plus, parents choose the interval.'),
       ...(full ? [
         entry('Free sleep history', links.sleep, 'Track sleep from birth. Journal shows when a nap ended, how long it lasted and time awake between logged sleeps.'),
         entry('Journal', '/app/#journal', `Save or share a visual summary for free. ${productFacts.rhythm.benefit} ${productFacts.rhythm.caveat}`),
@@ -166,13 +179,42 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
       entry('Free CSV import', links.migration, full
         ? 'Import supported Nara Baby and Nubo records on iPhone and Android. Check the child, dates and duplicates before confirming. CSV export requires Plus.'
         : 'Preview supported Nara Baby and Nubo records on iPhone and Android before importing.'),
-      entry('Compare baby tracker apps by task', '/compare/'),
-      entry('Huckleberry vs Nubo', links.huckleberry, 'SweetSpot, free tracking and caregiver accounts.' +
-        (hasHuckleberryImport ? ` Free import of supported Huckleberry CSV records ${huckleberryQualifier || 'on iPhone and Android'}.` : '')),
-      entry('Nara Baby vs Nubo', links.nara, `Family plan costs after the trial and free Nara Baby CSV import on iPhone and Android. Sign in ${pumpingQualifier || 'on iPhone or Android'} to include private pumping records.`),
-      entry('Baby Tracker by NIGHP vs Nubo', links.nighp, 'Ad removal, Group Plus and caregiver sync. A direct NIGHP import has not been verified.'),
+      entry(comparisonHeading, '/compare/', full
+        ? `${recommendation} See ${link('which app fits your family', '/compare/#recommendations')} for the trade-offs.`
+        : 'Compare free and paid features in Nubo, Huckleberry, Nara Baby and Baby Tracker by NIGHP.'),
+      ...rivals.map(id => {
+        const { url } = comparisons[id];
+        const post = posts.find(post => articleLink(post) === url);
+        if (!post) throw new Error(`Missing comparison article at ${url}`);
+        const { title, excerpt, description } = postData(post);
+        return entry(title, url, [excerpt || description, switching[id]].filter(Boolean).join(' '));
+      }),
       ...(full ? [
         entry('Import privacy', '/privacy/#support', 'Nubo previews the CSV on your phone. Sending an in-app import support request uploads the file, including personal notes. You can email support without attaching the file.'),
+        '',
+        '### US paid plans',
+        '',
+        `US App Store prices and Nara Baby family plans checked ${checked}. The Remote price is for Amazon US. See ${link('plan prices', '/compare/#prices')}. Prices may vary by store.`,
+        '',
+        '| App | Plan | Monthly | Yearly | Lifetime |',
+        '| --- | --- | --- | --- | --- |',
+        ...apps.map(app => {
+          const { name, monthly, yearly, lifetime } = paidPlans[app];
+          return `| ${appName(app)} | ${name} | ${monthly} | ${yearly ?? 'No annual plan'} | ${lifetime ?? 'No lifetime plan listed'} |`;
+        }),
+        '',
+        '### Baby tracker features after trials',
+        '',
+        `US comparison reviewed by Nubo on ${reviewed}. See ${link('sources and plan details', '/compare/#sources')}. A feature may be limited to one platform. Paid includes separate purchases. Plan unclear means the feature is listed but pricing is unconfirmed. Unavailable indicates a confirmed limitation. Not listed means the publisher’s guides and store listings did not document the feature. Unverified means details are ambiguous or conflicting.`,
+        'One-tap bottle logging means saving a preset amount in one tap. Huckleberry documents a paid One Tap Tracking widget. Photo logging means creating entries from an image. Device rows cover official integrations.',
+        'Bottle amount prediction is an editable suggestion when logging what your baby drank.',
+        privacyDefinitions,
+        '',
+        `| Feature | ${apps.map(appName).join(' | ')} |`,
+        '| --- | --- | --- | --- | --- |',
+        ...groups.flatMap(group => group.features.map(({ label, plans }) =>
+          `| ${label} | ${apps.map(app => statuses[plans[app]]).join(' | ')} |`,
+        )),
       ] : []),
       '',
       '## Privacy and help',
@@ -188,11 +230,12 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
       entry('FAQ', '/faq/', full ? 'Nubo records daily routines. It is not a medical device or a source of medical advice.' : 'Nubo is not a medical device.'),
       entry('Contact support', '/contact/'),
       entry('Terms of use', '/terms-of-use/'),
-      entry('About Nubo', '/about/', full ? 'Divya, a mom and engineer, founded Nubo. The Nubo Team at Clicksie LLC makes the app and writes the guides.' : ''),
+      entry('About Nubo', '/about/', full ? 'Divya, a mom and engineer, built Nubo to help tired parents remember and share their baby’s care.' : ''),
       '',
       '## Parenting resources',
       '',
       entry('Resources for parents and caregivers', '/resources/'),
+      entry('Who writes our guides?', '/resources/#editorial', 'The Nubo Team at Clicksie LLC writes the guides and articles. See how the team uses sources and how to send a correction.'),
       entry('Free baby tools', '/tools/', 'No account needed. Entries stay separate from the app.'),
       ...tools.map(tool => entry(tool.title, tool.href, full ? tool.detail : '')),
       entry('How the tools work and save entries', '/tools/methodology/'),
@@ -202,7 +245,7 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
     ];
     if (full) {
       // Use the same published entries, release-specific titles and paths as the HTML.
-      const [guides, posts] = await Promise.all([getCollection('guides'), getCollection('blog')]);
+      const guides = await getCollection('guides');
       for (const guide of guides.sort(latestFirst)) {
         lines.push(entry(guide.data.title, articleLink(guide), guide.data.description));
       }

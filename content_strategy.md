@@ -10,6 +10,16 @@ Nubo Baby Tracker is free on iPhone and Android. Start with the app. Show the op
 
 The source of truth for current access, platform wording and release state is [productFacts.ts](src/data/productFacts.ts). Follow [destinations.ts](src/data/destinations.ts) for canonical paths, marketplace links and the scope and date of a price check. Verify against the actual app, release evidence and relevant primary sources before changing a claim. See [the editorial brief](docs/app-discovery/09-editorial.md) and [release evidence](docs/app-discovery/01-evidence.md) for the rationale.
 
+### Reviewing a parent’s question
+
+Nubo’s design philosophy is to give tired parents a second memory. Before publishing, ask **what can the parent now stop doing, remembering or worrying about?** Use the answer to decide which details belong in the opening, which can wait and which to remove.
+
+- In product explainers, answer the headline question directly. Define the technology, explain the problem and show how Nubo handles it. Skip anecdotal openings that change the subject.
+- Read the heading and first answer together. A parent asking when the baby last ate needs the last logged feed and how long ago it happened. Explain why a bottle at 11:50 p.m. is still visible at 12:07 a.m. before introducing daily totals.
+- Check what the record supports. “No feeds logged since midnight” leaves room for an entry someone may add later. A suggested bottle amount is editable during logging. Parents choose the timing of reminders.
+- Check the handoff. Can a reader tell what the next caregiver sees after sync, what stays private and what a copied or printed note includes?
+- Use plain, specific wording in titles, search aliases, descriptions and structured data. Keep the public summary in `src/data/discoveryText.ts` consistent with the visible explanation. Use direct language instead of wordplay.
+
 ## Current product language
 
 | Parent’s question | What the article should explain |
@@ -76,6 +86,8 @@ Blog and guide layouts provide article metadata and store links. Keep the public
 | Keep pumping private | `/blog/privacy/pumping-tracker-private-data/` | `/exclusive-pumping/`, `/blog/feeding/exclusive-pumping-tracker/` |
 | Understand a nap | `/blog/product/why-nubo-does-not-predict-your-baby/` | `/app/#sleep`, `/pricing/` |
 | Understand Nubo Intelligence | `/blog/product/nubo-intelligence/` | `/app/#journal`, `/blog/tracking/catch-up-baby-logging-after-the-fact/` |
+| Why does Nubo have no AI chatbot? | `/blog/product/why-nubo-doesnt-have-an-ai-chatbot/` | `/blog/product/nubo-intelligence/`, `/app/#journal` |
+| Understand Nubo’s design philosophy | `/blog/product/designing-a-second-memory-for-tired-parents/` | `/about/#philosophy`, `/app/#last-feed`, `/caregivers/` |
 | Save a keepsake when supported | `/imprints/` | Qualifying logs and completion in the app, then `/pricing/` for extras |
 | Read about data use | `/blog/privacy/nubo-privacy-architecture/` | `/privacy/`, `/privacy-policy/` |
 | Choose paper, the app or buttons | `/blog/tracking/physical-baby-tracker-vs-app/` | `/compare/#hardware`, `/compare/talli/`, `/device/` |
@@ -1551,6 +1563,24 @@ These are natural minis (500-700 words). Interleave between full posts for publi
 
 [2026-12-20] REVISED LOCALLY. Added a worked example and two next steps to each of the seven blog categories. Linked the first 12 weeks guide and related posts to feeding, sleep, caregiver, privacy and tracking resources. Kept the existing article URLs and publication dates. Deployment and Google recrawling are pending.
 
+[2026-12-22] BONUS. DONE. Added [Designing a second memory for tired parents](/blog/product/designing-a-second-memory-for-tired-parents/) and linked it from About. A sample bottle logged before midnight explains recent history, missed entries and what a caregiver can see after sync. Revised the Nubo Intelligence article to clarify that a suggested bottle amount is an editable starting point when logging a feed. Local changes only.
+
+[2026-12-22] DONE. Revised the 2027 comparisons with [Huckleberry](/blog/tracking/free-huckleberry-alternative/), [Nara Baby](/blog/tracking/free-nara-baby-alternative/) and [Baby Tracker by NIGHP](/blog/tracking/free-nighp-baby-tracker-alternative/). Each opens with a recommendation, then compares prices and explains when to stay or switch. Rechecked US prices against store listings and Nara’s published plans. The visible summaries also appear in Article structured data and both discovery files. A direct transfer from NIGHP remains unverified. Local changes only.
+
+[2026-12-22] BONUS. DONE. Added [Why Nubo doesn’t have an AI chatbot](/blog/product/why-nubo-doesnt-have-an-ai-chatbot/) and linked it from Nubo Intelligence. Verified the Nubo Noticed time periods, bottle composition and data checks against both apps. Automatic cross-correlation between feeds and sleep remains exploratory. Checked the static build, mobile and desktop layouts, keyboard navigation and the article without JavaScript. Local changes only.
+
+[2026-12-22] REVISED. Clarified the distinction between an open-ended chatbot and planned uses of large language models for specific tasks in Nubo Intelligence. Added a hypothetical feeding summary to explain limits on data access, use and disclosure. Local changes only.
+
+[2026-12-22] REVISED. Added on-device voice logging as a current example of a small language model in [Why Nubo doesn’t have an AI chatbot](/blog/product/why-nubo-doesnt-have-an-ai-chatbot/). Running every model on the device is a long-term goal. A saved transcript can still sync or be backed up. Local changes only.
+
+[2026-12-22] REVISED. Rewrote the chatbot article to answer the headline directly, explain the privacy and accuracy issues with open-ended chat, then show how Nubo Intelligence handles them. Local changes only.
+
+[2026-12-22] REVISED. Explained how an age-based answer can miss a change in an individual baby’s sleep. Nubo Noticed uses the baby’s own earlier records and skips comparisons when there is too little history. Local changes only.
+
+[2026-12-22] REVISED. Made medical hallucinations and missing clinical context the lead concerns in the chatbot article. Linked the World Health Organization’s guidance on health responses from large language models and clarified how Nubo can support a conversation with a child’s clinician. Local changes only.
+
+[2026-12-22] REVISED. Explained why Nubo leaves out freeform chat, how Nubo Noticed presents calculations using predefined wording and how parents can correct voice entries before saving. Checked the presentation and review code in both apps. Kept selective use of larger language models and the on-device goal distinct from current features. Local changes only.
+
 ---
 
 ## Summary Tracker
@@ -1591,3 +1621,5 @@ Original IDs, planned lengths and completion dates are retained. See the executi
 | BONUS | Free Home Screen widgets on iPhone | 4 | Mini | 500-800 | `DONE` | 2026-12-19 |
 | BONUS | How Nubo Intelligence helps before you ask | 4 | Mini | 500-800 | `DONE` | 2026-12-19 |
 | BONUS | How to stay connected with your baby in the NICU | 4 | Medium | 900-1,100 | `DONE` | 2026-12-20 |
+| BONUS | Designing a second memory for tired parents | 4 | Mini | 600-800 | `DONE` | 2026-12-22 |
+| BONUS | Why Nubo doesn’t have an AI chatbot | 4 | Short | 400-450 | `DONE` | 2026-12-22 |

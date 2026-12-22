@@ -1,0 +1,36 @@
+---
+title: "Why Nubo doesn’t have an AI chatbot"
+description: "Nubo weaves intelligence throughout the app without a freeform chatbot."
+datePublished: "2026-12-22"
+dateModified: "2026-12-22"
+author: "Nubo Team"
+category: "product"
+primaryKeyword: "AI chatbot"
+excerpt: "A chatbot can sound confident when its medical advice is wrong. Even accurate general guidance can be wrong for your baby."
+tags: ["Nubo Intelligence", "Nubo Noticed", "AI chatbot", "large language models", "on-device voice logging", "data privacy"]
+ogImage: "/images/family-social.jpg"
+---
+
+import { hasMondayNoticed } from '../../data/productFacts';
+
+An AI chatbot like ChatGPT uses a large language model (LLM) to generate replies in a conversation. A conversation about feeding totals can quickly turn into a request for medical advice.
+
+## The risk of medical advice in a baby tracker
+
+**A chatbot can invent a medical recommendation.** When a model presents made-up information as fact, that’s called a hallucination. The <a href="https://www.who.int/news/item/16-05-2023-who-calls-for-safe-and-ethical-ai-for-health%E2%81%A0" target="_blank" rel="noopener noreferrer">World Health Organization warns</a> that a chatbot can sound authoritative even when its health information contains serious errors.
+
+**A real recommendation can also be inappropriate for your child.** A general question about feeding may leave out that your baby was born early or has an individual feeding plan. An answer based on age alone could contradict instructions from your baby’s care team.
+
+Inside a baby tracker, a chatbot can appear to know your child’s full medical history. Even a complete log can’t replace your child’s clinician.
+
+**That’s why we don’t include a freeform chatbot in the Nubo app.**
+
+## How Nubo Intelligence works across the app
+
+We built [Nubo Intelligence](/blog/product/nubo-intelligence/) into the screens you already use. It is designed to be proactive and surface information before you know what to ask. For example, **Nubo Noticed calculates each trend on your phone.** It can compare estimated daily sleep over the last three completed days with the previous seven. It can perform cross-correlation to see whether daytime bottle totals and the next night’s first sleep stretch tend to vary together. There is no need to inject Large Language Models into this task.
+
+## Where language models fit
+
+Nubo already uses a small language model on your phone for [voice logging](/app/#voice). It interprets your spoken command and shows you the proposed entry. If the model gets it wrong, you can **correct or remove the entry before saving**. 
+
+We’ll use LLMs selectively for complex tasks, with strict limits on data access, use and sharing. We’ll define how to verify each result. We don’t think a freeform chatbot is the right way to use these models for baby tracking. **As small language models improve, our goal is to run every model on your phone.**

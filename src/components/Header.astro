@@ -3,17 +3,20 @@ import { links } from '../data/destinations';
 import { showCompareBar } from '../data/visibility.json';
 import { imprintsPlatforms, imprintsQualifier } from '../data/productFacts';
 import StoreLinks from './StoreLinks.astro';
+import SiteLogo from './SiteLogo.astro';
 import CompareBar from './CompareBar.astro';
 
 interface Props {
   ctaHref?: string;
   ctaLabel?: string;
+  desktopCtaLabel?: string;
   ctaExternal?: boolean;
 }
 
-const { ctaHref = links.downloads, ctaLabel = 'Get the app', ctaExternal = false } = Astro.props;
+const { ctaHref = links.downloads, ctaLabel = 'Get the app', desktopCtaLabel, ctaExternal = false } = Astro.props;
 const showStorePicker = !ctaExternal && ctaHref === links.downloads;
 const { pathname } = Astro.url;
+const home = pathname === '/';
 const comparePage = ['/', '/app/', links.huckleberry, links.nara, links.nighp].includes(pathname);
 const imprintPage = pathname === '/imprints/';
 const navLinks = [
@@ -27,10 +30,10 @@ const mobileLinks = [...navLinks, ['FAQ', '/faq/'], ['Contact', '/contact/']];
 ---
 
 <a class="skip-link" href="#main-content">Skip to content</a>
-<header class="site-header" id="site-header" data-placement="header">
+<header class:list={['site-header', { 'home-header': home }]} id="site-header" data-placement="header">
   <div class="container header-inner">
     <a href="/" class="logo" aria-label="Nubo Baby Tracker home">
-      <img src="/images/nubo-horizontal.svg" alt="Nubo" width="108" height="25" />
+      <SiteLogo brandOnMobile={home} />
     </a>
 
     <nav class="nav-links" aria-label="Main">
@@ -42,7 +45,12 @@ const mobileLinks = [...navLinks, ['FAQ', '/faq/'], ['Contact', '/contact/']];
     <a class="header-cta" href={ctaHref} target={ctaExternal ? '_blank' : undefined}
       rel={ctaExternal ? 'noopener noreferrer' : undefined}
       data-open-stores={showStorePicker ? '' : undefined}>
-      {ctaLabel}
+      {desktopCtaLabel ? (
+        <>
+          <span class="default-label">{ctaLabel}</span>
+          <span class="desktop-label">{desktopCtaLabel}</span>
+        </>
+      ) : ctaLabel}
     </a>
 
     <details class="mobile-menu">
@@ -88,6 +96,14 @@ const mobileLinks = [...navLinks, ['FAQ', '/faq/'], ['Contact', '/contact/']];
 )}
 
 <script>
+  const homeHeader = document.querySelector<HTMLElement>('.home-header');
+  if (homeHeader) {
+    const measure = () => document.documentElement.style.setProperty('--home-header-height', `${homeHeader.offsetHeight}px`);
+    measure();
+    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(homeHeader);
+    else window.addEventListener('resize', measure);
+  }
+
   const menus = document.querySelectorAll<HTMLDetailsElement>('#site-header details');
   const closeOutside = (event: Event) => {
     for (const menu of menus) {
@@ -107,7 +123,7 @@ const mobileLinks = [...navLinks, ['FAQ', '/faq/'], ['Contact', '/contact/']];
     menu.addEventListener('keydown', event => {
       if (event.key === 'Escape' && menu.open) {
         menu.open = false;
-        menu.querySelector('summary')?.focus();
+        menu.querySelector('summary')?.focus({ preventScroll: true });
       }
     });
   }
@@ -180,8 +196,7 @@ const mobileLinks = [...navLinks, ['FAQ', '/faq/'], ['Contact', '/contact/']];
     column-gap: 1rem;
   }
 
-  .logo { justify-self: start; }
-  .logo img { width: 98px; min-width: 64px; filter: brightness(0); }
+  .logo { justify-self: start; --logo-width: 98px; min-width: 64px; }
   .nav-links { display: none; }
 
   .header-cta, summary, .menu-panel a, .logo {
@@ -200,6 +215,48 @@ const mobileLinks = [...navLinks, ['FAQ', '/faq/'], ['Contact', '/contact/']];
   }
 
   .header-cta:hover { color: var(--color-brand); }
+  .desktop-label { display: none; }
+  @media screen and (width < 60rem) {
+    .home-header {
+      position: sticky;
+      top: 0;
+      border-bottom-color: #e8dccf;
+    }
+    .home-header .header-cta {
+      padding: .375rem 1rem;
+      color: white;
+      background: var(--color-brand);
+      border-radius: 2rem;
+      text-decoration: none;
+    }
+    .home-header .header-cta:hover { background: var(--color-brand-dark); }
+    .home-header summary { color: #44354a; }
+    .home-header .menu-panel {
+      position: absolute;
+      inset: 100% 0 auto;
+      padding-inline: var(--gutter);
+      background: var(--color-canvas);
+      border-top: 0;
+      border-bottom: 1px solid #e8dccf;
+      box-shadow: 0 .5rem 1rem #35233f14;
+      max-height: calc(100dvh - var(--home-header-height, 3.625rem) - .75rem);
+      color: #44354a;
+    }
+  }
+  @media screen and (min-width: 60rem) {
+    .site-header { border-bottom-color: #e8dccf; }
+    .nav-links { color: #44354a; }
+    .header-cta {
+      padding: .625rem 1.375rem;
+      color: white;
+      background: var(--color-brand);
+      border-radius: 2rem;
+      text-decoration: none;
+    }
+    .header-cta:hover { color: white; background: var(--color-brand-dark); }
+    .default-label { display: none; }
+    .desktop-label { display: inline; }
+  }
 
   summary {
     cursor: pointer;
@@ -293,7 +350,7 @@ const mobileLinks = [...navLinks, ['FAQ', '/faq/'], ['Contact', '/contact/']];
   @container header (width < 22rem) {
     .header-inner { column-gap: .75rem; }
     .header-cta { font-size: .9375rem; }
-    .logo img { width: 88px; }
+    .logo { --logo-width: 88px; }
   }
 
   @container header (width < 20rem) {
@@ -307,7 +364,7 @@ const mobileLinks = [...navLinks, ['FAQ', '/faq/'], ['Contact', '/contact/']];
 
   @container header (min-width: 64rem) {
     .header-inner { display: flex; min-height: 4.5rem; gap: 1.5rem; }
-    .logo img { width: 124px; }
+    .logo { --logo-width: 124px; }
     .mobile-menu { display: none; }
 
     .nav-links {

@@ -133,6 +133,18 @@ Blog quality gates:
 - Nubo is not a medical device. Do not imply diagnosis, treatment, cure, prevention, or clinical monitoring.
 - Use reassuring wording. Avoid copy that plants doubt about app or device reliability.
 
+## Editorial and design review
+
+Nubo is designed to be a second memory for tired parents. Review every new page, article, feature description, demo and tool with one question in mind. **What can the parent now stop doing, remembering or worrying about?**
+
+- Start with a real question a parent would ask a caregiver. Use plain language in headings, search terms, metadata and visible answers. Keep essential answers in static HTML.
+- Show the answer first. Put times, amounts and units together. Make recent history easy to reach across midnight, then offer longer comparisons to readers who need them.
+- Distinguish a recorded event, a calculation, an estimate and a reminder the parent chose. A missing entry tells us nothing about whether care happened.
+- Explain what stays private and what another person can see when someone chooses to share. Distinguish saving locally, backing up, sharing after sync and making a separate copy.
+- Try the task on a narrow screen and with a keyboard. Check that a parent can get an answer, correct a mistake and return to their place without reentering details.
+
+See the [editorial examples](content_strategy.md#reviewing-a-parents-question) and [design philosophy article](src/content/blog/designing-a-second-memory-for-tired-parents.mdx).
+
 ## Copy Rules
 
 - Do not use em dashes in copy, alt text, titles, metadata, or new documentation. Use commas, periods, colons, semicolons, or parentheses.

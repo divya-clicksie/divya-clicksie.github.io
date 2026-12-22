@@ -2,21 +2,16 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import StoreLinks from '../components/StoreLinks.astro';
-import EditorialPicture from '../components/EditorialPicture.astro';
-import { links, appStoreURL, playStoreURL } from '../data/destinations';
-import { media } from '../data/discoveryMedia';
-import { hasImprints, imprintsQualifier, hasForecasts, forecastsQualifier, onDevice } from '../data/productFacts';
 
 const title = 'About Nubo Baby Tracker | Why Divya Built Nubo';
-const description = 'Read why Divya built Nubo Baby Tracker for the feed you remember an hour later, and how the team behind the free iPhone and Android app writes its guides.';
+const description = 'Learn why Divya built Nubo Baby Tracker as a second memory for tired parents and how that goal guides the way we design the app.';
 const jsonLd = {
   '@type': 'AboutPage', name: title, description, url: 'https://www.nubotracker.com/about/',
   about: [{ '@id': 'https://www.nubotracker.com/#organization' }, { '@id': 'https://www.nubotracker.com/app/#app' }],
 };
 ---
 
-<BaseLayout title={title} description={description} jsonLd={jsonLd} ogImage="/images/voice-social.jpg">
+<BaseLayout title={title} description={description} jsonLd={jsonLd} ogImage="/images/family-social.jpg" stickyCtaVariant="none">
   <Header />
   <main id="main-content">
     <section class="intro">
@@ -26,159 +21,48 @@ const jsonLd = {
           <blockquote>“I was exhausted, overwhelmed, and constantly dropping the ball on tracking feeds and diapers.”</blockquote>
           <figcaption>Divya, mom, engineer and founder of Nubo</figcaption>
         </figure>
-        <div class="origin">
-          <p>You’ve just settled your baby. That’s when you remember the bottle you meant to log an hour ago. Divya built Nubo Baby Tracker for moments like that.</p>
-          <div>
-            <p>Free on iPhone and Android. Nubo Remote is optional.</p>
-            <StoreLinks placement="hero" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="container spread feed">
-      <div>
-        <h2>Forgot to log a bottle?</h2>
-        <p>When you have a hand free, you can tap <a class="text-link" href={links.quickLog}>Quick Log</a> as you go. If you remember later, tell Nubo what happened.</p>
-        <blockquote>“She had three ounces of formula at 2:14 AM.”</blockquote>
-        <img {...media['voice-review']} sizes="(min-width: 64rem) 448px, (min-width: 48rem) 42vw, (min-width: 32rem) 448px, 90vw" loading="lazy" />
-        <p>Check the amount, feed type and time before saving. In this example, you can log the bottle an hour later and still see <strong>2:14&nbsp;AM</strong> on the timeline. <a class="text-link" href={links.voice}>Voice logging in English</a> is free and works offline.</p>
-        <p>Taking turns? <a class="text-link" href="/caregivers/">Invite unlimited caregivers</a> for free. Sign in separately and sync online so the next person can check the last feed while you sleep. <a class="text-link" href="/privacy/#sharing">Saved transcripts can sync too.</a></p>
-      </div>
-      <figure class="portrait">
-        <div>
-          <EditorialPicture art="why-life-signature" sizes="(min-width: 80rem) 550px, (min-width: 48rem) 43vw, (min-width: 40rem) 580px, 90vw" />
-        </div>
-        <figcaption>Illustration of a parent and newborn</figcaption>
-      </figure>
-    </section>
-
-    <section class="week">
-      <div class="container spread">
-        <div>
-          <h2>Did that afternoon nap happen every day?</h2>
-          <p>Look at Friday and Saturday around <strong>3&nbsp;PM</strong>. On both days, a purple band marks a nap. Sunday’s blank space just means there’s no record of sleep at that time.</p>
-          <p>Compare your baby’s <a class="text-link" href={links.sleep}>sleep history</a> across days for free. Want to see where feeds fit between naps? Daily Rhythm with <a class="text-link" href={links.plus}>Nubo Plus</a> shows both on one timeline.</p>
-          {hasImprints && <p>See how a full month of sleep logs can become a keepsake in <a class="text-link" href="/imprints/">Nubo Imprints{onDevice(imprintsQualifier)}</a>. Each design needs qualifying logs and a completed period.</p>}
-          {hasForecasts && <p>Free <a class="text-link" href={links.sleep}>Sleep Forecasts{onDevice(forecastsQualifier)}</a> can estimate when to wind down with a recent wake on this phone and enough similar sleep history. Estimates start at 3 months, or 3 months after the due date for babies born early. They end before 19 months from birth.</p>}
-        </div>
-        <figure>
-          <figcaption>Free daily sleep rhythm <span>Sample week</span></figcaption>
-          <img {...media['journal-rhythm']} sizes="(min-width: 52rem) 360px, (min-width: 48rem) 42vw, (min-width: 25rem) 360px, 90vw" loading="lazy" />
-        </figure>
-      </div>
-    </section>
-
-    <section id="editorial" class="container spread editorial">
-      <div>
-        <h2>Who writes our guides?</h2>
-        <p>The Nubo Team at Clicksie LLC makes the app and writes our <a class="text-link" href="/guides/">guides</a> and <a class="text-link" href="/blog/">articles</a>.</p>
-        <a href="/contact/" class="text-link action">Send a correction <span aria-hidden="true">→</span></a>
-      </div>
-      <div>
-        <p>Our <a class="text-link" href="/compare/">comparisons</a> link to the other apps’ own materials. We distinguish the features they describe from the ones we’ve tried with fictional logs.</p>
-        <p>For questions about feeding and sleep, we link to pediatric and public health sources alongside the guidance. You can see an example in our <a class="text-link" href="/blog/feeding/newborn-feeding-schedule/">newborn feeding guide</a>. Ask your own clinician about your baby’s care.</p>
-      </div>
-    </section>
-
-    <section class="stores">
-      <div class="container spread">
-        <div>
-          <img src="/apple-touch-icon.png" width="72" height="72" loading="lazy" alt="" />
-          <h2>Find Nubo by Clicksie LLC</h2>
-          <p>Look for these names in your store. <a class="text-link" href={links.releases}>Check phone requirements</a>.</p>
-        </div>
-        <div>
-          <a class="listing" href={appStoreURL} target="_blank" rel="noopener noreferrer">
-            App Store <span class="text-link">Baby Tracker: Nubo Newborn Log <span aria-hidden="true">↗</span></span>
-          </a>
-          <a class="listing" href={playStoreURL} target="_blank" rel="noopener noreferrer">
-            Google Play <span class="text-link">Nubo: Voice Baby Tracker &amp; Log <span aria-hidden="true">↗</span></span>
-          </a>
-          <a href="/contact/" class="text-link action">Contact the Nubo team <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="extras">
-          <p><a class="text-link" href={links.plus}>Nubo Plus</a> adds Auto Reminders and CSV exports to the free app. The <a class="text-link" href="/alexa/">Alexa skill</a> needs Plus, a linked account and an internet connection to Amazon’s service.</p>
-          <p><a class="text-link" href="/device/">Nubo Remote</a> is a separate device with dedicated buttons for feeds, sleep and diaper changes. It syncs with a paired phone over Bluetooth.</p>
-        </div>
+        <section class="origin" id="philosophy">
+          <h2>A second memory for tired parents</h2>
+          <p>When you’ve barely slept, you might remember giving your baby a bottle but have no idea whether it was 20 minutes ago or two hours ago.</p>
+          <p>Divya built Nubo Baby Tracker to remember what you log, work out how much time has passed and help the next caregiver pick up where you left off.</p>
+          <p>We want you to be able to check the last feed, put your phone down and give your baby your attention. When we design a feature, we ask what you can stop keeping track of in your head.</p>
+          <a class="text-link action" href="/blog/product/designing-a-second-memory-for-tired-parents/">Read about Nubo’s design philosophy <span aria-hidden="true">→</span></a>
+        </section>
       </div>
     </section>
   </main>
-  <Footer />
+  <Footer showStores={false} />
 </BaseLayout>
 
 <style>
-  .intro, .stores { background: var(--color-canvas); }
-  .intro .container, .spread { padding-block: var(--section-space); }
-  .intro .container { padding-top: clamp(1.75rem, 4.5vw, 4rem); }
-  .container { max-width: 40rem; }
+  .intro { background: var(--color-canvas); }
+  .container { max-width: 56rem; padding-block: clamp(1.75rem, 4.5vw, 4rem) var(--section-space); }
   h1 { font-size: clamp(1.75rem, 3.1vw, 2.75rem); letter-spacing: -.04em; }
   #story { padding-block: clamp(1.5rem, 3.4vw, 3rem); }
   blockquote { font: italic clamp(1.875rem, 7.9vw, 3.375rem)/1.15 var(--font-speech); letter-spacing: -.03em; text-wrap: pretty; }
-  #story figcaption, .origin div p, .week figcaption {
+  figcaption {
+    margin-top: 1.25rem;
     color: var(--color-brand-dark);
     font: 700 clamp(1rem, 1.45vw, 1.1875rem)/1.35 var(--font-display);
     text-wrap: pretty;
   }
-  #story figcaption { margin-top: 1.25rem; }
-  .origin { display: grid; gap: 1.25rem; border-top: 1px solid var(--color-border); padding-top: 1.375rem; }
-  .origin > p { font-size: clamp(1.09375rem, 1.65vw, 1.375rem); line-height: 1.5; }
-  .origin div p { margin-bottom: .75rem; }
-  .spread { display: grid; gap: 1.5rem; align-items: center; }
-  .spread > *, .origin > * { min-width: 0; }
+  .origin { border-top: 1px solid var(--color-border); padding-top: clamp(1.375rem, 3vw, 2.5rem); }
   h2 { font-size: clamp(1.875rem, 3.55vw, 3rem); line-height: 1.1; letter-spacing: -.04em; }
-  p { text-wrap: pretty; max-width: 50ch; }
-  p + p, h2 + p, .feed img + p { margin-top: 1rem; }
-  .feed blockquote { margin-block: 1.25rem .875rem; color: var(--color-formula-ink); font-size: clamp(1.625rem, 2.4vw, 2.25rem); text-wrap: balance; }
-  .feed > div > img { width: min(100%, 28rem); }
-  .portrait div { aspect-ratio: 1.25; }
-  .portrait figcaption { font-size: .9375rem; color: var(--color-text-secondary); margin-top: .5rem; }
-  .week { background: #f4effb; }
-  .week figure { width: min(100%, 22.5rem); justify-self: center; }
-  .week figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .25rem .5rem; margin-bottom: .875rem; font-size: 1rem; }
-  .week strong, .week figcaption { color: var(--color-sleep); }
-  .editorial { align-items: start; }
+  p { text-wrap: pretty; max-width: 65ch; margin-top: 1rem; }
   .action { display: inline-flex; align-items: center; gap: .625rem; min-height: 44px; margin-top: .625rem; font-size: 1rem; }
-  .stores img { border-radius: 22%; margin-bottom: 1rem; }
-  .extras { border-top: 1px solid var(--color-border); padding-top: 1.5rem; }
-  .listing { display: grid; gap: .3rem; font-size: 1rem; padding-block: .875rem; border-top: 1px solid var(--color-border); }
-  .listing .text-link { font-size: 1.125rem; line-height: 1.45; }
-  .listing:hover .text-link { color: var(--color-brand-dark); text-decoration-thickness: .125em; }
 
   @media (min-width: 48rem) {
-    .container { max-width: var(--content-width); }
-    #story blockquote { font-size: clamp(2.5rem, 5.2vw, 4.125rem); text-wrap: balance; }
-    .spread, .origin { grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: clamp(2rem, 6vw, 5.5rem); }
-    .origin { grid-template-columns: 1.3fr 1fr; align-items: center; padding-top: clamp(1.5rem, 3vw, 2.5rem); }
-    .portrait { grid-area: 1/1; }
-    .portrait div { aspect-ratio: 1; }
-    .extras { grid-column: 1/-1; display: grid; grid-template-columns: subgrid; margin-top: .875rem; }
-    .extras p { margin: 0; }
+    blockquote { text-wrap: balance; }
   }
 
   @media print {
     main { font-size: 11pt; line-height: 1.45; }
-    .container { max-width: none; padding-inline: 0; }
-    .intro .container, .spread { padding-block: .875rem; }
+    .container { max-width: none; padding: .875rem 0; }
     h1 { font-size: 23pt; }
     h2 { font-size: 18pt; }
     #story { padding-block: 1.25rem; }
-    #story blockquote { font-size: 28pt; }
-    .origin, .feed { display: block; }
-    .origin div p, p + p, h2 + p { margin-top: .625rem; }
-    .feed > div { max-width: 42rem; }
-    .feed p { max-width: 68ch; }
-    .portrait, .stores img { display: none; }
-    .spread { gap: 1rem 1.5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .week { break-before: page; }
-    .week .spread { grid-template-columns: 1fr 15.5rem; }
-    .week figcaption, .listing, .action { font-size: 10pt; }
-    .listing .text-link { font-size: 11pt; }
-    .listing { padding-block: .5rem; }
-    .action { min-height: 0; }
-    .editorial, .stores { border-top: 1px solid var(--color-border); }
-    .editorial { grid-template-columns: .8fr 1.2fr; }
-    .extras { display: grid; grid-column: 1/-1; grid-template-columns: subgrid; padding-top: .75rem; margin: 0; }
-    .extras p { margin: 0; }
+    blockquote { font-size: 28pt; }
+    p { margin-top: .625rem; }
+    .action { min-height: 0; font-size: 10pt; }
   }
 </style>

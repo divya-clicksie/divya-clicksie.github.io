@@ -1,13 +1,13 @@
 ---
-title: "Nara Baby vs Nubo after the free trial"
-description: "See what stays free after Nara Baby’s trial, compare family plans and follow the steps to import a Nara Baby CSV into Nubo on iPhone or Android."
+title: "Nara Baby vs Nubo after the free trial (2027)"
+description: "Is Nara Baby still free after seven days? Compare family plans, pumping privacy and journal features, then see how to import a Nara Baby CSV into Nubo."
 datePublished: "2026-09-20"
-dateModified: "2026-12-20"
+dateModified: "2026-12-22"
 author: "Nubo Team"
 category: "tracking"
 primaryKeyword: "Nara Baby’s seven-day trial"
 hideNextStep: true
-excerpt: "Nara Baby’s family plan covers baby tracking and a pregnancy and postpartum journal. If you mainly share feeds, sleep and diapers, Nubo lets you keep logging for free and bring over supported Nara records."
+excerpt: "After Nara Baby’s seven-day trial, Nubo is our pick for free family tracking. We’d keep Nara Baby if you use its pregnancy and postpartum journal."
 tags: ["Nara Baby vs Nubo", "free Nara Baby alternative", "Nara Baby CSV", "Nara Baby family plan"]
 ---
 
@@ -18,15 +18,21 @@ import ComparisonLink from '../../components/ComparisonLink.astro';
 import { offers } from '../../data/competitorFacts';
 import { onDevice, pumpingQualifier, hasNursingControls, nursingQualifier } from '../../data/productFacts';
 
+<ComparisonTable pair="nara" />
+
+## Should you choose Nara Baby or Nubo?
+
+**Choose Nubo if you mainly use the log to hand off care.** When a sitter takes over, they can check the last nap and add a bottle from their own phone. You can invite as many caregivers as you need for free. Pumping sessions you log while signed in stay private.
+
+**Choose Nara Baby if you want to keep your own journal alongside your baby’s log.** Its <ComparisonLink source="napp">pregnancy and postpartum tools</ComparisonLink> include mood notes, photos and appointment reminders. Nubo doesn’t offer a pregnancy journal. If you already paid for lifetime access, you can keep adding entries in Nara without another payment.
+
+**If you need a spreadsheet every week, factor in exports.** You can export your Nara Baby history for free. Importing supported Nara records into Nubo is free too, but exporting new Nubo entries requires [Nubo Plus](/pricing/#plus).
+
 ## Is Nara Baby free after seven days?
 
 **You can still read and export your logs for free.** <ComparisonLink source="nfaq">Nara Baby’s seven-day trial</ComparisonLink> starts with your first entry and ends without an automatic charge. Once it ends, your family needs a plan to add another feed, nap or diaper.
 
-If you mainly use Nara to share a log, you can keep adding feeds, naps and diapers for free in Nubo. You can also [bring over supported Nara entries](#import-from-nara-baby) on iPhone and Android.
-
-If you already bought lifetime access and use Nara’s postpartum journal, you may prefer to keep everything together in Nara.
-
-<ComparisonTable pair="nara" />
+You can [bring supported Nara entries into Nubo](#import-from-nara-baby) on iPhone and Android. Save the original file so you can check your history after the move.
 
 ## Import from Nara Baby
 
@@ -44,16 +50,16 @@ If you already bought lifetime access and use Nara’s postpartum journal, you m
 
 One <ComparisonLink source="nfaq">Nara Baby plan</ComparisonLink> covers everyone you invite, including grandparents and sitters. If you use Nara Baby for 11 months or more, paying {offers.nara.lifetime} once costs less than paying {offers.nara.monthly} each month. Lifetime access covers future children for the life of the app.
 
-Nubo includes [unlimited caregivers](/caregivers/#invite) with separate sign-ins. When the optional Plus Preview ends, your family can still add entries, see history and sync for free. **Exporting a new CSV from Nubo requires [Plus](/pricing/#plus).** Nara lets you export even after you stop paying.
+Nubo includes [unlimited caregivers](/caregivers/#invite) with separate sign-ins. After the optional Plus Preview ends, your family can still add entries, see history and sync for free.
 
 ## Pregnancy journals and pumping privacy
 
-Nara’s <ComparisonLink source="napp">pregnancy and postpartum tools</ComparisonLink> let you keep photos, mood notes and appointment reminders alongside baby tracking. Keep your Nara journal handy. Your baby’s export may leave out photos and notes about your own recovery.
+Keep your Nara journal handy when switching. Your baby’s export may leave out photos and notes about your own recovery.
 
 In Nubo, [private pumping](/exclusive-pumping/) is free when you sign in {pumpingQualifier || 'on iPhone or Android'}. If you pump 4 oz and your baby drinks 3 oz, log the bottle separately. Your partner sees the 3 oz feed after sync. The 4 oz pumping session stays in your account.
 
 <PumpingExample caption="A fictional example in Nubo. With separate sign-ins, your partner can check the bottle without seeing your output." />
 
-<ComparisonLink source="nfaq">Nara describes full access for invited family members</ComparisonLink>. We couldn’t verify which pumping details they see. Check a sample entry on both phones before sharing.
+Nara Baby gives <ComparisonLink source="nfaq">invited caregivers full access to family records</ComparisonLink>. You can log pumping sessions, but you can’t keep them private from other caregivers in the family.
 
 {hasNursingControls && <p>For nursing{onDevice(nursingQualifier)}, the Nubo profile owner can let a caregiver see <a href="/caregivers/#nursing">total nursing time</a> while hiding the time per side for sessions someone else logged.</p>}

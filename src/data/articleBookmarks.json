@@ -218,6 +218,9 @@
     "during-dinner-ask-alexa": ["alexa-hands-free-logging-when-tapping-is-not-an-option"],
     "when-the-week-ends": ["the-compound-effect-more-data-less-effort"]
   },
+  "nubo-intelligence": {
+    "how-nubo-suggests-a-bottle-amount-when-logging": ["how-nubo-predicts-a-feed-volume-as-you-enter-it"]
+  },
   "phone-hand-mode-one-handed": {
     "move-the-button-with-phone-hand": ["the-thumb-zone-is-smaller-than-you-think", "what-phone-hand-mode-does", "micro-fumbles-add-up"],
     "when-you-have-no-hands-free": ["multiple-input-surfaces-one-solved-problem"]

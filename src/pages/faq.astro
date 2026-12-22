@@ -6,7 +6,7 @@ import StoreLinks from '../components/StoreLinks.astro';
 import { amazonURL, links } from '../data/destinations';
 import {
   onDevice, hasForecasts, forecastsQualifier, hasNursingControls, nursingQualifier, hasPlusSharing,
-  pumpingQualifier, hasImprints, imprintsQualifier, hasHuckleberryImport, huckleberryQualifier,
+  pumpingQualifier, productFacts, hasImprints, imprintsQualifier, hasHuckleberryImport, huckleberryQualifier,
 } from '../data/productFacts';
 
 const title = 'Nubo Baby Tracker FAQ | App, Sharing, Plus and Remote Help';
@@ -77,7 +77,7 @@ const groups = [
       },
       {
         q: 'How does Temporary Caregiver Access work?',
-        a: 'It’s free on iPhone and Android. As the profile owner, choose Temporary, set a duration and decide whether to share recent logs before showing the QR code. The time starts when the caregiver joins. Once the time is up, reopen Nubo on the same phone while online. Nubo removes the caregiver automatically. Their phone updates when it syncs.',
+        a: `It’s free on iPhone and Android. As the profile owner, choose Temporary, set a duration and decide whether to share recent logs before showing the QR code. ${productFacts.temporaryCaregiverAccess.caveat}`,
       },
       {
         q: 'What can my sitter see?',

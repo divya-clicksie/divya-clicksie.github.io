@@ -24,8 +24,8 @@ const phrases = [
         <span aria-hidden="true">›</span>
       </a>
       <h2 id="voice-title">Missed a few logs? <span>Catch up by voice.</span></h2>
-      <p>Pause between events. Review your entries, then save them all with one tap.</p>
-      <p class="note">Voice logging is free in English. Your phone processes speech, even offline.</p>
+      <p>Describe your morning in one recording. Here, Nubo turns it into six entries you can review and save together.</p>
+      <p class="note">Voice logging is free and runs entirely on your phone. No internet connection needed.</p>
     </div>
 
     <div class="stage">
@@ -49,8 +49,9 @@ const phrases = [
 
     <div class="playback" hidden>
       <div class="captions" aria-hidden="true">
-        {phrases.map(({start, text}, index) => (
-          <span data-start={start} class:list={{ current: index === 0 }}>{text}</span>
+        <span class="prompt current">Play the full morning log.</span>
+        {phrases.map(({start, text}) => (
+          <span data-start={start}>{text}</span>
         ))}
       </div>
       <div class="controls" role="group" aria-label="Voice demo playback">
@@ -85,8 +86,10 @@ const phrases = [
   const toggle = controls.querySelector('button.toggle')!;
   const seek = controls.querySelector('input')!;
   const time = controls.querySelector('.time')!;
+  const prompt = controls.querySelector('.prompt')!;
   const captions = [...controls.querySelectorAll<HTMLElement>('[data-start]')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const desktop = matchMedia('(min-width: 60rem)');
   let autoPlay = !reduced.matches;
 
   function updateTime() {
@@ -97,14 +100,17 @@ const phrases = [
     seek.value = String(seconds);
     seek.setAttribute('aria-valuetext', elapsed + ' of ' + total + ' seconds');
     seek.style.setProperty('--progress', (seconds / Number(seek.max)) * 100 + '%');
+    const beforePlay = video.paused && seconds === 0;
+    prompt.classList.toggle('current', beforePlay);
     captions.forEach((caption, i) => {
       const next = captions[i + 1];
-      caption.classList.toggle('current', seconds >= Number(caption.dataset.start) &&
+      caption.classList.toggle('current', !beforePlay && seconds >= Number(caption.dataset.start) &&
         (!next || seconds < Number(next.dataset.start)));
     });
   }
 
   function updatePlay() {
+    updateTime();
     toggle.classList.toggle('playing', !video.paused);
     toggle.setAttribute('aria-label', video.paused ? 'Play voice demo' : 'Pause voice demo');
   }
@@ -156,7 +162,7 @@ const phrases = [
     const stacked = matchMedia('(width < 48rem)');
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) video.pause();
-      else if (autoPlay && entry.intersectionRatio >= (stacked.matches ? .99 : .65)) play();
+      else if (autoPlay && !desktop.matches && entry.intersectionRatio >= (stacked.matches ? .99 : .65)) play();
     }, { threshold: [0, .65, .99] });
     observer.observe(video);
   }
@@ -324,6 +330,16 @@ const phrases = [
     .playback { grid-area: 3 / 2; margin-top: 1.5rem; }
     .captions { font-size: clamp(1.375rem, 2.1vw, 1.875rem); }
     .controls { margin-top: 1.25rem; }
+  }
+  @media screen and (min-width: 60rem) {
+    .layout { column-gap: 3rem; padding: 3rem; }
+    .stage { width: min(22vw, clamp(13rem, 31svh, 16.5rem)); }
+    h2 { font-size: clamp(2.25rem, 3.7vw, 3.25rem); }
+    .intro p { font-size: 1.1875rem; }
+    .intro .note { font-size: 1rem; }
+    .playback { margin-top: 1rem; }
+    .captions { font-size: 1.5rem; }
+    .controls { margin-top: .75rem; }
   }
   @media print { .voice-demo { display: none; } }
 </style>

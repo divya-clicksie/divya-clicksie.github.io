@@ -20,7 +20,8 @@ type Panel =
   | { kind: 'allergens' }
   | { kind: 'rhythm' }
   | { kind: 'growth' }
-  | { kind: 'intelligence'; rows: [action: string, result: string][] }
+  | { kind: 'interrupted-nap' }
+  | { kind: 'temporary-access' }
   | { kind: 'checklist'; items: string[] }
   | { kind: 'imprints' }
   | { kind: 'pumping'; label: string; sessions: { start: number; minutes: number; left: number; right: number }[] }
@@ -44,16 +45,13 @@ const profiles = (second: Row) => demo('Switch profiles',
 
 export const homeDemos = {
   yawn: hasForecasts
-    ? demo('From one nap to the next', nap, screen(media['sleep-window'], 'After the 9:55 AM wake-up'))
+    ? demo('Last nap and next nap estimate', nap, screen(media['sleep-window'], 'After the 9:55 AM wake-up'))
     : demo('A 41-minute nap', nap),
   'voice-newborn': demo('“Ella had three ounces of formula at 2... 10 minutes later she had a wet diaper.”',
     { kind: 'entry', label: 'Formula', icon: 'bottle', time: '2:00', amount: '3 oz' },
     { kind: 'entry', label: 'Wet diaper', icon: 'pee', time: '2:10' }),
-  'why-life-signature': demo('Built into the little things.', { kind: 'intelligence', rows: [
-    ['Log a brief wake-up', 'Keeps both stretches of sleep together as one session.'],
-    ['Jot down an observation', 'Creates a title and adds relevant tags on your phone.'],
-    ['Start a bottle entry', 'Suggests an amount based on similar recent feeds.'],
-  ] }),
+  'why-life-signature': demo('One nap, one short break', { kind: 'interrupted-nap' }),
+  'share-unlimited': demo('Your sitter joins at 5 PM', { kind: 'temporary-access' }),
   'pump-sides': demo('Two separate records',
     { kind: 'pumping', label: 'Only you', sessions: [
       { start: 15 * 60 + 50, minutes: 15, left: 1.8, right: 2 },
@@ -64,24 +62,24 @@ export const homeDemos = {
       { start: 11 * 60 + 45, ounces: 2.25 },
       { start: 7 * 60 + 30, ounces: 2 },
     ] }),
-  handoff: demo('One nap, two phones',
+  handoff: demo('A shared nap timer',
     { kind: 'nap', label: 'You start the timer on iPhone', phone: 'iphone' },
     { kind: 'nap', label: 'Grandma stops it on Android', phone: 'android' }),
   'sleep-mandala': demo('', { kind: 'imprints' }),
   'voice-review': demo('', { kind: 'formula' }),
   'nursing-clock': demo('Finished on the right', { kind: 'nursing' }),
-  watch: demo('Log from your wrist.', { kind: 'watch' }),
+  watch: demo('Apple Watch controls', { kind: 'watch' }),
   'offline-flight': demo('Saved on your phone.',
     { kind: 'entry', label: 'Formula', icon: 'bottle', time: '8:45 AM', amount: '3 oz' },
     { kind: 'entry', label: 'Wet diaper', icon: 'pee', time: '9:02 AM' },
     { kind: 'entry', label: 'Sleep', icon: 'sleep', time: '9:14 AM – 9:55 AM', amount: '41m' }),
-  'ember-night': demo('Same logs, different light.', { kind: 'appearance' }),
+  'ember-night': demo('Compare display modes', { kind: 'appearance' }),
   diapers: demo('Yesterday’s diaper log', example('Logged by you, Dad and Grandma',
     ['Wet', '7 diapers'], ['Dirty', '3 diapers'])),
   'twins-pair': profiles(['Sleep', 'Awake', 'Last nap ended at 9:55 AM']),
-  'food-face': demo('The first spoonful', example('Food journal', ['Sweet potato', 'Dec 6', '12:15 PM'], ['Observation', '', 'Wrinkled her nose, then reached for the spoon.'])),
+  'food-face': demo('First taste of sweet potato', example('Food journal', ['Sweet potato', 'Dec 6', '12:15 PM'], ['Observation', '', 'Reached for the spoon after the first bite.'])),
   rhythm: demo('', { kind: 'rhythm' }),
-  milestones: demo('Watch the rings close as your baby grows.', { kind: 'milestones' }),
+  milestones: demo('Milestones logged by age', { kind: 'milestones' }),
   'growth-door': demo('', { kind: 'growth' }),
   'notice-look': demo('Daily bottle totals', example('Nubo Noticed', ['Last week', '20 oz', 'Daily average'], ['This week', '24 oz', 'Daily average'])),
   'alexa-hands': demo('“Alexa, tell Newborn Tracker that my child had three ounces of formula.”', bottle),
@@ -93,7 +91,7 @@ export const homeDemos = {
     'Your baby’s logs live on your phones. We don’t keep a copy on our servers.',
     'No Nubo account required to get started, even with Nubo Plus.',
     'No ads, even in the free app.',
-    'We never sell or rent your baby’s data. Period.',
+    'We never sell or rent your baby’s data.',
     'Optional backups are encrypted and stored in your own iCloud or Google Drive.',
     'When you share with caregivers, our servers may temporarily hold encrypted entries until they’re delivered to the people you approve.',
   ] }),
@@ -102,13 +100,13 @@ export const homeDemos = {
   onehand: demo('Move the bottle button', example('Quick Actions · Phone Hand', ['Right hand', 'Formula'], ['Left hand', 'Formula'])),
   'milk-stats': demo('Today’s bottles', example('Journal', ['7:15 AM', '3 oz'], ['10:30 AM', '4 oz'], ['Total', '7 oz'])),
   'widget-home': demo('', { kind: 'widget-gallery' }),
-  'share-shift': demo('The same bottle', screen(media['handoff-owner'], 'Your iPhone'), screen(media['handoff-partner'], 'Your partner’s Android after sync')),
+  'share-shift': demo('A shared bottle entry', screen(media['handoff-owner'], 'Your iPhone'), screen(media['handoff-partner'], 'Your partner’s Android after sync')),
   'message-note': demo('', { kind: 'messages' }),
   noaccount: demo('First feed on this phone', screen(media['quick-formula-tapped'], 'Quick Actions'), bottle),
   'average-missing': demo('Six days with logs', example('Formula · This week', ['Wednesday', 'No logs', 'Skipped'], ['Thursday', '150 mL', 'Included'], ['Daily average', '550 mL', '3,300 mL over 6 days'])),
-  'nursing-secret': demo('One feed, two views', screen(media['nursing-detail'], 'Full details'), screen(media['nursing-total'], 'Total only')),
+  'nursing-secret': demo('Nursing privacy settings', screen(media['nursing-detail'], 'Full details'), screen(media['nursing-total'], 'Total only')),
   'shot-date': demo('A note from the visit', example('Vaccine log', ['Hepatitis B', 'Dec 6', 'Morning appointment'])),
-  tummy: demo('One verse together', example('Tummy time', ['10:30 AM', '1 min', 'Smiled during the first verse of our song.'])),
+  tummy: demo('A one-minute session', example('Tummy time', ['10:30 AM', '1 min', 'Looked up when I started singing.'])),
   sounds: demo('', { kind: 'sounds' }),
   'live-glance': demo('Without unlocking your phone.', { kind: 'live-activities' }),
   backup: demo('Before switching phones', example('iCloud backup', ['Last backup', 'Today', '8:15 AM'])),
@@ -118,14 +116,14 @@ export const homeDemos = {
     ['Wet diapers', '6 or more a day', 'If you count fewer than six in 24 hours, call your baby’s doctor.'])),
   reminders: demo('Two hours after the feed', example('Formula · 2-hour reminder', ['Bottle logged', '10:10 AM'], ['Reminder', '12:10 PM'])),
   vault: demo('', { kind: 'vault' }),
-  reading: demo('Three times before lunch', example('Reading', ['The Yellow Duck', '11:15 AM', 'Asked for the duck book again!'])),
+  reading: demo('A reading note', example('Reading', ['The Yellow Duck', '11:15 AM', 'We read this book twice before lunch.'])),
   bath: demo('Last night’s bath', example('Shared timeline', ['Bath', '7:05 PM', 'Yesterday · Logged by Sam'])),
   'safe-wait': demo('Choose an allergen', { kind: 'allergens' }),
   'children-more': profiles(['Bath', '7:05 PM', 'Logged by Sam']),
   medicine: demo('Looking up a dose', example('Medicine log', ['Acetaminophen', '2:14 AM', 'December 6'])),
-  'expect-grin': demo('Found those toes', example('Playtime', ['Peekaboo', '3:30 PM', 'Pulled off both socks and giggled.'])),
+  'expect-grin': demo('A playtime note', example('Playtime', ['Peekaboo', '3:30 PM', 'She laughed when I uncovered my face.'])),
   colors: demo('Colorful mode', example('Quick Actions', ['Sleep', '41 min'], ['Formula', '3 oz'], ['Diaper', 'Wet'])),
-  bag: demo('A little outing', example('Walk', ['4:20 PM', '10 min', 'Smiled at the neighbor’s dog by the mailbox.'])),
+  bag: demo('A ten-minute walk', example('Walk', ['4:20 PM', '10 min', 'Walked to the park and back.'])),
   advanced: demo('Growth views', example('Growth', ['Weight', '5 kg'], ['Length', '57 cm'], ['Chart', 'Weight for length'])),
   'voice-mic': demo('A saved voice entry', screen(media['voice-result'], 'Your words and the bottle amount')),
   preferences: demo('Sleep first, then bottles', example('Quick Actions', ['Sleep', '41 min'], ['Formula', '3 oz'], ['Diaper', 'Wet'])),

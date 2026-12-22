@@ -123,12 +123,6 @@ export const topics: Record<Category, Topic> = {
 // The article keeps its original address. Its public preview, lists and schema
 // should describe the same app capabilities as the rendered article.
 export function postData(post: Post): Post['data'] {
-  if (hasForecasts && post.slug === 'free-huckleberry-alternative') {
-    return {
-      ...post.data,
-      excerpt: `Both apps let you share a log for free. Huckleberry’s paid SweetSpot starts at two months adjusted age. Nubo offers free nap estimates ${forecastsQualifier || 'on iPhone and Android'} from 3 through 18 months with enough sleep history.`,
-    };
-  }
   if (post.slug === 'pumping-tracker-private-data') {
     const platform = pumpingQualifier || 'on iPhone and Android';
     const access = `Sign in to Nubo ${platform} for free private pumping.`;
@@ -159,6 +153,7 @@ const portraits: Partial<Record<string, EditorialArt>> = {
   'cluster-feeding-what-it-is': 'nursing-secret',
   'co-parenting-newborn-tracking': 'caregivers-newborn',
   'contact-napping-newborn': 'voice-whisper',
+  'designing-a-second-memory-for-tired-parents': 'morning-handoff',
   'eat-play-sleep-routine-newborns': 'tummy',
   'exclusive-pumping-return-to-work': 'bag',
   'exclusive-pumping-tracker': 'pump-sides',
@@ -177,6 +172,7 @@ const portraits: Partial<Record<string, EditorialArt>> = {
   'staying-connected-with-your-baby-in-the-nicu': 'privacy-yours',
   'track-feeding-sleep-diapers-first-12-weeks': 'growth-door',
   'what-to-expect-age-specific-guidance': 'expect-month',
+  'why-nubo-doesnt-have-an-ai-chatbot': 'using-nubo',
   'why-track-baby-sleep-feeds-diapers': 'laugh-washer',
 };
 

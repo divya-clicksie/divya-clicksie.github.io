@@ -5,17 +5,17 @@ import {
 import { amount, count, duration, find, initialPhones, names, renderPhone, switchLabel, tallScreen, time, type Phone } from './screens';
 
 const cardOrder: Record<Person, Card[]> = {
-  Mom: ['sleep', 'nursing', 'formula', 'diaper', 'bath'],
+  Mom: ['formula', 'sleep', 'nursing', 'diaper', 'bath'],
   Dad: ['sleep', 'diaper', 'bath', 'formula', 'nursing'],
   Grandma: ['formula', 'diaper', 'sleep', 'bath', 'nursing'],
 };
 
 const tips = [
-  ['Your turn to try another phone.', 'Choose a caregiver. Each phone remembers its own screen.'],
-  ['How long was that nap?', 'Tap the sleep card for the last 24 hours.'],
-  ['Try logging a bottle.', 'Tap the bottle again to add to the same feed.'],
-  ['Curious about the last week?', 'Open Journal and choose a day.'],
-  ['Take a peek without unlocking.', 'Lock a phone to preview Live Activities.'],
+  ['Try logging a bottle.', 'Tap the bottle icon in Quick Actions. Check the update on another phone.'],
+  ['Choose another caregiver’s phone.', 'Each phone remembers its own screen.'],
+  ['How long was Ella’s last nap?', 'Tap the Sleep card in Quick Actions to see the last 24 hours.'],
+  ['How much formula did Ella drink?', 'Open Journal and choose Bottles to see the amount logged each day.'],
+  ['Check the last feed without unlocking.', 'Lock a phone to preview Live Activities.'],
   ['Try nursing on Mom’s phone.', 'Mom can switch sides. Dad and Grandma see the total time.'],
 ];
 
@@ -180,11 +180,14 @@ function mount(root: HTMLElement) {
           running(e) ? 'Tap the other side to switch, or the same side to stop.' : 'Tap the Nursing card to review the feed.',
           running(e) ? 'Switch sides or tap Stop to finish.' : 'Feed saved. Only Mom sees each side.');
         break;
-      case 'formula':
+      case 'formula': {
         message = amount(e.ml!, phone);
-        hint('One bottle · ' + message, 'Tap again within two minutes to add more. Open the card to edit.',
-          message + ' logged. Tap again to add more.');
+        const dadLocked = phones.some(p => p.name === 'Dad' && p.locked);
+        hint(phone.name + ' logged ' + message + ' of formula.',
+          (dadLocked ? 'Check Dad’s Lock Screen.' : 'Check another phone.') + ' Tap the bottle icon again within two minutes to add more.',
+          message + ' logged. ' + (dadLocked ? 'Choose Dad below to see the feed time.' : 'Choose another phone below to see the update.'));
         break;
+      }
       case 'bath':
         hint('Bath logged for Ella.', 'Look at the Bath card on another phone. Baths stay off the Lock Screen.');
     }
@@ -254,6 +257,11 @@ function mount(root: HTMLElement) {
       const rect = el.getBoundingClientRect();
       const viewport = area.getBoundingClientRect();
       area.scrollTop += Math.min(rect.top - viewport.top - 4, Math.max(0, rect.bottom - viewport.bottom + 5));
+      if (card === 'formula') {
+        return hint('Bottle history covers the last 24 hours, even across midnight.',
+          'Tap the bottle icon to log ' + amount(phone.step, phone) + ' of formula.',
+          'Bottles stay visible past midnight. Tap the bottle icon to log ' + amount(phone.step, phone) + '.');
+      }
       const readOnly = card === 'nursing' && phone.name !== 'Mom';
       hint(cards[card].name + ' · last 24 hours',
         readOnly ? 'Mom chose to share total nursing time. Only she sees the time on each side.' : 'Tap Edit to make a correction. Tap the card again to close.',
@@ -491,9 +499,9 @@ function mount(root: HTMLElement) {
   function tick() {
     const now = Date.now();
     if (Math.floor(now / minute) !== Math.floor(lastDraw / minute) || events.some(running)) render(now);
-    if (!paused && !dialog.open && now >= nextHint) {
-      hintIndex = (hintIndex + 1) % tips.length;
+    if (!paused && !dialog.open && !awaitingInvitation && now >= nextHint) {
       const [line, follow] = tips[hintIndex];
+      hintIndex = (hintIndex + 1) % tips.length;
       hint(line, follow, null);
     }
   }
@@ -509,10 +517,15 @@ function mount(root: HTMLElement) {
     watch();
   });
   // Keep the opening invitation for when the first action is actually in view.
+  let awaitingInvitation = true;
   const invitation = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;
+    awaitingInvitation = false;
     invitation.disconnect();
-    if (title.textContent === firstHint[0]) root.classList.add('inviting');
+    if (title.textContent === firstHint[0]) {
+      root.classList.add('inviting');
+      nextHint = Date.now() + 18_000;
+    }
   });
   document.addEventListener('visibilitychange', watch, options);
   tallScreen.addEventListener('change', () => render(), options);
@@ -520,7 +533,7 @@ function mount(root: HTMLElement) {
   render();
   root.classList.add('ready');
   observer.observe(root);
-  invitation.observe(find(front(), '[data-action="pee"]'));
+  invitation.observe(find(front(), '[data-card="formula"] .summary'));
   return () => {
     signal.abort();
     observer.disconnect();

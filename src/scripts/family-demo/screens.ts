@@ -19,7 +19,7 @@ export type Phone = {
 export function initialPhones(): Phone[] {
   return people.map(name => ({
     name, locked: name === 'Dad', tab: name === 'Mom' ? 'quick' : 'journal',
-    chart: name === 'Grandma' ? 'Diapers' : 'Bottles', step: 30, unit: 'oz', historyPage: 0,
+    chart: 'Bottles', step: 30, unit: 'oz', historyPage: 0,
   }));
 }
 
@@ -64,25 +64,31 @@ export function switchLabel(phone: Phone, events: Entry[], now: number, recent?:
 function summary(card: Card, rows: Entry[], now: number, phone: Phone) {
   const e = rows[0];
   if (!e) return ['No logs yet', card === 'nursing' && phone.name !== 'Mom' ? 'Shared by Mom' : 'Tap a circle to try'];
-  const today = rows.filter(event => event.at >= midnight(now));
-  const sessionsToday = () => sessions(rows).filter(group => group[group.length - 1].at >= midnight(now)).length;
+  const startOfDay = midnight(now);
+  const today = rows.filter(event => event.at >= startOfDay);
+  function dailyCount(groups: Entry[][], label: string) {
+    const n = groups.filter(group => group[group.length - 1].at >= startOfDay).length;
+    return n ? 'Today · ' + count(n, label) : 'No logs today';
+  }
   const recent = ago(e.end ?? e.at, now);
   switch (card) {
     case 'formula': {
       const total = today.reduce((sum, entry) => sum + entry.ml!, 0);
-      return [recent + ' · ' + amount(e.ml!, phone), 'Today · ' + amount(total, phone) + ' · ' + count(today.length, 'feed')];
+      return [recent + ' · ' + amount(e.ml!, phone),
+        today.length ? 'Today · ' + amount(total, phone) + ' · ' + count(today.length, 'feed') : 'No bottles logged today'];
     }
     case 'sleep':
       return [running(e) ? 'Sleeping · ' + duration(now - e.at) : 'Awake · ' + duration(now - e.end!),
-        'Today · ' + duration(elapsed(rows, now, midnight(now))) + ' asleep'];
+        today.length || (e.end ?? now) > startOfDay ? 'Today · ' + duration(elapsed(rows, now, startOfDay)) + ' asleep' : 'No sleep logged today'];
     case 'diaper':
-      return [recent + ' · ' + names[e.action], 'Today · ' + count(sessionsToday(), 'change')];
+      return [recent + ' · ' + names[e.action], dailyCount(sessions(rows), 'change')];
     case 'nursing': {
-      const session = sessions(rows)[0];
+      const groups = sessions(rows);
+      const session = groups[0];
       const value = duration(elapsed(session, now));
       const detail = e.person === phone.name
         ? ['left','right'].map(side => side[0].toUpperCase() + ' ' + duration(elapsed(session.filter(x => x.action === side), now))).join(' · ')
-        : 'Today · ' + count(sessionsToday(), 'feed');
+        : dailyCount(groups, 'feed');
       return [running(e) ? e.person + ' · ' + value : recent + ' · ' + value, detail];
     }
     case 'bath':
@@ -203,7 +209,7 @@ function renderJournal(root: HTMLElement, phone: Phone, events: Entry[], now: nu
   const selected = days.find(d => d.day === phone.date) ?? days[6];
   const peak = Math.max(...days.map(d => d.value), 1);
   const title = sleep ? 'Hours asleep' : bottles ? 'Volume (' + phone.unit + ')' : 'Diaper changes';
-  const value = (d: typeof selected) => sleep ? duration(d.value)
+  const value = (d: typeof selected) => !d.rows.length ? 'No logs' : sleep ? duration(d.value)
     : bottles ? count(d.rows.length, 'bottle') + ' · ' + amount(d.value, phone) : count(d.value, 'change');
   journal.dataset.view = chart;
   find(journal, '.chart-title strong').textContent = title;
@@ -214,7 +220,7 @@ function renderJournal(root: HTMLElement, phone: Phone, events: Entry[], now: nu
     b.setAttribute('aria-label', day + ' ' + date.format(d.day) + ', ' + value(d));
     b.setAttribute('aria-pressed', String(d === selected));
     find(b, '.column').style.height = (d.value ? Math.max(4, 100 * d.value / peak) : 0) + '%';
-    find(b, 'b').textContent = sleep ? (d.value / hour).toFixed(1) : String(bottles ? volume(d.value, phone) : d.value);
+    find(b, 'b').textContent = !d.rows.length ? '' : sleep ? (d.value / hour).toFixed(1) : String(bottles ? volume(d.value, phone) : d.value);
     find(b, '.weekday').textContent = day;
   }
   find(journal, '.totals span').textContent = selected === days[6] ? 'Today so far' : date.format(selected.day);

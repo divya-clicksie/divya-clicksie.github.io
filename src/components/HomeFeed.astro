@@ -1,12 +1,46 @@
 ---
 import HomePost from './HomePost.astro';
-import type { HomePost as Post } from '../data/homePosts';
+import { homePosts, type HomePost as Post } from '../data/homePosts';
+import type { homeStories } from '../data/homeStories';
 
-interface Props { posts: Post[]; initialCount?: number }
-const { posts, initialCount } = Astro.props;
+interface Props { posts: Post[]; initialCount?: number; stories?: typeof homeStories }
+const { posts, initialCount, stories = [] } = Astro.props;
+const storyArt = new Set<string>(stories.flatMap(story => story.chapters.flatMap(row => row.cards)));
+for (const post of posts) storyArt.delete(post.art);
+const extras = homePosts.filter(post => storyArt.has(post.art));
+const icons: Record<string, string> = {
+  grid: 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+  heart: 'M12 21 3.7 12.4C-1 7 6 0 11 5.3l1 1 1-1C18 0 25 7 20.3 12.4Z',
+  moon: 'M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z M17 2v6m-3-3h6',
+  glasses: 'M2 14a4 4 0 1 0 8 0 4 4 0 1 0-8 0 M14 14a4 4 0 1 0 8 0 4 4 0 1 0-8 0 M10 14q2-2 4 0 M2 14l2-8q.5-2 3-1 M22 14l-2-8q-.5-2-3-1',
+  people: 'M5 7a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0 M2 20a6.5 6.5 0 0 1 13 0 M15 10a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0 M16 15.5A4.5 4.5 0 0 1 22 20',
+  watch: 'M9 6h6q3 0 3 3v6q0 3-3 3H9q-3 0-3-3V9q0-3 3-3Z M8 6l1-4h6l1 4 M8 18l1 4h6l1-4 M12 9v3l2 1',
+  sparkles: 'M10 4Q11 12 18 13 11 14 10 22 9 14 2 13 9 12 10 4Z M18 2v6m-3-3h6 M20 17v4m-2-2h4',
+};
+const choices = [{ label: 'Explore everything', icon: 'grid' }, ...stories];
 ---
 
 <section class="feed" id="features" aria-label="Nubo features">
+  <div class="feed-heading">
+    <h2>{stories.length ? 'How Nubo fits into your day' : 'Everyday moments'}</h2>
+    <a href="/app/" class="text-link">See all features <span aria-hidden="true">→</span></a>
+  </div>
+  {stories.length > 0 && (
+    <div class="perspectives" role="group" aria-label="Choose a story" hidden>
+      {choices.map(({ label, icon, ...story }, index) => (
+        <button type="button" aria-pressed={index === 0 ? 'true' : 'false'} data-story={index ? JSON.stringify(story) : undefined}>
+          <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+            <path d={icons[icon]} />
+          </svg>
+          <span>{label}</span>
+        </button>
+      ))}
+    </div>
+    <div class="story-intro" aria-live="polite" aria-atomic="true" hidden>
+      <h3></h3>
+      <p></p>
+    </div>
+  )}
   <script is:inline>
     // Native lazy loading can fetch several rows while the hero is still loading.
     // Only defer artwork when we can reliably restore it as the feed approaches.
@@ -36,18 +70,93 @@ const { posts, initialCount } = Astro.props;
       <HomePost {...post} first={index === 0} />
     </>
   ))}
+  {extras.map(post => <HomePost {...post} first={false} storyOnly />)}
 </section>
 
 <script>
-  const more = document.querySelector<HTMLElement>('#features > .more');
+  import type { homeStories } from '../data/homeStories';
+
+  const feed = document.querySelector<HTMLElement>('#features')!;
+  const more = feed.querySelector<HTMLElement>(':scope > .more');
   if (more) {
     more.querySelector('button')!.addEventListener('click', () => {
       const first = more.nextElementSibling!;
-      more.remove();
+      more.hidden = true;
       first.querySelector<HTMLElement>('.front .action:not([hidden])')?.focus({ preventScroll: true });
       first.scrollIntoView({ block: 'start' });
     });
     more.hidden = false;
+  }
+
+  const picker = feed.querySelector<HTMLElement>('.perspectives');
+  if (picker) {
+    const desktop = matchMedia('screen and (min-width: 60rem)');
+    const choices = [...picker.querySelectorAll('button')];
+    const invitation = document.querySelector<HTMLElement>('.story-link')!;
+    const actions = document.querySelector<HTMLElement>('#buy .story-actions')!;
+    const again = actions.querySelector<HTMLButtonElement>('.choose-again')!;
+    const intro = feed.querySelector<HTMLElement>('.story-intro')!;
+    const closing = document.querySelector('#buy h2')!;
+    const next = document.querySelector('#buy h2 + p')!;
+    const defaults = {
+      closing: closing.textContent,
+      next: next.textContent,
+    };
+    const cards = [...feed.querySelectorAll<HTMLElement>(':scope > article[data-art]')];
+    const byArt = new Map(cards.map(card => [card.dataset.art, card]));
+    // Preserve the editor's order and the Show more break independently of the stories.
+    const original = [...feed.querySelectorAll<HTMLElement>(':scope > article:not([hidden]), :scope > .more')];
+    let selected = choices[0];
+
+    const select = (button: HTMLButtonElement) => {
+      if (selected === button) return;
+      selected.setAttribute('aria-pressed', 'false');
+      selected = button;
+      selected.setAttribute('aria-pressed', 'true');
+      const story: Omit<(typeof homeStories)[number], 'label' | 'icon'> | null = button.dataset.story ? JSON.parse(button.dataset.story) : null;
+      const copy = story ?? defaults;
+      intro.hidden = !story;
+      intro.querySelector('h3')!.textContent = story?.title ?? '';
+      intro.querySelector('p')!.textContent = story?.intro ?? '';
+      closing.textContent = copy.closing;
+      next.textContent = copy.next;
+      feed.querySelectorAll('.chapter').forEach(heading => heading.remove());
+      for (const card of cards) {
+        if (card.querySelector('.front[inert]')) card.dispatchEvent(new Event('reset-card'));
+        card.hidden = true;
+      }
+      actions.hidden = !story;
+      if (!story) {
+        for (const node of original) node.hidden = false;
+        feed.append(...original);
+        return;
+      }
+      if (more) more.hidden = true;
+      for (const row of story.chapters) {
+        const chapter = document.createElement('h4');
+        chapter.className = 'chapter';
+        chapter.textContent = row.title;
+        feed.append(chapter);
+        for (const id of row.cards) {
+          const card = byArt.get(id)!;
+          card.hidden = false;
+          feed.append(card);
+        }
+      }
+    };
+    for (const choice of choices) {
+      choice.addEventListener('click', () => select(choice));
+    }
+    again.addEventListener('click', () => {
+      selected.focus({ preventScroll: true });
+      feed.scrollIntoView({ block: 'start' });
+    });
+    const syncLayout = () => {
+      if (!desktop.matches) select(choices[0]);
+      invitation.hidden = picker.hidden = !desktop.matches;
+    };
+    desktop.addEventListener('change', syncLayout);
+    syncLayout();
   }
 </script>
 
@@ -57,6 +166,8 @@ const { posts, initialCount } = Astro.props;
     flex-wrap: wrap;
     --columns: 1;
   }
+  .feed-heading { display: none; }
+  .feed > [hidden] { display: none; }
   .defer-art :global(.front .art img[loading="lazy"]) { display: none; }
   /* Keep every feature available if the button script can't run. */
   .more:not([hidden]) ~ :global(article) { display: none; }
@@ -72,7 +183,69 @@ const { posts, initialCount } = Astro.props;
     .feed { --columns: 2; }
   }
   @container page (min-width: 60rem) {
-    .feed { --columns: 3; }
+    .feed {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      max-width: var(--content-width);
+      margin-inline: auto;
+      padding: var(--section-space) var(--gutter);
+      gap: clamp(1.25rem, 2.25vw, 2rem);
+    }
+    .feed-heading {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+    .feed-heading h2 { font-size: clamp(2.25rem, 3.5vw, 3rem); letter-spacing: -.045em; }
+    .feed-heading a { flex: none; font: 700 1.1875rem var(--font-display); }
+    .story-intro { grid-column: 1 / -1; }
+    .story-intro h3 { font-size: clamp(1.875rem, 2.75vw, 2.25rem); letter-spacing: -.035em; }
+    .story-intro p { margin-top: .5rem; color: var(--color-text-secondary); line-height: 1.5; }
+    .perspectives {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: .625rem;
+    }
+    .perspectives button {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      place-items: center;
+      gap: .5rem;
+      border: 1px solid #becfce;
+      border-radius: 1rem;
+      padding: 1rem .25rem;
+      font: 700 clamp(.9375rem, 1.23vw, 1rem)/1.25 var(--font-display);
+      text-wrap: balance;
+      background: #fffefb;
+      color: var(--color-brand-dark);
+    }
+    .perspectives button:hover { background: var(--color-brand-light); border-color: var(--color-brand); }
+    .perspectives button[aria-pressed="true"] {
+      background: var(--color-brand);
+      border-color: var(--color-brand);
+      color: white;
+    }
+    .feed :global(.chapter) {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      color: var(--color-brand-dark);
+      font-size: clamp(1.5rem, 2vw, 1.875rem);
+    }
+    .feed :global(.chapter ~ .chapter) { margin-top: 1rem; }
+    .feed :global(.chapter)::after { content: ''; flex: 1; border-top: 1px solid var(--color-border); }
+    @media (prefers-reduced-motion: no-preference) {
+      .feed :global(.chapter) { animation: introduce .24s ease-out; }
+      @keyframes introduce { from { opacity: 0; transform: translateY(.25rem); } }
+    }
+    .more { grid-column: 1 / -1; padding-block: .75rem 0; border: 0; background: none; }
+  }
+  @container page (min-width: 72rem) {
+    .perspectives { grid-template-columns: repeat(7, auto); }
   }
   @media print {
     .feed { display: none; }

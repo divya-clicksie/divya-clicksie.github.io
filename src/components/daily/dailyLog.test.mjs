@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const { outputFiles } = await build({
   entryPoints: [fileURLToPath(new URL('./dailyLog.ts', import.meta.url))], write: false, format: 'esm',
 });
-const { dayLog, validEntry } = await import('data:text/javascript;base64,' + Buffer.from(outputFiles[0].contents).toString('base64'));
+const { dayForSharing, dayLog, validEntry } = await import('data:text/javascript;base64,' + Buffer.from(outputFiles[0].contents).toString('base64'));
 const day = '2026-12-20';
 const next = '2026-12-21';
 const nap = { day, time: '09:14', kind: 'Sleep', endDay: day, endTime: '09:55' };
@@ -15,8 +15,23 @@ const feed = { day, time: '08:30', kind: 'Bottle', amount: 0, unit: 'oz' };
 
 test('zero, missing and empty records are distinct', () => {
   assert.equal(dayLog([], day).rows.length, 0);
+  const diaper = { day, time: '00:05', kind: 'Diaper', detail: 'Wet' };
+  assert.deepEqual(dayLog([diaper], day).totals.map(total => total.value),
+    ['No feeds logged', 'No sleep logged', '1 change', 'No pumping sessions logged']);
+  assert.equal(dayLog([feed], day).totals[2].value, 'No diaper changes logged');
   assert.equal(dayLog([feed], day).totals[0].detail, '0 oz');
   assert.equal(dayLog([{ ...feed, amount: null }], day).totals[0].detail, '');
+});
+test('caregiver copies omit pump entries and totals without changing the personal log', () => {
+  const pump = { ...feed, kind: 'Pump', amount: 4, time: '07:20' };
+  const bottle = { ...feed, amount: 3 };
+  const personal = dayLog([pump, bottle], day);
+  const shared = dayForSharing(personal);
+  assert.deepEqual(shared.rows, [bottle]);
+  assert.deepEqual(shared.totals.map(total => total.label), ['Feeds', 'Sleep', 'Diapers']);
+  assert.equal(shared.totals[0].detail, '3 oz');
+  assert.deepEqual(dayForSharing(personal, true), dayLog([pump, bottle], day));
+  assert.equal(dayForSharing(dayLog([pump], day)).rows.length, 0);
 });
 test('feeds, pumping and each unit are separate', () => {
   const logs = [feed, { ...feed, amount: 1.1 }, { ...feed, amount: 2.2 },

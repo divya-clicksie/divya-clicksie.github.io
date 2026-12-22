@@ -1,0 +1,43 @@
+---
+interface Props { scene: string }
+const { scene } = Astro.props;
+---
+
+<!-- Match the photo's centered cover crop at every desktop width. -->
+<svg aria-hidden="true" viewBox="0 0 624 472" preserveAspectRatio="xMidYMid slice"
+  fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+  {scene === 'morning' && (
+    <g>
+      <path d="M279 221C268 202 280 197 285 209 296 192 307 209 279 221Z" transform="rotate(8 281 211)" />
+      <path d="M0 12c-21-19-5-27 0-12 10-16 22-4 0 12Z" transform="translate(310 184) rotate(18) scale(.84)" />
+    </g>
+  )}
+  {scene === 'socks' && (
+    <path d="M313 149q5-7 8-13M320 161q10-3 18-3M319 176l12 6M284 207l-4 10M266 197l-10 6" />
+  )}
+  {scene === 'book' && (
+    <g fill="currentColor" stroke="none">
+      <path d="M332 198q1 19 15 20-14 1-15 19-1-18-15-19 14-1 15-20M306 227q1 12 10 13-9 1-10 14-1-13-11-14 10-1 11-13M353 189q1 9 8 10-7 1-8 11-1-10-8-11 7-1 8-10" />
+      <path d="M330 247q1 6 6 7-5 0-6 7-1-7-6-7 5-1 6-7" />
+    </g>
+  )}
+  {scene === 'kitchen' && (
+    <path d="M502 181l10-3-7 12 11-2M519 158l14-4-9 19 15-4M538 130l19-6-11 25 19-5" />
+  )}
+</svg>
+
+<style>
+  svg { display: none; }
+  @media screen and (min-width: 60rem) {
+    svg {
+      display: block;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      color: #ffe29b;
+      filter: drop-shadow(0 1px 1.7px #54293344);
+      pointer-events: none;
+    }
+  }
+</style>

@@ -1,0 +1,60 @@
+---
+title: "Designing a second memory for tired parents"
+description: "Nubo’s design philosophy is to reduce the mental load of baby care. See how one bottle logged before midnight helps both parents through a shift change."
+datePublished: "2026-12-22"
+dateModified: "2026-12-22"
+author: "Nubo Team"
+category: "product"
+primaryKeyword: "Nubo’s design philosophy"
+excerpt: "We want parents to spend less time keeping track of feeds, naps and diaper changes. A bottle logged just before midnight shows how we design Nubo around that goal."
+tags: ["Nubo design philosophy", "mental load", "baby tracking", "caregiver handoff"]
+ogImage: "/images/family-social.jpg"
+---
+
+import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
+import { onDevice, pumpingQualifier } from '../../data/productFacts';
+
+It’s 12:07 a.m. You’ve just taken over with the baby after a few hours of broken sleep. Your partner has finally fallen asleep. You can see a bottle on the counter. When did your baby drink it? How much did she finish?
+
+**Nubo’s design philosophy is to give tired parents a second memory.** Once you log a feed, nap or diaper change, Nubo Baby Tracker remembers the details, calculates how much time has passed and helps you share that information with whoever takes over. That leaves more of your attention for your baby.
+
+## Why the last feed stays visible after midnight
+
+Suppose your partner logged a 3 oz bottle of pumped milk at 11:50 p.m. on Monday. You share a baby profile, and your phones have synced. By the time you check, it’s Tuesday.
+
+If you look only at Tuesday’s feeds, the list is empty. To find the bottle, you’d have to go back a day, find the last entry and count the minutes on either side of midnight.
+
+<FeatureDemo art="share-shift" title="Tuesday at 12:07 a.m." panels={[
+  { kind: 'example', label: 'Last bottle of pumped milk', rows: [
+    ['Monday, 11:50 p.m.', '3 oz'],
+    ['Time since the bottle', '17 minutes'],
+  ] },
+]} caption="In this example, the bottle counts toward Monday’s total. It’s still the most recent bottle on Tuesday morning." />
+
+That’s why we show the most recent bottle separately from today’s total. In [Quick Actions](/app/#last-feed), you can see how long ago your baby drank the milk and how much your partner recorded. If that’s all you needed, you can put the phone down.
+
+We also leave the next feed time open. The entry tells us when your baby last ate. It can’t tell us when she’ll be hungry again.
+
+## How much history do you need?
+
+At breakfast, you may have a different question. Was that the only bottle of pumped milk overnight? Tap the details on the pumped milk card to see the **last 24 hours**. The bottles on either side of midnight appear together.
+
+A week later, you might want to compare the nights you handled with the nights your partner took over. In [Journal](/app/#journal), you can look back at individual feeds across days. We keep that detail available without asking you to sort through a week of entries to find one bottle.
+
+## What if you forgot to log a feed?
+
+A single tap is a lot to ask if your phone is in the kitchen and you’ve just settled your baby in your arms. We want logging to fit around care, including the times you have to catch up later.
+
+You can enter the original time by hand or [describe the feed by voice](/app/#voice) in English. Check the date, time and amount before saving. Even if you add Monday’s bottle on Tuesday, it still belongs to Monday’s log. Your phone processes your speech offline, and a saved transcript can sync with the feed.
+
+**A missing entry doesn’t tell us whether your baby ate.** Someone may still have a feed to add, or their phone may be offline. Nubo saves entries on the phone so you can keep logging without a connection. Shared updates reach the other person when the phones connect and sync.
+
+## What the next caregiver needs to know
+
+The parent taking over needs the time and amount of the bottle. When your partner pumped that milk is personal. That’s why we keep those records separate.
+
+With [free caregiver sharing](/caregivers/), each person signs in to their own account. Your partner can keep a [private pumping record](/blog/privacy/pumping-tracker-private-data/){onDevice(pumpingQualifier)} and log the 3 oz your baby drank on the shared timeline. You can check the bottle without seeing your partner’s pumping session.
+
+When we review a design, we ask what each parent can stop doing. At 12:07 a.m., you can skip the arithmetic. Your partner doesn’t have to stay up to tell you what happened.
+
+One parent finds the answer at a glance. The other gets to keep sleeping.

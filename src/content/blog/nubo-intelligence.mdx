@@ -1,8 +1,8 @@
 ---
 title: "How Nubo Intelligence helps before you ask"
-description: "See how Nubo Intelligence provides proactive AI and predictive assistance with on-device voice logging, feed volumes, growth projections and Nubo Noticed."
+description: "See how Nubo Intelligence helps you log a bottle, review a voice entry and compare recorded feeds across shifts. Learn what the numbers can tell you."
 datePublished: "2026-12-19"
-dateModified: "2026-12-20"
+dateModified: "2026-12-22"
 author: "Nubo Team"
 category: "product"
 primaryKeyword: "Nubo Intelligence"
@@ -12,13 +12,11 @@ tags: ["Nubo Intelligence", "Nubo Noticed", "voice logging", "feeding patterns"]
 
 import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
 import Example from '../../components/editorial/Example.astro';
-import { hasForecasts, forecastsQualifier, hasMondayNoticed, onDevice, productFacts } from '../../data/productFacts';
+import { hasForecasts, forecastsQualifier, hasMondayNoticed, onDevice } from '../../data/productFacts';
 
-After a broken night, you open Nubo to check when your baby last ate. While you’re there, you see something you hadn’t thought to ask about. Over the past few days, your baby has been getting more milk by bottle.
+After a broken night, you open Nubo to check when your baby last ate. Beside the last feed in Quick Actions, you see that your family logged more milk by bottle per day this week. What changed?
 
-{productFacts.intelligence.benefit}
-
-**Nubo Intelligence powers** {hasForecasts ? `sleep forecasting${onDevice(forecastsQualifier)}, ` : ''}on-device voice logging, feed volume predictions, growth projections and **Nubo Noticed**, which proactively highlights changes in your baby’s routine. The comparison appears in Quick Actions alongside the last feed.
+**Nubo Intelligence** compares entries on your phone and shows changes like this in **Nubo Noticed**. Your family can often explain the change using details that never made it into the log.
 
 ## A change that’s easy to miss between shifts
 
@@ -38,7 +36,7 @@ The extra four ounces in the bottle log make sense now. Nursing time is measured
 
 Nubo Intelligence looks for patterns on your phone. It needs enough logs from both periods to make a comparison. If you’re [sharing care](/caregivers/), give everyone’s phones a chance to connect and sync before you look back at the week.
 
-You can read available Nubo Noticed observations in Quick Actions and [Journal](/app/#journal){hasMondayNoticed ? ' for free on Mondays and with Nubo Plus all week' : ' with Nubo Plus'}. Some days there’s nothing new to show.
+You can read available Nubo Noticed observations in Quick Actions and [Journal](/app/#journal){hasMondayNoticed ? ' for free on Mondays and with Nubo Plus all week' : ' with Nubo Plus'}. Some days there’s nothing new to show. See [why we built these comparisons into Nubo without an AI chatbot](/blog/product/why-nubo-doesnt-have-an-ai-chatbot/).
 
 ## When the nap ends
 
@@ -62,11 +60,11 @@ The microphone is a shortcut for [logging a missed feed](/blog/tracking/catch-up
 
 In-app voice logging is free in English and works offline. Your phone processes the speech. A saved entry can include a transcript that [syncs with caregivers or goes into a backup](/privacy/#sharing).
 
-## How Nubo predicts a feed volume as you enter it
+## How Nubo suggests a bottle amount when logging
 
 If Dad would rather keep the room quiet, he can enter the bottle by hand. When he opens a new formula entry, Nubo Intelligence can suggest a starting amount based on Ella’s recent formula feeds.
 
-Say Nubo suggests 4 oz. Dad prepared that much, but Ella left an ounce in the bottle. He changes the entry to 3 oz before saving. The prediction helps fill in the log. It doesn’t tell him how much to feed Ella.
+Say Nubo suggests 4 oz. Dad prepared that much, but Ella left an ounce in the bottle. He changes the entry to 3 oz before saving. The suggested amount only helps Dad fill in the log. He decides how much to offer Ella. Nubo leaves [the timing of the next feed](/app/#auto-reminders) to the family.
 
 ## How Nubo estimates growth between checkups
 

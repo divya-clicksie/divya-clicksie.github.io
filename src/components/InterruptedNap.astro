@@ -1,0 +1,105 @@
+---
+const intervals = [
+  { label: 'Asleep', minutes: 25, time: '2:00–2:25 PM' },
+  { label: 'Awake', minutes: 5, time: '2:25–2:30 PM' },
+  { label: 'Asleep', minutes: 20, time: '2:30–2:50 PM' },
+];
+---
+
+<interrupted-nap>
+  <div class="log">
+    <div class="heading">
+      <img width="36" height="36" src="/images/handoff/sleep.svg" alt="" />
+      <strong>2:00 to 2:50 PM</strong>
+    </div>
+    <div class="timeline" aria-hidden="true">
+      {intervals.map(({ minutes }, index) => (
+        <span style={{ flex: minutes, '--step': index }}></span>
+      ))}
+    </div>
+    <ol role="list" aria-live="polite" aria-atomic="true">
+      {intervals.map(({ label, minutes, time }, index) => (
+        <li style={{ '--step': index }}>
+          <span>{label}</span>
+          <b>{minutes} min</b>
+          <b hidden>{time}</b>
+        </li>
+      ))}
+    </ol>
+    <div class="total">
+      <strong>One nap · 45 min asleep</strong>
+      <p>You can still see the five-minute break. Only time asleep counts toward the nap.</p>
+    </div>
+  </div>
+  <button type="button">Show clock times</button>
+</interrupted-nap>
+
+<script>
+  class InterruptedNap extends HTMLElement {
+    connectedCallback() {
+      const toggle = this.querySelector('button')!;
+      toggle.onclick = () => {
+        const showTimes = !this.querySelector('li b')!.hidden;
+        toggle.textContent = showTimes ? 'Show durations' : 'Show clock times';
+        this.querySelectorAll('li').forEach(row => {
+          const [duration, times] = row.querySelectorAll('b');
+          duration.hidden = showTimes;
+          times.hidden = !showTimes;
+        });
+      };
+    }
+  }
+  customElements.define('interrupted-nap', InterruptedNap);
+</script>
+
+<style>
+  interrupted-nap {
+    display: grid;
+    gap: .875rem;
+    font-size: clamp(.9375rem, 4.35cqw, 1.125rem);
+    line-height: 1.35;
+  }
+  .log {
+    --sleep: var(--color-sleep);
+    --awake: #ba6511;
+    border-radius: 1.25rem;
+    overflow: hidden;
+    color: var(--color-ink);
+    background: #fffefb;
+  }
+  .heading, li { display: flex; align-items: center; gap: .55em; }
+  .heading { padding: .75em 1em; background: var(--sleep); color: white; }
+  strong { font: 700 1.15em/1.25 var(--font-display); }
+  .timeline { display: flex; margin: 1em 1em .5em; border-radius: 1em; overflow: hidden; }
+  .timeline span { height: 1em; background: var(--sleep); transform-origin: left; }
+  ol { list-style: none; margin: 0 1em; }
+  li { padding: .55em 0; }
+  li + li { border-top: 1px solid var(--color-border); }
+  li::before { content: ""; width: .65em; height: .65em; border-radius: 50%; background: var(--sleep); flex: none; }
+  .timeline span:nth-child(2), li:nth-child(2)::before { background: var(--awake); }
+  li b { margin-left: auto; text-align: right; }
+  .total { padding: .9em 1em; background: var(--color-canvas); }
+  .total p { margin-top: .35em; text-wrap: pretty; }
+  button {
+    justify-self: center;
+    min-height: 44px;
+    padding: .45em 1.25em;
+    border: 1px solid var(--accent);
+    background: transparent;
+    border-radius: 2rem;
+    color: var(--accent);
+    font-weight: 650;
+  }
+  button:hover { text-decoration: underline; text-underline-offset: .2em; }
+  @container (width < 21rem) {
+    li { padding-block: .4em; }
+    .total { padding-block: .65em; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.back:not([inert])) .timeline span { animation: fill .45s ease-out calc(.5s + var(--step) * .55s) backwards; }
+    :global(.back:not([inert])) li { animation: appear .35s ease-out calc(.5s + var(--step) * .55s) backwards; }
+    :global(.back:not([inert])) .total { animation: appear .4s ease-out 2.1s backwards; }
+  }
+  @keyframes fill { from { transform: scaleX(0); } }
+  @keyframes appear { from { opacity: 0; transform: translateY(.4rem); } }
+</style>

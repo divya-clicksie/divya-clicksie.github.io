@@ -67,10 +67,19 @@ export function dayLog(entries: Entry[], day: string) {
   const diapers = rows.filter(r => r.kind === 'Diaper').length;
   const pumps = rows.filter(r => r.kind === 'Pump').length;
   const totals = [
-    { label: 'Feeds', value: count(feeds, 'feed'), detail: volumes(rows, 'Bottle') },
-    { label: 'Sleep', value: duration(asleep) },
-    { label: 'Diapers', value: count(diapers, 'change') },
-    { label: 'Pumping', value: count(pumps, 'session'), detail: volumes(rows, 'Pump') },
+    { label: 'Feeds', missing: !feeds, value: feeds ? count(feeds, 'feed') : 'No feeds logged', detail: volumes(rows, 'Bottle') },
+    { label: 'Sleep', missing: !asleep, value: asleep ? duration(asleep) : 'No sleep logged' },
+    { label: 'Diapers', missing: !diapers, value: diapers ? count(diapers, 'change') : 'No diaper changes logged' },
+    { label: 'Pumping', missing: !pumps, value: pumps ? count(pumps, 'session') : 'No pumping sessions logged', detail: volumes(rows, 'Pump'), pumping: true },
   ];
   return { rows, totals };
+}
+
+// Clipboard, manual copy and print all use this view. Keep the personal log intact.
+export function dayForSharing(log: ReturnType<typeof dayLog>, includePumping = false) {
+  if (includePumping) return log;
+  return {
+    rows: log.rows.filter(row => row.kind !== 'Pump'),
+    totals: log.totals.filter(total => !total.pumping),
+  };
 }

@@ -5,19 +5,21 @@ import Footer from '../components/Footer.astro';
 import StoreLinks from '../components/StoreLinks.astro';
 import HomeFeed from '../components/HomeFeed.astro';
 import FamilyDemo from '../components/FamilyDemo.astro';
+import FamilyPhotoDetails from '../components/FamilyPhotoDetails.astro';
 import VoiceLoggingDemo from '../components/VoiceLoggingDemo.astro';
 import { lineup } from '../data/homeLineup';
+import { homeStories } from '../data/homeStories';
 import OptionalImprints from '../components/imprints/OptionalImprints.astro';
 import EditorialPicture from '../components/EditorialPicture.astro';
 import { appSchema } from '../data/appSchema';
 import { media } from '../data/discoveryMedia';
-import { appStoreURL, links } from '../data/destinations';
-import { onDevice, pumpingQualifier } from '../data/productFacts';
+import { appStoreURL, links, prices } from '../data/destinations';
+import { hasPlusSharing, onDevice, pumpingQualifier } from '../data/productFacts';
 
 const title = 'Nubo Baby Tracker | Free Feed, Sleep & Diaper Tracking';
 const description = 'Track feeds, sleep and diaper changes with Nubo. Invite unlimited caregivers to share one timeline for free across iPhone and Android.';
 const screenSizes = '(min-width: 64rem) 448px, (min-width: 48rem) 42vw, (min-width: 32rem) 448px, 90vw';
-const desktop = 'screen and (min-width: 68.75rem)';
+const desktop = 'screen and (min-width: 60rem)';
 const portraits = [
   { mobile: 'embrace', scene: 'morning', alt: 'Two parents smile at their newborn yawning on the sofa.' },
   { mobile: 'embrace-02', scene: 'socks', alt: 'A baby watches Dad dangle a tiny yellow sock while the family folds laundry.' },
@@ -31,6 +33,7 @@ const portraits = [
   const tallWidths = [480, 800];
   return {
     alt,
+    scene,
     sources: [
       { media: desktop, type: 'image/avif', sizes: 'min(50vw, 44.375rem)', srcset: srcset(`family-${scene}`, [768, 1536], 'avif') },
       { media: desktop, type: 'image/webp', sizes: 'min(50vw, 44.375rem)', srcset: srcset(`family-${scene}`, [768, 1536], 'webp') },
@@ -47,16 +50,19 @@ const portraits = [
 ---
 
 <BaseLayout stickyCtaVariant="none" title={title} description={description} jsonLd={appSchema} ogImage="/images/family-social.jpg">
-  <Header />
+  <Header ctaLabel="Get Nubo" />
   <main id="main-content">
     <section class="welcome">
       <template id="family-portraits">
-        {portraits.map(({ sources, tall, alt }) => (
-          <picture class="family" data-desktop-alt={alt}>
-            {sources.map(source => <source {...source} />)}
-            <img {...tall} alt="Two parents kiss their sleeping newborn’s cheeks under two tiny golden hearts."
-              sizes="100vw" loading="eager" fetchpriority="high" />
-          </picture>
+        {portraits.map(({ sources, tall, alt, scene }) => (
+          <div class="family" data-desktop-alt={alt}>
+            <picture>
+              {sources.map(source => <source {...source} />)}
+              <img {...tall} alt="Two parents kiss their sleeping newborn’s cheeks under two tiny golden hearts."
+                sizes="100vw" loading="eager" fetchpriority="high" />
+            </picture>
+            <FamilyPhotoDetails scene={scene} />
+          </div>
         ))}
       </template>
       <script is:inline define:vars={{ desktop }}>
@@ -77,14 +83,20 @@ const portraits = [
         }
       </script>
       <noscript>
-        <picture class="family">
-          {portraits[0].sources.map(source => <source {...source} />)}
-          <img {...portraits[0].tall} alt="Two parents with their newborn." sizes="100vw" loading="eager" fetchpriority="high" />
-        </picture>
+        <div class="family">
+          <picture>
+            {portraits[0].sources.map(source => <source {...source} />)}
+            <img {...portraits[0].tall} alt="Two parents with their newborn." sizes="100vw" loading="eager" fetchpriority="high" />
+          </picture>
+          <FamilyPhotoDetails scene={portraits[0].scene} />
+        </div>
       </noscript>
       <div class="opening">
-        <h1>A free baby log <span>you can share</span></h1>
-        <p class="lead">Track feeds, naps and diapers with a tap or your voice. Everyone you invite stays in sync.</p>
+        <h1>A free baby log <span>you can share<svg aria-hidden="true" viewBox="0 0 73 54" width="0" height="0" fill="none" stroke="#c35c60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M0 21c-40-31-8-45 0-22 17-26 35-7 0 22Z" transform="translate(24 27) rotate(12)"/>
+          <path d="M0 12c-21-19-5-27 0-12 10-16 22-4 0 12Z" transform="translate(59 13) rotate(24)"/>
+        </svg></span></h1>
+        <p class="lead">Log feeds, naps and diapers by tap or voice. Your partner can see the last feed without waking you.</p>
         <a class="rating" href={appStoreURL} target="_blank" rel="noopener noreferrer">
           <span aria-hidden="true">★★★★★</span>
           <strong>4.9/5</strong> on the US App Store
@@ -92,7 +104,14 @@ const portraits = [
         <StoreLinks placement="hero" />
         <p class="optional">Start without an account. Sign in to share.</p>
         <ul class="trust" aria-label="App highlights" role="list">
-          <li class="checked">Unlimited caregivers</li>
+          <li class="learn">
+            <a class="checked" href="#caregivers">
+              Unlimited caregivers
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 3 5 5-5 5" />
+              </svg>
+            </a>
+          </li>
           <li class="checked">Works offline</li>
           <li class="learn">
             <a href="#voice-logging">
@@ -115,15 +134,28 @@ const portraits = [
 
     <section class="after-demo" aria-labelledby="after-demo-title">
       <div>
-        <h2 id="after-demo-title">Ready for the next feed?</h2>
-        <p>Start free. No subscription or extra device needed.</p>
+        <h2 id="after-demo-title">
+          <span class="feed-prompt">Ready for the next feed?</span>
+          <span class="free-prompt">Start free. Share freely.</span>
+        </h2>
+        <p class="feed-prompt">Start free. No subscription or extra device needed.</p>
+        <div class="free-prompt">
+          <p>Track your baby’s day and invite unlimited caregivers for free.</p>
+          <a class="story-link text-link" href="#features" hidden>
+            See how Nubo fits your day <span aria-hidden="true">↓</span>
+          </a>
+        </div>
       </div>
       <StoreLinks placement="demo" align="center" />
+      <figure class="demo-qr">
+        <img src="/images/app-downloads.png" width="86" height="86" loading="lazy" alt="QR code for the Nubo app download links" />
+        <figcaption>Scan to download</figcaption>
+      </figure>
     </section>
 
     <VoiceLoggingDemo />
 
-    <HomeFeed posts={lineup} initialCount={12} />
+    <HomeFeed posts={lineup} initialCount={12} stories={homeStories} />
     <script>
       import '../scripts/homeCards';
     </script>
@@ -169,6 +201,12 @@ const portraits = [
       <div class="container">
         <h2>Start with the next feed</h2>
         <p>You can log it on your phone without an account. Sign in when you’re ready to invite someone.</p>
+        <div class="story-actions" hidden>
+          <a class="btn-primary" href={links.downloads} data-open-stores>Get Nubo</a>
+          <button type="button" class="choose-again text-link">
+            Choose another story <span aria-hidden="true">↑</span>
+          </button>
+        </div>
         <a href="/tools/baby-log-totalizer/" class="text-link">Print a blank baby log →</a>
         <div class="downloads">
           <figure>
@@ -177,6 +215,13 @@ const portraits = [
           </figure>
           <StoreLinks placement="closing" />
         </div>
+        <div class="closing-plans">
+          <p>
+            Nubo Plus is optional at <strong>{prices.ios.yearly}/year</strong> (US&nbsp;App&nbsp;Store).
+            {hasPlusSharing && <span>One subscription covers everyone on your baby’s profile.</span>}
+          </p>
+          <a class="text-link" href="/pricing/">Compare Free and Plus <span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </section>
   </main>
@@ -184,12 +229,18 @@ const portraits = [
 </BaseLayout>
 
 <style>
-  /* Align the homepage header, hero and footer with the three-column feed. */
+  @media screen and (width < 60rem) {
+    :global(html) { scroll-padding-top: calc(var(--home-header-height, 3.625rem + 1px) + var(--compare-height, 0px) + .875rem); }
+    :global(.compare-bar[data-sticky]) { top: var(--home-header-height, calc(3.625rem + 1px)); }
+  }
   @media screen and (min-width: 60rem) {
-    :global(body) {
-      --content-width: 100%;
-      --gutter: clamp(1rem, 2vw, 2.75rem);
-    }
+    :global(body) { --content-width: 84rem; }
+    main { background: #fcf8ef; }
+  }
+  @media screen and (min-width: 60rem) and (min-height: 35rem) {
+    :global(html) { scroll-padding-top: calc(var(--compare-height, 0px) + 5.5rem); }
+    :global(#site-header) { position: sticky; top: 0; }
+    :global(.compare-bar[data-sticky]) { top: calc(4.5rem + 1px); }
   }
 
   /* Keep the original demos reachable through bookmarks without repeating the feed. */
@@ -238,6 +289,7 @@ const portraits = [
     text-wrap: pretty;
   }
   h1 span { display: block; color: #ffda8d; }
+  h1 svg { display: none; }
   .optional { font-size: clamp(.9375rem, 1.2vw, 1.25rem); line-height: 1.4; margin-top: -.5rem; text-wrap: balance; }
   .lead {
     font-size: 1.0625rem;
@@ -326,27 +378,23 @@ const portraits = [
     .opening :global(.store-links) { margin-inline-start: calc(var(--store-badge-width) * -.05); }
     .opening :global(.store-links a) { flex-basis: 7.375rem; }
   }
-  @media (min-width: 60rem) {
-    .family::after {
-      background: linear-gradient(90deg, #2b1835bb, #2b183599 42%, transparent 60%);
-    }
-  }
-  @media screen and (min-width: 68.75rem) {
+  @media screen and (min-width: 60rem) {
     .welcome {
       display: grid;
-      grid-template-columns: min(39vw, 35rem) min(50vw, 44.375rem);
-      gap: min(5vw, 4.5rem);
+      grid-template-columns: min(41vw, 35rem) min(45vw, 39rem);
+      gap: min(5vw, 4rem);
       justify-content: center;
       align-items: center;
-      padding-block: 2.875rem;
-      background: #301d38;
+      padding-block: clamp(2rem, 3vw, 3rem) clamp(3.5rem, 5.5vw, 5rem);
+      background: var(--color-canvas);
+      color: var(--color-ink);
     }
     .welcome > :global(noscript), .family { grid-area: 1 / 2; }
     .family {
-      position: static;
+      position: relative;
       display: block;
-      height: min(39vw, 31.75rem);
-      border-radius: 2.25rem;
+      height: min(35vw, 29.5rem);
+      border-radius: 1.875rem;
       overflow: hidden;
     }
     .family img { object-position: center; }
@@ -357,12 +405,40 @@ const portraits = [
       min-height: 0;
       padding: 0;
       gap: 1.25rem;
-      --store-badge-width: 12.3125rem;
+      --store-badge-width: clamp(10.5rem, 14vw, 12rem);
     }
-    .opening h1 { font-size: min(5.2vw, 4.625rem); }
-    .opening .lead { font-size: 1.3125rem; }
-    .rating, .optional { font-size: 1.0625rem; }
-    .trust { font-size: 1rem; }
+    .opening h1 { font-size: min(4.9vw, 4.25rem); color: #35233f; }
+    h1 span {
+      position: relative;
+      width: fit-content;
+      color: #963954;
+      font: italic 1.09em/1.05 var(--font-speech);
+      letter-spacing: -.045em;
+    }
+    h1 svg {
+      display: block;
+      position: absolute;
+      left: calc(100% + .18em);
+      top: .03em;
+      width: .83em;
+      height: auto;
+    }
+    .opening .lead { font-size: clamp(1.125rem, 1.55vw, 1.3125rem); max-width: 42ch; line-height: 1.55; }
+    .rating, .optional { font-size: 1rem; }
+    .optional { color: var(--color-text-secondary); }
+    .rating span { color: #996314; }
+    .opening :global(a:focus-visible) { outline-color: var(--color-brand-dark); }
+    .trust { gap: .5rem 1.75rem; font-size: .9375rem; }
+    .trust .checked, .learn a {
+      justify-content: flex-start;
+      border: 0;
+      padding: 0;
+      background: none;
+      color: var(--color-text-secondary);
+    }
+    .trust .checked::before { border-color: var(--color-brand); margin-inline: .15rem; }
+    .trust .learn a { color: var(--color-brand); font-weight: 650; }
+    .learn a:hover { text-decoration: underline; text-underline-offset: .2em; }
   }
   @media (35.5rem <= width < 48rem) {
     .opening { min-width: min(56%, 20rem); padding: 1rem 2.75vw; gap: .75rem; }
@@ -393,6 +469,7 @@ const portraits = [
   }
   .after-demo h2 { font-size: clamp(1.5rem, 2.5vw, 2.25rem); }
   .after-demo p { margin-top: .375rem; font-size: 1rem; line-height: 1.4; text-wrap: balance; }
+  .free-prompt, .demo-qr, .closing-plans { display: none; }
   @media (min-width: 48rem) {
     .after-demo {
       grid-template-columns: minmax(0, max-content) 21rem;
@@ -400,6 +477,55 @@ const portraits = [
       text-align: left;
       gap: clamp(2rem, 7vw, 8rem);
     }
+  }
+  @media screen and (min-width: 60rem) {
+    .after-demo {
+      grid-template-columns: minmax(0, 35rem) 21rem auto;
+      gap: clamp(1rem, 10vw - 5rem, 3rem);
+      background: transparent;
+      padding-block: clamp(2rem, 4vw, 3.5rem);
+    }
+    .after-demo h2 { font-size: clamp(1.625rem, 2.2vw, 2rem); }
+    .feed-prompt { display: none; }
+    .free-prompt { display: block; }
+    .story-link:not([hidden]) {
+      display: inline-block;
+      margin-top: .625rem;
+      font: 700 1.0625rem/1.5 var(--font-display);
+    }
+    .demo-qr { display: flex; align-items: center; gap: .75rem; }
+    .demo-qr img { image-rendering: pixelated; }
+    .demo-qr figcaption { max-width: 11ch; margin: 0; font: 500 .9375rem/1.35 var(--font-body); color: var(--color-text-secondary); }
+    .closing { border-top: 1px solid #e7e0d3; }
+    .closing-plans {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid #e7e0d3;
+      color: var(--color-text-secondary);
+      font-size: 1rem;
+    }
+    .closing .closing-plans p { margin: 0; max-width: none; }
+    .closing-plans span { display: inline-block; }
+    .closing-plans a { flex: none; font: 700 1.0625rem/1.5 var(--font-display); }
+    .story-actions:not([hidden]) {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .5rem 1.5rem;
+      margin-top: 1.5rem;
+      font: 700 1.0625rem/1.4 var(--font-display);
+    }
+    .story-actions .btn-primary { border-radius: 2rem; font-size: inherit; }
+    .choose-again { border: 0; background: none; min-height: 44px; }
+    .story-actions:not([hidden]) + .text-link { display: none; }
+  }
+  @media screen and (60rem <= width < 75rem) {
+    .after-demo { grid-template-columns: minmax(0, 35rem) 10.25rem auto; }
   }
   .spread {
     display: grid;

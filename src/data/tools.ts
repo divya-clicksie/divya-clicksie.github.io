@@ -4,12 +4,12 @@ export const tools = [
   {
     title: 'Caregiver handoff sheet', art: 'laugh-grandma',
     href: '/tools/caregiver-handoff-builder/',
-    detail: 'Tell your sitter when your baby last ate, woke up and had a diaper change. Text the note or print it.',
+    detail: 'Copy or print the last feed, wake and diaper change with their dates and times, even when your shift crosses midnight.',
   },
   {
     title: 'Daily baby log', art: 'night-smile',
     href: '/tools/baby-log-totalizer/',
-    detail: 'Print a blank log for the fridge or enter a day’s feeds, naps and diapers to see the totals.',
+    detail: 'Print a blank log or add up feeds, naps and diapers. Copies and printouts leave out pumping sessions unless you include them.',
   },
   {
     title: 'Baby age calculator', art: 'expect-month',

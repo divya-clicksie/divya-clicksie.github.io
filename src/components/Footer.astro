@@ -1,5 +1,6 @@
 ---
 import StoreLinks from './StoreLinks.astro';
+import SiteLogo from './SiteLogo.astro';
 import { alexaURL, amazonURL, links } from '../data/destinations';
 import { hasImprints, imprintsQualifier } from '../data/productFacts';
 
@@ -62,7 +63,7 @@ const sections = [
     <div class="footer-top">
       <div class="footer-brand">
         <a href="/" class="footer-logo" aria-label="Nubo Baby Tracker home">
-          <img src="/images/nubo-horizontal.svg" alt="Nubo" width="108" height="25" loading="lazy" />
+          <SiteLogo loading="lazy" />
         </a>
         <p>Free baby tracking on iPhone and Android.</p>
         {showStores && <StoreLinks placement="footer" />}
@@ -128,12 +129,11 @@ const sections = [
   }
 
   .footer-logo {
+    --logo-width: 112px;
     display: inline-flex;
     min-height: 54px;
     align-items: center;
   }
-
-  .footer-logo img { width: 112px; filter: brightness(0); }
 
   .footer-brand p {
     margin: .375rem 0 .875rem;

@@ -1,5 +1,5 @@
 import { track } from '../tools/events';
-import { dayLog, validDay, validEntry, type Entry } from './dailyLog';
+import { dayForSharing, dayLog, validDay, validEntry, type Entry } from './dailyLog';
 
 const storageKey = 'nubo:tools:v1:baby-log-totalizer';
 const blank = new URLSearchParams(location.search).get('blank') === '1';
@@ -21,6 +21,7 @@ const message = byId('message');
 const storage = byId('storage');
 const error = byId('error');
 const shareStatus = byId('share-status');
+const includePumping = input('include-pumping');
 const pad = (number: number) => String(number).padStart(2, '0');
 const now = new Date();
 const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
@@ -121,8 +122,24 @@ function template(id: string) {
   return byId<HTMLTemplateElement>(id).content.firstElementChild!.cloneNode(true) as HTMLElement;
 }
 
+function prepareCopy(personal: ReturnType<typeof dayLog>) {
+  const { rows, totals } = dayForSharing(personal, includePumping.checked);
+  byId<HTMLButtonElement>('copy').disabled = byId<HTMLButtonElement>('print').disabled = !rows.length;
+  shareStatus.textContent = personal.rows.length && !rows.length
+    ? 'Only pumping sessions are logged for this day. Include them to copy or print your log.' : '';
+  manual.hidden = true;
+  manual.value = '';
+  byId('record-text').textContent = rows.length ? [
+    dayLabel(selected), '',
+    ...totals.map(total => total.missing ? total.value : [total.label, total.value, total.detail].filter(Boolean).join(' · ')),
+    '', ...rows.map(describe),
+  ].join('\n') : '';
+  log.classList.toggle('filled', rows.length > 0);
+}
+
 function render() {
-  const { rows, totals } = dayLog(entries, selected);
+  const personal = dayLog(entries, selected);
+  const { rows, totals } = personal;
   const dates = new Set([today, selected]);
   for (const row of entries) {
     dates.add(row.day);
@@ -134,13 +151,14 @@ function render() {
   byId('day-label').textContent = dayLabel(selected);
   byId('totals').replaceChildren(...totals.map(total => {
     const cell = template('total');
+    cell.classList.toggle('missing', total.missing);
     cell.querySelector('dt')!.textContent = total.label;
-    cell.querySelector('strong')!.textContent = rows.length ? total.value : '–';
+    cell.querySelector('strong')!.textContent = total.value;
     cell.querySelector('span')!.textContent = total.detail || '';
     return cell;
   }));
   byId('help').textContent = rows.length
-    ? 'Feeds include nursing and bottles. Only bottles count toward the amount. Copies and printouts include pumping too.'
+    ? 'Feeds include nursing and bottles. Only bottles count toward the amount.'
     : 'No entries for this day yet. Add a feed, nap, diaper change or pump session to see your totals.';
   byId('entries').replaceChildren(...rows.map(row => {
     const item = template('entry');
@@ -168,15 +186,11 @@ function render() {
     return item;
   }));
   byId('share').hidden = !rows.length;
-  shareStatus.textContent = '';
-  manual.hidden = true;
-  manual.value = '';
-  byId('record-text').textContent = [
-    dayLabel(selected), '',
-    ...totals.map(total => [total.label, total.value, total.detail].filter(Boolean).join(' · ')),
-    '', ...rows.map(describe),
-  ].join('\n');
-  log.classList.toggle('filled', rows.length > 0);
+  byId('pumping-choice').hidden = !rows.some(row => row.kind === 'Pump');
+  // Each new day or change to the entries needs a fresh sharing choice.
+  includePumping.checked = false;
+  includePumping.onchange = () => prepareCopy(personal);
+  prepareCopy(personal);
 }
 
 form.oninput = () => {
@@ -264,6 +278,7 @@ byId('copy').onclick = async () => {
     shareStatus.textContent = 'Day’s log copied.';
     track('tool-copy');
   } catch {
+    if (text !== byId('record-text').textContent) return;
     shareStatus.textContent = 'Select the text above and copy it.';
     manual.hidden = false;
     manual.value = text;

@@ -1,5 +1,5 @@
 ---
-import { comparisons, country, pairRows, rivals, rows, type App, type Rival } from '../data/competitorFacts';
+import { checked, comparisons, country, pairRows, rivals, rows, type App, type Rival } from '../data/competitorFacts';
 import ComparisonLink from './ComparisonLink.astro';
 
 interface Props {
@@ -12,13 +12,14 @@ const apps: App[] = pair ? ['nubo', pair] : ['nubo', ...rivals];
 const name = (id: App) => id === 'nubo' ? 'Nubo' : comparisons[id].name;
 const caption = new Intl.ListFormat('en-US').format(apps.map(name));
 const columnId = (app: App) => `compare-column-${app}`;
+const checkDate = new Date(checked).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 ---
 
 <div class:list={['comparison-table', pair ? 'pair' : 'hub']}
   id={pair ? 'comparison-table' : undefined} tabindex={pair ? '-1' : undefined}>
   <p class="method">
-    This comparison uses {country} store listings and app guides.
-    {pair === 'huckleberry' ? 'US App Store prices. Nubo Plus is listed as Premium.'
+    Nubo checked {country} store listings and app guides on <time datetime={checked}>{checkDate}</time>.
+    {pair === 'huckleberry' ? 'Prices come from the US App Store, where Nubo Plus is listed as Premium.'
       : pair === 'nara' ? 'Nubo Plus is listed as Premium on the US App Store. Nara Baby prices exclude promotions.'
       : 'Offers vary by store.'}
   </p>

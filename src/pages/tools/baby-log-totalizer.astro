@@ -13,7 +13,7 @@ const icons = {
 ---
 <ToolPage
   title="Free printable daily baby log and feeding tracker | Nubo"
-  description="Print a blank daily baby log or add feeds, sleep, diapers and pumping in your browser. See totals and copy or print the day’s log for free."
+  description="Log feeds, sleep, diapers and pumping in your browser for free. Copy or print a caregiver log with pumping sessions left out by default."
   heading="Daily baby log"
   intro="Print a blank sheet for the fridge, or add feeds, naps, diaper changes and pumping sessions here. We’ll add them up as you go."
   ogImage="/images/timeline-social.jpg"
@@ -76,9 +76,15 @@ const icons = {
         <dl id="totals"></dl>
         <p id="help"></p>
         <ol id="entries" role="list"></ol>
-        <div class="actions" id="share" hidden>
-          <button class="btn-ghost" id="copy">Copy day’s log</button>
-          <button class="btn-ghost" id="print">Print this day</button>
+        <div id="share" hidden>
+          <label id="pumping-choice" hidden>
+            <input type="checkbox" id="include-pumping" autocomplete="off" />
+            Include pumping sessions and totals in copies and printouts
+          </label>
+          <div class="actions">
+            <button class="btn-ghost" id="copy">Copy day’s log</button>
+            <button class="btn-ghost" id="print">Print this day</button>
+          </div>
         </div>
         <textarea id="manual" aria-label="Select and copy this log" readonly rows="7" hidden></textarea>
         <p role="status" id="share-status"></p>
@@ -123,9 +129,10 @@ const icons = {
         </details>
         <details>
           <summary>Who can see the log?</summary>
-          <p>Anyone using this browser profile may see saved entries until you clear them or the browser removes site data. Review the list before copying or printing. Both include pumping entries. To share just a blank sheet, send <a class="text-link" href="?blank=1">this blank version</a>.</p>
+          <p>Anyone using this browser profile may see saved entries until you clear them or the browser removes site data. Copies and printouts leave out pumping sessions and totals unless you choose to include them. A bottle of pumped milk you logged for your baby stays in the copy.</p>
+          <p>To share just a blank sheet, send <a class="text-link" href="?blank=1">this blank version</a>.</p>
         </details>
-        <p class="method"><a href="/tools/methodology/" class="text-link">How we add up the day</a>. Reviewed December 20, 2026.</p>
+        <p class="method"><a href="/tools/methodology/" class="text-link">How we add up the day</a>. Reviewed December 22, 2026.</p>
       </section>
     </div>
     <template id="total">
@@ -160,26 +167,30 @@ const icons = {
   .choice input:focus-visible + span { outline: 3px solid var(--color-ink); outline-offset: 2px; }
   .pair { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: .75rem; }
   label { display: grid; gap: .35rem; min-width: 0; font-size: 1rem; font-weight: 600; }
-  input:not([type=radio]), select, textarea {
+  input:not([type=radio], [type=checkbox]), select, textarea {
     appearance: auto; background: white; color: var(--color-ink); font-weight: 400;
     border: 1px solid #86959a; border-radius: .5rem; width: 100%; min-width: 0; min-height: 48px; padding: .5rem;
   }
   .actions, .heading { display: flex; flex-wrap: wrap; column-gap: 1rem; align-items: center; }
   .heading { justify-content: space-between; }
   .actions .btn-ghost { padding-inline: .8rem; margin-top: .75rem; }
+  .actions .btn-ghost:disabled { background: var(--color-bg-soft); color: var(--color-text-secondary); cursor: default; }
+  #pumping-choice { display: flex; gap: .75rem; align-items: center; min-height: 44px; cursor: pointer; margin-top: .75rem; }
+  #include-pumping { flex: none; width: 1.375rem; height: 1.375rem; accent-color: var(--color-brand); }
   #save { flex: 1; }
   button.text-link { min-height: 44px; font-size: 1rem; border: none; background: transparent; }
   #daily-log p, .method { font-size: 1rem; color: var(--color-text-secondary); }
   #storage, #help, #manual, #dates, #sleep-fields p { margin-top: .85rem; }
   #daily-log :is(#message,#share-status,#error) { font-weight: 600; color: var(--color-brand-dark); }
   p:empty { display: none; }
-  dl { margin-top: 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; }
+  dl { margin-top: 1rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; overflow-wrap: anywhere; }
   dl > div { border-radius: 1rem; padding: .9rem; background: #fcebe8; }
   dl > div:nth-child(2) { background: #f1ebff; }
   dl > div:nth-child(3) { background: var(--color-bg-soft); }
   dl > div:nth-child(4) { background: #e1f4f2; }
   dt { font-size: .95rem; color: var(--color-text-secondary); }
   dd strong { font: 700 clamp(1.25rem, 2vw, 1.6rem)/1.3 var(--font-display); }
+  .missing strong { display: block; margin-top: .15rem; font: 500 1rem/1.35 var(--font-body); text-wrap: balance; }
   dd span { display: block; font-size: .95rem; }
   ol { margin-top: .75rem; list-style-type: none; }
   li { display: flex; align-items: center; gap: .75rem; border-block-start: 1px solid var(--color-border); padding-block: .35rem; font-size: 1rem; }

@@ -58,7 +58,7 @@ export const productFacts = {
     'Sign in, accept the invitation and connect to sync the shared timeline.', 'US store descriptions and caregiver plan', both),
   temporaryCaregiverAccess: feature('Temporary Caregiver Access',
     'Invite a babysitter for the evening or grandparents for the weekend. Choose how long they have access. You can share recent logs so they know when your baby last ate, slept or had a diaper change.', 'Free',
-    'Once the time is up, Nubo removes them automatically when you reopen the app and sync.', 'Temporary caregiver access on iPhone and Android', released),
+    'The time starts when your phone first tries to approve the request. When time is up, reopen Nubo online on that phone to remove the caregiver. Their phone updates when it syncs.', 'Temporary caregiver access on iPhone and Android', released),
   handoff: feature('Caregiver handoff', 'When you take over, check Quick Actions for the latest feed, nap and diaper change after sync. Read Caregiver Messages for important updates.', 'Mixed',
     'Live Activities require a compatible iPhone. Sending messages requires Plus for the profile owner.', 'Quick Actions, Live Activities and Caregiver Messages', released),
   pumping: feature('Private pumping', 'Track pumping sessions and milk output in your own account.', 'Free',
@@ -211,8 +211,8 @@ export const intelligenceFeatures = [
     detail: 'Nubo Intelligence can use the words in a voice or text note to create a title and add tags directly on your phone.',
   },
   {
-    name: 'Feed volume predictions',
-    detail: 'As you enter a bottle, Nubo suggests an amount based on recent feeds of the same type. Adjust it to match what your baby drank.',
+    name: 'Suggested bottle amounts when logging',
+    detail: productFacts.intelligence.benefit,
   },
   {
     name: 'Growth projections',
@@ -220,7 +220,7 @@ export const intelligenceFeatures = [
   },
   {
     name: 'Nubo Noticed',
-    detail: 'Once you’ve logged enough feeds, you might see a note in Quick Actions or Journal that your baby is drinking more per day than last week.',
+    detail: 'With enough logs to compare, Nubo can show you how much the daily bottle totals you recorded have changed since last week.',
   },
 ];
 export const hasHuckleberryImport = available('huckleberryImport');

@@ -1,0 +1,38 @@
+---
+interface Props {
+  loading?: 'eager' | 'lazy';
+  brandOnMobile?: boolean;
+}
+
+const { loading, brandOnMobile = false } = Astro.props;
+---
+
+<span class:list={{ 'brand-on-mobile': brandOnMobile }}>
+  <img src="/images/nubo-horizontal.svg" alt="Nubo" width="108" height="25" loading={loading} />
+</span>
+
+<style>
+  img { width: var(--logo-width); filter: brightness(0); }
+
+  @media screen and (width < 60rem) and (forced-colors: none) {
+    @supports (mask-image: url('')) {
+      .brand-on-mobile {
+        background: var(--color-brand);
+        mask: url('/images/nubo-horizontal.svg') center / contain no-repeat;
+      }
+      .brand-on-mobile img { opacity: 0; }
+    }
+  }
+
+  @media screen and (min-width: 60rem) and (forced-colors: none) {
+    @supports (mask-image: url('')) {
+      span {
+        background: var(--color-brand);
+        mask: url('/images/nubo-horizontal.svg') center / contain no-repeat;
+      }
+
+      /* The image supplies the intrinsic size and accessible name. */
+      img { opacity: 0; }
+    }
+  }
+</style>
