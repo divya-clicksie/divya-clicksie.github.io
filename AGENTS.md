@@ -158,6 +158,7 @@ See the [editorial examples](content_strategy.md#reviewing-a-parents-question) a
 
 ## SEO and Metadata
 
+- Before generating inbound UTM links, read the [Nubo website UTM link reference](utm-links.md). Follow its naming and landing page rules, reuse approved campaign combinations, and update both the reference and `allowedCampaigns` in `BaseLayout.astro` when introducing a new combination.
 - Every page needs a unique title, meta description, canonical URL, Open Graph tags, Twitter card tags, and appropriate JSON-LD where useful.
 - Use `BaseLayout` props instead of duplicating SEO markup.
 - Static product and trust pages should pass JSON-LD when appropriate, for example `Product`, `MobileApplication`, `Organization`, `FAQPage`, `CollectionPage`, or `Article`.

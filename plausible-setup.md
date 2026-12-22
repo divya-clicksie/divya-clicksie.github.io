@@ -65,9 +65,13 @@ Run `node scripts/home-card-report.mjs` for the last 28 days or pass two dates i
 | Did they open the Amazon reviews or a specific review? | `Amazon Review Click` |
 | Did they open the Alexa skill listing? | `Alexa Skill Click` |
 
-Use only the fixed codes documented for each event. A typed app name that is not a known match has the single bucket `custom`. Never use element text, raw input, a destination URL, a prompt, a child identifier or a care record as a property. The site retains only [the approved Instagram campaign](https://www.nubotracker.com/app/?utm_source=instagram&utm_medium=organic_social&utm_campaign=profile) and canonical page paths. Choosing an app opens ChatGPT with a draft in the external link. Count `compare-external` as a link activation. It cannot tell us whether anyone submitted the prompt.
+Use only the fixed codes documented for each event. A typed app name that is not a known match has the single bucket `custom`. Never use element text, raw input, a destination URL, a prompt, a child identifier or a care record as a property. The site retains canonical page paths and the campaigns in the [UTM link reference](utm-links.md). Choosing an app opens ChatGPT with a draft in the external link. Count `compare-external` as a link activation. It cannot tell us whether anyone submitted the prompt.
 
 Verify the actual requests in an isolated browser with delivery intercepted. Check that an image-only badge and a keyboard activation each produce one correctly named event. Try a Unicode name, a rejected URL, an unrecognized tag, a hash, a 404 path and a blocked clipboard. Verify that none of the arbitrary values appears in the request or referrer.
+
+## Inbound campaign links
+
+See the [UTM link reference](utm-links.md) for copy-ready URLs, naming rules, landing page selection and the procedure for adding a new placement.
 
 ## Evaluate the result
 

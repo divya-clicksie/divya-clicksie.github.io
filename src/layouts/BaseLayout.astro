@@ -162,9 +162,22 @@ const graph = {
         transformRequest(payload) {
           const clean = new URL(document.querySelector('link[rel="canonical"]').href);
           const query = new URLSearchParams(location.search);
-          if (query.get('utm_source') === 'instagram' && query.get('utm_medium') === 'organic_social'
-              && query.get('utm_campaign') === 'profile') {
-            clean.search = 'utm_source=instagram&utm_medium=organic_social&utm_campaign=profile';
+          const campaign = new URLSearchParams({
+            utm_source: query.get('utm_source') ?? '',
+            utm_medium: query.get('utm_medium') ?? '',
+            utm_campaign: query.get('utm_campaign') ?? '',
+          }).toString();
+          const allowedCampaigns = [
+            'utm_source=google-play&utm_medium=listing&utm_campaign=developer_website',
+            'utm_source=youtube&utm_medium=organic_social&utm_campaign=channel',
+            'utm_source=youtube&utm_medium=organic_social&utm_campaign=video_description',
+            'utm_source=instagram&utm_medium=organic_social&utm_campaign=profile',
+            'utm_source=facebook&utm_medium=organic_social&utm_campaign=page',
+            'utm_source=linkedin&utm_medium=organic_social&utm_campaign=page',
+            'utm_source=product-hunt&utm_medium=referral&utm_campaign=launch',
+          ];
+          if (allowedCampaigns.includes(campaign)) {
+            clean.search = campaign;
           }
           payload.u = clean.href;
           if (payload.r) payload.r = new URL(payload.r).origin;

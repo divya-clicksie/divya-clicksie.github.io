@@ -51,6 +51,6 @@ Use semantic HTML, Quicksand, shared color and spacing tokens, clear focus state
 
 ## Privacy and measurement
 
-Plausible is the site's only analytics service. Keep manual destination events, finite placement and choice codes, canonicalized page URLs and the approved Instagram campaign. Disable automatic outbound, download and form reporting. Only the external ChatGPT link carries the comparison prompt and app name. Validate custom names locally and wait for the visitor to press Enter or choose Ask ChatGPT. Keep prompts and typed names out of Nubo URLs and analytics. Do not add pixels, replay, fingerprinting or heatmaps.
+Plausible is the site's only analytics service. Keep manual destination events, finite placement and choice codes, canonicalized page URLs and the [approved inbound campaigns](utm-links.md). Disable automatic outbound, download and form reporting. Only the external ChatGPT link carries the comparison prompt and app name. Validate custom names locally and wait for the visitor to press Enter or choose Ask ChatGPT. Keep prompts and typed names out of Nubo URLs and analytics. Do not add pixels, replay, fingerprinting or heatmaps.
 
 Use **App Store Click** and **Google Play Click** to measure store visits from this site. A tap alone cannot establish a download or activation. Keep totals distinct from visits with a click. See the [measurement handoff](plausible-setup.md).
