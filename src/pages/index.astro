@@ -134,17 +134,11 @@ const portraits = [
 
     <section class="after-demo" aria-labelledby="after-demo-title">
       <div>
-        <h2 id="after-demo-title">
-          <span class="feed-prompt">Ready for the next feed?</span>
-          <span class="free-prompt">Start free. Share freely.</span>
-        </h2>
-        <p class="feed-prompt">Start free. No subscription or extra device needed.</p>
-        <div class="free-prompt">
-          <p>Track your baby’s day and invite unlimited caregivers for free.</p>
-          <a class="story-link text-link" href="#features" hidden>
-            See how Nubo fits your day <span aria-hidden="true">↓</span>
-          </a>
-        </div>
+        <h2 id="after-demo-title">Start free. Share freely.</h2>
+        <p>Track your baby’s day and invite unlimited caregivers for free.</p>
+        <a class="story-link text-link" href="#features" hidden>
+          See how Nubo fits your day <span aria-hidden="true">↓</span>
+        </a>
       </div>
       <StoreLinks placement="demo" align="center" />
       <figure class="demo-qr">
@@ -207,7 +201,6 @@ const portraits = [
             Choose another story <span aria-hidden="true">↑</span>
           </button>
         </div>
-        <a href="/tools/baby-log-totalizer/" class="text-link">Print a blank baby log →</a>
         <div class="downloads">
           <figure>
             <blockquote cite={appStoreURL}>“i log a diaper and my wife sees it right away.”</blockquote>
@@ -469,7 +462,7 @@ const portraits = [
   }
   .after-demo h2 { font-size: clamp(1.5rem, 2.5vw, 2.25rem); }
   .after-demo p { margin-top: .375rem; font-size: 1rem; line-height: 1.4; text-wrap: balance; }
-  .free-prompt, .demo-qr, .closing-plans { display: none; }
+  .demo-qr, .closing-plans { display: none; }
   @media (min-width: 48rem) {
     .after-demo {
       grid-template-columns: minmax(0, max-content) 21rem;
@@ -486,8 +479,6 @@ const portraits = [
       padding-block: clamp(2rem, 4vw, 3.5rem);
     }
     .after-demo h2 { font-size: clamp(1.625rem, 2.2vw, 2rem); }
-    .feed-prompt { display: none; }
-    .free-prompt { display: block; }
     .story-link:not([hidden]) {
       display: inline-block;
       margin-top: .625rem;
@@ -522,7 +513,6 @@ const portraits = [
     }
     .story-actions .btn-primary { border-radius: 2rem; font-size: inherit; }
     .choose-again { border: 0; background: none; min-height: 44px; }
-    .story-actions:not([hidden]) + .text-link { display: none; }
   }
   @media screen and (60rem <= width < 75rem) {
     .after-demo { grid-template-columns: minmax(0, 35rem) 10.25rem auto; }

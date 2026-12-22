@@ -83,7 +83,6 @@ const choices = [{ label: 'Explore everything', icon: 'grid' }, ...stories];
       const first = more.nextElementSibling!;
       more.hidden = true;
       first.querySelector<HTMLElement>('.front .action:not([hidden])')?.focus({ preventScroll: true });
-      first.scrollIntoView({ block: 'start' });
     });
     more.hidden = false;
   }
@@ -179,8 +178,27 @@ const choices = [{ label: 'Explore everything', icon: 'grid' }, ...stories];
     border-bottom: 1px solid var(--color-border);
   }
   .more button { gap: .625rem; font-family: var(--font-display); }
+  @container page (width < 60rem) {
+    .feed {
+      --card-gap: 4px;
+      gap: var(--card-gap);
+      background: #e8dccf;
+    }
+    .feed-heading {
+      display: block;
+      flex-basis: 100%;
+      padding: 1.5rem var(--gutter);
+      background: var(--color-canvas);
+      text-align: center;
+    }
+    .feed-heading h2 { font-size: clamp(1.5rem, 2.5vw, 2.25rem); }
+    .feed-heading a { display: none; }
+  }
   @container page (min-width: 40rem) {
     .feed { --columns: 2; }
+  }
+  @container page (40rem <= width < 60rem) {
+    .feed > :global(article) { flex-basis: calc((100% - var(--card-gap)) / 2); }
   }
   @container page (min-width: 60rem) {
     .feed {
