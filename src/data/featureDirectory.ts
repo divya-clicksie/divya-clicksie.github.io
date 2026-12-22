@@ -96,10 +96,15 @@ const topics: Topic[] = [
         intro: 'Nubo Intelligence uses your logs to help you fill in an entry or spot a change in your baby’s routine. You can review and change a suggested entry before saving it.',
         highlights: intelligenceFeatures,
         split: {
-          Free: `Voice logging, observation titles and tags, bottle entry suggestions and growth projections are included.${hasForecasts ? ' Sleep Forecasts are free for eligible babies ages 3 through 18 months.' : ''}${hasMondayNoticed ? ' Check Nubo Noticed for changes in your baby’s routine on Mondays.' : ''}`,
+          Free: `Smart Sessions, voice logging, observation titles and tags, bottle entry suggestions and growth projections are included.${hasForecasts ? ' Sleep Forecasts are free for eligible babies ages 3 through 18 months.' : ''}${hasMondayNoticed ? ' Check Nubo Noticed for changes in your baby’s routine on Mondays.' : ''}`,
           Plus: 'Check Nubo Noticed for changes in your baby’s routine any day of the week.',
         },
         link: ['How Nubo Intelligence works', links.intelligenceGuide],
+      },
+      {
+        key: 'smartSessions', id: 'smart-sessions',
+        aliases: 'session grouping group events merge logs combine entries interrupted nap sleep breaks pauses',
+        description: productFacts.smartSessions.benefit + ' ' + productFacts.smartSessions.caveat,
       },
     ],
   },

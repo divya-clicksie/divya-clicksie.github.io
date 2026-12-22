@@ -2,10 +2,11 @@
 import type { HomeDemo } from '../data/homeDemos';
 import PumpingLog from './PumpingLog.astro';
 import NapHandoffCard from './NapHandoffCard.astro';
+import NursingPrivacyCard from './NursingPrivacyCard.astro';
 
 interface Props {
   art: string;
-  panel: Extract<HomeDemo['panels'][number], { kind: 'screen' | 'entry' | 'example' | 'nap' | 'pumping' | 'feeds' }>;
+  panel: Extract<HomeDemo['panels'][number], { kind: 'screen' | 'entry' | 'example' | 'nap' | 'nursing-privacy' | 'pumping' | 'feeds' }>;
   article?: boolean;
 }
 const { art, panel, article = false } = Astro.props;
@@ -45,6 +46,8 @@ const sizes = article
   </>
 ) : panel.kind === 'nap' ? (
   <NapHandoffCard {...panel} />
+) : panel.kind === 'nursing-privacy' ? (
+  <NursingPrivacyCard {...panel} />
 ) : panel.kind === 'entry' ? (
   <div class="log-entry">
     <img class={panel.icon} src={`/images/handoff/${panel.icon}.svg`} loading={article ? 'lazy' : undefined} alt="" width="44" height="44" />

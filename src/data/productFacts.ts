@@ -36,6 +36,8 @@ function feature(
 export const productFacts = {
   intelligence: feature('Nubo Intelligence', 'When you log a bottle, Nubo suggests an amount based on recent feeds of the same kind. You can change it to match what your baby drank.', 'Mixed',
     'Nubo Noticed needs enough recent and earlier logs. Access to Nubo Noticed depends on the plan and day of the week.', 'Voice logging, feed entry, growth charts and Nubo Noticed on iPhone and Android', released),
+  smartSessions: feature('Smart Sessions', 'Nubo can group related logs of any event type into one session and keep the individual entries visible.', 'Free',
+    'If your baby sleeps for 25 minutes, wakes for five and sleeps another 20, you see one 45-minute nap with the five-minute break still visible.', 'Smart Sessions event grouping on iPhone and Android', released),
   logging: feature('Daily tracking', 'Log feeds, sleep, diapers, medicine, growth and notes.', 'Free',
     'Start on one phone without an account. Use a separate profile for each child.', 'US store descriptions and Free plan', both),
   quickLog: feature('Quick Log', 'Add a routine entry with a tap.', 'Free',
@@ -195,8 +197,8 @@ export const hasPlusSharing = platformsFor('plusSharing').length === 2;
 export const hasMondayNoticed = available('noticedMonday');
 export const intelligenceFeatures = [
   {
-    name: 'Sleep interruptions',
-    detail: 'If your baby wakes briefly and settles back to sleep, Nubo recognizes the break in your logs and keeps both stretches in one sleep session.',
+    name: productFacts.smartSessions.name,
+    detail: productFacts.smartSessions.benefit,
   },
   ...(hasForecasts ? [{
     name: `Sleep forecasting${onDevice(forecastsQualifier)}`,

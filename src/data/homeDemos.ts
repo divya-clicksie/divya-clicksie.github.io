@@ -9,6 +9,7 @@ type Panel =
   | { kind: 'remote-bottle' }
   | { kind: 'nap'; label: string; phone: 'iphone' | 'android' }
   | { kind: 'nursing' }
+  | { kind: 'nursing-privacy'; label: string; details: boolean }
   | { kind: 'live-activities' }
   | { kind: 'widget-gallery' }
   | { kind: 'messages' }
@@ -104,7 +105,9 @@ export const homeDemos = {
   'message-note': demo('', { kind: 'messages' }),
   noaccount: demo('First feed on this phone', screen(media['quick-formula-tapped'], 'Quick Actions'), bottle),
   'average-missing': demo('Six days with logs', example('Formula · This week', ['Wednesday', 'No logs', 'Skipped'], ['Thursday', '150 mL', 'Included'], ['Daily average', '550 mL', '3,300 mL over 6 days'])),
-  'nursing-secret': demo('Nursing privacy settings', screen(media['nursing-detail'], 'Full details'), screen(media['nursing-total'], 'Total only')),
+  'nursing-secret': demo('Nursing privacy settings',
+    { kind: 'nursing-privacy', label: 'What you see', details: true },
+    { kind: 'nursing-privacy', label: 'What they see', details: false }),
   'shot-date': demo('A note from the visit', example('Vaccine log', ['Hepatitis B', 'Dec 6', 'Morning appointment'])),
   tummy: demo('A one-minute session', example('Tummy time', ['10:30 AM', '1 min', 'Looked up when I started singing.'])),
   sounds: demo('', { kind: 'sounds' }),

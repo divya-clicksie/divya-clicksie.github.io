@@ -1,0 +1,90 @@
+---
+interface Props {
+  label: string;
+  details: boolean;
+}
+
+const { label, details } = Astro.props;
+const rows = details ? [
+  { range: '3:33 am – 3:38 am', duration: 'R, 5m' },
+  { range: '3:28 am – 3:31 am', duration: 'R, 3m' },
+  { range: '3:14 am – 3:24 am', duration: 'L, 10m' },
+] : [
+  { range: '3:14 am – 3:38 am', duration: '18m' },
+];
+---
+
+<section class="nursing-privacy">
+  <h3>{label}</h3>
+  <div class="record">
+    <div class="summary">
+      <span class="chevron" aria-hidden="true"></span>
+      <span class="icon" aria-hidden="true"></span>
+      <span>Nursing</span>
+      <b>18m</b>
+    </div>
+    <ul role="list">
+      {rows.map(({ range, duration }) => (
+        <li>
+          <span class="range">{range}</span>
+          <span class="duration">{duration}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .nursing-privacy { margin-inline: 4%; }
+  h3 { margin-bottom: .65rem; font: 700 clamp(1rem, 4.6cqw, 1.25rem)/1.25 var(--font-display); }
+  .record {
+    border-radius: .85rem;
+    background: white;
+    color: var(--color-ink);
+    font: 400 clamp(.875rem, 3.9cqw, 1.125rem)/1.25 var(--font-body);
+    overflow: hidden;
+  }
+  .summary {
+    display: flex;
+    align-items: center;
+    gap: .75em;
+    padding: .85em 5%;
+  }
+  .summary b { margin-left: auto; color: var(--color-nursing); font-weight: 600; }
+  .chevron {
+    width: .45em;
+    height: .45em;
+    border: solid #bcbcc4;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+    margin-inline: .15em .25em;
+  }
+  .icon {
+    width: 1.45em;
+    height: 1.45em;
+    background: var(--color-nursing);
+    mask: url('/images/handoff/nursing-right.svg') center / contain no-repeat;
+    flex: none;
+  }
+  ul { margin-left: 17%; padding: 0 5% 0 0; list-style: none; }
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .16em .5em;
+    padding: .7em 0 .7em .65em;
+    position: relative;
+  }
+  li + li { border-top: 1px solid #e3e6e8; }
+  li::before {
+    position: absolute;
+    content: '';
+    left: 0;
+    top: .7em;
+    height: 1.25em;
+    width: .12em;
+    background: #e5c6d5;
+  }
+  .duration { margin-left: auto; color: #64646d; white-space: nowrap; }
+</style>

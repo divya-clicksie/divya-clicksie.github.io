@@ -1581,6 +1581,8 @@ These are natural minis (500-700 words). Interleave between full posts for publi
 
 [2026-12-22] REVISED. Explained why Nubo leaves out freeform chat, how Nubo Noticed presents calculations using predefined wording and how parents can correct voice entries before saving. Checked the presentation and review code in both apps. Kept selective use of larger language models and the on-device goal distinct from current features. Local changes only.
 
+[2026-12-22] REVISED. Reused the shared nursing privacy example in the breastfeeding and nanny articles and aligned the pumping privacy article with the 18-minute nursing total. Local changes only.
+
 ---
 
 ## Summary Tracker

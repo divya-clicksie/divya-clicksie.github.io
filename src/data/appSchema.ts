@@ -22,6 +22,7 @@ export const appSchema = {
     'Quick Actions shows the last logged bottle and how long ago it happened. Open the card to see the past 24 hours, even across midnight.',
     'Track feeds for free. Log nursing by duration per side and formula or pumped milk by volume. Brief pauses and repeated side switches stay within one nursing session.',
     'Track the duration of naps and nighttime sleep for free. Nubo detects wake windows from your logs. Nubo Intelligence automatically tracks sleep interruptions and groups interrupted sleep into one session.',
+    `Free ${productFacts.smartSessions.name}. ${productFacts.smartSessions.benefit} ${productFacts.smartSessions.caveat}`,
     'Free tracking for dry, wet, dirty and mixed diapers. Record diaper rash separately as a symptom.',
     'Free activity tracking for tummy time, walks, playtime, baths and reading, with optional notes.',
     'Save observations as voice or text notes. Nubo Intelligence can generate titles and tags on your phone.',

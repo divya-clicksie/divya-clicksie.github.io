@@ -5,6 +5,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FamilyKit from '../components/FamilyKit.astro';
 import SharingDemo from '../components/SharingDemo.astro';
+import NursingPrivacyCard from '../components/NursingPrivacyCard.astro';
 import StoreLinks from '../components/StoreLinks.astro';
 import { media } from '../data/discoveryMedia';
 import {
@@ -96,10 +97,8 @@ const syncedBottle = { ...media['handoff-partner'], alt: 'On Grandma’s Android
         </div>
         {nursingPlatforms.includes('ios') ? (
           <figure class="nursing">
-            <p>With details hidden <strong>14 minutes</strong></p>
-            <img {...media['nursing-total']} sizes={cardSize} loading="lazy" />
-            <p>With details shown <strong>8 + 6 minutes</strong></p>
-            <img {...media['nursing-detail']} sizes={cardSize} loading="lazy" />
+            <NursingPrivacyCard label="What you see" details={true} />
+            <NursingPrivacyCard label="What they see" details={false} />
             <figcaption>One fictional session, two views on iPhone.</figcaption>
           </figure>
         ) : (
@@ -188,13 +187,13 @@ const syncedBottle = { ...media['handoff-partner'], alt: 'On Grandma’s Android
   .temporary { border-top: 1px solid var(--color-border); align-items: start; }
   .visibility { background: var(--color-canvas); }
   .visibility figure { width: min(100%, 28rem); justify-self: center; }
+  .visibility .nursing { container-type: inline-size; display: grid; gap: 1.375rem; }
   .visibility figure p {
     display: flex; justify-content: space-between; align-items: baseline; gap: .75rem;
     margin-inline: 4%; font: 700 1.125rem/1.3 var(--font-display);
   }
   .visibility figure strong { flex: none; }
   .visibility figure p:last-of-type strong { color: var(--color-pumped-ink); }
-  .visibility .nursing p:last-of-type strong { color: var(--color-nursing); }
   .visibility figure img { margin: .5rem 0 1.375rem; }
   .visibility figcaption { font-size: .9375rem; color: var(--color-text-secondary); margin-inline: 4%; }
   h2 { font-size: clamp(1.875rem, 3.6vw, 3rem); line-height: 1.1; letter-spacing: -.04em; }

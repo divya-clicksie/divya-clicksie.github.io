@@ -2,7 +2,7 @@
 title: "How to track breastfeeding without reaching for your phone"
 description: "Keep a short nursing note, start and switch sides on Apple Watch, or use Nubo Remote. See how each records the end of a feed and what others can see."
 datePublished: "2026-01-29"
-dateModified: "2026-12-20"
+dateModified: "2026-12-22"
 author: "Nubo Team"
 category: "feeding"
 primaryKeyword: "how to track breastfeeding"
@@ -12,7 +12,6 @@ tags: ["how to track breastfeeding", "nursing timer", "Apple Watch", "Nubo Remot
 
 import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
 import NursingTimerCard from '../../components/NursingTimerCard.astro';
-import Example from '../../components/editorial/Example.astro';
 import { onDevice, hasNursingControls, nursingQualifier, pumpingQualifier } from '../../data/productFacts';
 
 You’ve just found a comfortable position. The phone is on the charger across the room. When you’re figuring out **how to track breastfeeding**, it helps to decide which detail you’ll actually want later.
@@ -65,7 +64,7 @@ They can write down a time when you tell them you’ve started, or use their own
 
 A nursing session belongs to the baby’s timeline. If you share that profile, check who has access before you put personal observations into a note.
 
-{hasNursingControls && <><p>With free nursing controls{onDevice(nursingQualifier)}, the profile owner can choose who sees the breakdown for sessions logged by others. Open Caregivers, choose a person, then go to Sharing and access. Under Nursing logged by others, choose Hide details or Show details.</p><Example image="nursing-detail" second="nursing-total">The same fictional feed in two views. A caregiver with details hidden sees 14 minutes total. The split of 8 minutes left and 6 right stays out of that view.</Example><p>This setting changes the display. Records can still sync to the caregiver’s device. <a href="/caregivers/">Review the sharing options</a> together.</p></>}
+{hasNursingControls && <><p>With free nursing controls{onDevice(nursingQualifier)}, the profile owner can choose who sees the breakdown for sessions logged by others. Open Caregivers, choose a person, then go to Sharing and access. Under Nursing logged by others, choose Hide details or Show details.</p><FeatureDemo art="nursing-secret" caption="A fictional nursing session from 3:14 to 3:38 a.m. A caregiver with details hidden sees 18 minutes of nursing. The three individual entries stay out of that view." /><p>This setting changes the display. Records can still sync to the caregiver’s device. <a href="/caregivers/">Review the sharing options</a> together.</p></>}
 
 Pumping is separate. You can sign in to keep [your own pumping sessions](/exclusive-pumping/) private for free{onDevice(pumpingQualifier)}. A bottle of that milk your baby drinks later is a new entry in the baby’s log.
 
