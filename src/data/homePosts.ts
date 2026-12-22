@@ -35,9 +35,9 @@ const activity = '/app/#daily-activities';
 // Each card heading should name a task or ask a question a parent could ask a caregiver.
 export const homePosts = [
   hasForecasts
-    ? post('yawn', 'midnight', 'Free sleep forecasting', ['When might she', 'nap again?'],
-      `For babies 3 to 18 months old, Sleep Forecasts${onDevice(qualifierFor('forecasts'))} use past naps and nights to suggest when to wind down.`,
-      'A baby yawns under two golden moons, illustrating how Nubo estimates the next nap from logged sleep.',
+    ? post('yawn', 'midnight', 'Free nap and bedtime predictions', ['When might she', 'sleep again?'],
+      `From 3 months of age, Sleep Forecasts${onDevice(qualifierFor('forecasts'))} use your baby’s age and recent sleep patterns to estimate the next sleep and when to wind down.`,
+      'A baby yawns under two golden moons, illustrating how Nubo estimates the next sleep from logged naps and nights.',
       links.sleep, 'How forecasts work', {
         intelligence: { processor: 'phone', message: 'Sleep forecasts are calculated privately on your phone.' },
       })
@@ -262,9 +262,9 @@ export const homePosts = [
   post('privacy-hands', 'midnight', 'Built for your privacy', ['Who can see', 'your baby’s log?'],
     'You choose who to invite. Nubo has no ads, and we never sell or rent your baby’s data.', 'Adult hands gently cup a newborn’s feet.',
     '/privacy-policy/', 'Privacy policy'),
-  post('export', 'teal', 'Nubo Plus · CSV export', ['Export your log', 'as a CSV file'],
+  post('export', 'teal', 'Free CSV export', ['Export your log', 'as a CSV file'],
     'Open the file in a spreadsheet to review the entries. Check what’s included before sharing a copy.',
-    'A paper airplane with a heart-shaped trail represents exporting baby logs as a CSV file from Nubo Plus.',
+    'A paper airplane with a heart-shaped trail represents exporting baby logs as a CSV file from Nubo.',
     '/app/#csv-export', 'Compare file options', { feature: 'csvExport' }),
   post('preview-days', 'violet', 'Nubo Plus preview', ['What happens', 'after 14 days?'],
     'If you’re offered a 14-day Plus preview, it ends without a charge. You can keep logging and sharing for free.',

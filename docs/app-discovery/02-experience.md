@@ -41,7 +41,7 @@ These are the proposed visible words. Use the sleep and access variants only whe
 |---|---|---|
 | 1B | **A week of sleep, in seven flowers.** Each flower is a day. Each petal is a stretch of sleep you logged. Save your original image free with Nubo Imprints. | Actual bouquet with fictional logs. Link “Explore the flowers” to /imprints/. |
 | 2 | **Forgot to log it? Say it now.** “She had three ounces of formula at 2:14.” Nubo Intelligence fills in the details. Check them and save. | Show phrase → time, type and amount → saved entry. Free, English in-app voice. Link “See voice logging.” |
-| 3 | **When might the next nap be?** Free Sleep Forecasts use recent sleep logs to estimate when to wind down. Ages 3 through 18 months. | One actual estimate and the history it used. “How forecasts work” opens eligibility and when a forecast can be unavailable. Until released use “When did that nap end?” and the last saved wake. |
+| 3 | **When might the next sleep be?** Free personalized nap and bedtime predictions from 3 months of age use your baby’s age and recent sleep patterns. | One actual estimate and the history it used. “How forecasts work” opens eligibility and when a forecast can be unavailable. Until released use “When did that nap end?” and the last saved wake. |
 | 4 | **Share the bottle. Keep pumping private.** Sign in to track your output for free. Log what baby drank separately for everyone helping. | Show two different records. After the access release add “You choose who sees nursing time by side.” Link “See sharing controls.” |
 | 5 | **Taking turns?** Invite unlimited caregivers for free. If one of you subscribes, Nubo Plus extends to everyone caring for that baby, on iPhone and Android. | Second sentence depends on verified subscription sharing. Link “Compare Free and Plus.” |
 | 6 | **Already tracking somewhere else?** Bring supported logs from Huckleberry or Nara Baby. | Two text links to migration steps. Third link “Compare baby trackers.” |
@@ -91,7 +91,7 @@ The growth profile already lands here. Repeat the hero outcome and badges. Add a
 
 | Free · $0 | Nubo Plus · per active subscription |
 |---|---|
-| Feeds, sleep, diapers, charts, quick logs and in-app voice | Everything in Free, plus automatic reminders, CSV export, Alexa and advanced charts |
+| Feeds, sleep, diapers, charts, quick logs, in-app voice and CSV export | Everything in Free, plus automatic reminders, Alexa and advanced charts |
 | Unlimited caregivers across iPhone and Android | Once verified, “One subscription covers the caregivers on your baby’s profile, even on different phones.” |
 | Private pumping with sign-in, free Apple Watch with paired iPhone, eligible Sleep Forecasts after confirmation | Distinguish Messages, Care Vault, iPhone Live Activities, weekly patterns and other OS restrictions in the complete table |
 | Nubo Imprints original personal PNG | Personalize supported designs and generate print-ready PDFs |

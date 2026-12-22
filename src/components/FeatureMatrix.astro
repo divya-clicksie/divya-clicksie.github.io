@@ -7,6 +7,7 @@ const legend = {
   free: statuses.free,
   paid: statuses.paid,
   listed: statuses.listed,
+  planned: statuses.planned,
   unknown: statuses.unknown,
   unavailable: 'No / not listed',
 };
@@ -67,10 +68,10 @@ const legend = {
         <tr>
           <th id={`group-${group.id}`} scope="rowgroup" colspan={apps.length + 1}>{group.title}</th>
         </tr>
-        {group.features.map(({ label, plans, anchor }, index) => {
+        {group.features.map(({ label, plans, anchor, aliases }, index) => {
           const id = `feature-${group.id}-${index}`;
           return (
-            <tr id={anchor} tabindex={anchor ? -1 : undefined}>
+            <tr id={anchor} tabindex={anchor ? -1 : undefined} data-aliases={aliases}>
               <th scope="row" id={id}>{label}</th>
               {apps.map(app => (
                 <td headers={`group-${group.id} ${id} app-${app}`} title={`${appName(app)} · ${label} · ${statuses[plans[app]]}`}>
@@ -97,27 +98,14 @@ const legend = {
     .replace(/medicines?/g, 'medication')
     .replace(/imprints/g, 'artwork')
     .replace(/remote/g, 'physical tracker')
-    .replace(/sweetspot|forecast(s)?/g, 'nap estimates')
+    .replace(/sweetspot|forecast(s)?/g, 'sleep estimates')
     .replace(/-/g, ' ');
   function searchText(row: HTMLTableRowElement) {
     const label = normalize(row.cells[0].textContent ?? '');
     const topic = row.closest('tbody')!.rows[0].textContent ?? '';
-    const terms = [label, normalize(topic)];
+    const terms = [label, normalize(topic), normalize(row.dataset.aliases ?? '')];
     if (/nursing|bottle|pumping/.test(label)) terms.push('feeding');
     if (label.includes('bottle')) terms.push('formula');
-    if (label.includes('shared baby log')) terms.push('caregiver sync');
-    if (label === 'temporary caregiver access') terms.push('expiring caregiver invites');
-    if (label === 'in app private messaging') terms.push('send caregiver messages');
-    if (label === 'emergency details') terms.push('shared care instructions and contacts care vault');
-    if (label.includes('alexa')) terms.push('voice commands');
-    if (label === 'private pumping') terms.push('with sign in');
-    if (label === 'private nursing') terms.push('hide nursing time per side by caregiver');
-    if (label === 'account free logging') terms.push('logging without an account no sign in');
-    if (label === 'private logs') terms.push('local only on device without cloud sync');
-    if (label.includes('preset bottle')) terms.push('quick log');
-    if (label === 'bottle amount prediction') terms.push('suggested bottle amount when logging');
-    if (label === 'ai chatbot') terms.push('ai parenting chat');
-    if (label === 'personalized insights') terms.push('personalized routine insights all week');
     return terms.join(' ');
   }
   const prices = matrix.querySelector<HTMLElement>('#prices')!;
@@ -240,6 +228,8 @@ const legend = {
     border-radius: .1875rem;
   }
   .listed { color: var(--color-brand); border: 1.5px solid; }
+  .planned { color: var(--color-brand); border: 1.5px dashed; }
+  .planned::before { content: ''; width: .35rem; height: .45rem; border-left: 1.5px solid; border-bottom: 1.5px solid; transform: translate(.1rem, -.1rem); }
   .unknown { color: #6e767d; font: 400 .875rem/1 var(--font-body); }
   .unknown::before { content: '?'; }
   .unavailable::before, .unlisted::before { content: ''; width: .8rem; border-top: 2px solid var(--color-text-secondary); }
@@ -289,6 +279,9 @@ const legend = {
   button { border: 0; background: transparent; }
   @container page (width < 40rem) {
     /* Give Premium and its three-digit annual price room on small phones. */
+    .legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .25rem .375rem; font-size: .75rem; }
+    .legend li { flex-direction: row; justify-content: flex-start; text-align: left; }
+    .legend .mark { flex: none; width: 1.15rem; height: 1.15rem; }
     thead th:first-child { width: 30%; }
     #app-huckleberry { width: 19%; }
     #prices td { letter-spacing: -.02em; }
@@ -302,7 +295,7 @@ const legend = {
   @container page (min-width: 54rem) {
     .matrix { --tools-height: 4.5rem; }
     .tools { flex-direction: row-reverse; align-items: center; justify-content: space-between; }
-    .legend { gap: clamp(.625rem, 2vw, 2rem); white-space: nowrap; }
+    .legend { gap: clamp(.625rem, 1.5vw, 1.25rem); white-space: nowrap; }
     .legend li { flex-direction: row; gap: .375rem; }
     .search { width: min(26%, 18rem); }
   }

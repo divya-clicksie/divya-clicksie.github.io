@@ -28,7 +28,7 @@ Nubo’s design philosophy is to give tired parents a second memory. Before publ
 | How do I catch up? | Quick Log, manual entry or English in-app voice with review before saving. Voice processing runs on the phone. Saved entries can include a transcript that syncs or backs up. Alexa is a separate connected service with Nubo Plus and Amazon account linking. |
 | Can someone else see the last feed? | Unlimited caregiver sync is free. Use separate sign-ins, approval and a shared baby profile. Entries can be logged offline. The phones need to connect and sync before another person sees an update. |
 | What stays private? | Keep the signed-in parent’s free pumping record distinct from a bottle the baby drank. Use the platform qualifier. Explain exactly which records can sync or appear in a view. Avoid guarantees that nothing leaves a phone. |
-| What changes with Plus? | Make the free and paid boundaries explicit where the decision depends on them. Reminders are free. Auto Reminders, CSV export, Midnight Ember and iPhone Live Activities require Plus. Receiving a message and sending one have different access rules. Check owner permissions for Care Vault. |
+| What changes with Plus? | Make the free and paid boundaries explicit where the decision depends on them. Reminders and CSV export are free. Auto Reminders, Midnight Ember and iPhone Live Activities require Plus. Receiving a message and sending one have different access rules. Check owner permissions for Care Vault. |
 | Is there a trial? | Check the eligibility rules for the app Preview. A one-time 14-day Preview for an eligible born profile or confirmed arrival ends without starting a charge. A subscription is a separate purchase managed in the buyer’s store. |
 | Can I log from my wrist? | A compatible Apple Watch paired with an iPhone supports free logging. Keep Watch separate from Lock Screen controls and Alexa. |
 | Can I move my records? | Explain the source file, supported rows, child, time zone and duplicates. Qualify Huckleberry by platform. Use Nara Baby or Nubo CSV only where verified. There is no verified Nighp importer. Keep the original export. |
@@ -39,7 +39,7 @@ Nubo’s design philosophy is to give tired parents a second memory. Before publ
 
 Use the server-rendered availability and platform helpers in the article, its navigation and its examples. Keep titles, descriptions, social previews, tags, schema, links, image captions and listing excerpts consistent with what is visible in a given build. The historical sleep slug is intentional. Its title and summary follow [editorial.ts](src/data/editorial.ts).
 
-- **Sleep Forecasts** require an eligible age, comparable history and a recent wake recorded by stopping Sleep in Quick Actions on that phone. If available, the free estimate starts three months after birth, or three months after the due date for a baby born early. It ends before 19 months from birth. An unusual day, late edit or another phone’s stop may give no estimate. Keep the newborn guide focused on sleep history.
+- **Sleep Forecasts** offer free personalized nap and bedtime predictions from 3 months of age, based on the child’s age and recent sleep patterns. For babies born early, forecasts start three months after the due date. Explain qualifying history and local timer-stop requirements in the setup guide and FAQ. Keep the newborn guide focused on sleep history.
 - **Nursing details** can be hidden for individual caregivers where supported. Explain what a person sees for nursing logged by others. Total time remains visible. Display settings do not determine whether underlying records sync.
 - **Shared Plus** depends on a verified, account-linked active subscription, caregiver approval for that baby and synchronization. Billing remains with the buyer. Existing subscriptions do not cancel automatically. Avoid treating a Remote window or Preview as transferable.
 - **Nubo Imprints** needs the platform gate for every reference and link. A sample is for viewing. Personal artwork needs qualifying logs and a completed period. The original PNG for the latest eligible period is free. Personalization, custom dates, parent-written designs and PDF export require Plus. Use fictional examples and remind people to review names, dates and totals before sharing.
@@ -1582,6 +1582,8 @@ These are natural minis (500-700 words). Interleave between full posts for publi
 [2026-12-22] REVISED. Explained why Nubo leaves out freeform chat, how Nubo Noticed presents calculations using predefined wording and how parents can correct voice entries before saving. Checked the presentation and review code in both apps. Kept selective use of larger language models and the on-device goal distinct from current features. Local changes only.
 
 [2026-12-22] REVISED. Reused the shared nursing privacy example in the breastfeeding and nanny articles and aligned the pumping privacy article with the 18-minute nursing total. Local changes only.
+
+[2026-12-22] REVISED. Updated Sleep Forecasts across the website, comparison articles and discovery metadata to describe free personalized nap and bedtime predictions from 3 months of age based on the child’s age and recent sleep patterns. Kept setup details in the forecast article and FAQ. Local changes only.
 
 ---
 

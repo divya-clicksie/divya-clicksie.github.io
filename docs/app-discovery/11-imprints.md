@@ -93,7 +93,7 @@ The current enums in `Nubo/iOSApp/Imprints/Domain/ImprintDesign.swift` and Andro
 ## Cross-site handoff
 
 - **Home and /app/** include a real artwork, one sentence, eligibility and a normal link to /imprints/. Keep /app/#imprints linkable from growth campaigns. Include an anchor in the app navigation and a text link from the footer.
-- **/pricing/** include an Imprints row in Free and Plus. Explain sample viewing, personal original PNG, personalization by design and PDF separately. Keep CSV exports a distinct Plus row.
+- **/pricing/** include an Imprints row in Free and Plus. Explain sample viewing, personal original PNG, personalization by design and PDF separately. Keep CSV exports a distinct free feature.
 - **/compare/ and the three existing pairs** add “What can I keep?” Distinguish a native artwork from an ordinary chart, CSV, report or photo journal. Link an actual example. Verify equivalent rival features with first-party sources during implementation. Use “Could not verify” where appropriate. Avoid “only”, “first” or “no other app” without substantiation.
 - **/privacy/, /faq/, /resources/ and /gift/** cover recipient control, visible contents, eligibility, where to find the gallery and the difference between an image generated in the app and physical Remote hardware. No promise of printing, shipping or a gift subscription.
 - **Discovery** use the same name, thumbnail, platform qualifier and dates across metadata, app feature list, structured data and text summaries. On /imprints/ represent it as part of the Nubo app. Avoid a new standalone store product or misleading art generator schema.

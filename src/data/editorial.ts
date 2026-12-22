@@ -135,10 +135,10 @@ export function postData(post: Post): Post['data'] {
   if (!hasForecasts || post.slug !== 'why-nubo-does-not-predict-your-baby') return post.data;
   return {
     ...post.data,
-    title: 'How Nubo Sleep Forecasts work and when they appear',
-    description: `See when a wind-down estimate appears ${forecastsQualifier || 'in Nubo'}, how it helps you prepare for a nap and why Nubo doesn’t predict your baby’s next feed.`,
-    excerpt: `A wind-down estimate ${forecastsQualifier || 'in Nubo'} gives you time to get ready for a nap. Here’s why we leave the timing of the next feed to your baby’s cues.`,
-    tags: ['Nubo Sleep Forecasts', 'sleep history', 'baby sleep tracker'],
+    title: 'How Nubo predicts naps and bedtime with Sleep Forecasts',
+    description: `Learn how free personalized nap and bedtime predictions work ${forecastsQualifier || 'in Nubo'} from 3 months of age using your baby’s age and recent sleep patterns.`,
+    excerpt: `A personalized Sleep Forecast ${forecastsQualifier || 'in Nubo'} gives you time to get ready for the next nap or bedtime.`,
+    tags: ['Nubo Sleep Forecasts', 'nap predictions', 'bedtime predictions', 'sleep history', 'baby sleep tracker'],
   };
 }
 

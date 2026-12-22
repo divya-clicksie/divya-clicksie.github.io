@@ -8,7 +8,7 @@ Based on the three supplied comparisons with Pebbi, nappi and Robin Baby, checke
 
 **All three comparisons chose Nubo for newborns. All three chose the other app at six months.** The clearest opportunity is to keep the family that already logs night feeds with Nubo when they start solids, return to work and plan a day around changing naps.
 
-1. **Make basic CSV export free.** All three alternatives include it. Nubo currently requires Plus for CSV and automatic reminders. Test free routine reminders alongside it.
+1. **Make basic CSV export free.** All three alternatives include it. On December 22, 2026, Nubo decided to include CSV export in Free on both platforms. Test free routine reminders alongside it.
 2. **Ship a shift summary first.** Build on the latest feed, nap and diaper already shown in Quick Actions. Summarize everything since the returning caregiver last checked. Start the access-control work alongside it so a sitter only receives the information they need.
 3. **Make first foods the first major investment.** Expand the food journal into a shared history of exposures and observations. Follow with milk inventory and a flexible nap and bedtime plan. All three comparisons identified gaps in food tracking.
 
@@ -29,7 +29,7 @@ The original comparisons used older public pages. The [product facts](../src/dat
 | Status in the proposed site | What to count |
 | --- | --- |
 | Already documented | Free cross-phone timers after sync, symptom severity, temperature, vaccine logs, allergen journal, single-activity Daily Rhythm, Monday observations, Journal images, widgets and Nara Baby import. Caregivers can be removed. Eligible families get a one-time 14-day Plus preview that ends automatically. Apple Watch logging is free on compatible Apple devices. |
-| Confirm at launch on both platforms | Shared Plus after sync for approved caregivers on the same baby profile, free Sleep Forecasts for eligible babies ages 3 through 18 months with enough history, nursing detail controls and Imprints. Private pumping is free on current iPhone releases and marked for Android launch. |
+| Confirm at launch on both platforms | Shared Plus after sync for approved caregivers on the same baby profile, free personalized nap and bedtime predictions from 3 months of age, nursing detail controls and Imprints. Private pumping is free on current iPhone releases and marked for Android launch. |
 | Limits that matter | Huckleberry import is confirmed for iPhone and pending on Android. Hiding nursing details changes the display and can still allow records to sync. Care Vault read access covers that vault only. Imprints PDFs are artwork. None of these proves full role restrictions or visit reports. |
 
 ### Recalculate the family bill
@@ -63,7 +63,7 @@ Work down each group in order. The plan column proposes packaging for future wor
 
 | Work | Proposed plan and scope | Ready when |
 | --- | --- | --- |
-| Data portability | **Free.** Move raw CSV export out of Plus. Offer migration help and test exports from all three alternatives before adding named imports. | An owner can export after Plus expires. Import previews identify duplicates, skipped rows, time zones, units and child profiles. Exports respect private records. |
+| Data portability | **Free, packaging decided December 22, 2026.** Offer raw CSV export without Plus. Offer migration help and test exports from all three alternatives before adding named imports. | An owner can export after Plus expires. Import previews identify duplicates, skipped rows, time zones, units and child profiles. Exports respect private records. |
 | Routine reminders | **Free** basic intervals. **Plus** multiple schedules, shared rules and calendars. Assess demand for a combined nursing and pumping timer. | Logging a feed resets the right reminder after sync. Editing a time or reconnecting never creates a second reminder for the same event. |
 | Since you last checked | **Free.** Show recent feeds, diapers, sleep, active timers, unread messages and last sync. Offer 6, 12 and 24 hours or since the last review. | A parent can answer “What happened overnight?” on one screen. In a test with a missed sync, the summary identifies stale data and excludes private pumping. |
 | Caregiver roles | **Free** viewer, log-only sitter, full caregiver and expiring invitations. Keep access management with the owner. Consider custom category permissions later. | A sitter can log during a shift without downloading prior history. Check search, recaps, widgets, notifications, exports and cached records after expiry. Explain offline limits. |
@@ -74,7 +74,7 @@ Work down each group in order. The plan column proposes packaging for future wor
 | --- | --- | --- |
 | First foods and observations | **Free** regional and custom foods, portion, texture, exposure count, last tried, untried foods and links from symptoms to breast, bottle or solids feeds. **Plus** SafeStart planning, optional reminders and reviewed meal ideas. | A parent logs yogurt, attaches a later observation and sees both times. An authorized caregiver sees the same history. A link records what the parent observed without assigning a cause or declaring a food safe. |
 | Milk inventory | **Free** bags, amounts, storage location, dates, thawing, partial use and corrections. Let the parent share available stock separately from output. **Plus** use-first reminders and estimated days remaining. | A parent privately pumps 4 oz. A caregiver uses 3 oz from shared stock. Both see 1 oz remaining after sync. The caregiver cannot see the pump session. Undo restores the balance once. |
-| Flexible day planning | Keep the next nap estimate **free**. First address forecasts after another phone stops a timer. Explore **Plus** bedtime ranges, remaining naps and changes in nap patterns. | A short nap logged on Android updates the iPhone plan after sync. Explain the estimate, suppress it when history is insufficient and let parents hide it. |
+| Flexible day planning | Keep personalized nap and bedtime predictions **free**. First address forecasts after another phone stops a timer. Explore **Plus** whole-day planning with remaining naps and changing nap patterns. | A short nap logged on Android updates the iPhone plan after sync. Explain the estimate, suppress it when history is insufficient and let parents hide it. |
 | Weekly and visit summaries | **Free** weekly highlights and basic trends. **Plus** custom periods, monthly check-ins and a printable visit PDF with charts, measurements, feeding, sleep, recorded symptoms, medicines, vaccines and parent questions. | A parent can preview a one-page summary, exclude sensitive fields and trace totals to entries. Missing logs are distinguishable from zero activity. |
 
 ### P3 · Expand where families show demand

@@ -32,7 +32,7 @@ All three selected Nubo for shared care under this framing. The prompt points to
 | No clear forecast or nursing boundary | Current FAQ rejects predictions. Code provides estimates for a limited age range and controls side details. | On verified rollout update /app/#sleep, /caregivers/#nursing, /faq/, about, old opinion article, plan table, metadata and text files. Test that answers preserve the three-month start and visible session total. |
 | Release and competitor evidence missing | The follow-up missed [Nara’s plans](https://nara.com/pages/nara-baby-app-faqs) and [Nighp’s server sync](https://www.nighp.com/babytracker/babytracker_faq.html). | Add a dated /app/#releases with verified OS, build and feature status linked directly from relevant rows. Include equivalent dated competitor sources next to table cells. Recheck every 30 days and after plan changes. |
 
-**Genuine trade-offs remain.** Nubo CSV export is paid. Nighp migration is unverified. An estimate is different from a sleep program. Free pumping needs sign-in. If a competitor meets the parent’s actual need better, say so. The target is factual accuracy even when another app is recommended.
+**Genuine trade-offs remain.** Nubo CSV export is free. Nighp migration is unverified. An estimate is different from a sleep program. Free pumping needs sign-in. If a competitor meets the parent’s actual need better, say so. The target is factual accuracy even when another app is recommended.
 
 ## Public crawl and correction list
 

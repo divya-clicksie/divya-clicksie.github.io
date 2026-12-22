@@ -1,16 +1,15 @@
 import { links } from './destinations';
-import { hasForecasts, hasMondayNoticed, intelligenceFeatures, platformsFor, productFacts, type Capability, type Platform } from './productFacts';
+import { hasForecasts, hasMondayNoticed, platformsFor, productFacts, type Capability, type Platform } from './productFacts';
 
 interface Entry {
   key: Capability;
-  id?: string;
+  id: string;
   title?: string;
   aliases?: string;
   description?: string;
   intro?: string;
-  highlights?: typeof intelligenceFeatures;
-  // For features with different benefits on each plan.
-  split?: { Free: string; Plus: string };
+  // A feature can have different benefits in Free and Plus, or its benefits can have separate entries.
+  split?: Partial<Record<'Free' | 'Plus', string>>;
   link?: [string, string];
 }
 
@@ -27,33 +26,57 @@ const topics: Topic[] = [
     entries: [
       {
         key: 'quickLog', id: 'last-feed', title: 'When was the last feed?',
-        aliases: 'bottle overnight recent history midnight eat ate drink drank feeding since',
+        aliases: 'bottle overnight recent history midnight eat ate drink drank feeding since elapsed last event',
         description: 'Check Quick Actions to see how long ago the last logged feed was. For a bottle, you can see the time and how much your baby drank. Tap the card details for the last 24 hours, even across midnight. Other caregivers’ entries appear after sync.',
         link: ['Compare days in Journal', '#journal'],
       },
       {
-        key: 'quickLog', id: 'quick-log', title: 'Quick Log',
-        description: 'Set your usual amount per tap in Quick Actions. At 1 oz per tap, three taps on Formula log a 3 oz bottle.',
+        key: 'logging', id: 'timeline', title: 'Baby care timeline and daily log',
+        aliases: 'event history activity history chronological newborn log baby journal records',
+        description: 'See feeds, sleep, diaper changes, medicines, activities, growth and notes in chronological order. Look back at the individual entries to see how your baby’s day went.',
       },
       {
-        key: 'voice', id: 'voice',
-        description: 'Tap the mic and say “She had three ounces of formula at 2:14 AM.” Review the details before saving. Nubo processes English speech on your phone, even offline. A saved transcript can sync with caregivers.',
+        key: 'quickLog', id: 'quick-log', title: 'Quick Log: One-tap logging and presets',
+        aliases: 'quick add single tap shortcut customizable one touch quick actions default volume',
+        description: 'Set your usual bottle amount per tap and arrange the activities you use most in Quick Actions. At 1 oz per tap, three taps on Formula log a 3 oz bottle.',
+      },
+      {
+        key: 'logging', id: 'manual-logging', title: 'Manual logging and editing past entries',
+        aliases: 'backdate retrospective missed record edit correct time add manually',
+        description: 'Add a missed feed or nap using the original date and time, or correct an entry you’ve already saved. The record stays in the timeline for the day it happened.',
+      },
+      {
+        key: 'voice', id: 'voice', title: 'Natural-language AI voice logging',
+        aliases: 'in app speech recognition speech to log voice to text voice catch up dictate hands free offline AI logging',
+        description: 'Say “She had three ounces of formula at 2:14 AM.” Nubo’s on-device language model picks out the feed type, time and amount, even offline. Speak in English, review or correct the structured entry, then save it. A saved transcript can sync with caregivers or go into a backup.',
         link: ['Log a missed feed or nap', links.voiceGuide],
       },
       {
-        key: 'logging', id: 'feeding-tracking', title: 'Nursing and bottles',
-        aliases: 'breastfeeding breastfeed breastfed breast milk breastmilk formula feeding',
-        description: 'Time each side as you nurse. You can pause to burp your baby or switch sides and still count it as one feed. For bottles, enter how much your baby drank.',
+        key: 'voice', id: 'batch-voice-logging', title: 'Voice catch-up: Batch voice logging',
+        aliases: 'multiple events single recording speech natural language AI logging missed retrospective',
+        description: 'Catch up on several missed events in one spoken request. For example, describe a bottle and a diaper change together, then check each proposed entry before saving.',
+      },
+      {
+        key: 'logging', id: 'feeding-tracking', title: 'Breastfeeding tracker and nursing timer',
+        aliases: 'breastfeed breastfed nursing duration breast milk breastmilk left right latch per side',
+        description: 'Time each side as you nurse. Pause to burp your baby or switch sides and still count it as one nursing session.',
         link: ['Use the nursing timer', '/blog/feeding/how-to-track-breastfeeding-without-phone/'],
       },
       {
-        key: 'pumping', id: 'pumping-tracking', title: 'Pumping sessions', aliases: 'breast milk breastmilk pump',
-        description: 'Sign in to track pumping duration and milk volume for each side. Your pumping sessions stay private. Log pumped milk feeds separately on your baby’s timeline so caregivers can see how much your baby drank.',
+        key: 'logging', id: 'bottle-tracking', title: 'Bottle feeding and formula tracker',
+        aliases: 'bottles feeds expressed milk breast milk breastmilk volume intake ounces milliliters',
+        description: 'Log how much formula or expressed breast milk your baby drank and when. The bottle amount goes into your baby’s feeding history and daily totals.',
+      },
+      {
+        key: 'pumping', id: 'pumping-tracking', title: 'Breast pumping tracker and timer',
+        aliases: 'breast milk breastmilk pump expression milk output left right side duration volume',
+        description: 'Sign in to track pumping duration and milk volume for each side. Your pumping sessions stay private in your account. Log pumped milk bottles separately on your baby’s timeline so caregivers can see how much your baby drank.',
         link: ['See what caregivers can view', '#private-pumping'],
       },
       {
-        key: 'sleepHistory', id: 'sleep-tracking', title: 'Sleep tracking', aliases: 'interrupted nap interruptions last wake woke up asleep',
-        description: 'Check when your baby last woke up, how long they slept and how much time they spent awake between naps. If they wake briefly and settle again, Nubo can keep both stretches of sleep together and show the break.',
+        key: 'sleepHistory', id: 'sleep-tracking', title: 'Sleep tracking and nap timers',
+        aliases: 'interrupted nap interruptions last wake woke up asleep newborn overnight',
+        description: 'Start and stop a sleep timer for naps and nighttime sleep from birth. Check when your baby last woke up and how long they slept. If they wake briefly and settle again, Nubo can keep both stretches together and show the break.',
         link: ['Explore sleep and naps', '#sleep'],
       },
       {
@@ -62,29 +85,41 @@ const topics: Topic[] = [
         link: ['See symptom tracking', '#symptoms'],
       },
       {
-        key: 'logging', id: 'daily-activities', title: 'Activity tracking',
+        key: 'logging', id: 'daily-activities', title: 'Daily routines and activity tracking',
+        aliases: 'tummy time playtime bath reading walk activity log',
         description: 'Log everyday activities like tummy time, a walk in the park, playtime, a bath or reading together. Add notes about a favorite book or game.',
       },
       {
-        key: 'logging', id: 'observations', title: 'Observations',
-        description: 'Use voice notes or text notes for details that don’t fit a regular log, like “She wouldn’t drink her milk this morning and seemed to have less energy than usual.” Nubo Intelligence can process each note on your phone to create a title and add tags.',
+        key: 'logging', id: 'observations', title: 'Text notes and voice observations',
+        aliases: 'notes journal diary voice note free text memo observations',
+        description: 'Save a voice or text note for details that don’t fit a routine log, like “She wouldn’t drink her milk this morning and seemed to have less energy than usual.”',
+        link: ['See automatic note titles and tags', '#observation-tags'],
       },
       {
-        key: 'phoneHand',
+        key: 'phoneHand', id: 'one-handed-logging', title: 'Phone Hand: One-handed logging and customizable shortcuts',
+        aliases: 'phone hand left handed right handed quick actions layout',
         link: ['Arrange shortcuts for one hand', '/blog/product/phone-hand-mode-one-handed/'],
       },
       {
-        key: 'offline',
-        description: 'Quick Log, voice logging and the nursing and sleep timers work offline without an account. Shared entries sync when the phones reconnect.',
+        key: 'offline', id: 'offline-logging', title: 'Offline logging without an account',
+        aliases: 'no wifi internet connection airplane local account free no login sign in anonymous',
+        description: 'Quick Log, English voice logging and the nursing and sleep timers work offline without an account. Sign in for caregiver sharing or private pumping. Shared entries sync when the phones reconnect.',
       },
       {
-        key: 'logging', id: 'profiles', title: 'Twins and siblings',
+        key: 'logging', id: 'profiles', title: 'Multiple children, twins and siblings',
+        aliases: 'multiple babies child profiles concurrent timers independent timelines',
         description: 'Give each child a separate timeline. Switch profiles to start a second nap timer while the first one keeps running.',
       },
-      { key: 'reminders', id: 'reminders' },
       {
-        key: 'autoReminders', id: 'auto-reminders', aliases: 'next feed time',
-        intro: 'Nubo shows the last logged feed and leaves the next feed time open.',
+        key: 'reminders', id: 'reminders', title: 'Scheduled reminders and notifications',
+        aliases: 'manual reminder alarm fixed time task schedule alert',
+        description: productFacts.reminders.benefit + ' ' + productFacts.reminders.caveat,
+      },
+      {
+        key: 'autoReminders', id: 'auto-reminders', title: 'Auto Reminders: Activity-triggered reminders',
+        aliases: 'next feed time feed reminder relative interval last event automatic smart reminder',
+        intro: 'Nubo shows when your baby last ate. You choose the timing of the next feed.',
+        description: productFacts.autoReminders.benefit + ' ' + productFacts.autoReminders.caveat,
       },
     ],
   },
@@ -92,41 +127,56 @@ const topics: Topic[] = [
     id: 'nubo-intelligence', title: productFacts.intelligence.name, thumbnail: '/images/editorial/why-life-signature-224.webp',
     entries: [
       {
-        key: 'intelligence', title: 'What can Nubo help you remember?',
+        key: 'intelligence', id: 'ai-assisted-tracking', title: 'Nubo Intelligence: AI-assisted baby tracking',
+        aliases: 'AI logging smart tracking artificial intelligence on device smart insights pattern recognition',
         intro: 'Nubo Intelligence uses your logs to help you fill in an entry or spot a change in your baby’s routine. You can review and change a suggested entry before saving it.',
-        highlights: intelligenceFeatures,
         split: {
-          Free: `Smart Sessions, voice logging, observation titles and tags, bottle entry suggestions and growth projections are included.${hasForecasts ? ' Sleep Forecasts are free for eligible babies ages 3 through 18 months.' : ''}${hasMondayNoticed ? ' Check Nubo Noticed for changes in your baby’s routine on Mondays.' : ''}`,
+          Free: `Smart Sessions, voice logging, observation titles and tags, bottle entry suggestions and growth projections are included.${hasForecasts ? ' Personalized nap and bedtime predictions (Sleep Forecasts) are free from 3 months of age.' : ''}${hasMondayNoticed ? ' Check Nubo Noticed for changes in your baby’s routine on Mondays.' : ''}`,
           Plus: 'Check Nubo Noticed for changes in your baby’s routine any day of the week.',
         },
         link: ['How Nubo Intelligence works', links.intelligenceGuide],
       },
       {
-        key: 'smartSessions', id: 'smart-sessions',
-        aliases: 'session grouping group events merge logs combine entries interrupted nap sleep breaks pauses',
+        key: 'smartSessions', id: 'smart-sessions', title: 'Smart Sessions: Grouping related logs',
+        aliases: 'session grouping group events merge logs combine entries interrupted nap sleep breaks pauses fragmented sleep',
         description: productFacts.smartSessions.benefit + ' ' + productFacts.smartSessions.caveat,
+      },
+      {
+        key: 'bottleSuggestions', id: 'bottle-suggestions', title: 'Smart bottle amount suggestions',
+        aliases: 'bottle amount prediction feed volume prediction smart defaults editable AI predictive input',
+        description: productFacts.bottleSuggestions.benefit + ' ' + productFacts.bottleSuggestions.caveat,
+      },
+      {
+        key: 'observationTags', id: 'observation-tags',
+        aliases: 'automatic note title tags AI journal notes on device organization categorization',
+        description: productFacts.observationTags.benefit + ' ' + productFacts.observationTags.caveat,
       },
     ],
   },
   {
-    id: 'health', title: 'Health tracking', thumbnail: '/images/feed/medicine-400.webp',
+    id: 'health', title: 'Health and first foods', thumbnail: '/images/feed/medicine-400.webp',
     entries: [
-      { key: 'temperature', id: 'temperature', aliases: 'fever thermometer' },
+      { key: 'temperature', id: 'temperature', title: 'Temperature and fever log', aliases: 'thermometer readings celsius fahrenheit', description: productFacts.temperature.benefit + ' ' + productFacts.temperature.caveat },
       {
-        key: 'logging', id: 'medicine', title: 'Medicine tracking',
+        key: 'logging', id: 'medicine', title: 'Medicine and medication tracking',
+        aliases: 'medication medicine dose dosage last dose medicines administration',
         description: 'Log the medicine name, dose and time you gave it. After sync, other caregivers can check the last entry on the shared timeline.',
       },
-      { key: 'symptoms', id: 'symptoms', aliases: 'fever' },
+      { key: 'symptoms', id: 'symptoms', title: 'Symptom tracking and severity', aliases: 'symptom diary illness fever rash health', description: productFacts.symptoms.benefit + ' ' + productFacts.symptoms.caveat },
       {
-        key: 'allergenLog', id: 'allergens', title: 'Allergen tracking',
-        description: 'Use the allergen journal to record which foods your baby tried, when they tried them and what you noticed afterward.',
+        key: 'allergenLog', id: 'allergens', title: 'Solid food and allergen tracker',
+        aliases: 'solids first foods food diary allergy exposure weaning reactions food reaction allergen journal',
+        description: 'Use the allergen journal to record solid foods your baby tried, when they tried them and what you noticed afterward, including any reactions.',
       },
       {
-        key: 'safeStart', description: 'Organize food introductions and keep track of the time between them.',
-        link: ['Compare the food tracking tools', '/blog/feeding/baby-allergen-introduction-tracker/'],
+        key: 'safeStart', id: 'food-introduction-planner', title: 'Allergen SafeStart: Guided allergen introduction and tolerance tracking',
+        aliases: 'first foods food introduction schedule intervals allergens allergy planner early exposure tolerance confidence scores smart wait windows re exposure reminders serving ideas',
+        description: productFacts.safeStart.benefit + ' ' + productFacts.safeStart.caveat,
+        link: ['Explore the allergen introduction guide', '/blog/feeding/baby-allergen-introduction-tracker/'],
       },
       {
-        key: 'vaccines', aliases: 'shots immunizations vaccinations doctor pediatrician',
+        key: 'vaccines', id: 'vaccines', title: 'Vaccine and immunization record', aliases: 'shots immunizations vaccinations doctor pediatrician vaccine log',
+        description: productFacts.vaccines.benefit + ' ' + productFacts.vaccines.caveat,
         link: ['Keep a vaccine log', '/blog/product/vaccine-tracker-immunization-record/'],
       },
     ],
@@ -135,55 +185,89 @@ const topics: Topic[] = [
     id: 'sleep', title: 'Sleep and naps', thumbnail: '/images/editorial/shushing-moon-224.webp',
     entries: [
       {
-        key: 'sleepHistory', title: 'Sleep timers and wake windows',
-        description: 'Time naps and nighttime sleep from birth. Look back at when your baby woke up and how long they were awake between sleeps.',
+        key: 'sleepHistory', id: 'wake-windows', title: 'Wake window tracking and sleep history',
+        aliases: 'wake windows time awake last wake nap duration sleep tracker history',
+        description: 'See the latest recorded wake-up time and look back at how long your baby was awake between logged sleeps. The wake windows come from your baby’s sleep history.',
       },
       {
-        key: 'forecasts',
-        description: 'Stop the Sleep timer on your phone to get a wind-down estimate for the next nap. Estimates need enough similar sleep history and cover ages 3 through 18 months. For babies born early, they start three months after the due date and end before 19 months from birth.',
+        key: 'forecasts', id: 'sleep-forecasts', title: 'Sleep Forecasts: Personalized nap and bedtime predictions',
+        aliases: 'sleep prediction nap prediction bedtime prediction nap predictor bedtime predictor forecast predictive sleep timing next sleep wind down wake window estimate smart sleep',
+        description: 'Get a personalized estimate of the next nap or bedtime and when to start winding down, based on your baby’s age and recent sleep patterns. Sleep Forecasts are free from 3 months of age, or three months after the due date for babies born early. You can pause or hide forecasts whenever you like.',
         link: ['How Sleep Forecasts work', links.sleepGuide],
       },
-      { key: 'sleepSounds', id: 'sleep-sounds', description: 'Play Gentle Shush on its own or mix it with another bedtime sound, like Pink Noise.' },
+      {
+        key: 'rhythm', id: 'sleep-rhythm', title: 'Sleep rhythm and patterns chart',
+        aliases: 'sleep visualization sleep graph nap chart sleep schedule history 24 hour rhythm',
+        split: { Free: 'Choose sleep in Journal to compare the timing of naps and nighttime sleep across days.' },
+        link: ['Compare other activities in Daily Rhythm', '#daily-rhythm'],
+      },
+      {
+        key: 'sleepSounds', id: 'sleep-sounds', title: 'Sleep Sounds: Bedtime sounds and noise mixer',
+        aliases: 'soothing sound shush shushing pink noise sleep audio',
+        description: 'Play Gentle Shush on its own or mix it with another bedtime sound, like Pink Noise.',
+      },
     ],
   },
   {
     id: 'share', title: 'Caregivers', thumbnail: '/images/editorial/handoff-224.webp',
     entries: [
       {
-        key: 'sync', title: 'Shared timeline and timers', aliases: 'grandma grandpa nanny sitter',
-        description: 'Invite unlimited caregivers. Each person signs in separately. After the phones sync, a grandparent on Android can stop a nap timer you started on iPhone.',
+        key: 'sync', id: 'family-sharing', title: 'Family sharing with unlimited caregivers',
+        aliases: 'partner sync shared baby log family sync household multiple caregiver grandma grandpa nanny sitter cross platform',
+        description: 'Invite unlimited caregivers on iPhone and Android. Everyone you’ve approved can see and add entries on the same baby’s timeline.',
         link: ['Invite a caregiver', '/caregivers/#invite'],
       },
       {
-        key: 'temporaryCaregiverAccess', id: 'temporary-caregiver-access', aliases: 'grandma grandpa nanny sitter babysitter',
+        key: 'sync', id: 'caregiver-accounts', title: 'Separate caregiver accounts and invitations',
+        aliases: 'independent logins shared password invite QR code caregiver management partner account grandma grandpa nanny',
+        description: 'Each caregiver signs in separately, scans the invitation QR code and joins after the profile owner approves the request.',
+        link: ['How caregivers join', '/caregivers/#invite'],
+      },
+      {
+        key: 'sync', id: 'shared-timers', title: 'Shared cross-device timers',
+        aliases: 'shared timeline and timers timer sync synchronization Android iPhone start stop nap nursing grandma grandpa nanny sitter',
+        description: 'Start a nap timer on your iPhone and let a grandparent stop it on their Android phone after the phones sync. The timer and resulting sleep entry are part of your shared log.',
+      },
+      {
+        key: 'temporaryCaregiverAccess', id: 'temporary-caregiver-access', title: 'Temporary Caregiver Access: Time-limited access for babysitters',
+        aliases: 'grandma grandpa nanny sitter babysitter timed invite expiring access guest time limited access handoff',
         description: productFacts.temporaryCaregiverAccess.benefit + ' ' + productFacts.temporaryCaregiverAccess.caveat,
       },
       {
-        key: 'handoff', id: 'caregiver-handoff', aliases: 'grandma grandpa nanny sitter last feed bottle overnight shift',
+        key: 'sync', id: 'caregiver-permissions', title: 'Caregiver access management',
+        aliases: 'permission roles remove revoke caregiver edit delete shared record privacy',
+        description: 'Approved caregivers can add, edit and delete shared entries. The profile owner can remove a caregiver and all data on the caregiver’s phone is deleted.',
+        link: ['See what caregivers can view', '/privacy/#sharing'],
+      },
+      {
+        key: 'handoff', id: 'caregiver-handoff', title: 'Caregiver handoff and recent care summary',
+        aliases: 'grandma grandpa nanny sitter last feed bottle overnight shift catch up latest activity',
+        split: { Free: 'When you take over, check Quick Actions for the latest logged feed, nap and diaper change after sync. Review the previous 24 hours and read updates in Caregiver Messages.' },
+        link: ['See iPhone Lock Screen updates with Plus', '#live-activity-title'],
+      },
+      {
+        key: 'messages', id: 'handoff', title: 'Caregiver Messages: In-app caregiver messaging',
+        aliases: 'messages handoff shift notes family communication caregiver updates',
+        intro: 'Leave a hand-off note for the next person, like “She’s been falling asleep more easily if we read first.” Messages go to everyone on the baby’s profile.',
         split: {
-          Free: productFacts.handoff.benefit,
-          Plus: 'On a compatible iPhone, Live Activities show the latest feed, diaper change and active timers right on the Lock Screen.',
+          Free: 'Every caregiver can read messages from other caregivers. The messages are auto-deleted after seven days.',
+          Plus: 'You need a Plus subscription to send messages to other caregivers.',
         },
       },
       {
-        key: 'messages', id: 'handoff',
-        intro: 'Leave a note for the next person, like “She’s been falling asleep more easily if we read first.”',
+        key: 'careVault', id: 'care-vault', title: 'Care Vault: Care instructions and emergency contacts',
+        aliases: 'care details medical reference sitter instructions care plan information vault shared contacts',
+        intro: 'Save emergency contacts, doctor details, pharmacy details, insurance information and other care instructions for your baby in a secure vault.',
         split: {
-          Free: 'You can read messages from other caregivers for seven days. Then Nubo deletes them.',
-          Plus: 'Everyone on the profile can send messages when the profile owner has Plus.',
-        },
-      },
-      {
-        key: 'careVault', id: 'care-vault',
-        split: {
-          Free: 'Read care instructions and emergency contacts when invited. If you created the profile and haven’t signed in, you can use Care Vault on this phone.',
-          Plus: 'A signed-in profile owner can edit details and choose who can read them.',
+          Free: 'Have access to view the care instructions and emergency contacts shared with you.',
+          Plus: 'Only the profile owner can add or edit details and choose who can view them.',
         },
         link: ['Plan a caregiver handoff', '/blog/caregiver/grandma-baby-handoff-checklist/'],
       },
       {
-        key: 'plusSharing',
-        description: 'One verified Plus subscription covers everyone approved for the same baby once their phones sync. Your privacy settings stay the same.',
+        key: 'plusSharing', id: 'shared-plus', title: 'Nubo Plus: One shared family subscription',
+        aliases: 'family plan family billing group subscription caregiver premium sharing',
+        description: 'One verified active Plus subscription covers everyone approved for the same baby across iPhone and Android. The purchaser manages billing.',
         link: ['Who can use your subscription', links.familyPlus],
       },
     ],
@@ -192,19 +276,27 @@ const topics: Topic[] = [
     id: 'privacy', title: 'Privacy and sharing', thumbnail: '/images/editorial/pump-sides-224.webp',
     entries: [
       {
-        key: 'pumping', id: 'private-pumping', aliases: 'breast milk breastmilk pump',
-        description: 'Say you pump 4 oz and your baby drinks 3 oz. The 4 oz pumping session stays private in your account. After sync, caregivers on your baby’s shared timeline see only the 3 oz bottle you logged separately.',
+        key: 'pumping', id: 'private-pumping', title: 'Private pumping records', aliases: 'breast milk breastmilk pump pumping privacy separate personal record',
+        description: 'Pumping and milk collection records are private to a mother. These records are kept separate from the shared baby timeline.',
         link: ['How private pumping works', '/exclusive-pumping/'],
       },
       {
-        key: 'nursing',
-        description: 'The profile owner can hide time per side from individual caregivers for feeds logged by others. They still see the total. The full record can still sync to their phone.',
+        key: 'nursing', id: 'nursing-privacy', title: 'Nursing privacy and per-caregiver visibility',
+        aliases: 'private nursing breastfeeding privacy side split nursing details hide per side access control',
+        description: 'The profile owner decides whether a caregiver can see the full details of a nursing session or only the summary with total time. For example, you can only show a sitter the total time, but show the full details to a lactation consultant.',
         link: ['Choose each caregiver’s view', links.nursing],
       },
       {
-        key: 'logging', id: 'baby-data', title: 'Your baby’s data',
-        description: 'Keep logs on one phone without an account. If you share a timeline, Nubo encrypts entries before sending them to approved caregivers. Nubo has no ads and never sells or rents your baby’s data.',
+        key: 'logging', id: 'baby-data', title: 'Local records and encrypted caregiver sharing',
+        aliases: 'private logs privacy data encryption local first on device account free',
+        description: 'All logs are saved on the phone, with or without an account. If you share a timeline, Nubo encrypts entries before sending them to approved caregivers.',
         link: ['Read the privacy policy', '/privacy-policy/'],
+      },
+      {
+        key: 'logging', id: 'ad-free', title: 'Ad-free tracking',
+        aliases: 'no ads no advertising data sales privacy',
+        description: 'Use the free app without ads. Nubo never sells or rents your baby’s data.',
+        link: ['See how Nubo handles data', '/privacy/'],
       },
     ],
   },
@@ -212,18 +304,41 @@ const topics: Topic[] = [
     id: 'growth', title: 'Growth and milestones', thumbnail: '/images/feed/advanced-400.webp',
     entries: [
       {
-        key: 'growth', title: 'Growth charts', aliases: 'preemie premature preterm doctor pediatrician',
-        description: 'Save weight and length from each checkup. Follow measurements on WHO charts or Fenton charts for babies born early.',
+        key: 'growth', id: 'growth-measurements', title: 'Growth tracker for weight, length and head circumference',
+        aliases: 'height weight length head size measurement checkup doctor pediatrician',
+        description: 'Record your baby’s weight, length and head circumference from each checkup, with the date of the measurement.',
+      },
+      {
+        key: 'growth', id: 'who-growth-charts', title: 'WHO growth percentile charts',
+        aliases: 'growth percentiles growth curves weight length head charts World Health Organization',
+        description: 'Plot your child’s growth measurements against the age-based percentile reference standards provided by WHO. See your child’s growth trajectory over time.',
+      },
+      {
+        key: 'growth', id: 'fenton-growth-charts', title: 'Fenton growth charts for premature babies', aliases: 'preemie premature preterm doctor pediatrician growth charts percentiles',
+        description: 'Use Fenton preterm growth charts to follow growth measurements for a baby born early.',
         link: ['Read about Fenton charts', '/blog/product/fenton-preemie-growth-charts/'],
       },
-      { key: 'advancedGrowth', id: 'advanced-growth', description: 'View weight for length and Z-scores when available for your child’s age and measurements.' },
       {
-        key: 'milestones', id: 'milestones',
-        description: 'Save firsts with dates and notes. Checklists for ages 2 months to 5 years draw on the CDC’s milestone guides. Four rings show your entries across physical, cognitive, language and social skills. Checklists don’t replace developmental screening.',
+        key: 'growthProjections', id: 'growth-projections', title: 'Growth projections: Estimated growth between checkups',
+        aliases: 'growth forecast projected weight length height head circumference percentile prediction estimate',
+        description: productFacts.growthProjections.benefit + ' ' + productFacts.growthProjections.caveat,
+        link: ['See how growth estimates work', links.intelligenceGuide],
+      },
+      {
+        key: 'advancedGrowth', id: 'advanced-growth', title: 'Advanced growth metrics and Z-scores',
+        aliases: 'weight for length z scores anthropometric growth statistics',
+        description: 'View Z-scores for your child’s age and measurements to clearly visualize their growth relative to standard reference populations.',
+      },
+      {
+        key: 'milestones', id: 'milestones', title: 'Developmental milestones and age-based checklists',
+        aliases: 'development tracker firsts CDC milestone milestones physical cognitive language social',
+        description: 'Track the developmental milestones for ages 2 months to 5 years recommended by CDC. Four rings show your child’s progress across physical, cognitive, language and social skills. Talk to your pediatrician according to the Act Early guidelines.',
         link: ['Explore the CDC milestone checklists', 'https://www.cdc.gov/act-early/index.html'],
       },
       {
-        key: 'newbornGuidance', description: productFacts.newbornGuidance.benefit + ' ' + productFacts.newbornGuidance.caveat,
+        key: 'newbornGuidance', id: 'newborn-guidance', title: 'What To Expect: Age-based newborn articles',
+        aliases: 'newborn development guidance age specific baby guides educational feeding sleep diapers',
+        description: productFacts.newbornGuidance.benefit + ' ' + productFacts.newbornGuidance.caveat,
         link: ['Find newborn guidance', '/blog/product/what-to-expect-age-specific-guidance/'],
       },
     ],
@@ -232,71 +347,111 @@ const topics: Topic[] = [
     id: 'journal', title: 'Journal and trends', thumbnail: '/images/feed/journal-400.webp',
     entries: [
       {
-        key: 'journal', title: 'Journal summaries', aliases: 'summary doctor pediatrician checkup',
-        description: 'Choose a week to review, then save or share a picture of your baby’s logs.',
+        key: 'charts', id: 'charts-and-averages', title: 'Trend Charts: Daily totals and activity trends', aliases: 'activity charts statistics analytics trends graphs daily totals history quantity',
+        description: 'Review daily totals for feeds, sleep, diaper changes and other logged activities. See how recorded amounts, durations and counts change over time. Choose sleep to compare nap times and wake windows.',
       },
       {
-        key: 'charts', title: 'Charts and averages', aliases: 'summary summaries',
-        description: 'Review daily totals and averages. If you skip a day of bottle logging, Nubo leaves that day out of the average.',
+        key: 'smartAverages', id: 'smart-averages', title: 'Smart Averages: Typical ranges for daily recorded amounts',
+        aliases: 'smart average typical range average daily intake missing days robust average statistics',
+        description: productFacts.smartAverages.benefit + ' ' + productFacts.smartAverages.caveat,
         link: ['How Nubo counts missing days', '/blog/product/smart-averages-baby-tracking/'],
       },
       {
-        key: 'rhythm',
-        split: {
-          Free: 'Chart one activity across days. Choose sleep to compare nap times and wake windows.',
-          Plus: 'See sleep, feeds, diaper changes and other activities together on one timeline.',
-        },
+        key: 'rhythm', id: 'daily-rhythm', title: 'Daily Rhythm: Single activity timeline',
+        aliases: 'activity rhythm 24 hour time of day chart daily pattern graph sleep feeds',
+        split: { Free: 'Chart any activity on its own timelineto quickly spot any variation.  Save or share the report.' },
       },
-      { key: 'noticedMonday', description: 'On Mondays, see changes in recent totals, like ounces of milk per day. Nubo needs enough logs to make a comparison.' },
-      { key: 'noticed', description: 'Check for changes in your baby’s routines any day of the week. Nubo Noticed highlights trends once you have enough recent logs.' },
-      { key: 'imprints', id: 'imprints', link: ['See the Imprints gallery', '/imprints/'] },
-      { key: 'imprintsCustom', description: 'Choose custom dates, personalize supported artwork and export print-ready PDFs.' },
+      {
+        key: 'rhythm', id: 'combined-daily-rhythm', title: 'Daily Rhythm: Multi-activity timeline',
+        aliases: 'overlay multiple activities combined timeline cross category patterns sleep feeds diapers',
+        split: { Plus: 'See sleep, feeds, diaper changes and other activities together on shared timeline to plan your day better. Save or share the combined report.' },
+      },
+      {
+        key: 'noticed', id: 'noticed-all-week', title: 'Nubo Noticed: Personalized routine insights',
+        aliases: 'Nubo Noticed automated insights trends pattern change analytics personalized insights',
+        description: 'Whenever Nubo notices changes in your baby’s routines it alerts you with detailed charts and insights.',
+      },
+      {
+        key: 'noticedMonday', id: 'noticed-mondays', title: 'Nubo Noticed: Personalized routine insights on Mondays',
+        aliases: 'Nubo Noticed automated insights trends weekly comparison pattern change analytics personalized insights',
+        description: 'On Mondays, Nubo Noticed is available for free to all users. Everyone can review recent changes in their baby’s routines.',
+      },
+      {
+        key: 'doctor-reports', id: 'doctor-reports', title: 'Doctor reports: Share Journal summaries and timeline charts',
+        aliases: 'summary summaries reports doctor pediatrician checkup medical appointment doula lactation consultant clinician visual report image PNG chart export',
+        description: productFacts['doctor-reports'].benefit,
+      },
+      {
+        key: 'imprints', id: 'imprints', title: 'Nubo Imprints: Keepsake art from baby logs',
+        aliases: 'Nubo Imprints keepsake memories artwork printable baby memorabilia PNG image gift',
+        description: productFacts.imprints.benefit + ' ' + productFacts.imprints.caveat,
+        link: ['See the Imprints gallery', '/imprints/'],
+      },
+      {
+        key: 'imprintsCustom', id: 'imprints-custom', title: 'Nubo Imprints: Customized keepsake art and print-ready PDF',
+        aliases: 'Nubo Imprints custom artwork print export pdf dates personalization keepsakes memories',
+        description: 'Choose custom dates, personalize supported artwork and export print-ready PDFs.',
+      },
     ],
   },
   {
     id: 'devices', title: 'Devices and display', thumbnail: '/images/editorial/watch-grip-224.webp',
     entries: [
       {
-        key: 'watch', id: 'watch',
-        description: 'Check the last feed or log bottles, naps and diapers from your wrist. Requires watchOS 11 or later and a paired iPhone running iOS 18 or later.',
+        key: 'watch', id: 'watch', title: 'Apple Watch baby tracking and logging',
+        aliases: 'smartwatch watchOS wrist tracker wearable watch app',
+        description: 'Check the last feed or log feeds, sleep, diapers and activities from your wrist. Requires watchOS 11 or later and a paired iPhone running iOS 18 or later.',
       },
-      { key: 'widgets', description: 'Check recent care without opening the app. Widget options depend on your phone.' },
       {
-        key: 'liveActivities', id: 'live-activity-title',
-        description: 'Follow timers, recent feeds and diaper changes on the Lock Screen. Enable Live Activities on a compatible iPhone.',
+        key: 'widgets', id: 'home-screen-widgets', title: 'Home Screen widgets',
+        aliases: 'widget glance recent care home screen shortcut',
+        description: 'Check the last feed or log feeds, sleep, diapers and activities from your home screen without opening the app.',
+      },
+      {
+        key: 'liveActivities', id: 'live-activity-title', title: 'iPhone Lock Screen Live Activities',
+        aliases: 'live activity lock screen lockscreen running timers last feed diaper caregiver updates',
+        description: 'Follow active timers, recent feeds, diaper changes and sleep forecasts on the Lock Screen, including caregiver updates. Enable Live Activities on a compatible iPhone.',
         link: ['Set up Live Activities', '/blog/caregiver/baby-care-at-a-glance-shared-live-activity/'],
       },
-      { key: 'darkMode', description: 'Switch to a darker display for nighttime feeds and diaper changes.' },
+      { key: 'darkMode', id: 'dark-mode', title: 'Dark mode for nighttime logging', aliases: 'night mode dark appearance display night feeds', description: 'The app uses a darker theme for nighttime logging. Explicitly turn on the dark mode or let it follow your system settings.' },
       {
-        key: 'midnightEmber', id: 'midnight-ember',
+        key: 'midnightEmber', id: 'midnight-ember', title: 'Midnight Ember: Scheduled red night mode',
+        aliases: 'red screen red display night theme schedule nighttime dark mode',
         link: ['Explore Midnight Ember', '/blog/product/midnight-ember-night-mode/'],
       },
-      { key: 'colorfulMode', id: 'colorful-mode' },
+      { key: 'colorfulMode', id: 'colorful-mode', title: 'Colorful mode: Color-coded activities', aliases: 'color colour themes custom appearance event colors visual', description: productFacts.colorfulMode.benefit + ' ' + productFacts.colorfulMode.caveat },
       {
-        key: 'alexa', title: 'Alexa skill',
-        description: 'Link your account to log a feed from a connected Alexa device. Alexa uses Amazon’s voice service and needs internet access.',
+        key: 'alexa', id: 'alexa-skill', title: 'Alexa voice commands and logging',
+        aliases: 'Amazon Alexa skill smart speaker hands free voice assistant voice control',
+        description: 'Link your account to log a feed or ask when your baby last ate from a connected Alexa device. Alexa uses Amazon’s voice service and needs internet access.',
         link: ['Set up Alexa', '/alexa/'],
       },
       {
-        key: 'remote', description: 'Press a dedicated button to log a nap, bottle or diaper. The optional Remote syncs over Bluetooth with a nearby paired phone.',
+        key: 'remote', id: 'nubo-remote', title: 'Nubo Remote: Physical Bluetooth button tracker',
+        aliases: 'device hardware screen free physical buttons wearable one tap tracker bluetooth baby tracker',
+        description: 'Press a dedicated button to log a nap, bottle or diaper. The optional Remote records events offline and syncs over Bluetooth with a nearby paired phone. Plus is included for the life of the Remote when each phone connects at least once every 30 days.',
         link: ['How Nubo Remote works', '/device/'],
       },
     ],
   },
   {
-    id: 'switch', title: 'Imports and backups', thumbnail: '/images/feed/backup-return-400.webp',
+    id: 'switch', title: 'Imports, exports and backups', thumbnail: '/images/feed/backup-return-400.webp',
     entries: [
       {
-        key: 'naraImport', aliases: 'switch switching migrate', description: 'Preview dates, new entries and duplicates before saving. Sign in to include private pumping records.',
+        key: 'naraImport', id: 'nara-import', aliases: 'switch switching migrate migration transfer history data import', description: 'Preview dates, new entries and duplicates before saving. Sign in to include private pumping records.',
         link: ['How to import from Nara Baby', `${links.nara}#import-from-nara-baby`],
       },
       {
-        key: 'huckleberryImport', aliases: 'switch switching migrate', description: 'Review supported records before importing. Nubo uses your phone’s current time zone, so check times around travel.',
+        key: 'huckleberryImport', id: 'huckleberry-import', aliases: 'switch switching migrate migration transfer history data import', description: 'Review supported records before importing. Nubo uses your phone’s current time zone, so check times around travel.',
         link: ['How to import from Huckleberry', `${links.huckleberry}#import-from-huckleberry`],
       },
-      { key: 'nuboImport', aliases: 'switch switching migrate', description: 'Bring supported Nubo records into a profile you own. Check the child and duplicate count before saving.' },
-      { key: 'backup', description: 'Save an optional encrypted backup in your own iCloud on iPhone or Google Drive on Android. Backups are separate from caregiver sync.' },
-      { key: 'csvExport', id: 'csv-export', description: 'Export baby logs as a CSV file you can open in a spreadsheet. Review the entries before sharing a copy.' },
+      { key: 'nuboImport', id: 'nubo-import', aliases: 'switch switching migrate migration transfer history data import', description: 'Bring supported Nubo records into a profile you own. Check the child and duplicate count before saving.' },
+      {
+        key: 'backup', id: 'cloud-backup', title: 'Encrypted backup and restore with your own cloud account',
+        aliases: 'iCloud Google Drive data storage own cloud backup restore file recover change phone',
+        description: 'Sign in to save an optional encrypted backup to your own iCloud on iPhone or Google Drive on Android. The profile owner can restore with the same Nubo and cloud accounts. Backups are separate from caregiver sync.',
+      },
+      { key: 'csvExport', id: 'csv-export', title: 'CSV data export', aliases: 'spreadsheet download data logs records Excel portability', description: 'Export baby logs as a CSV file you can open in a spreadsheet. Review the entries before sharing a copy.' },
     ],
   },
 ];
@@ -323,8 +478,8 @@ const currentTopics = topics.map(topic => ({
 // Planned integrations participate in search and phone filters without a plan or release claim.
 type CurrentEntry = (typeof currentTopics)[number]['entries'][number];
 type UpcomingEntry = Omit<CurrentEntry, 'key'> & { key: 'siri' | 'wearOs' };
-function upcoming(key: UpcomingEntry['key'], title: string, phone: Platform, intro: string): UpcomingEntry {
-  return { key, title, intro, platforms: [phone], availability: `Planned for ${phoneNames[phone]}`, benefits: [] };
+function upcoming(key: UpcomingEntry['key'], id: string, title: string, phone: Platform, intro: string, aliases: string): UpcomingEntry {
+  return { key, id, title, intro, aliases, platforms: [phone], availability: `Planned for ${phoneNames[phone]}`, benefits: [] };
 }
 
 export const directory = [
@@ -332,10 +487,10 @@ export const directory = [
   {
     id: 'upcoming', title: 'Upcoming', thumbnail: '/images/editorial/voice-mic-224.webp',
     entries: [
-      upcoming('siri', 'Siri integration', 'ios',
-        'Ask Siri to log a feed in Nubo while your hands are full.'),
-      upcoming('wearOs', 'Wear OS', 'android',
-        'Start a nap timer from your watch while your baby settles in your arms.'),
+      upcoming('siri', 'siri', 'Siri voice commands', 'ios',
+        'Ask Siri to log a feed in Nubo while your hands are full.', 'Siri integration voice assistant Apple Shortcuts'),
+      upcoming('wearOs', 'wear-os', 'Wear OS smartwatch logging', 'android',
+        'Start a nap timer from your watch while your baby settles in your arms.', 'Android watch wearable smartwatch'),
     ],
   },
 ];

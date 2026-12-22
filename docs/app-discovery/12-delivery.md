@@ -132,7 +132,7 @@ After the writers return, use fresh read-only reviewers. Assign a unique role to
 5. Signed-in pumping parent sees only private output. Partner sees a separately logged bottle. Sitter sees total nursing time when limited. Subscription access does not reveal hidden fields.
 6. A paying iPhone caregiver and Android recipient, then the reverse, can identify who pays, eligibility, what sync changes, removal and expiration. Existing valid access has its own rule.
 7. A new family explores a fictional print. An established family can distinguish a qualifying week, a month, free original, personal customization and PDF. No suggestion of a file upload or free sample export.
-8. Huckleberry, Nara and Nighp visitors each find the appropriate article in one click from the comparison hub. Each can tell whether a direct CSV route is verified. Show paid CSV export separately from free import or artwork.
+8. Huckleberry, Nara and Nighp visitors each find the appropriate article in one click from the comparison hub. Each can tell whether a direct CSV route is verified. Show free CSV export alongside free import and distinguish both from artwork.
 9. A custom app name containing punctuation, international letters or a rejected URL can be handled without navigation or disclosure. Copy failures leave a manual route. “Nubo” offers Free vs Plus.
 10. A Remote buyer finds real controls, phone requirement, out-of-range behavior, price path and Amazon. App-only visitors can decline hardware indefinitely. Preserve protected links, direct stores and Alexa.
 11. Visiting /support/ reaches /contact/ and /how-it-works/ reaches /. Verify legacy routes, category pages, 404, favicon, social images, old anchors and sitemap coverage.

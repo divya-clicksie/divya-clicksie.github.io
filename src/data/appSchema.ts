@@ -37,7 +37,7 @@ export const appSchema = {
     ...(hasPlusSharing ? [`${productFacts.plusSharing.benefit} ${productFacts.plusSharing.caveat}`] : []),
     'Free CSV import of supported Nara Baby and Nubo records on iPhone and Android',
     ...(hasHuckleberryImport ? [`Free CSV import of supported Huckleberry records ${huckleberryQualifier || 'on iPhone and Android'}`] : []),
-    'CSV export requires Nubo Plus',
+    'Free CSV export of baby logs on iPhone and Android',
     ...(hasForecasts ? [`Free Sleep Forecasts${onDevice(forecastsQualifier)}. ${productFacts.forecasts.benefit} ${productFacts.forecasts.caveat}`] : []),
     ...(hasImprints ? [`${productNames.imprints}${onDevice(imprintsQualifier)}. ${productFacts.imprints.benefit} ${productFacts.imprints.caveat}`] : []),
   ],

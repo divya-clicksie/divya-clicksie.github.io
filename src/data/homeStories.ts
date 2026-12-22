@@ -88,7 +88,7 @@ export const homeStories = [
     ],
     closing: 'Try your first voice entry',
     next: hasForecasts
-      ? `Voice logging in English is free. Sleep forecasts${onDevice(forecastsQualifier)} are free for babies ages 3 to 18 months with enough sleep history.`
+      ? `Voice logging in English is free. Personalized nap and bedtime predictions${onDevice(forecastsQualifier)} are free from 3 months of age.`
       : 'Log a feed by voice in English for free, even when you’re offline.',
   },
 ].map(story => ({

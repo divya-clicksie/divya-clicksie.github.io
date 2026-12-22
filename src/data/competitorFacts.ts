@@ -43,6 +43,9 @@ export const sources = {
   hfree: 'https://huckleberrycare.com/product/free',
   hadj: 'https://huckleberry.zendesk.com/hc/en-us/articles/46612619365139-My-baby-is-2-months-old-why-don-t-I-have-SweetSpot-yet',
   hshare: 'https://huckleberry.zendesk.com/hc/en-us/articles/360062801213-How-do-I-share-my-account-with-my-husband-wife-partner-or-another-caregiver',
+  hshareTimer: 'https://huckleberry.zendesk.com/hc/en-us/articles/360025562694-Can-another-caregiver-track-sleep-for-the-same-child',
+  hedit: 'https://huckleberry.zendesk.com/hc/en-us/articles/360025561494-How-do-I-edit-or-delete-a-sleep-session',
+  htrackingPage: 'https://huckleberrycare.com/product/tracking',
   hexport: 'https://huckleberry.zendesk.com/hc/en-us/articles/4409286804627-Can-I-export-my-data-from-the-app',
   himport: 'https://huckleberrycare.com/import/nara',
   hai: 'https://huckleberry.zendesk.com/hc/en-us/articles/38422287914515-What-is-the-AI-logging-feature',
@@ -141,11 +144,11 @@ export const rows: Row[] = [
     },
   },
   {
-    id: 'timing', label: 'When is the next nap?',
+    id: 'timing', label: 'When is the next nap or bedtime?',
     values: {
       nubo: hasForecasts
         ? cell(productFacts.forecasts.access, forecast ? 'Varies' : 'Both', 'nuboSleep',
-          `Free estimate${forecast}.`, 'Ages 3 through 18 months with enough sleep logs. Estimates start later for babies born early.')
+          `Free nap and bedtime predictions${forecast}.`, 'From 3 months of age, based on your baby’s recent sleep patterns.')
         : cell(productFacts.sleepHistory.access, 'Both', 'nuboSleep',
           'Free sleep history.', 'Check the last wake and time between naps.'),
       huckleberry: { ...cell('Plus or Premium', 'Both', 'hprice',
@@ -188,10 +191,10 @@ export const rows: Row[] = [
   {
     id: 'moving', label: 'Can we move our logs?',
     values: {
-      nubo: cell('Mixed', hImport ? 'Varies' : 'Both', 'nuboMigration',
-        'Free CSV import.', (hasHuckleberryImport
+      nubo: cell('Free', hImport ? 'Varies' : 'Both', 'nuboMigration',
+        'Free CSV import and export.', hasHuckleberryImport
           ? (hImport ? `Nara and Nubo on iPhone and Android. Huckleberry${hImport}.` : 'Nara, Nubo and Huckleberry on iPhone and Android.')
-          : 'Nara and Nubo on iPhone and Android.') + ` CSV export needs ${productFacts.csvExport.access}.`),
+          : 'Nara and Nubo on iPhone and Android.'),
       huckleberry: { ...cell('Mixed', 'Both', 'hexport',
         'CSV by email.', 'Imports selected Nara records.'), detailSource: 'himport' },
       nara: cell('Mixed', 'Both', 'nfaq',
@@ -240,11 +243,11 @@ function planRows(pair: Rival): { id: string; label: string; values: Partial<Rec
 
 const transfers = {
   huckleberry: hasHuckleberryImport
-    ? cell('Mixed', hImport ? 'Varies' : 'Both', 'nuboMigration',
-      `Free Huckleberry CSV import ${huckleberryQualifier || 'on iPhone and Android'}.`, 'CSV export needs Plus.')
-    : cell('Unknown', 'Varies', 'nuboMigration', 'Check supported imports.', 'CSV export needs Plus.'),
-  nara: cell('Mixed', 'Both', 'nuboMigration', 'Free Nara CSV import.', 'iPhone and Android. CSV export needs Plus.'),
-  nighp: cell('Unknown', 'Varies', 'nuboMigration', 'Keep your Baby Tracker backup.', 'We couldn’t confirm a direct import. You’ll need Plus to export new Nubo logs.'),
+    ? cell('Free', hImport ? 'Varies' : 'Both', 'nuboMigration',
+      `Free Huckleberry CSV import ${huckleberryQualifier || 'on iPhone and Android'}.`, 'CSV export is also free.')
+    : cell('Unknown', 'Varies', 'nuboMigration', 'Check supported imports.', 'CSV export is free.'),
+  nara: cell('Free', 'Both', 'nuboMigration', 'Free Nara CSV import.', 'iPhone and Android. CSV export is also free.'),
+  nighp: cell('Unknown', 'Varies', 'nuboMigration', 'Keep your Baby Tracker backup.', 'Direct import is unverified. You can export new Nubo logs for free.'),
 };
 
 const labels = {

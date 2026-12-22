@@ -18,7 +18,7 @@ const groups = [
     questions: [
       {
         q: 'Is Nubo Baby Tracker free?',
-        a: 'Yes. Track feeds, sleep, diapers, medicine, growth and notes for free on iPhone and Android. Quick Log, English voice logging, cloud backup and unlimited caregivers are included. Nubo Plus and Nubo Remote are optional.',
+        a: 'Yes. Track feeds, sleep, diapers, medicine, growth and notes for free on iPhone and Android. Quick Log, English voice logging, cloud backup, CSV export and unlimited caregivers are included. Nubo Plus and Nubo Remote are optional.',
       },
       {
         q: 'Do I need an account or internet connection?',
@@ -30,7 +30,7 @@ const groups = [
       },
       {
         q: 'Can I move logs from another tracker?',
-        a: `Import supported Nara Baby and Nubo CSV records free on iPhone and Android.${hasHuckleberryImport ? ` Huckleberry CSV import is free ${huckleberryQualifier || 'on iPhone and Android'}.` : ''} Check the baby, time zone, notes and duplicates first. Private pumping records require sign-in${onDevice(pumpingQualifier)}. Direct import from Baby Tracker by Nighp hasn’t been verified. CSV export from Nubo requires Plus.`,
+        a: `Import supported Nara Baby and Nubo CSV records free on iPhone and Android.${hasHuckleberryImport ? ` Huckleberry CSV import is free ${huckleberryQualifier || 'on iPhone and Android'}.` : ''} Check the baby, time zone, notes and duplicates first. Private pumping records require sign-in${onDevice(pumpingQualifier)}. Direct import from Baby Tracker by Nighp hasn’t been verified. CSV export from Nubo is also free.`,
       },
     ],
     related: [['App compatibility', links.releases], ['Switching to Nubo', links.migration], ['Huckleberry vs Nubo', links.huckleberry]],
@@ -55,8 +55,8 @@ const groups = [
         a: 'Yes. Start a timer when your baby falls asleep and stop it when they wake. You can look back at the last wake, nap length and time awake between logged sleeps in Journal.',
       },
       ...(hasForecasts ? [{
-        q: `When can I see Sleep Forecasts${onDevice(forecastsQualifier)}?`,
-        a: 'Free estimates start at 3 months, or 3 months after the due date for babies born early. They end before 19 months from birth. At six months, for example, Nubo can estimate when to wind down once there’s enough similar sleep history.',
+        q: `Does Nubo predict naps and bedtime${onDevice(forecastsQualifier)}?`,
+        a: 'Yes. Free Sleep Forecasts offer personalized nap and bedtime predictions from 3 months of age, or 3 months after the due date for babies born early. Nubo uses your baby’s age and recent sleep patterns to estimate the next sleep and when to start winding down.',
       }, {
         q: `Why might a sleep estimate be missing${onDevice(forecastsQualifier)}?`,
         a: 'Stop the Sleep timer in Quick Actions on this phone when your baby wakes. A late edit, a timer stopped on another phone, too few similar days or unusual timing can leave no estimate. You can choose Pause today or hide estimates for that baby on this phone.',
@@ -105,7 +105,7 @@ const groups = [
         q: 'Who needs to subscribe?',
         a: hasPlusSharing
           ? 'No one needs Plus for shared tracking. Any approved caregiver with a verified, active subscription linked to their Nubo account automatically shares Plus with approved caregivers on that baby’s profile after sync. It works from iPhone to Android and the other way around. The purchaser manages billing. Existing subscriptions keep renewing unless canceled separately.'
-          : 'No one needs Plus for shared tracking. If you want extras like Auto Reminders and CSV export, check Plus access in your app. The purchaser manages billing. Each store shows its price and renewal terms before you subscribe.',
+          : 'No one needs Plus for shared tracking. If you want extras like Auto Reminders and Midnight Ember, check Plus access in your app. The purchaser manages billing. Each store shows its price and renewal terms before you subscribe.',
       },
       {
         q: 'Does the Plus Preview turn into a charge?',
@@ -121,7 +121,7 @@ const groups = [
       },
       {
         q: 'What happens when Plus expires?',
-        a: `Your logs, daily tracking and free caregiver sync remain available.${hasPlusSharing ? ' Shared access from that subscription ends after sync.' : ''} Another valid source of Plus still applies. Without one, you lose Plus tools like Auto Reminders and CSV export. The owner can still read existing Care Vault entries.`,
+        a: `Your logs, daily tracking, caregiver sync and CSV export remain free.${hasPlusSharing ? ' Shared access from that subscription ends after sync.' : ''} Another valid source of Plus still applies. Without one, you lose Plus tools like Auto Reminders and Midnight Ember. The owner can still read existing Care Vault entries.`,
       },
     ],
     related: [['Compare plans', '/pricing/'], ['Apple billing help', 'https://support.apple.com/en-us/118428'], ['Google Play billing help', 'https://support.google.com/googleplay/answer/7018481?hl=en']],
@@ -139,7 +139,7 @@ const groups = [
       },
       {
         q: 'Can I keep a copy of my logs?',
-        a: 'You can save a visual summary from Journal. Exporting baby logs as a CSV spreadsheet requires Plus. Review the contents of any file before sending it outside Nubo.',
+        a: 'You can save a visual summary from Journal. You can also export baby logs as a CSV spreadsheet for free. Review the contents of any file before sending it outside Nubo.',
       },
       {
         q: 'Can I ask about an import without uploading my file?',

@@ -109,9 +109,9 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
       ...(hasForecasts ? [
         entry(qualified('Free Sleep Forecasts', forecastsQualifier), links.sleep, full
           ? `${productFacts.forecasts.benefit} ${productFacts.forecasts.caveat}`
-          : `Nubo estimates when to wind down for naps at ages 3 through 18 months. ${productFacts.forecasts.caveat}`),
+          : `Personalized nap and bedtime predictions from 3 months of age, based on your baby’s age and recent sleep patterns. ${productFacts.forecasts.caveat}`),
         ...(full ? [
-          entry('When a forecast appears', links.sleepGuide, 'Stop the Sleep timer in Quick Actions on the phone where you want the estimate. A late edit or stopping the timer on another phone can leave the nap in history without a forecast. You can pause estimates for the day or hide them for that baby on this phone.'),
+          entry('When a forecast appears', links.sleepGuide, 'Stop the Sleep timer in Quick Actions on the phone where you want the estimate. A late edit or stopping the timer on another phone can leave the sleep in history without a forecast. You can pause estimates for the day or hide them for that baby on this phone.'),
         ] : []),
       ] : []),
       ...(hasImprints ? [
@@ -141,7 +141,7 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
       ] : [
         '## Plans and optional extras',
         '',
-        entry('Free and Nubo Plus', '/pricing/', 'Reminders, Home Screen widgets and single-event rhythm charts are free. Plus adds Auto Reminders, combined Daily Rhythm charts, CSV export, advanced growth metrics and iPhone Live Activities.'),
+        entry('Free and Nubo Plus', '/pricing/', 'Reminders, Home Screen widgets, CSV export and single-event rhythm charts are free. Plus adds Auto Reminders, combined Daily Rhythm charts, advanced growth metrics and iPhone Live Activities.'),
         entry('US App Store prices', '/pricing/#store-price', `Nubo Plus is listed as Premium at ${prices.ios.monthly}/month or ${prices.ios.yearly}/year. Google Play and regional prices can differ.`),
         entry('Plus Preview', links.afterPlus, productFacts.preview.benefit),
       ]),
@@ -155,7 +155,7 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
       ] : []),
       ...(full ? [
         entry('Plus Preview', links.afterPlus, `${productFacts.preview.benefit} ${productFacts.preview.caveat}`),
-        entry('After Plus', links.afterPlus, 'Keep your logs and continue tracking and syncing for free. The Preview ends automatically. A separate store subscription renews until canceled. The purchaser manages it in the store that billed them.'),
+        entry('After Plus', links.afterPlus, 'Keep your logs and continue tracking, syncing and exporting CSV files for free. The Preview ends automatically. A separate store subscription renews until canceled. The purchaser manages it in the store that billed them.'),
         '',
         '## Alexa and Nubo Remote',
         '',
@@ -177,8 +177,9 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
       '## Comparing and switching baby tracker apps',
       '',
       entry('Free CSV import', links.migration, full
-        ? 'Import supported Nara Baby and Nubo records on iPhone and Android. Check the child, dates and duplicates before confirming. CSV export requires Plus.'
+        ? 'Import supported Nara Baby and Nubo records on iPhone and Android. Check the child, dates and duplicates before confirming.'
         : 'Preview supported Nara Baby and Nubo records on iPhone and Android before importing.'),
+      entry('Free CSV export', '/app/#csv-export', 'Export baby logs as a CSV file on iPhone and Android. Review the file before sharing.'),
       entry(comparisonHeading, '/compare/', full
         ? `${recommendation} See ${link('which app fits your family', '/compare/#recommendations')} for the trade-offs.`
         : 'Compare free and paid features in Nubo, Huckleberry, Nara Baby and Baby Tracker by NIGHP.'),
@@ -205,9 +206,9 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
         '',
         '### Baby tracker features after trials',
         '',
-        `US comparison reviewed by Nubo on ${reviewed}. See ${link('sources and plan details', '/compare/#sources')}. A feature may be limited to one platform. Paid includes separate purchases. Plan unclear means the feature is listed but pricing is unconfirmed. Unavailable indicates a confirmed limitation. Not listed means the publisher’s guides and store listings did not document the feature. Unverified means details are ambiguous or conflicting.`,
+        `US comparison reviewed by Nubo on ${reviewed}. See ${link('sources and plan details', '/compare/#sources')}. A feature may be limited to one platform. Paid includes separate purchases. Plan unclear means the feature is listed but pricing is unconfirmed. Planned means an upcoming feature. Unavailable indicates a confirmed limitation. Not listed means the publisher’s guides and store listings did not document the feature. Unverified means details are ambiguous or conflicting.`,
         'One-tap bottle logging means saving a preset amount in one tap. Huckleberry documents a paid One Tap Tracking widget. Photo logging means creating entries from an image. Device rows cover official integrations.',
-        'Bottle amount prediction is an editable suggestion when logging what your baby drank.',
+        'For Nubo, free personalized routine insights are available on Mondays; Plus adds access any day. Nubo’s free visual care reports are PNG images, and its combined Daily Rhythm report requires Plus. Baby Tracker by NIGHP lists PDF reports, with the current tier unverified.',
         privacyDefinitions,
         '',
         `| Feature | ${apps.map(appName).join(' | ')} |`,
