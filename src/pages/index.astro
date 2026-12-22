@@ -104,28 +104,10 @@ const portraits = [
         <StoreLinks placement="hero" />
         <p class="optional">Start without an account. Sign in to share.</p>
         <ul class="trust" aria-label="App highlights" role="list">
-          <li class="learn">
-            <a class="checked" href="#caregivers">
-              Unlimited caregivers
-              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m6 3 5 5-5 5" />
-              </svg>
-            </a>
-          </li>
-          <li class="checked">Works offline</li>
-          <li class="learn">
-            <a href="#voice-logging">
-              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                <rect x="9" y="2" width="6" height="13" rx="3" />
-                <path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3" />
-              </svg>
-              Free voice logging
-              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m6 3 5 5-5 5" />
-              </svg>
-            </a>
-          </li>
-          <li class="checked">No ads</li>
+          <li>Unlimited caregivers</li>
+          <li>Works offline</li>
+          <li>No subscription required</li>
+          <li>No ads or data sales</li>
         </ul>
       </div>
     </section>
@@ -307,34 +289,23 @@ const portraits = [
   .trust {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, max-content));
-    gap: .5em;
+    gap: .75rem 1rem;
     list-style: none;
     font-size: clamp(.875rem, 1.1vw, 1.125rem);
     font-weight: 550;
     line-height: 1.3;
+    text-align: left;
   }
-  .trust .checked, .learn a {
+  .trust li {
     display: flex;
-    align-items: center;
-    justify-content: center;
+    align-items: flex-start;
     gap: .45em;
-    padding: .45em .8em;
-    border: 1px solid #faf4e838;
-    border-radius: 2rem;
-    background: #faf4e811;
   }
-  .learn a {
-    height: 100%;
-    color: #ffda8d;
-    border-color: #ffda8d99;
-    background: #ffda8d14;
-  }
-  .learn a:hover { background: #ffda8d2b; }
-  .learn a > svg { flex: none; }
-  .trust .checked::before {
+  .trust li::before {
     content: "";
     width: .65em;
     height: .35em;
+    margin-top: .475em;
     border: solid #ffda8d;
     border-width: 0 0 2px 2px;
     transform: translateY(-.08em) rotate(-45deg);
@@ -344,8 +315,10 @@ const portraits = [
   @container (width < 21rem) {
     .rating { font-size: .875rem; }
     .rating span { font-size: 1em; letter-spacing: 0; }
+  }
+  @container (width < 22.5rem) {
     .trust { font-size: .8125rem; }
-    .trust .checked, .learn a { padding: .45em; gap: .3em; }
+    .trust li { gap: .35em; }
   }
   @media (width < 35.5rem) {
     .opening { text-align: center; }
@@ -421,17 +394,13 @@ const portraits = [
     .optional { color: var(--color-text-secondary); }
     .rating span { color: #996314; }
     .opening :global(a:focus-visible) { outline-color: var(--color-brand-dark); }
-    .trust { gap: .5rem 1.75rem; font-size: .9375rem; }
-    .trust .checked, .learn a {
-      justify-content: flex-start;
-      border: 0;
-      padding: 0;
-      background: none;
+    .trust {
+      margin-top: 1rem;
+      gap: 1rem clamp(1rem, 2.5vw, 2.25rem);
+      font-size: .9375rem;
       color: var(--color-text-secondary);
     }
-    .trust .checked::before { border-color: var(--color-brand); margin-inline: .15rem; }
-    .trust .learn a { color: var(--color-brand); font-weight: 650; }
-    .learn a:hover { text-decoration: underline; text-underline-offset: .2em; }
+    .trust li::before { border-color: var(--color-brand); margin-inline: .15rem; }
   }
   @media (35.5rem <= width < 48rem) {
     .opening { min-width: min(56%, 20rem); padding: 1rem 2.75vw; gap: .75rem; }

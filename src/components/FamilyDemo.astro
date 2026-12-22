@@ -256,7 +256,7 @@ const profiles = {
     --gold: #ffda96;
     --bezel: 5px;
     --pale: #fcecdc;
-    --paper: #fff3f1;
+    --paper: var(--color-canvas);
     --ink: #221f28;
     --accent: #963954;
     --line: #eed9d7;
@@ -284,10 +284,12 @@ const profiles = {
     --bath: #71d4fa;
   }
   [data-owner="Grandma"], dialog[data-theme="Grandma"] {
-    --line: #c6e4de;
+    /* Material Cyan (#00acc1), shaded as in the app's light appearance. */
+    --accent: #008090;
+    --tab-label: #006470;
+    --line: color-mix(in srgb, var(--accent) 30%, var(--paper));
     --ink: #123638;
     --muted: #476265;
-    --accent: #006666;
   }
   family-demo [hidden], .ready .fallback { display: none; }
   /* Keep the demo's responsive footprint while the phones initialize. */
@@ -343,7 +345,12 @@ const profiles = {
     display: flex; flex-direction: column; align-items: center; gap: .55rem;
   }
   .owner { display: none; }
-  [data-owner="Mom"] { --rim: #ffc5b7; --ratio: 1.84; --row: max(25.8cqw, 4.55rem); }
+  [data-owner="Mom"] {
+    --rim: #ffc5b7; --ratio: 1.84; --row: max(25.8cqw, 4.55rem);
+    /* Colorful mode uses Material Blue Grey, with a darker selected tab label. */
+    --tab-accent: #607d8b;
+    --tab-label: #3e515a;
+  }
   [data-owner="Dad"] {
     --rim: #90b8da; --ratio: 1.96; --row: max(27.4cqw, 4.75rem); --min-height: 34rem;
     --radius: 10% / 5.2%;
@@ -447,9 +454,10 @@ const profiles = {
   [data-card="nursing"] { --tone: var(--nursing); }
   [data-card="bath"] { --tone: var(--bath); }
   /* Classic uses one profile color. Colorful keeps the event accents on dark cards. */
-  [data-owner="Grandma"] :is(.activity, .journal[data-view]) { --tone: #087377; }
+  [data-owner="Grandma"] :is(.activity, .journal[data-view]) { --tone: var(--accent); }
   .row { display: flex; align-items: center; min-height: var(--row); border-radius: inherit; color: white;
     background: linear-gradient(180deg,#ffffff10,transparent 22%),var(--tone); padding: 0 3cqw 0 4cqw; gap: 2cqw; }
+  [data-owner="Grandma"] .row { background: linear-gradient(180deg, rgb(255 255 255 / 2.2%), transparent 22%), var(--tone); }
   .summary { display: flex; flex: 1; min-width: 0; align-self: stretch; flex-direction: column; text-align: left; justify-content: center; gap: 1cqw; padding-block: 1.5cqw; }
   .summary span { font-weight: 500; }
   .summary b { font-size: 1.15em; font-weight: 630; line-height: 1.18; letter-spacing: -.025em; }
@@ -497,8 +505,9 @@ const profiles = {
   .tabs { display: flex; align-items: stretch; border-top: 1px solid var(--line); background: var(--paper); padding: 0 5cqw 1.5cqw; }
   .tabs button { flex: 1; display: flex; gap: .6cqw; flex-direction: column; align-items: center; justify-content: center;
     position: relative; font-size: max(.76rem,3.9cqw); color: var(--muted); min-height: max(3.3rem,17cqw); }
-  .tabs [aria-pressed="true"] { font-weight: 700; color: var(--accent); }
-  .tabs [aria-pressed="true"]::before { content: ''; position: absolute; top: 0; background: currentColor; width: 12.5cqw; height: 3px; border-radius: 3px; }
+  .tabs [aria-pressed="true"] { font-weight: 700; color: var(--tab-label, var(--accent)); }
+  .tabs [aria-pressed="true"] :is(i, svg) { color: var(--tab-accent, var(--accent)); }
+  .tabs [aria-pressed="true"]::before { content: ''; position: absolute; top: 0; background: var(--tab-accent, var(--accent)); width: 12.5cqw; height: 3px; border-radius: 3px; }
   .nubo { width: 8.45cqw; --icon: url('/images/family-demo/nubo.svg'); }
   [aria-pressed="true"] .nubo { --icon: url('/images/family-demo/nubo-active.svg'); }
   .tabs svg { width: 9.65cqw; height: 8.45cqw; }
