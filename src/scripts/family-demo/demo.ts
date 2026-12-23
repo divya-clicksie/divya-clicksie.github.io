@@ -10,15 +10,6 @@ const cardOrder: Record<Person, Card[]> = {
   Grandma: ['formula', 'diaper', 'sleep', 'bath', 'nursing'],
 };
 
-const tips = [
-  ['Try logging a bottle.', 'Tap the bottle icon in Quick Actions. Check the update on another phone.'],
-  ['Choose another caregiver’s phone.', 'Each phone remembers its own screen.'],
-  ['How long was Ella’s last nap?', 'Tap the Sleep card in Quick Actions to see the last 24 hours.'],
-  ['How much formula did Ella drink?', 'Open Journal and choose Bottles to see the amount logged each day.'],
-  ['Check the last feed without unlocking.', 'Lock a phone to preview Live Activities.'],
-  ['Try nursing on Mom’s phone.', 'Mom can switch sides. Dad and Grandma see the total time.'],
-];
-
 function localInput(timestamp: number) {
   return new Date(timestamp - new Date(timestamp).getTimezoneOffset() * minute).toISOString().slice(0, 19);
 }
@@ -28,16 +19,12 @@ function mount(root: HTMLElement) {
   const form = find<HTMLFormElement>(root, 'form');
   const dialog = find<HTMLDialogElement>(root, 'dialog');
   const undo = find<HTMLButtonElement>(root, '[data-cmd="undo"]');
-  const pause = find(root, '[data-cmd="pause"]');
   const template = find<HTMLTemplateElement>(root, '[data-app]');
   const pager = find<HTMLTemplateElement>(root, '[data-pager]');
   const devices = people.map(name => find(root, '[data-owner="'+name+'"]'));
   const selectors = Array.from(root.querySelectorAll<HTMLElement>('[data-person]'));
   const live = find(root, '[data-status]');
-  const title = find(root, '[data-hint]');
-  const followUp = find(root, '[data-next]');
-  const mobileHint = find(root, '[data-mobile-hint]');
-  const firstHint = [title.textContent!, followUp.textContent!, mobileHint.textContent!];
+  const initialStatus = live.textContent!;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const signal = new AbortController();
   const options = { signal: signal.signal };
@@ -58,30 +45,14 @@ function mount(root: HTMLElement) {
   const snapshots: Entry[][] = [];
   let recentId: number | undefined;
   let receiptTimer: number;
-  let hintIndex = 0;
-  let paused = reduced.matches;
-  let nextHint = 0;
   let timer: number;
   let visible = false;
   let lastDraw = 0;
   const current = () => phones[people.indexOf(positions[1])];
   const front = () => devices[people.indexOf(positions[1])];
 
-  function hint(line: string, follow: string, compact: string | null = line) {
-    title.textContent = line;
-    followUp.textContent = follow;
-    if (compact != null) {
-      live.textContent = line + ' ' + follow;
-      mobileHint.textContent = compact;
-    }
-    nextHint = Date.now() + (compact != null ? 18_000 : 10_000);
-  }
-
-  function updatePause() {
-    pause.classList.toggle('paused', paused);
-    pause.title = paused ? 'Resume tips' : 'Pause tips';
-    pause.setAttribute('aria-label', pause.title);
-    nextHint = Date.now() + 10_000;
+  function announce(message: string) {
+    live.textContent = message;
   }
 
   function refreshNames(now: number) {
@@ -157,7 +128,7 @@ function mount(root: HTMLElement) {
   function record(action: Action, earlier = 0) {
     const phone = current();
     const result = log(events, phone.name, action, Date.now(), phone.step, earlier);
-    if (!result.entry) return hint(result.error, 'Tap the card to see recent entries.');
+    if (!result.entry) return announce(result.error);
     const e = result.entry;
     phone.historyPage = 0;
     commit(result.events, e.id);
@@ -165,31 +136,22 @@ function mount(root: HTMLElement) {
     const card = category(action);
     switch (card) {
       case 'diaper':
-        hint(phone.name + ' logged a diaper change.', 'Check the time on a locked phone or see today’s Diapers chart.',
-          phone.name + ' logged ' + message + '. All phones updated.');
+        announce(phone.name + ' logged a diaper change. All phones updated.');
         break;
       case 'sleep':
         message = running(e) ? 'Sleep started' : 'Awake';
-        hint(running(e) ? 'Ella’s sleep timer is running.' : 'The nap is in the Journal.',
-          running(e) ? 'Lock a phone to watch the timer, or tap the face to stop.' : 'Open Sleep to see how the day adds up.',
-          running(e) ? 'Nap started. Stop it on another phone.' : 'Nap saved on all three phones.');
+        announce(running(e) ? 'Nap started. Stop it on any phone.' : 'Nap saved on all three phones.');
         break;
       case 'nursing':
         message = running(e) ? 'Nursing' : 'Feed ended';
-        hint(running(e) ? phone.name + ' started on the ' + action + '.' : 'Nursing finished.',
-          running(e) ? 'Tap the other side to switch, or the same side to stop.' : 'Tap the Nursing card to review the feed.',
-          running(e) ? 'Switch sides or tap Stop to finish.' : 'Feed saved. Only Mom sees each side.');
+        announce(running(e) ? 'Nursing started. Switch sides or tap Stop to finish.' : 'Feed saved. Only Mom sees each side.');
         break;
-      case 'formula': {
+      case 'formula':
         message = amount(e.ml!, phone);
-        const dadLocked = phones.some(p => p.name === 'Dad' && p.locked);
-        hint(phone.name + ' logged ' + message + ' of formula.',
-          (dadLocked ? 'Check Dad’s Lock Screen.' : 'Check another phone.') + ' Tap the bottle icon again within two minutes to add more.',
-          message + ' logged. ' + (dadLocked ? 'Choose Dad below to see the feed time.' : 'Choose another phone below to see the update.'));
+        announce(phone.name + ' logged ' + message + ' of formula. All phones updated.');
         break;
-      }
       case 'bath':
-        hint('Bath logged for Ella.', 'Look at the Bath card on another phone. Baths stay off the Lock Screen.');
+        announce(phone.name + ' logged a bath. All phones updated.');
     }
     feedback(message + ' · ' + time.format(e.end ?? e.at), card);
   }
@@ -203,15 +165,7 @@ function mount(root: HTMLElement) {
     clearFeedback();
     render();
     root.querySelectorAll('.quick, .journal, .entries').forEach(el => el.scrollTop = 0);
-    hintIndex = 0;
-    hint(firstHint[0], firstHint[1], firstHint[2]);
-  }
-
-  function screenTip(phone: Phone) {
-    if (phone.locked) return 'Tap an update to open it.';
-    if (phone.tab === 'journal') return phone.journalPage == null ? 'Pick a day, or tap Quick Actions to log.' : 'Tap an entry for details.';
-    if (phone.expanded === 'nursing' && phone.name !== 'Mom') return 'Mom chose to share nursing totals only.';
-    return phone.expanded ? 'Tap the card again to close.' : 'Tap a circle to log. Tap a card for history.';
+    announce(initialStatus);
   }
 
   function selectPhone(name: Person, button: HTMLElement) {
@@ -221,12 +175,7 @@ function mount(root: HTMLElement) {
     positions[1] = name;
     hideReceipts();
     render();
-    const phone = current();
     if (button.classList.contains('bring')) find(front(), '.owner').focus({ preventScroll: true });
-    hint(name + '’s phone' + (phone.locked ? ' is locked.' : ' is in front.'),
-      phone.locked ? 'Unlock to pick up where ' + name + ' left off.'
-      : phone.tab === 'journal' ? 'Choose a day or tap Quick Actions to log something.' : 'Tap a circle to log. Tap a card for recent entries.',
-      screenTip(phone));
   }
 
   function changeTab(tab: Phone['tab'], chart?: Chart) {
@@ -240,8 +189,6 @@ function mount(root: HTMLElement) {
     }
     render();
     if (chart) find(front(), '.journal .entries').scrollTop = 0;
-    if (tab === 'quick') hint('Try a quick log.', 'Tap a circle to log. Tap a card to review or edit.', screenTip(phone));
-    else hint('A week with Ella.', 'Choose a day to see its entries. Your logs update the charts.', screenTip(phone));
   }
 
   function showHistory(card: Card) {
@@ -257,16 +204,8 @@ function mount(root: HTMLElement) {
       const rect = el.getBoundingClientRect();
       const viewport = area.getBoundingClientRect();
       area.scrollTop += Math.min(rect.top - viewport.top - 4, Math.max(0, rect.bottom - viewport.bottom + 5));
-      if (card === 'formula') {
-        return hint('Bottle history covers the last 24 hours, even across midnight.',
-          'Tap the bottle icon to log ' + amount(phone.step, phone) + ' of formula.',
-          'Bottles stay visible past midnight. Tap the bottle icon to log ' + amount(phone.step, phone) + '.');
-      }
-      const readOnly = card === 'nursing' && phone.name !== 'Mom';
-      hint(cards[card].name + ' · last 24 hours',
-        readOnly ? 'Mom chose to share total nursing time. Only she sees the time on each side.' : 'Tap Edit to make a correction. Tap the card again to close.',
-        screenTip(phone));
-    } else hint('Try a quick log.', 'Tap a circle to log. Tap a card to review or edit.', screenTip(phone));
+      if (card === 'nursing' && phone.name !== 'Mom') announce('Mom chose to share nursing totals only.');
+    }
   }
 
   // The editor opens from a recent row or a day in the Journal. Only fixed
@@ -344,7 +283,7 @@ function mount(root: HTMLElement) {
     dialog.close();
     commit(next.sort(newest), remove ? undefined : edit.id);
     const note = remove ? 'Entry deleted' : 'Entry updated';
-    hint(note + ' on all three phones.', 'Use Undo to restore the last change.');
+    announce(note + ' on all three phones.');
     feedback(note, category(edit.action));
   }
 
@@ -359,7 +298,7 @@ function mount(root: HTMLElement) {
       current().unit = unit as Phone['unit'];
       current().step = Number(step);
       render();
-      hint('Bottle amount set for ' + current().name + '.', 'Tap the bottle once per ' + amount(Number(step), current()) + '.');
+      announce('Bottle amount set to ' + amount(Number(step), current()) + ' per tap for ' + current().name + '.');
     }
   }, options);
 
@@ -379,7 +318,7 @@ function mount(root: HTMLElement) {
     if (!heldButton) return;
     // Touchscreens can deliver a click to the original button after a slide.
     cancelledTap = true;
-    if (offset) hint('Sleep timer cancelled.', 'Tap the sleep face to start now, or hold to start earlier.');
+    if (offset) announce('Sleep timer cancelled.');
     clearHold();
   }
   root.addEventListener('pointerdown', event => {
@@ -392,7 +331,7 @@ function mount(root: HTMLElement) {
     const start = performance.now();
     hold = window.setInterval(() => {
       offset = Math.min(15, Math.floor((performance.now() - start) / 1500));
-      hint('Start ' + count(offset, 'minute') + ' ago?', 'Release to start sleep. Slide away to cancel.');
+      announce('Start ' + count(offset, 'minute') + ' ago? Release to start sleep.');
     }, 1500);
   }, options);
   root.addEventListener('pointermove', event => {
@@ -412,8 +351,6 @@ function mount(root: HTMLElement) {
   root.addEventListener('click', event => {
     const button = (event.target as Element).closest<HTMLButtonElement>('button');
     if (!button || button.disabled) return;
-    root.classList.remove('inviting');
-    nextHint = Date.now() + 18_000;
     const { person, cmd, action, tab, day, chart, id } = button.dataset;
     if (person) return selectPhone(person as Person, button);
     const phone = current();
@@ -442,7 +379,6 @@ function mount(root: HTMLElement) {
         else phone.historyPage += step;
       }
       render();
-      mobileHint.textContent = screenTip(phone);
       if (cmd === 'all' || cmd === 'back') {
         find(front(), cmd === 'all' ? '[data-cmd="back"]' : '[data-cmd="all"]').focus({ preventScroll: true });
       } else if (button.disabled) {
@@ -458,9 +394,7 @@ function mount(root: HTMLElement) {
       if (phone === current() && !phone.locked && event.detail === 0) {
         find(front(), phone.tab === 'quick' ? '[data-cmd="units"]' : '[data-chart][aria-pressed="true"]').focus();
       }
-      hint(name + '’s phone is ' + (phone.locked ? 'locked.' : 'unlocked.'),
-        phone.locked ? 'Live Activities show recent care at a glance with Plus.' : 'Everything is right where ' + name + ' left it.',
-        screenTip(current()));
+      announce(name + '’s phone is ' + (phone.locked ? 'locked.' : 'unlocked.'));
       return;
     }
     if (action) {
@@ -483,13 +417,12 @@ function mount(root: HTMLElement) {
         changeTab('journal', chartForCard[card]);
         find(front(), '[data-chart][aria-pressed="true"]').focus({ preventScroll: true });
       }
-    } else if (cmd === 'pause') { paused = !paused; updatePause(); }
-    else if (cmd === 'undo' && snapshots.length) {
+    } else if (cmd === 'undo' && snapshots.length) {
       events = snapshots.pop()!;
       recentId = undefined;
       render();
       feedback('Undone');
-      hint('Last change undone.', 'All three phones share the updated history.');
+      announce('Last change undone on all three phones.');
     } else if (cmd === 'cancel') dialog.close();
     else if (cmd === 'delete') saveEntry(true);
     else if (cmd === 'reset' && !snapshots.length) reset();
@@ -499,16 +432,10 @@ function mount(root: HTMLElement) {
   function tick() {
     const now = Date.now();
     if (Math.floor(now / minute) !== Math.floor(lastDraw / minute) || events.some(running)) render(now);
-    if (!paused && !dialog.open && !awaitingInvitation && now >= nextHint) {
-      const [line, follow] = tips[hintIndex];
-      hintIndex = (hintIndex + 1) % tips.length;
-      hint(line, follow, null);
-    }
   }
   function watch() {
     clearInterval(timer);
     if (!visible || document.hidden) return;
-    nextHint = Date.now() + 10_000;
     tick();
     timer = window.setInterval(tick, 1000);
   }
@@ -516,28 +443,14 @@ function mount(root: HTMLElement) {
     visible = entry.isIntersecting;
     watch();
   });
-  // Keep the opening invitation for when the first action is actually in view.
-  let awaitingInvitation = true;
-  const invitation = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    awaitingInvitation = false;
-    invitation.disconnect();
-    if (title.textContent === firstHint[0]) {
-      root.classList.add('inviting');
-      nextHint = Date.now() + 18_000;
-    }
-  });
   document.addEventListener('visibilitychange', watch, options);
   tallScreen.addEventListener('change', () => render(), options);
-  updatePause();
   render();
   root.classList.add('ready');
   observer.observe(root);
-  invitation.observe(find(front(), '[data-card="formula"] .summary'));
   return () => {
     signal.abort();
     observer.disconnect();
-    invitation.disconnect();
     clearInterval(timer);
     clearTimeout(receiptTimer);
     clearHold();

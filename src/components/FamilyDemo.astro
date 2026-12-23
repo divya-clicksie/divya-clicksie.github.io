@@ -18,32 +18,18 @@ const profiles = {
   <family-demo>
     <div class="family-layout">
       <div class="guide">
-        <p class="eyebrow">
-          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 15V6a1.5 1.5 0 0 1 3 0v6m0-2a1.5 1.5 0 0 1 3 0v2m0-1a1.5 1.5 0 0 1 3 0v2a1.5 1.5 0 0 1 3 0v3a6 6 0 0 1-6 6h-2a6 6 0 0 1-4-1.5L4 15a1.7 1.7 0 0 1 2.4-2.4L9 15"/>
-            <path d="M5 8a5.7 5.7 0 1 1 11-2"/>
-          </svg>
-          Try the interactive demo
-        </p>
-        <h2 id="family-title">One baby. <em>Three caregivers.</em></h2>
-        <div class="hint">
-          <p data-hint>When did Ella last have a bottle?</p>
-          <p class="follow" data-next>Tap the words “Formula feed” on Mom’s phone to see the last 24 hours.</p>
-          <p data-mobile-hint>When was Ella’s last bottle? Tap “Formula feed” to check.</p>
-        </div>
-        <div class="tools">
-          <button type="button" data-cmd="pause" aria-label="Pause tips" title="Pause tips">
-            <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor">
-              <path class="pause" d="M4 3h4v14H4zm8 0h4v14h-4z" />
-              <path class="play" d="M5 2L18 10 5 18Z" />
-            </svg>
-          </button>
-          <button type="button" data-cmd="undo" disabled>Undo</button>
-          <button type="button" data-cmd="reset" aria-label="Reset demo" title="Reset demo">
-            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 9a7 7 0 1 1 1.2 5M3 4v5h5"/>
-            </svg><span>Reset demo</span>
-          </button>
+        <h2 id="family-title">Try the Nubo demo</h2>
+        <p class="intro">Play around with the app. Log a feed, nap or diaper change, and switch between caregivers to see how everyone stays in sync.</p>
+        <div class="feedback-row">
+          <p class="feedback" role="status" data-status>Sample data. Changes reset on refresh.</p>
+          <div class="tools">
+            <button type="button" data-cmd="undo" disabled>Undo</button>
+            <button type="button" data-cmd="reset" aria-label="Reset demo" title="Reset demo">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 9a7 7 0 1 1 1.2 5M3 4v5h5"/>
+              </svg><span>Reset demo</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -59,6 +45,23 @@ const profiles = {
             <path d="M0 12c-21-19-5-27 0-12 10-16 22-4 0 12Z" transform="translate(746 28) rotate(24)"/>
           </g>
         </svg>
+        <div class="switcher" role="group" aria-label="Choose a phone">
+          {people.map(name => (
+            <button type="button" data-person={name}>
+              <span>
+                <img src={`/images/family-demo/${name.toLowerCase()}.svg`} alt="" width="28" height="28" />
+                {name}
+                <svg class="lock-icon" aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/>
+                </svg>
+                <svg class="book-icon" aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 5Q7 2 1 3v16q6-1 11 2 5-3 11-2V3q-6-1-11 2v16"/>
+                </svg>
+              </span>
+              <small></small>
+            </button>
+          ))}
+        </div>
         <div class="phones">
           {people.map(name => {
             const { avatar, photo, width, height, activities } = profiles[name];
@@ -111,23 +114,6 @@ const profiles = {
             );
           })}
         </div>
-        <div class="switcher" role="group" aria-label="Choose a phone">
-          {people.map(name => (
-            <button type="button" data-person={name}>
-              <span>
-                <img src={`/images/family-demo/${name.toLowerCase()}.svg`} alt="" width="28" height="28" />
-                {name}
-                <svg class="lock-icon" aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/>
-                </svg>
-                <svg class="book-icon" aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M12 5Q7 2 1 3v16q6-1 11 2 5-3 11-2V3q-6-1-11 2v16"/>
-                </svg>
-              </span>
-              <small></small>
-            </button>
-          ))}
-        </div>
         <p class="sharing">Free sharing · iPhone Lock Screen with Plus</p>
       </div>
       <p class="disclosure">
@@ -139,8 +125,6 @@ const profiles = {
     <p class="fallback">When did Ella last have a bottle? In Quick Actions, the Formula feed card shows the last 24 hours, even across midnight. Once their phones sync, Dad and Grandma can see the bottle Mom logged.
       <a href="/caregivers/">See how sharing works</a>
     </p>
-    <p class="sr-only" role="status" data-status></p>
-
     <template data-app>
       <div class="quick">
         {Object.entries(cards).map(([key, card]) => (
@@ -323,22 +307,19 @@ const profiles = {
     gap: 1rem;
   }
   .guide { text-align: center; position: relative; z-index: 1; width: 100%; }
-  .eyebrow, .follow, .tools, .owner, .switcher, [data-cmd="lock"], .receipt { font-family: var(--font-display); font-weight: 700; }
-  .eyebrow { display: inline-flex; align-items: center; gap: .45em; color: var(--gold); font-size: 1rem; }
-  h2 { font: 400 clamp(1.6rem, 7vw, 2.7rem)/1.1 var(--font-speech); letter-spacing: -.042em; margin: .45rem 0 .7rem; }
-  em { color: var(--gold); }
-  .hint { font-size: 1rem; text-wrap: pretty; margin: auto; max-width: 26rem; min-height: 5.9em; }
-  .hint .follow { margin-top: .4rem; color: var(--gold); font-size: .97em; }
+  .tools, .owner, .switcher, [data-cmd="lock"], .receipt { font-family: var(--font-display); font-weight: 700; }
+  h2 { font: 400 clamp(2rem, 7vw, 2.7rem)/1.1 var(--font-speech); letter-spacing: -.042em; margin: 0 0 .65rem; }
+  .intro { font-size: clamp(1.125rem, 1.8vw, 1.35rem); line-height: 1.45; text-wrap: pretty; max-width: 32rem; margin-inline: auto; }
+  .feedback-row { margin-top: 1rem; }
+  .feedback { color: var(--gold); font-size: 1.0625rem; line-height: 1.4; font-weight: 600; text-wrap: pretty; min-height: 2.8em; }
   .tools { display: flex; align-items: center; justify-content: center; gap: .6rem; font-size: .91rem; }
   .tools button { min-height: 44px; padding-inline: .4rem; display: inline-flex; align-items: center; gap: .35rem; }
   .tools button:disabled { opacity: .55; }
-  [data-cmd="pause"] { border-radius: 50%; width: 44px; justify-content: center; }
-  [data-cmd="pause"]:not(.paused) .play, .paused .pause { display: none; }
   .tools button:hover:enabled { color: var(--gold); }
   .disclosure { grid-column: 1/-1; text-align: center; max-width: 64rem; font-size: .84rem; line-height: 1.55; color: #fae8e3; text-wrap: pretty; }
   .stage { width: min(100%, 21.5rem); container-type: inline-size; position: relative; }
   .sky { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; display: none; }
-  .switcher, .sharing, [data-mobile-hint], .live-label, .pager, .list-title, [data-cmd="all"], [data-cmd="collapse"] { display: none; }
+  .switcher, .sharing, .live-label, .pager, .list-title, [data-cmd="all"], [data-cmd="collapse"] { display: none; }
   .phones { display: grid; justify-items: center; isolation: isolate; }
   article {
     position: relative; width: 100%; min-width: 0; grid-area: 1/1;
@@ -405,12 +386,8 @@ const profiles = {
   @container page (min-width: 65rem) {
     .family-layout { grid-template-columns: minmax(0,1fr) 69%; gap: 2.5rem .75rem; }
     .guide { text-align: left; padding-right: 1.2rem; }
-    h2 { font-size: clamp(2.25rem, 3.5vw, 3rem); margin: 1.2rem 0 1.5rem; }
-    em { display: block; }
-    .eyebrow { font-size: 1.2rem; }
-    .hint { margin: 0; font-size: clamp(1.19rem, 1.65vw, 1.44rem); min-height: 8.5em;
-      display: flex; flex-direction: column; justify-content: center; }
-    .hint .follow { font-size: .88em; margin-top: 1.15rem; }
+    h2 { font-size: clamp(2.25rem, 3.5vw, 3rem); margin: 0 0 1rem; }
+    .intro { margin-inline: 0; }
     .tools { justify-content: flex-start; font-size: .99rem; margin-left: -.6rem; }
   }
   @media screen and (min-width: 60rem) {
@@ -418,7 +395,6 @@ const profiles = {
       background: radial-gradient(ellipse at 73% 111%, #a85e64, #73415e 40%, transparent 73%), #35233f;
     }
     .family-layout { padding-inline: var(--gutter); padding-bottom: 2.75rem; }
-    .hint { font-size: clamp(1.125rem, 1.42vw, 1.25rem); line-height: 1.5; }
     .disclosure { font-size: .9375rem; color: var(--color-canvas); }
   }
 
@@ -587,8 +563,8 @@ const profiles = {
       padding-top: 1rem;
     }
     .family-layout {
-      --header: 122px;
-      --switch: 86px;
+      --header: 170px;
+      --switch: 62px;
       --note: 32px;
       --bar: 50px;
       --tabs: 49px;
@@ -598,22 +574,18 @@ const profiles = {
       --card: calc((var(--screen) - var(--bar) - var(--tabs)) / 5 - var(--gap));
       display: block; max-width: 27rem; padding: 0 clamp(7px, 3vw, 13px) 1.25rem;
     }
-    .guide {
-      display: grid; grid-template-rows: 44px auto auto;
-      align-items: center; min-height: var(--header);
+    h2 { font-size: clamp(2rem, 8vw, 2.4rem); }
+    .intro { font-size: 1.125rem; }
+    .feedback-row {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+      gap: .5rem; margin-block: .45rem; text-align: left;
     }
-    .hint [data-hint], .hint .follow, .tools [data-cmd="pause"], .tools [data-cmd="reset"],
-    .tools [data-cmd="undo"]:disabled { display: none; }
-    .eyebrow { grid-area: 1 / 1; justify-self: center; font-size: clamp(.85rem, 4vw, 1rem); }
-    h2 { font-size: clamp(1.375rem, 7.5vw, 2rem); margin: 0 0 .4rem; }
-    .tools { grid-area: 1 / 1; justify-self: end; font-size: .8rem; }
+    .feedback { display: grid; align-content: center; font-size: 1rem; min-height: 2.8em; }
+    .tools { font-size: 1rem; }
     .tools button { justify-content: center; min-width: 44px; padding: 0; }
     .tools [data-cmd="undo"] { color: var(--gold); }
-    .hint {
-      margin: 0 auto; min-height: 0; padding-bottom: 1rem;
-      font: 650 clamp(.75rem, 3.7vw, .93rem)/1.25 var(--font-display); color: var(--gold);
-    }
-    [data-mobile-hint] { display: grid; align-items: center; min-height: 2.5em; text-wrap: balance; }
+    .tools [data-cmd="undo"]:disabled { visibility: hidden; }
+    .tools [data-cmd="reset"] { display: none; }
     .stage { width: 100%; }
     /* No phone has the center slot until the first render. */
     .phones {
@@ -713,11 +685,11 @@ const profiles = {
     .live small { font-size: .88em; font-weight: 400; }
 
     .switcher {
-      display: grid; grid-template-columns: .93fr .97fr 1.12fr; height: var(--switch);
-      gap: 1.6cqw; padding-top: 16px;
+      display: grid; grid-template-columns: .93fr .97fr 1.12fr; min-height: var(--switch);
+      gap: 1.6cqw; margin-bottom: 14px;
     }
     .switcher button {
-      position: relative; min-width: 0; font-size: clamp(.74rem,3.9cqw,.96rem);
+      position: relative; min-width: 0; font-size: clamp(.875rem,4.15cqw,1.05rem);
       background: #442a45; border: 1px solid #e5bcb888; border-radius: .95rem;
       display: grid; justify-items: center; align-content: center; gap: 1.1cqw;
     }
@@ -725,11 +697,11 @@ const profiles = {
     .switcher img { width: min(8cqw, 28px); height: auto; }
     .switcher :not([data-screen="locked"]) > span .lock-icon,
     .switcher :not([data-screen="journal"]) > span .book-icon { display: none; }
-    .switcher small { font: 650 clamp(.68rem,3.6cqw,.84rem)/1.25 var(--font-body); color: var(--gold); }
+    .switcher small { font: 650 clamp(.78rem,3.6cqw,.9rem)/1.25 var(--font-body); color: var(--gold); }
     .switcher [aria-pressed="true"] { background: var(--pale); color: #35233f; }
     .switcher [aria-pressed="true"] small { color: inherit; }
     .switcher [aria-pressed="true"]::before {
-      content: ''; width: 8px; height: 8px; transform: rotate(45deg); position: absolute; top: -4px; background: inherit;
+      content: ''; width: 8px; height: 8px; transform: rotate(45deg); position: absolute; bottom: -4px; background: inherit;
     }
     .switcher [data-person="Dad"][aria-pressed="true"] { background: #182536; border-color: #93d6ff; color: #cfeaff; }
     .switcher [data-person="Grandma"][aria-pressed="true"] { background: #d1f5eb; color: #114f4f; }
@@ -741,9 +713,6 @@ const profiles = {
     }
     @media (max-height: 750px) {
       family-demo { padding-top: .5rem; }
-      .family-layout { --header: 108px; --switch: 72px; }
-      .hint { padding-bottom: 12px; }
-      .switcher { padding-top: 13px; }
       .switcher img { width: 22px; }
     }
   }
@@ -771,8 +740,6 @@ const profiles = {
     .tabs svg > * { transition: opacity .18s; }
     .locked, .app, .receipt { animation: appear .19s ease-out; }
     .changed { animation: highlight 1.8s ease-out; }
-    .inviting [data-owner="Mom"] [data-card="formula"] .summary { animation: invite 1.9s ease-in-out 2; }
-    @keyframes invite { 45% { box-shadow: 0 0 0 3px var(--gold); } }
     @keyframes appear { from { opacity: 0; transform: translateY(4px); } }
     @keyframes highlight { 8%,50% { box-shadow: 0 0 0 3px var(--gold), 0 3px 16px #6c311144; } }
   }
