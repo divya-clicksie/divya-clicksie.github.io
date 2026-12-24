@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { onDevice, hasImprints, imprintsQualifier, productFacts } from '../data/productFacts';
+import { aiTrainingPolicy, onDevice, hasImprints, imprintsQualifier, productFacts } from '../data/productFacts';
 
 const title = 'Privacy in Plain Language | Nubo Baby Tracker';
 const description = 'A plain-language summary of what Nubo collects, who can see your baby’s records, where backups go and how to delete your information.';
@@ -39,6 +39,10 @@ const jsonLd = {
         <div>
           <dt>Your baby’s records</dt>
           <dd>Your phone saves entries such as feeds, sleep, medicines, photos and notes. Nubo Remote sends button presses and their times to your phone over Bluetooth.</dd>
+        </div>
+        <div>
+          <dt>AI training</dt>
+          <dd>{aiTrainingPolicy}</dd>
         </div>
         <div>
           <dt>Your account</dt>

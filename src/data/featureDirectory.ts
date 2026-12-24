@@ -1,5 +1,5 @@
 import { links } from './destinations';
-import { attributionAliases, caregiverHistoryAliases, forecastMinimumAge, hasForecasts, hasMondayNoticed, platformsFor, productFacts, type Capability, type Platform } from './productFacts';
+import { aiTrainingPolicy, attributionAliases, caregiverHistoryAliases, forecastMinimumAge, hasForecasts, hasMondayNoticed, platformsFor, productFacts, type Capability, type Platform } from './productFacts';
 
 interface Entry {
   key: Capability;
@@ -283,6 +283,12 @@ const topics: Topic[] = [
   {
     id: 'privacy', title: 'Privacy and sharing', thumbnail: '/images/editorial/pump-sides-224.webp',
     entries: [
+      {
+        key: 'logging', id: 'ai-training', title: 'No AI training on your data',
+        aliases: 'artificial intelligence machine learning model training baby data privacy voice notes',
+        description: aiTrainingPolicy,
+        link: ['Read the AI training policy', '/privacy-policy/#ai-training'],
+      },
       {
         key: 'pumping', id: 'private-pumping', title: 'Private pumping records', aliases: 'breast milk breastmilk pump pumping privacy separate personal record',
         description: `${productFacts.pumping.benefit} ${productFacts.pumping.caveat} `,

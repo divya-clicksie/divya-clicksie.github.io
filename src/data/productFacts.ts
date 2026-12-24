@@ -22,6 +22,7 @@ const iphone: Verification = { ios: 'listed', android: 'unsupported' };
 export const forecastMinimumAge = '3 months and older';
 export const forecastAgeNote = 'For babies born early, forecasts start three months after the due date.';
 export const productFactsReviewed = '2026-12-23';
+export const aiTrainingPolicy = 'We do not use your baby’s data or your interactions with Nubo to train AI models. This includes what you say during voice logging, saved transcripts and notes you write.';
 export const attributionAliases = 'individual caregiver tracking caregiver activity attribution who logged an event who last added edited deleted a log entry';
 export const caregiverHistoryAliases = 'log-only caregiver role logging only limited history access sitter babysitter nanny without full prior history';
 

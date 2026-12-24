@@ -74,6 +74,8 @@ test('common comparison terms lead to distinct capabilities', () => {
     'bedtime predictor': 'sleep-forecasts',
     'bottle amount prediction': 'bottle-suggestions',
     'natural language voice logging': 'voice',
+    'AI training': 'ai-training',
+    'train AI models': 'ai-training',
     'multiple events': 'batch-voice-logging',
     'growth projection': 'growth-projections',
     'WHO growth charts': 'who-growth-charts',

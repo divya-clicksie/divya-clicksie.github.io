@@ -4,7 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/legal.css';
 import { appStoreURL, playStoreURL } from '../data/destinations';
-import { hasImprints, imprintsQualifier } from '../data/productFacts';
+import { aiTrainingPolicy, hasImprints, imprintsQualifier } from '../data/productFacts';
 
 const title = 'Privacy Policy | Nubo Baby Tracker';
 const description = 'How Clicksie LLC handles Nubo account details, baby logs, caregiver sync, voice entries, cloud backups, support files, app diagnostics and website analytics.';
@@ -28,9 +28,10 @@ const jsonLd = {
 
     <article class="container document">
       <div class="index">
-        <p class="date">Policy dated <time datetime="2026-03-30">March 30, 2026</time></p>
+        <p class="date">Last updated <time datetime="2026-12-24">December 24, 2026</time></p>
         <nav aria-label="Privacy policy sections">
           <a href="#app">App data</a>
+          <a href="#ai-training">AI training</a>
           <a href="#sharing">Sharing</a>
           <a href="#support">Support files</a>
           <a href="#analytics">Analytics</a>
@@ -41,6 +42,7 @@ const jsonLd = {
       <div class="provisions">
         <h2 id="app">1. App data and accounts</h2>
         <p>You can log daily care on your phone without creating a Nubo account. Your phone stores profiles and entries you add, such as feeds, sleep, diapers, measurements, medicines, photos and notes. If you use Nubo Remote, it records button presses and times and transfers entries over Bluetooth to a paired phone.</p>
+        <p class="notice" id="ai-training"><strong>AI training.</strong> {aiTrainingPolicy}</p>
         <p>Features including caregiver sharing and private pumping require sign-in. When you sign in, we process the sign-in provider and account ID, your name, email and profile image when supplied, and device identifiers and notification tokens. We use these details to connect your account, identify caregivers and deliver updates.</p>
         <p>Apple and Google process store purchases. Nubo checks purchase and subscription information to determine which features you can use. See our <a href="/terms-of-use/#subscriptions">subscription terms</a>.</p>
 
