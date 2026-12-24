@@ -46,7 +46,7 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
         '',
         entry('How Nubo works', '/blog/product/nubo-ecosystem-how-it-works/'),
         entry('Why Nubo doesn’t have an AI chatbot', '/blog/product/why-nubo-doesnt-have-an-ai-chatbot/', 'Nubo avoids freeform chat because medical answers can be incorrect or miss a child’s circumstances. Nubo Noticed uses calculated values and prewritten text.'),
-        ...(hasForecasts ? [entry('When a forecast appears', links.sleepGuide, 'Stop the Sleep timer in Quick Actions on the phone where you want the estimate. A late edit or stopping the timer on another phone can leave the sleep in history without a forecast.')] : []),
+        ...(hasForecasts ? [entry('How Sleep Forecasts work', links.sleepGuide, 'Nubo uses your baby’s age and recent sleep history to estimate the next nap or bedtime and when to wind down.')] : []),
         ...(hasImprints ? [
           entry('Sample Imprints', '/imprints/#sleep-mandala', 'Sleep Mandala and We Just Changed You are examples made with fictional records.'),
           entry('Sharing artwork', '/privacy/#imprints', 'Check names, dates and totals before sending. A Milk Bar print can include your private pumping time.'),

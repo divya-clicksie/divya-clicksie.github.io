@@ -5,7 +5,7 @@ import Footer from '../components/Footer.astro';
 import StoreLinks from '../components/StoreLinks.astro';
 import { appSchema } from '../data/appSchema';
 import { amazonURL, prices } from '../data/destinations';
-import { hasPlusSharing } from '../data/productFacts';
+import { forecastMinimumAge, hasForecasts, hasPlusSharing, productFacts } from '../data/productFacts';
 
 const title = 'Nubo Pricing | Free App, Nubo Plus and Nubo Remote';
 const description = 'Compare total costs over 1, 2 and 3 years for the free Nubo baby tracker, annual Nubo Plus and a one-time Nubo Remote purchase. Adding caregivers is free.';
@@ -24,7 +24,7 @@ const savings = 3 * annualCents - remoteCents;
       <header id="family">
         <h1>Nubo pricing</h1>
         <p>{hasPlusSharing
-          ? 'One Plus subscription covers you and every caregiver on your baby’s profile.'
+          ? 'Share everyday tracking for free. One verified, active Plus subscription can cover all approved caregivers on the same baby’s profile after sync.'
           : 'Track on your own or invite unlimited caregivers for free.'}</p>
       </header>
 
@@ -64,6 +64,17 @@ const savings = 3 * annualCents - remoteCents;
         <a class="btn-primary" href={amazonURL} target="_blank" rel="noopener noreferrer">Buy Remote on Amazon</a>
       </div>
       <p id="store-price">US App Store and Amazon prices. Monthly Plus costs {prices.ios.monthly}. Google Play and regional prices may vary.</p>
+      <div class="plan-summary" aria-label="What stays free and what Plus adds">
+        <section aria-labelledby="free-heading">
+          <h2 id="free-heading">Free baby tracker app</h2>
+          <p>Keep logging feeds, sleep and diapers without a subscription. Invite unlimited caregivers on iPhone and Android, log in English by voice, and track pumping privately with sign-in. {hasForecasts && <>Get free sleep estimates for babies {forecastMinimumAge}. </>}<a class="text-link" href="/app/?plan=free">See all free features.</a></p>
+        </section>
+        <section aria-labelledby="plus-heading">
+          <h2 id="plus-heading">Optional Nubo Plus</h2>
+          <p>Plus adds tools such as Auto Reminders, advanced views and Alexa logging. {productFacts.preview.benefit} <a class="text-link" href="/app/?plan=plus">See Plus features.</a></p>
+        </section>
+      </div>
+
       <nav aria-label="Pricing details">
         <a class="text-link" href="/app/">Compare features</a>
         <a class="text-link" href="/blog/tracking/free-baby-tracker-no-paywalls/">What stays free after Preview?</a>
@@ -84,6 +95,17 @@ const savings = 3 * annualCents - remoteCents;
   }
   h1 { font-size: clamp(2.25rem, 5vw, 3.75rem); letter-spacing: -.045em; }
   header p { margin-top: .625rem; font-size: clamp(1.0625rem, 2vw, 1.25rem); }
+  .plan-summary {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    text-align: left;
+    text-wrap: pretty;
+  }
+  .plan-summary section { background: var(--color-bg-soft); padding: 1rem 1.25rem; border-radius: .875rem; }
+  .plan-summary h2 { font-size: 1.25rem; margin-bottom: .375rem; }
+  .plan-summary p { font-size: 1rem; }
+  @media (min-width: 40rem) { .plan-summary { grid-template-columns: repeat(2, 1fr); } }
   table {
     width: 100%;
     margin-block: clamp(1.5rem, 3vw, 2rem) 1.25rem;

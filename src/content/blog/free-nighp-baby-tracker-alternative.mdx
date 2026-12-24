@@ -2,7 +2,7 @@
 title: "Baby Tracker by NIGHP vs Nubo for ad-free tracking (2027)"
 description: "Compare Baby Tracker by NIGHP and Nubo on ad removal, What’s Next, caregiver access and voice logging. See what happens to old records if you switch."
 datePublished: "2026-09-20"
-dateModified: "2026-12-22"
+dateModified: "2026-12-23"
 author: "Nubo Team"
 category: "tracking"
 primaryKeyword: "Baby Tracker by NIGHP"
@@ -16,7 +16,7 @@ import StoreLinks from '../../components/StoreLinks.astro';
 import ComparisonTable from '../../components/ComparisonTable.astro';
 import ComparisonLink from '../../components/ComparisonLink.astro';
 import { offers } from '../../data/competitorFacts';
-import { onDevice, hasPlusSharing, hasForecasts, forecastsQualifier } from '../../data/productFacts';
+import { forecastMinimumAge, forecastAgeNote, onDevice, hasPlusSharing, hasForecasts, forecastsQualifier } from '../../data/productFacts';
 
 <ComparisonTable pair="nighp" />
 
@@ -52,7 +52,7 @@ You can keep reading and adding entries for free. If you want a spreadsheet of y
 
 What’s Next uses recent logs on your phone to estimate sleep and wake times as well as feed and diaper timing. Buying Remove Ads alone won’t unlock those estimates.
 
-{hasForecasts ? <p><a href="/app/#sleep">Nubo Sleep Forecasts</a>{onDevice(forecastsQualifier)} offer personalized nap and bedtime predictions for free from 3 months of age, or three months after the due date for babies born early. Nubo uses your baby’s age and recent sleep patterns to estimate the next sleep and when to wind down.</p> : <p><a href="/app/#sleep">Nubo’s free sleep history</a> shows when the last nap ended and the time awake between logged sleeps.</p>}
+{hasForecasts ? <p><a href="/app/#sleep">Nubo Sleep Forecasts</a>{onDevice(forecastsQualifier)} offer personalized nap and bedtime predictions for free for babies {forecastMinimumAge}. {forecastAgeNote} Nubo uses your baby’s age and recent sleep patterns to estimate the next sleep and when to wind down.</p> : <p><a href="/app/#sleep">Nubo’s free sleep history</a> shows when the last nap ended and the time awake between logged sleeps.</p>}
 
 In Nubo you can set a reminder for a specific time for free. With [Auto Reminders](/app/#auto-reminders) on Nubo Plus, you choose an interval. Logging the next bottle restarts the countdown.
 

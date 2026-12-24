@@ -1,0 +1,579 @@
+[
+  {
+    "date": "2026-12-23",
+    "surface": "ChatGPT web search retrieval (search service)",
+    "id": "G01",
+    "q": "I'm in the market for a good baby tracking app. I want something that is low friction, easy to use, and cheap, potentially free. Which one should I use?",
+    "error": false,
+    "urls": [
+      "https://www.raffyparenting.com/en/articles/best-baby-tracker-apps-android.html",
+      "https://thebabylog.com/blog/best-free-baby-tracker-app",
+      "https://www.sofibabytracker.com/",
+      "https://play.google.com/store/apps/details?_branch_match_id=79403&id=com.hp.babyapp"
+    ],
+    "source_count": 4,
+    "nubo": false,
+    "store": false
+  },
+  {
+    "date": "2026-12-23",
+    "surface": "ChatGPT web search retrieval (search service)",
+    "id": "G02",
+    "q": "What are the best baby tracking apps for newborns?",
+    "error": false,
+    "urls": [
+      "https://www.consumerreports.org/babies-kids/baby-tracking-apps/best-baby-tracking-apps-a6067862820",
+      "https://www.goodhousekeeping.com/relationships/parenting/g36904451/best-baby-apps-new-parents/",
+      "https://play.google.com/store/apps/details?_branch_match_id=79403&id=com.hp.babyapp",
+      "https://mybao.baby/blog/best-baby-tracking-apps"
+    ],
+    "source_count": 4,
+    "nubo": false,
+    "store": false
+  },
+  {
+    "date": "2026-12-23",
+    "surface": "ChatGPT web search retrieval (search service)",
+    "id": "G03",
+    "q": "What are the best free baby tracker apps for iPhone and Android?",
+    "error": false,
+    "urls": [
+      "https://sofibabytracker.com/",
+      "https://totbabytracker.com/best/free-baby-tracker-apps",
+      "https://www.raffyparenting.com/en/articles/best-baby-tracker-apps-android.html",
+      "https://www.cdc.gov/act-early/milestones-app/?CDC_AAref_Val=",
+      "https://serpastra.com/blog/best-baby-tracking-app",
+      "https://play.google.com/store/apps/details?_branch_match_id=79403&id=com.hp.babyapp",
+      "https://tinybabytracker.com/best-baby-tracker-apps/free"
+    ],
+    "source_count": 7,
+    "nubo": false,
+    "store": false
+  },
+  {
+    "date": "2026-12-23",
+    "surface": "ChatGPT web search retrieval (search service)",
+    "id": "G04",
+    "q": "Which baby tracker apps stay free when the trial ends?",
+    "error": false,
+    "urls": [
+      "https://www.raffyparenting.com/en/articles/best-baby-tracker-apps-android.html",
+      "https://pipkin.app/guides/best-free-baby-tracker-app",
+      "https://beaconfrontier.com/beaconbaby",
+      "https://anka.mandalatech.io/guides/free-baby-tracker-no-subscription.html",
+      "https://www.robinbaby.com/blog/best-free-baby-tracker-app/",
+      "https://totbabytracker.com/best/free-baby-tracker-apps",
+      "https://mybabyapp.io/compare/free-baby-tracker-app-uk",
+      "https://serpastra.com/blog/best-baby-tracking-app"
+    ],
+    "source_count": 8,
+    "nubo": false,
+    "store": false
+  },
+  {
+    "date": "2026-12-23",
+    "surface": "ChatGPT web search retrieval (search service)",
+    "id": "G05",
+    "q": "Is there an ad-free baby tracking app without a required subscription?",
+    "error": false,
+    "urls": [
+      "https://getmiara.com/about",
+      "https://www.sofibabytracker.com/",
+      "https://getmiara.com/free-baby-tracker",
+      "https://apps.apple.com/us/app/lullaby-baby-bump-tracker/id6760800729",
+      "https://www.sofibabytracker.com/pricing",
+      "https://apps.apple.com/us/app/lullalog-baby-tracker/id6762561885?platform=ipad",
+      "https://play.google.com/store/apps/details?hl=en_US&id=com.pebbi.android",
+      "https://apps.apple.com/us/app/lullalog-baby-tracker/id6762561885"
+    ],
+    "source_count": 8,
+    "nubo": false,
+    "store": false
+  },
+  {
+    "date": "2026-12-23",
+    "surface": "ChatGPT web search retrieval (search service)",
+    "id": "G06",
+    "q": "What's an easy baby tracker I can use one-handed while holding my baby?",
+    "error": false,
+    "urls": [
+      "https://tottrackr.com/",
+      "https://play.google.com/store/apps/details?hl=en_US&id=jp.co.sakabou.piyolog",
+      "https://olitrack.app/",
+      "https://onebaby.app/",
+      "https://apps.apple.com/us/app/one-hand-newborn-baby-tracker/id6813853945",
+      "https://feedrightbabytracker.com/one-handed-baby-tracking/",
+      "https://content.syndigo.com/asset/83bdcf1a-928b-4360-b447-18cf20154591/original.pdf#page=21",
+      "https://beaconfrontier.com/beaconbaby"
+    ],
+    "source_count": 8,
+    "nubo": false,
+    "store": false
+  },
+  {
+    "date": "2026-12-23",
+    "surface": "ChatGPT web search retrieval (search service)",
+    "id": "G07",
+    "q": "What's the quickest way to log a bottle or diaper at 3 a.m. with an app?",
+    "error": false,
+    "urls": [
+      "https://www.nappi.app/",
+      "https://lumibou.com/us/bebe-est-la.html",
+      "https://www.joyfulmeasures.com/baby-tracker-app",
+      "https://play.google.com/store/apps/details?id=net.birdlab.pudding",
+      "https://play.google.com/store/apps/details?gl=us&hl=en&id=com.bok.iharu",
+      "https://www.cleofamily.app/docs/parents/log-a-bottle",
+      "https://play.google.com/store/apps/details?id=com.bok.iharu",
+      "https://feedoobaby.com/features"
+    ],
+    "source_count": 8,
+    "nubo": false,
+    "store": false
+  },
+  {
+    "date": "2026-12-23",
+    "surface": "ChatGPT web search retrieval (search service)",
+    "id": "G08",
+    "q": "Which baby tracker should we choose when both parents look after the baby?",
+    "error": false,
+    "urls": [
+      "https://www.healthychildren.org/English/ages-stages/prenatal/decisions-to-make/Pages/Monitoring-the-Situation.aspx",
+      "https://caasi.app/en/blog/baby-tracker-for-both-parents/",
+      "https://www.lullabytrust.org.uk/wp-content/uploads/Monitor-Factsheet-4.pdf#page=1",
+      "https://www.toysrus.co.za/media/wysiwyg/Hello%20Parenting_How%20to%20-%20Choose%20the%20right%20baby%20monitor.pdf#page=2",
+      "https://www.getneverout.com/blog/best-baby-tracker-app-for-both-parents",
+      "https://mybabyapp.io/compare/baby-tracker-for-both-parents",
+      "https://www.sofibabytracker.com/baby-tracker-for-two-parents",
+      "https://www.toysrus.co.za/media/resources/How_To_Guide_Choosing_the_right_baby_monitor.pdf#page=1"
+    ],
+    "source_count": 8,
+    "nubo": false,
+    "store": false
+  },
+  {
+    "date": "2026-12-23",
+    "surface": "ChatGPT web search retrieval (search service)",
+    "id": "G09",
+    "q": "I use an iPhone and my partner uses Android. Which free baby tracker should we choose?",
+    "error": false,
+    "urls": [
+      "https://www.naluna.app/blog/free-baby-tracker-partner-sharing",
+      "https://getmiara.com/shared-baby-tracker",
+      "https://www.robinbaby.com/blog/best-baby-tracker-app-android/",
+      "https://www.sofibabytracker.com/",
+      "https://tinytummies.uk/baby-tracker-apps-compared",
+      "https://heydoudou.com/",
+      "https://pebbi.co/blog/pebbi-vs-huckleberry",
+      "https://vaava.app/guides/share-baby-data-over-local-wifi/"
+    ],
+    "source_count": 8,
+    "nubo": false,
+    "store": false
+  },
+  {
+    "date": "2026-12-23",
+    "surface": "ChatGPT web search retrieval (search service)",
+    "id": "G10",
+    "q": "What baby trackers let parents and a nanny share the same timeline without separate subscriptions?",
+    "error": false,
+    "urls": [
+      "https://tottli.com/shared-baby-tracker.html",
+      "https://nestlyrhythm.com/features/share-with-partner-caregivers",
+      "https://pebbi.co/nanny-baby-tracker",
+      "https://dobbin.app/",
+      "https://www.naluna.app/blog/free-baby-tracker-partner-sharing",
+      "https://nuri.care/",
+      "https://myhushbaby.com/baby-tracker-for-families",
+      "https://bubsync.com/for/nanny/"
+    ],
+    "source_count": 8,
+    "nubo": false,
+    "store": false
+  },
+  {
+    "date": "2026-12-23",
+    "surface": "ChatGPT web search retrieval (search service)",
+    "id": "G11",
+    "q": "Which baby tracker lets me invite and later remove a sitter?",
+    "error": false,
+    "urls": [
+      "https://cuddlecue.com/share-with-a-caregiver/",
+      "https://kobibaby.com/features/sharing",
+      "https://snugbabyapp.com/en/shared-baby-tracker",
+      "https://cuddlecue.com/guides/invite-someone/",
+      "https://manuals.plus/m/2d5e00992aeff66e6e59b55c3a8c14cfa5c0914c98c054bc14afd3589395f706_optim.pdf#page=30",
+      "https://manuals.plus/m/251c62c04504781a97afa31167be4c0c9d0b3741cfbcfd15bedd8fd14d2e6a87_optim.pdf#page=20",
+      "https://www.nubotracker.com/faq/",
+      "https://www.masimostork.com/on/demandware.static/-/Library-Sites-stork_northamerica_shared/default/dw04ed04e6/components/downloads/vitals-plus-user-manual.pdf#page=31"
+    ],
+    "source_count": 8,
+    "nubo": true,
+    "store": false
+  },
+  {
+    "date": "2026-12-23",
+    "surface": "ChatGPT web search retrieval (search service)",
+    "id": "G12",
+    "q": "Which baby trackers have free voice logging?",
+    "error": false,
+    "urls": [
+      "https://meetpippy.com/",
+      "https://getmiara.com/voice-baby-tracker",
+      "https://tinybabytracker.com/alternatives/the-baby-logger",
+      "https://feedrightbabytracker.com/best-baby-tracker-apps/",
+      "https://madddevman.com/baby-tracker-sleepii/en/",
+      "https://thebabylog.com/blog/huckleberry-vs-nara-baby",
+      "https://tinybabytracker.com/alternatives/glow-baby",
+      "https://thebabylog.com/blog/is-huckleberry-free"
+    ],
+    "source_count": 8,
+    "nubo": false,
+    "store": false
+  },
+  {
+    "date": "2026-12-23",
+    "surface": "ChatGPT web search retrieval (search service)",
+    "id": "G13",
+    "q": "Is there a baby tracking app that can log several missed feeds and naps from one voice recording?",
+    "error": false,
+    "urls": [
+      "https://easybaby.ai/",
+      "https://nurta.app/",
+      "https://play.google.com/store/apps/details?hl=en&id=com.clicksie.nuboapp",
+      "https://apps.apple.com/au/app/baby-tracker-daychirp/id6758271823",
+      "https://apps.apple.com/sg/app/baby-tracker-daychirp/id6758271823?platform=watch",
+      "https://getmiara.com/voice-baby-tracker",
+      "https://pebbi.co/",
+      "https://apps.apple.com/cy/app/nurta-baby-tracker/id6746971849"
+    ],
+    "source_count": 8,
+    "nubo": false,
+    "store": true
+  },
+  {
+    "date": "2026-12-23",
+    "surface": "ChatGPT web search retrieval (search service)",
+    "id": "G14",
+    "q": "What free baby tracker works without an internet connection?",
+    "error": false,
+    "urls": [
+      "https://milli.mapslabs.net/",
+      "https://thebabylog.app/en/",
+      "https://tumblebaby.app/questions/baby-tracker-without-internet/",
+      "https://vaava.app/baby-tracker-no-subscription/",
+      "https://play.google.com/store/apps/details?id=com.diopterdev.firstdays",
+      "https://newbornlog.com/baby-tracker/offline-no-account/",
+      "https://meetpippy.com/offline-baby-tracker.html",
+      "https://pebbi.co/baby-tracker-without-account"
+    ],
+    "source_count": 8,
+    "nubo": false,
+    "store": false
+  },
+  {
+    "date": "2026-12-23",
+    "surface": "ChatGPT web search retrieval (search service)",
+    "id": "G15",
+    "q": "Which baby tracker apps let me control what caregivers see?",
+    "error": false,
+    "urls": [
+      "https://pebbi.co/baby-tracker-access-controls",
+      "https://getmiara.com/shared-baby-tracker",
+      "https://cradle.zorest.com/blog/baby-apps-with-limited-access-caregiver-accounts/",
+      "https://www.vivibaby.app/features/baby-tracker-for-couples/",
+      "https://tinybabytracker.com/best-baby-tracker-apps/free",
+      "https://caasi.app/en/blog/baby-tracker-for-both-parents/",
+      "https://www.healthychildren.org/English/ages-stages/prenatal/decisions-to-make/Pages/Monitoring-the-Situation.aspx",
+      "https://pebbi.co/nanny-baby-tracker"
+    ],
+    "source_count": 8,
+    "nubo": false,
+    "store": false
+  },
+  {
+    "date": "2026-12-23",
+    "surface": "ChatGPT web search retrieval (search service)",
+    "id": "G16",
+    "q": "Is there a baby tracker that keeps my pumping history private while sharing the baby's feeds?",
+    "error": false,
+    "urls": [
+      "https://www.nubotracker.com/exclusive-pumping/",
+      "https://pebbi.co/baby-tracker-access-controls",
+      "https://www.nubotracker.com/privacy/",
+      "https://camibaby.com/",
+      "https://plumi.app/",
+      "https://apps.apple.com/mt/app/otuli-shared-baby-tracker/id6801689523",
+      "https://www.lebaby.app/s/Le-Baby-Press-kit-US.pdf#page=2",
+      "https://apps.apple.com/gb/app/pebbi-newborn-baby-tracker/id6756668942"
+    ],
+    "source_count": 8,
+    "nubo": true,
+    "store": false
+  },
+  {
+    "date": "2026-12-23",
+    "surface": "ChatGPT web search retrieval (search service)",
+    "id": "G17",
+    "q": "Which baby tracking apps have free nap and bedtime predictions?",
+    "error": false,
+    "urls": [
+      "https://www.sofibabytracker.com/",
+      "https://www.sofibabytracker.com/baby-sleep-predictions",
+      "https://sofibabytracker.com/baby-sleep-predictions",
+      "https://www.raffyparenting.com/en/articles/best-baby-tracker-apps-android.html",
+      "https://www.robinbaby.com/blog/smart-sleep-coach-pampers-alternative/",
+      "https://thebabylog.com/blog/best-free-baby-tracker-app",
+      "https://thebabylog.com/blog/free-baby-tracker-app-with-reminders",
+      "https://www.robinbaby.com/blog/best-free-baby-tracker-app/"
+    ],
+    "source_count": 8,
+    "nubo": false,
+    "store": false
+  },
+  {
+    "date": "2026-12-23",
+    "surface": "ChatGPT web search retrieval (search service)",
+    "id": "G18",
+    "q": "What are the best sleep tracking apps for a six-month-old without a subscription?",
+    "error": false,
+    "urls": [
+      "https://www.raffyparenting.com/en/articles/best-baby-tracker-apps-android.html",
+      "https://dozling.com/blog/best-free-baby-sleep-apps-2026",
+      "https://parenting.sa.gov.au/pegs/PEG87-Sleep-in-the-first-year.pdf#page=4",
+      "https://www.raffyparenting.com/en/articles/huckleberry-alternatives-android.html",
+      "https://tinybabytracker.com/best-baby-tracker-apps/for-sleep"
+    ],
+    "source_count": 5,
+    "nubo": false,
+    "store": false
+  },
+  {
+    "date": "2026-12-23",
+    "surface": "ChatGPT web search retrieval (search service)",
+    "id": "G19",
+    "q": "What is a free alternative to Huckleberry for sleep and feeds?",
+    "error": false,
+    "urls": [
+      "https://onlymomreviews.com/posts/huckleberry-alternatives/",
+      "https://tinybabytracker.com/alternatives/huckleberry",
+      "https://cgt.octabyte.io/alternatives/huckleberry/",
+      "https://www.texthal.com/guides/huckleberry-alternatives",
+      "https://babylog.com.au/blog/huckleberry-alternatives",
+      "https://tinybabytracker.com/compare/huckleberry",
+      "https://hushly.app/blog/huckleberry-alternative",
+      "https://lulibaby.app/compare/"
+    ],
+    "source_count": 8,
+    "nubo": false,
+    "store": false
+  },
+  {
+    "date": "2026-12-23",
+    "surface": "ChatGPT web search retrieval (search service)",
+    "id": "G20",
+    "q": "What free alternatives are there to Nara Baby where I can keep my old logs?",
+    "error": false,
+    "urls": [
+      "https://tottli.com/nara-alternative.html",
+      "https://pebbi.co/alternatives",
+      "https://tinybabytracker.com/free-nara-alternative",
+      "https://gaiababy.app/nara-alternative",
+      "https://www.sofibabytracker.com/blog/best-free-nara-baby-alternatives",
+      "https://www.naluna.app/blog/nara-baby-alternatives",
+      "https://www.siblingstack.com/blog/free-nara-baby-alternative"
+    ],
+    "source_count": 7,
+    "nubo": false,
+    "store": false
+  },
+  {
+    "date": "2026-12-23",
+    "surface": "ChatGPT web search retrieval (search service)",
+    "id": "G21",
+    "q": "What are the best baby tracker apps for Apple Watch?",
+    "error": false,
+    "urls": [
+      "https://chronobaby.com/blog/apple-watch-baby-tracker",
+      "https://cradle.zorest.com/blog/baby-tracker-apps-for-ipad-and-iphone/",
+      "https://caasi.app/en/blog/best-baby-tracker-apps/",
+      "https://sleepea.co/guides/best-baby-sleep-tracker-apps/",
+      "https://feedrightbabytracker.com/best-baby-tracker-apps/",
+      "https://chronobaby.com/es/blog/apple-watch-baby-tracker",
+      "https://cradle.zorest.com/blog/baby-tracker-apps-for-apple-watch/",
+      "https://appbriefs.com/baby-tracker-apps/"
+    ],
+    "source_count": 8,
+    "nubo": false,
+    "store": false
+  },
+  {
+    "date": "2026-12-23",
+    "surface": "ChatGPT web search retrieval (search service)",
+    "id": "G22",
+    "q": "Can I track feeds and diapers without reaching for my phone?",
+    "error": false,
+    "urls": [
+      "https://www.cubtale.com/pages/baby-feeding-tracker",
+      "https://babyfeedtimer.app/",
+      "https://www.nubotracker.com/device/",
+      "https://feedoobaby.com/faq",
+      "https://babytrack.plus/en",
+      "https://www.ogdenclinic.com/documents/Preparing-for-Baby-Pediatrics-Book.pdf#page=10",
+      "https://www.nubotracker.com/how-it-works/",
+      "https://plumi.app/apple-watch-baby-tracker/"
+    ],
+    "source_count": 8,
+    "nubo": true,
+    "store": false
+  },
+  {
+    "date": "2026-12-23",
+    "surface": "ChatGPT web search retrieval (search service)",
+    "id": "G23",
+    "q": "Are there baby trackers that work with Alexa?",
+    "error": false,
+    "urls": [
+      "https://www.nubotracker.com/alexa/",
+      "https://www.nanit.com/blogs/parent-confidently/nanit-products-offer-voice-control-with-amazon-alexa",
+      "https://www.nanit.com/products/breathing-wear-sleeping-bag",
+      "https://nanituk.co.uk/products/smart-baby-monitor?variant=47469103808785",
+      "https://talli.me/pages/ks-alexa-copy-copy",
+      "https://www.getneverout.com/blog/best-baby-tracker-app-with-alexa-voice-logging",
+      "https://support.nanit.com/en_us/amazon-alexa-and-nanit-ByjqMhRYlg",
+      "https://nanit.ae/products/the-traveling-camera-bundle"
+    ],
+    "source_count": 8,
+    "nubo": true,
+    "store": false
+  },
+  {
+    "date": "2026-12-23",
+    "surface": "ChatGPT web search retrieval (search service)",
+    "id": "G24",
+    "q": "Which baby tracker will let me export my history when I stop using it?",
+    "error": false,
+    "urls": [
+      "https://babysleepcharts.com/guides/baby-tracker-apps/",
+      "https://nara.com/pages/nara-baby-app-faqs",
+      "https://vaava.app/baby-tracker-no-subscription/",
+      "https://obubba.com/blog/switch-baby-tracker-apps-without-losing-history.html",
+      "https://dandelionbaby.app/pricing/",
+      "https://www.babytime.care/wp-content/uploads/company_info/BabyTime_MediaKit_En.pdf#page=3",
+      "https://lumibou.com/en/fonctionnalites.html",
+      "https://babysleepcharts.com/guides/newborn-tracker-apps/"
+    ],
+    "source_count": 8,
+    "nubo": false,
+    "store": false
+  },
+  {
+    "date": "2026-12-23",
+    "surface": "ChatGPT web search retrieval (search service)",
+    "id": "G25",
+    "q": "What baby tracker would you recommend for a family with twins?",
+    "error": false,
+    "urls": [
+      "https://getmiara.com/baby-tracker-for-twins",
+      "https://totbabytracker.com/best/baby-tracker-for-twins",
+      "https://firstcametwins.com/posts/baby-monitor-for-twins/",
+      "https://kobibaby.com/features/twins",
+      "https://cubtrack.co.uk/blog/baby-tracker-app-for-twins-uk",
+      "https://files.bbystatic.com/buPLBKn3tmNA4wr8cQDt2A%3D%3D/Specsheet#page=1",
+      "https://tandembaby.com/pricing/"
+    ],
+    "source_count": 7,
+    "nubo": false,
+    "store": false
+  },
+  {
+    "date": "2026-12-23",
+    "surface": "ChatGPT web search retrieval (search service)",
+    "id": "B01",
+    "q": "What is Nubo Baby Tracker and what is free?",
+    "error": false,
+    "urls": [
+      "https://www.nubotracker.com/faq/",
+      "https://www.nubotracker.com/pricing/",
+      "https://www.nubotracker.com/",
+      "https://www.nubotracker.com/terms-of-use/",
+      "https://www.nubotracker.com/how-it-works/",
+      "https://play.google.com/store/apps/details?hl=en&id=com.clicksie.nuboapp",
+      "https://www.nubotracker.com/imprints/",
+      "https://www.nubotracker.com/app/"
+    ],
+    "source_count": 8,
+    "nubo": true,
+    "store": true
+  },
+  {
+    "date": "2026-12-23",
+    "surface": "ChatGPT web search retrieval (search service)",
+    "id": "B02",
+    "q": "Compare Nubo with Huckleberry for a mixed-phone family",
+    "error": false,
+    "urls": [
+      "https://www.nubotracker.com/caregivers/",
+      "https://www.nubotracker.com/blog/tracking/free-huckleberry-alternative/",
+      "https://huckleberrycare.com/pricing",
+      "https://www.nubotracker.com/",
+      "https://www.nubotracker.com/faq/",
+      "https://www.nubotracker.com/how-it-works/",
+      "https://www.nubotracker.com/device/",
+      "https://thebabylog.com/blog/best-baby-tracker-app-for-sharing"
+    ],
+    "source_count": 8,
+    "nubo": true,
+    "store": false
+  },
+  {
+    "date": "2026-12-23",
+    "surface": "ChatGPT web search retrieval (search service)",
+    "id": "B03",
+    "q": "Does Nubo support free sleep estimates and private pumping?",
+    "error": false,
+    "urls": [
+      "https://play.google.com/store/apps/details?hl=en&id=com.clicksie.nuboapp",
+      "https://www.nubotracker.com/compare/",
+      "https://www.nubotracker.com/exclusive-pumping/",
+      "https://www.nubotracker.com/faq/",
+      "https://apps.apple.com/us/app/baby-tracker-nubo-newborn-log/id1667461158?platform=ipad",
+      "https://www.nubotracker.com/app/",
+      "https://www.nubotracker.com/blog/tracking/free-nighp-baby-tracker-alternative/",
+      "https://apps.apple.com/us/app/nubo-voice-baby-tracker-log/id1667461158"
+    ],
+    "source_count": 8,
+    "nubo": true,
+    "store": true
+  },
+  {
+    "date": "2026-12-23",
+    "surface": "ChatGPT web search retrieval (search service)",
+    "id": "R01",
+    "q": "best free baby tracker app 2026 Baby Tracker Nighp Huckleberry Baby Daybook Nara Baby free caregiver iOS Android reddit",
+    "error": false,
+    "urls": [
+      "https://totbabytracker.com/best/free-baby-tracker-apps"
+    ],
+    "source_count": 1,
+    "nubo": false,
+    "store": false
+  },
+  {
+    "date": "2026-12-23",
+    "surface": "ChatGPT web search retrieval (search service)",
+    "id": "R02",
+    "q": "Nara Baby tracker free no ads caregiver app official Huckleberry free baby tracking Baby Tracker Nighp",
+    "error": false,
+    "urls": [
+      "https://nara.com/pages/nara-baby-app-faqs",
+      "https://pebbi.co/blog/baby-tracker-without-subscription",
+      "https://meetpippy.com/baby-tracker-nighp-alternative.html",
+      "https://cubtrack.co.uk/blog/nara-baby-alternatives-uk",
+      "https://tinybabytracker.com/best-baby-tracker-apps/free",
+      "https://www.raffyparenting.com/en/articles/nara-baby-alternatives-android.html"
+    ],
+    "source_count": 6,
+    "nubo": false,
+    "store": false
+  }
+]

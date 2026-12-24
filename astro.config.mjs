@@ -56,7 +56,7 @@ export default defineConfig({
   vite: { define: { 'import.meta.env.NUBO_HAS_IMPRINTS': JSON.stringify(hasImprints) } },
   integrations: [
     sitemap({
-      filter: (page) => !['/how-it-works/', '/support/', '/feed/'].includes(new URL(page).pathname),
+      filter: (page) => !['/how-it-works/', '/support/', '/feed/', '/blog/product/iphone-home-screen-widgets/'].includes(new URL(page).pathname),
       serialize: withLastmod,
     }),
     mdx(),

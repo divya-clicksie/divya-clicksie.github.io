@@ -1,5 +1,7 @@
 # Independent web comparison exercise: Nubo vs Robin Baby and Nubo vs Huckleberry
 
+> Product policy update (December 23, 2026): Nubo Sleep Forecasts now use a minimum age of 3 months with no upper age limit in the planned app release. Earlier ranges in this dated research record are superseded.
+
 > Research appendix. This is the agent’s independent record of the public evidence it retrieved, including older snapshots and unresolved facts. The [consolidated report](../feature-comparison-audit-2026-12-22.md) reconciles conflicting sources and includes additional cross-checks.
 
 Research performed December 22, 2026, using public web search and source opens. No local Nubo repository was consulted, no apps were installed, and no product features were tested. This is an evidence and retrieval exercise, including a reconstruction of the answers a search-result-only assistant could give. It is not a separate empirical ChatGPT account test.
@@ -119,7 +121,7 @@ Legend: F = Free tier. P = paid subscription or feature explicitly paid. R = Nub
 | Multi-child / siblings | F separate timelines simultaneous timers [N1] | Supported; current terms limit number F, cap U [R7] | F multiple child profiles [H2] |
 | Caregiver sync | F separate logins with unlimited approved caregivers [N1,N2] | F 3 total independent logins; unlimited P [R2] | F shared login over devices [H3] |
 | Shared timers | F iOS/Android after sync [N1] | F shared nursing/sleep/crying timers appears supported [R1] | Sync supported; exact remote timer stop U |
-| Temporary sitter / nanny time-limited access | F expiry requires owner phone online refresh [N1] | U invite link expires but admin can revoke active access; no documented time-limited role [R1,R4] | U; shared account architecture confirmed [H3] |
+| Temporary sitter / nanny time-limited access | F access ends automatically at the chosen time (confirmed by the product owner) | U invite link expires but admin can revoke active access; no documented time-limited role [R1,R4] | U; shared account architecture confirmed [H3] |
 | In-app caregiver handoff messages | F read, P send under conditions [N1] | U | U |
 | Care instructions / emergency contacts vault | F read; local unsigned owner use; signed-in owner edit P [N1] | U | U |
 | Share one subscription across caregivers | P covered profile after sync [N2,N6] | P one covers invited family [R1,R2] | Account-based shared paid access [H3,H1] |

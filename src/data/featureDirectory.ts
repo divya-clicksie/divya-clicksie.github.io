@@ -1,5 +1,5 @@
 import { links } from './destinations';
-import { hasForecasts, hasMondayNoticed, platformsFor, productFacts, type Capability, type Platform } from './productFacts';
+import { attributionAliases, caregiverHistoryAliases, forecastMinimumAge, hasForecasts, hasMondayNoticed, platformsFor, productFacts, type Capability, type Platform } from './productFacts';
 
 interface Entry {
   key: Capability;
@@ -131,7 +131,7 @@ const topics: Topic[] = [
         aliases: 'AI logging smart tracking artificial intelligence on device smart insights pattern recognition',
         intro: 'Nubo Intelligence uses your logs to help you fill in an entry or spot a change in your baby’s routine. You can review and change a suggested entry before saving it.',
         split: {
-          Free: `Smart Sessions, voice logging, observation titles and tags, bottle entry suggestions and growth projections are included.${hasForecasts ? ' Personalized nap and bedtime predictions (Sleep Forecasts) are free from 3 months of age.' : ''}${hasMondayNoticed ? ' Check Nubo Noticed for changes in your baby’s routine on Mondays.' : ''}`,
+          Free: `Smart Sessions, voice logging, observation titles and tags, bottle entry suggestions and growth projections are included.${hasForecasts ? ` Personalized nap and bedtime predictions (Sleep Forecasts) are free for babies ${forecastMinimumAge}.` : ''}${hasMondayNoticed ? ' Check Nubo Noticed for changes in your baby’s routine on Mondays.' : ''}`,
           Plus: 'Check Nubo Noticed for changes in your baby’s routine any day of the week.',
         },
         link: ['How Nubo Intelligence works', links.intelligenceGuide],
@@ -192,7 +192,7 @@ const topics: Topic[] = [
       {
         key: 'forecasts', id: 'sleep-forecasts', title: 'Sleep Forecasts: Personalized nap and bedtime predictions',
         aliases: 'sleep prediction nap prediction bedtime prediction nap predictor bedtime predictor forecast predictive sleep timing next sleep wind down wake window estimate smart sleep',
-        description: 'Get a personalized estimate of the next nap or bedtime and when to start winding down, based on your baby’s age and recent sleep patterns. Sleep Forecasts are free from 3 months of age, or three months after the due date for babies born early. You can pause or hide forecasts whenever you like.',
+        description: `${productFacts.forecasts.benefit} ${productFacts.forecasts.caveat} You can pause or hide forecasts whenever you like.`,
         link: ['How Sleep Forecasts work', links.sleepGuide],
       },
       {
@@ -224,6 +224,10 @@ const topics: Topic[] = [
         link: ['How caregivers join', '/caregivers/#invite'],
       },
       {
+        key: 'caregiverAttribution', id: 'caregiver-log-attribution', aliases: attributionAliases,
+        link: ['Who last updated the bottle entry?', '/caregivers/#caregiver-log-attribution'],
+      },
+      {
         key: 'sync', id: 'shared-timers', title: 'Shared cross-device timers',
         aliases: 'shared timeline and timers timer sync synchronization Android iPhone start stop nap nursing grandma grandpa nanny sitter',
         description: 'Start a nap timer on your iPhone and let a grandparent stop it on their Android phone after the phones sync. The timer and resulting sleep entry are part of your shared log.',
@@ -234,9 +238,13 @@ const topics: Topic[] = [
         description: productFacts.temporaryCaregiverAccess.benefit + ' ' + productFacts.temporaryCaregiverAccess.caveat,
       },
       {
+        key: 'caregiverHistory', id: 'caregiver-logging-limited-history', aliases: caregiverHistoryAliases,
+        link: ['Choose what your sitter can see', '/caregivers/#temporary-caregiver-access'],
+      },
+      {
         key: 'sync', id: 'caregiver-permissions', title: 'Caregiver access management',
         aliases: 'permission roles remove revoke caregiver edit delete shared record privacy',
-        description: 'Approved caregivers can add, edit and delete shared entries. The profile owner can remove a caregiver and all data on the caregiver’s phone is deleted.',
+        description: 'Approved caregivers can add, edit and delete shared entries. The profile owner can remove a caregiver. After sync, that caregiver loses access to the shared profile and stops receiving updates. Copies or screenshots already shared outside Nubo stay with the recipient.',
         link: ['See what caregivers can view', '/privacy/#sharing'],
       },
       {
@@ -251,7 +259,7 @@ const topics: Topic[] = [
         intro: 'Leave a hand-off note for the next person, like “She’s been falling asleep more easily if we read first.” Messages go to everyone on the baby’s profile.',
         split: {
           Free: 'Every caregiver can read messages from other caregivers. The messages are auto-deleted after seven days.',
-          Plus: 'You need a Plus subscription to send messages to other caregivers.',
+          Plus: 'Approved caregivers can send messages when the profile owner has Plus.',
         },
       },
       {
@@ -277,19 +285,30 @@ const topics: Topic[] = [
     entries: [
       {
         key: 'pumping', id: 'private-pumping', title: 'Private pumping records', aliases: 'breast milk breastmilk pump pumping privacy separate personal record',
-        description: 'Pumping and milk collection records are private to a mother. These records are kept separate from the shared baby timeline.',
+        description: `${productFacts.pumping.benefit} ${productFacts.pumping.caveat} `,
         link: ['How private pumping works', '/exclusive-pumping/'],
       },
       {
-        key: 'nursing', id: 'nursing-privacy', title: 'Nursing privacy and per-caregiver visibility',
+        key: 'nursing', id: 'nursing-privacy', title: 'Nursing privacy',
         aliases: 'private nursing breastfeeding privacy side split nursing details hide per side access control',
-        description: 'The profile owner decides whether a caregiver can see the full details of a nursing session or only the summary with total time. For example, you can only show a sitter the total time, but show the full details to a lactation consultant.',
+        description: 'The profile owner decides whether a caregiver can see the full details of a nursing session or only the summary with total time. For example, you can only show a sitter the total time, but share the full details to a lactation consultant.',
         link: ['Choose each caregiver’s view', links.nursing],
       },
       {
-        key: 'logging', id: 'baby-data', title: 'Local records and encrypted caregiver sharing',
-        aliases: 'private logs privacy data encryption local first on device account free',
-        description: 'All logs are saved on the phone, with or without an account. If you share a timeline, Nubo encrypts entries before sending them to approved caregivers.',
+        key: 'caregiverListPrivacy', id: 'caregiver-list-privacy',
+        aliases: 'caregiver roster family team membership visibility who has access primary caregiver secondary caregiver private invitation list babysitter grandparent',
+        link: ['What caregivers can see', '/privacy/#caregiver-list-privacy'],
+      },
+      {
+        key: 'logging', id: 'baby-data', title: 'Local data storage',
+        aliases: 'private logs privacy local first on device storage account free',
+        description: 'Your baby’s logs are saved only on your phone, with or without an account.',
+        link: ['See how Nubo stores your data', '/privacy/#app'],
+      },
+      {
+        key: 'sync', id: 'encrypted-caregiver-sharing', title: 'Encrypted caregiver sharing',
+        aliases: 'privacy data encryption encrypted sync secure shared records family caregivers',
+        description: 'When you share your baby’s timeline, the app encrypts entries before sending them to approved caregivers.',
         link: ['Read the privacy policy', '/privacy-policy/'],
       },
       {
@@ -405,7 +424,7 @@ const topics: Topic[] = [
       {
         key: 'widgets', id: 'home-screen-widgets', title: 'Home Screen widgets',
         aliases: 'widget glance recent care home screen shortcut',
-        description: 'Check the last feed or log feeds, sleep, diapers and activities from your home screen without opening the app.',
+        description: productFacts.widgets.benefit,
       },
       {
         key: 'liveActivities', id: 'live-activity-title', title: 'iPhone Lock Screen Live Activities',

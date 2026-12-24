@@ -2,7 +2,7 @@
 title: "Nara Baby vs Nubo after the free trial (2027)"
 description: "Is Nara Baby still free after seven days? Compare family plans, pumping privacy and journal features, then see how to import a Nara Baby CSV into Nubo."
 datePublished: "2026-09-20"
-dateModified: "2026-12-22"
+dateModified: "2026-12-23"
 author: "Nubo Team"
 category: "tracking"
 primaryKeyword: "Nara Baby’s seven-day trial"
@@ -16,7 +16,7 @@ import ImportExample from '../../components/editorial/ImportExample.astro';
 import ComparisonTable from '../../components/ComparisonTable.astro';
 import ComparisonLink from '../../components/ComparisonLink.astro';
 import { offers } from '../../data/competitorFacts';
-import { onDevice, pumpingQualifier, hasNursingControls, nursingQualifier, hasForecasts, forecastsQualifier } from '../../data/productFacts';
+import { forecastMinimumAge, onDevice, pumpingQualifier, hasNursingControls, nursingQualifier, hasForecasts, forecastsQualifier } from '../../data/productFacts';
 
 <ComparisonTable pair="nara" />
 
@@ -24,7 +24,7 @@ import { onDevice, pumpingQualifier, hasNursingControls, nursingQualifier, hasFo
 
 **Choose Nubo if you mainly use the log to hand off care.** When a sitter takes over, they can check the last nap and add a bottle from their own phone. You can invite as many caregivers as you need for free. Pumping sessions you log while signed in stay private.
 
-{hasForecasts && <p>Nubo also offers free <a href="/app/#sleep-forecasts">personalized nap and bedtime predictions</a>{onDevice(forecastsQualifier)} from 3 months of age, based on your baby’s age and recent sleep patterns.</p>}
+{hasForecasts && <p>Nubo also offers free <a href="/app/#sleep-forecasts">personalized nap and bedtime predictions</a>{onDevice(forecastsQualifier)} for babies {forecastMinimumAge}, based on your baby’s age and recent sleep patterns.</p>}
 
 **Choose Nara Baby if you want to keep your own journal alongside your baby’s log.** Its <ComparisonLink source="napp">pregnancy and postpartum tools</ComparisonLink> include mood notes, photos and appointment reminders. Nubo doesn’t offer a pregnancy journal. If you already paid for lifetime access, you can keep adding entries in Nara without another payment.
 

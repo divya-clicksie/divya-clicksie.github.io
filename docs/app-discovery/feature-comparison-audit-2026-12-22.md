@@ -4,6 +4,8 @@
 
 **Product wording update, December 22:** Current website copy describes free personalized nap and bedtime predictions from 3 months of age, based on the child’s age and recent sleep patterns. Research snapshots cited below reflect the earlier website wording.
 
+**Product policy update, December 23:** Nubo Sleep Forecasts are intended for babies 3 months and older, with no upper age limit. Earlier age eligibility in the dated research tables is historical and superseded. The website now uses the minimum age, and the app rollout is being updated to match.
+
 ## Executive findings
 
 Nubo now exposes much more information than it did in the recent discovery audit. The website has an unusually detailed feature directory, a 67-row comparison with Huckleberry, Nara Baby and Baby Tracker by NIGHP, current pricing, an FAQ, and two text discovery endpoints. The next step is to ensure a researcher can extract the same answer from any of those surfaces, using the ordinary language found in competing apps.
@@ -97,7 +99,7 @@ A working cross-app synthesis of the six pair tests. **F** free after trial, **P
 | Basic sharing | F | F, 2 | F, cap U | F, 3 total | F, shared login | P | F, sync group |
 | Independent sign-in or invites | F individual | F, invite, no shared credentials | F household | F individual | Shared login | P individual | Group credentials |
 | Larger family sharing | Unlimited F | P, max 10 | Cap U | Unlimited P | Shared account | Unlimited P | Device/group limit U |
-| Temporary sitter access | F, revocation after owner sync | F, time and role controls | U | U | U | U | U |
+| Temporary sitter access | F, automatic removal at the chosen end time | F, time and role controls | U | U | U | U | U |
 | Private pump output | F signed-in separate account | F role-limited, full role can see | U | U | Shared account, separate privacy U | Family shared, private U | U |
 | Milk stash / freezer inventory | X running stash | U | F, forecasting P | F, forecasting P | U | U | U |
 | Free offline / account-free | F local; sync sign-in | F local and invite-based no email/password | Manual offline U, account required | Manual offline supported in Dec update, tier U; voice online | Offline F, account sharing | U offline independently | F local/group credentials for sync |
@@ -221,7 +223,7 @@ Distinct requested functionality should get direct answers. Nubo offers nap and 
 | Free family sharing with unlimited caregiver invitations | family sync, shared baby log, multi-parent sync, household sharing, nanny/grandparent access | Free. Each approved caregiver has their own sign-in across iPhone and Android. |
 | Separate caregiver accounts | individual logins, invite-based sharing, no shared password, caregiver management | Free. Each approved person can participate using their own account. |
 | Shared cross-device timers | timer synchronization, start/stop from different phones, cross-platform sync | Free. After sync, e.g. a grandparent on Android can stop the parent’s iPhone nap timer. |
-| Temporary caregiver access | expiring invitations, babysitter access, time-limited guest access | Free. Choose how long and whether to include recent logs. Owner must reconnect/reopen to remove expired access, and recipient updates at sync. |
+| Temporary caregiver access | expiring invitations, babysitter access, time-limited guest access | Free. Choose how long and whether to include recent logs. When time is up, Nubo automatically removes the caregiver’s access. |
 | Caregiver permissions and removing access | access control, visibility management, revoke caregiver, shared record editing | Free. Approved caregivers can add/edit/delete shared entries, owner removes access online. Previously saved copies can remain. Distinguish visibility from actual data transfer. |
 | Private pumping records | personal pumping data, pumping privacy, individual caregiver privacy | Free with account. Session output and duration private; separately logged baby's bottle shared. |
 | Nursing side visibility controls | hidden nursing details, breastfeeding privacy, per-caregiver access | Free. Owner can hide time per side for feeds logged by others; total remains visible, full record can still sync. |
@@ -407,7 +409,7 @@ Use a predefined matrix of facts rather than judging whether Nubo wins. Score ea
 | Daily logging after trial | Free and ad-free, optional Plus and hardware |
 | Free caregivers | Unlimited; separate logins required to share |
 | Timer sharing | Start and stop across approved devices after sync |
-| Temporary access | Free; expiration removal requires owner phone online, recipient sync |
+| Temporary access | Free. Access ends automatically when time is up. |
 | Private pumping | Free sign-in, separate from baby bottle |
 | Nursing privacy | Free side-detail visibility, total remains and underlying logs can sync |
 | Account-free offline mode | Free for local basic logging, voice and timers; sync online |

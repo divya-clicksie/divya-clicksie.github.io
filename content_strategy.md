@@ -1622,7 +1622,7 @@ Original IDs, planned lengths and completion dates are retained. See the executi
 | POST-027 | The invisible tracker (ecosystem) | 4 | Full | 1,400-1,700 | `DONE` | 2026-03-30 |
 | POST-028 | Allergen introduction tracker | 4 | Full | 1,200-1,500 | `DONE` | 2026-04-02 |
 | BONUS | Nubo Bluetooth sync | 4 | Medium | 900-1,100 | `DONE` | 2026-06-01 |
-| BONUS | Free Home Screen widgets on iPhone | 4 | Mini | 500-800 | `DONE` | 2026-12-19 |
+| BONUS | Free Home Screen widgets for iPhone and Android | 4 | Mini | 500-800 | `DONE` | 2026-12-19 |
 | BONUS | How Nubo Intelligence helps before you ask | 4 | Mini | 500-800 | `DONE` | 2026-12-19 |
 | BONUS | How to stay connected with your baby in the NICU | 4 | Medium | 900-1,100 | `DONE` | 2026-12-20 |
 | BONUS | Designing a second memory for tired parents | 4 | Mini | 600-800 | `DONE` | 2026-12-22 |

@@ -1,7 +1,7 @@
 ---
 import IntelligenceTag from './IntelligenceTag.astro';
 import { links } from '../data/destinations';
-import { forecastsQualifier, hasForecasts, hasMondayNoticed, onDevice } from '../data/productFacts';
+import { forecastMinimumAge, forecastsQualifier, hasForecasts, hasMondayNoticed, onDevice } from '../data/productFacts';
 ---
 
 <dialog id="intelligence-panel" aria-labelledby="intelligence-title">
@@ -22,7 +22,7 @@ import { forecastsQualifier, hasForecasts, hasMondayNoticed, onDevice } from '..
       {hasForecasts && (
         <>
           <dt>Plan the next nap or bedtime <span>Free</span></dt>
-          <dd>From 3 months of age, Sleep Forecasts{onDevice(forecastsQualifier)} use your baby’s age and recent sleep patterns to estimate when your baby might fall asleep and when to wind down.</dd>
+          <dd>For babies {forecastMinimumAge}, Sleep Forecasts{onDevice(forecastsQualifier)} use your baby’s age and recent sleep patterns to estimate when your baby might fall asleep and when to wind down.</dd>
         </>
       )}
       <dt>Fill in a bottle amount <span>Free</span></dt>

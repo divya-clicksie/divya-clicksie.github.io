@@ -1,6 +1,6 @@
 import { links, prices } from './destinations';
 import {
-  forecastsQualifier, hasForecasts, hasHuckleberryImport, hasNursingControls, hasPlusSharing,
+  forecastMinimumAge, forecastsQualifier, hasForecasts, hasHuckleberryImport, hasNursingControls, hasPlusSharing,
   huckleberryQualifier, nursingQualifier, onDevice, productFacts, pumpingQualifier,
 } from './productFacts';
 
@@ -148,7 +148,7 @@ export const rows: Row[] = [
     values: {
       nubo: hasForecasts
         ? cell(productFacts.forecasts.access, forecast ? 'Varies' : 'Both', 'nuboSleep',
-          `Free nap and bedtime predictions${forecast}.`, 'From 3 months of age, based on your baby’s recent sleep patterns.')
+          `Free nap and bedtime predictions${forecast}.`, `For babies ${forecastMinimumAge}, based on your baby’s recent sleep patterns.`)
         : cell(productFacts.sleepHistory.access, 'Both', 'nuboSleep',
           'Free sleep history.', 'Check the last wake and time between naps.'),
       huckleberry: { ...cell('Plus or Premium', 'Both', 'hprice',
@@ -165,7 +165,7 @@ export const rows: Row[] = [
     values: {
       nubo: cell(productFacts.pumping.access, pumpingQualifier || nursing ? 'Varies' : 'Both', 'nuboPrivacy',
         `Free private pumping with sign-in ${pump}.`, hasNursingControls
-          ? `Profile owners can hide time per side for sessions others log${nursing}. Total time stays visible. Records can still sync.`
+          ? `Profile owners can hide time per side for sessions others log${nursing}. Total time stays visible.`
           : 'Nursing and separately logged bottles are shared after sync.'),
       huckleberry: cell('Free', 'Both', 'hfree',
         'Shared account.', 'Try a sample entry and see what appears on the other phone.', 'We couldn’t confirm what you can hide.'),

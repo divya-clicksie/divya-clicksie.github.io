@@ -13,7 +13,6 @@ tags: ["catch-up logging", "in-app voice", "missed feed", "shared timeline"]
 import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
 import { media } from '../../data/discoveryMedia';
 import Example from '../../components/editorial/Example.astro';
-import { onDevice, hasForecasts, forecastsQualifier } from '../../data/productFacts';
 
 At 2:14 a.m. you had a bottle in one hand and a baby holding on to your thumb. It’s 3:20 a.m. now. The bottle is in the sink and the log is still empty.
 
@@ -52,7 +51,5 @@ A paper note is useful too. “11 a.m., 4 oz formula” on the kitchen pad is en
 ## When you missed a nap
 
 Try “Baby slept from 4:00 to 5:21.” Check that the nap covers 81 minutes on the right day and that both times show the correct a.m. or p.m. If all you remember is “asleep when I got back from the store,” add a note. A precise-looking guess can make it hard to understand the next [gap between naps](/blog/sleep/newborn-wake-windows-by-age/).
-
-{hasForecasts && <p>A nap you enter later still helps you read the day. It might not trigger a <a href="/app/#sleep">Sleep Forecast</a>{onDevice(forecastsQualifier)}. For an eligible baby with enough similar history, stop Sleep in Quick Actions on this phone when the baby wakes.</p>}
 
 If the log has gaps when you’re [preparing for a checkup](/blog/tracking/what-to-bring-newborn-pediatrician-visit/), say which part of the day is missing. “We only wrote down the morning feeds on Tuesday” gives the person reading the total useful context.

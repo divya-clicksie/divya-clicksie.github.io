@@ -13,7 +13,12 @@ from xml.etree import ElementTree
 
 ORIGIN = "https://www.nubotracker.com"
 TEMPORARY_CHAT_URL = "https://chatgpt.com/?temporary-chat=true"
-REDIRECTS = {"/support/": "/contact/", "/how-it-works/": "/", "/feed/": "/feed.xml"}
+REDIRECTS = {
+    "/support/": "/contact/",
+    "/how-it-works/": "/",
+    "/feed/": "/feed.xml",
+    "/blog/product/iphone-home-screen-widgets/": "/blog/product/home-screen-widgets/",
+}
 COMPARISON_ARTICLES = {
     "/blog/tracking/free-huckleberry-alternative/": "huckleberry",
     "/blog/tracking/free-nara-baby-alternative/": "nara",
@@ -37,6 +42,7 @@ class Page(HTMLParser):
         self.ids = Counter()
         self.targets = set()
         self.main_links = set()
+        self.main_text = []
         self.in_main = False
         self.meta = {}
         self.badges = []
@@ -110,6 +116,8 @@ class Page(HTMLParser):
             self.title += data
         elif self.capture == "script":
             self.schemas[-1] += data
+        elif self.in_main:
+            self.main_text.append(data)
 
     def handle_endtag(self, tag):
         if tag == "head":
@@ -246,7 +254,7 @@ def check(root, imprints):
     # The published app includes these features on both phones without preview flags.
     if "/app/" in pages:
         for feature in ("temporaryCaregiverAccess", "pumping", "nursing", "plusSharing",
-                        "forecasts", "huckleberryImport"):
+                        "forecasts", "huckleberryImport", "widgets"):
             expect(pages["/app/"].feature_phones.get(feature) == set(STORES),
                    "/app/", f"expected {feature} on iPhone and Android")
 
@@ -368,6 +376,38 @@ def check(root, imprints):
         schemas = [item for item in pages[route].graph if item.get("@id") == f"{ORIGIN}/app/#app"]
         expect(len(schemas) == 1 and schemas[0].get("featureList") == expected_features,
                route, "app schema features differ from the released directory entries")
+
+    # The high-impact facts also need to agree with the visible support and
+    # pricing answers, which otherwise can drift from the generated directory.
+    def main_text(route):
+        return " ".join(" ".join(pages[route].main_text).split())
+
+    faq = next((item for item in pages["/faq/"].graph if item.get("@type") == "FAQPage"), {})
+    answers = {item["name"]: item["acceptedAnswer"]["text"] for item in faq.get("mainEntity", [])}
+    expect(bool(answers), "/faq/", "missing FAQ answers in JSON-LD")
+    for question, answer in answers.items():
+        expect(" ".join(question.split()) in main_text("/faq/") and " ".join(answer.split()) in main_text("/faq/"),
+               "/faq/", f"FAQ JSON-LD differs from visible answer: {question}")
+
+    temporary_answer = answers.get("How does Temporary Caregiver Access work?", "")
+    automatic_removal = "When time is up, Nubo automatically removes the caregiver’s access."
+    expect(temporary_answer.endswith(automatic_removal), "/faq/", "temporary access must end automatically")
+    for route in ("/caregivers/", "/privacy/", "/app/"):
+        expect(automatic_removal in main_text(route), route, "temporary access differs from FAQ")
+    expect(automatic_removal in summary_features.get("temporary-caregiver-access", ""), "/llms.txt",
+           "temporary access differs from FAQ")
+
+    forecast = summary_features.get("sleep-forecasts", "")
+    if forecast:
+        age = "3 months and older"
+        for route in ("/app/", "/faq/", "/compare/", "/pricing/", "/press/"):
+            expect(age in main_text(route), route, "missing forecast starting age")
+        expect(age in forecast and "three months after the due date" in forecast, "/llms.txt", "missing forecast starting age or preterm qualification")
+
+    for anchor in ("voice", "family-sharing", "private-pumping", "csv-export", "watch", "sleep-forecasts"):
+        plans, _ = feature_entries.get(anchor, ([], []))
+        expect("Free" in plans, "/app/", f"expected Free for #{anchor}")
+    expect("free baby tracker app" in main_text("/").lower(), "/", "missing product category in visible content")
     if not art:
         expect(not any(name.startswith("images/discovery/imprints/") for name in files),
                "images", "unavailable examples were published")

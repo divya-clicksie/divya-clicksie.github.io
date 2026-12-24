@@ -56,10 +56,10 @@ const groups = [
       },
       ...(hasForecasts ? [{
         q: `Does Nubo predict naps and bedtime${onDevice(forecastsQualifier)}?`,
-        a: 'Yes. Free Sleep Forecasts offer personalized nap and bedtime predictions from 3 months of age, or 3 months after the due date for babies born early. Nubo uses your baby’s age and recent sleep patterns to estimate the next sleep and when to start winding down.',
+        a: `Yes. ${productFacts.forecasts.benefit} ${productFacts.forecasts.caveat}`,
       }, {
-        q: `Why might a sleep estimate be missing${onDevice(forecastsQualifier)}?`,
-        a: 'Stop the Sleep timer in Quick Actions on this phone when your baby wakes. A late edit, a timer stopped on another phone, too few similar days or unusual timing can leave no estimate. You can choose Pause today or hide estimates for that baby on this phone.',
+        q: `Can I pause or hide Sleep Forecasts${onDevice(forecastsQualifier)}?`,
+        a: 'Yes. Choose Pause today or hide forecasts for this baby on your phone. You can still use sleep timers and log sleep.',
       }] : []),
       {
         q: 'Can Nubo answer medical questions?',
@@ -76,12 +76,20 @@ const groups = [
         a: 'Each person signs in separately. The profile owner opens Caregivers, taps Add Caregiver and chooses Ongoing or Temporary access. Keep the invitation open and show the QR code only to the person you want to invite. They scan it in Nubo to join. Both phones need a connection to sync.',
       },
       {
+        q: 'Does Nubo record who last added, edited or deleted an entry?',
+        a: `Yes. ${productFacts.caregiverAttribution.benefit} Caregiver-specific log attribution is free on iPhone and Android.`,
+      },
+      {
         q: 'How does Temporary Caregiver Access work?',
         a: `It’s free on iPhone and Android. As the profile owner, choose Temporary, set a duration and decide whether to share recent logs before showing the QR code. ${productFacts.temporaryCaregiverAccess.caveat}`,
       },
       {
+        q: 'Does Nubo have a log-only caregiver role?',
+        a: 'For logging with limited history, choose Temporary Caregiver Access. Your sitter can add and see new shared entries during their shift. You can include logs from the last 24 hours or share no earlier entries. Choose Ongoing for the full shared history.',
+      },
+      {
         q: 'What can my sitter see?',
-        a: `With temporary access, you choose whether to share recent logs so your sitter can check the last feed, nap or diaper change. On iPhone, the option is called “Share logs from the last 24 hours.” With ongoing access, a sitter can see earlier shared logs, notes and saved voice transcripts.${hasNursingControls ? ` The owner can hide side details for nursing logged by others${onDevice(nursingQualifier)}. The sitter still sees the total nursing time. This changes the view in Nubo. Records can still sync.` : ''}`,
+        a: `With temporary access, you choose whether to share recent logs so your sitter can check the last feed, nap or diaper change. On iPhone, the option is called “Share logs from the last 24 hours.” With ongoing access, a sitter can see earlier shared logs, notes and saved voice transcripts.${hasNursingControls ? ` The owner can hide side details for nursing logged by others${onDevice(nursingQualifier)}. The sitter still sees the total nursing time.` : ''}`,
       },
       {
         q: 'Can someone else log a bottle without seeing my pumping history?',
@@ -109,7 +117,7 @@ const groups = [
       },
       {
         q: 'Does the Plus Preview turn into a charge?',
-        a: 'No. Eligible users can get a one-time 14-day Preview when creating a profile after birth or confirming their baby’s arrival. Existing Plus access or a paired Remote can affect eligibility. Some older Previews last seven days. Preview ends automatically. A store subscription is separate.',
+        a: `No. ${productFacts.preview.benefit} ${productFacts.preview.caveat} Preview ends automatically. A store subscription is separate.`,
       },
       {
         q: 'How do I cancel?',

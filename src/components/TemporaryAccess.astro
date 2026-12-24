@@ -1,4 +1,6 @@
 ---
+import { productFacts } from '../data/productFacts';
+
 const durations = [
   { hours: 2, end: '7 PM' },
   { hours: 4, end: '9 PM' },
@@ -32,7 +34,7 @@ const durations = [
     <p class="empty" hidden>No earlier logs. New entries will appear here after sync.</p>
     <p class="end">End time <b>9 PM</b></p>
   </div>
-  <p>To remove the sitter when time is up, reopen Nubo online on the phone you used to invite them. Their phone updates when it syncs.</p>
+  <p>{productFacts.temporaryCaregiverAccess.caveat}</p>
 </temporary-access-demo>
 
 <script>

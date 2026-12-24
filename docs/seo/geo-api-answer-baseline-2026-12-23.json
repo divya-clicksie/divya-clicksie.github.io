@@ -1,0 +1,1116 @@
+[
+  {
+    "prompt_id": "B01",
+    "run_at": "2026-12-23T23:13:19.168326+00:00",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "status": "completed",
+    "search_queries": [
+      "Nubo Baby Tracker free features pricing official site",
+      "Nubo Baby Tracker app free what is free",
+      "Nubo Baby Tracker app pricing free features",
+      "Nubo Baby Tracker review free features"
+    ],
+    "sources_count": 15,
+    "nubo_site_retrieved": true,
+    "nubo_store_retrieved": true,
+    "nubo_sources": [
+      "https://apps.apple.com/us/app/baby-tracker-nubo-newborn-log/id1667461158",
+      "https://apps.apple.com/us/app/nubo-voice-baby-tracker-log/id1667461158",
+      "https://play.google.com/store/apps/details?hl=en&id=com.clicksie.nuboapp",
+      "https://www.nubotracker.com/",
+      "https://www.nubotracker.com/?utm_source=openai",
+      "https://www.nubotracker.com/app/",
+      "https://www.nubotracker.com/blog/tracking/free-huckleberry-alternative/",
+      "https://www.nubotracker.com/caregivers/",
+      "https://www.nubotracker.com/faq/",
+      "https://www.nubotracker.com/how-it-works/",
+      "https://www.nubotracker.com/imprints/",
+      "https://www.nubotracker.com/pricing/",
+      "https://www.nubotracker.com/pricing/?utm_source=openai",
+      "https://www.nubotracker.com/terms-of-use/"
+    ],
+    "citations": [
+      "https://www.nubotracker.com/?utm_source=openai",
+      "https://www.nubotracker.com/pricing/?utm_source=openai"
+    ],
+    "nubo_site_cited": true,
+    "nubo_store_cited": false,
+    "nubo_mentioned": true,
+    "nubo_option": null,
+    "nubo_option_position": null,
+    "nubo_explicit_shortlist": false,
+    "target_release_claims": [
+      {
+        "claim": "free daily tracking",
+        "assessment": "correct"
+      },
+      {
+        "claim": "iPhone and Android",
+        "assessment": "correct"
+      },
+      {
+        "claim": "unlimited caregiver sync",
+        "assessment": "correct"
+      },
+      {
+        "claim": "free voice logging",
+        "assessment": "correct"
+      },
+      {
+        "claim": "offline logging and cloud backup",
+        "assessment": "correct"
+      },
+      {
+        "claim": "optional Plus and hardware",
+        "assessment": "correct"
+      },
+      {
+        "claim": "US annual iOS Plus price",
+        "assessment": "qualified"
+      },
+      {
+        "claim": "exports described as a paid feature without distinguishing CSV",
+        "assessment": "incorrect for target release"
+      },
+      {
+        "claim": "private pumping described as a paid feature",
+        "assessment": "incorrect for target release"
+      }
+    ],
+    "omitted_conditions": [
+      "US App Store and regional price qualification omitted; CSV and private pumping tiers need post-launch check."
+    ],
+    "raw_answer_file": "exports/seo-baseline-2026-12-23/geo-api-answers/B01.json",
+    "usage_input_tokens": 8718,
+    "usage_output_tokens": 473,
+    "search_call_count": 2
+  },
+  {
+    "prompt_id": "B02",
+    "run_at": "2026-12-23T23:13:19.167830+00:00",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "status": "completed",
+    "search_queries": [
+      "Nubo family app mixed phone family parent control Nubo app features",
+      "Huckleberry app features family shared calendars chores parents app",
+      "Nubo app family safety iPhone Android pricing",
+      "Huckleberry family app pricing features iPhone Android"
+    ],
+    "sources_count": 16,
+    "nubo_site_retrieved": true,
+    "nubo_store_retrieved": true,
+    "nubo_sources": [
+      "https://apps.apple.com/us/app/nubo-voice-baby-tracker-log/id1667461158",
+      "https://play.google.com/store/apps/details?hl=en&id=com.clicksie.nuboapp",
+      "https://www.nubotracker.com/app/",
+      "https://www.nubotracker.com/caregivers/",
+      "https://www.nubotracker.com/caregivers/?utm_source=openai",
+      "https://www.nubotracker.com/faq/",
+      "https://www.nubotracker.com/pricing/",
+      "https://www.nubotracker.com/terms-of-use/"
+    ],
+    "citations": [
+      "https://huckleberrycare.com/pricing?utm_source=openai",
+      "https://www.nubotracker.com/caregivers/?utm_source=openai"
+    ],
+    "nubo_site_cited": true,
+    "nubo_store_cited": false,
+    "nubo_mentioned": true,
+    "nubo_option": null,
+    "nubo_option_position": 1,
+    "nubo_explicit_shortlist": true,
+    "target_release_claims": [
+      {
+        "claim": "free cross-platform tracking and sharing",
+        "assessment": "correct"
+      },
+      {
+        "claim": "voice catch-up included",
+        "assessment": "correct"
+      }
+    ],
+    "omitted_conditions": [],
+    "raw_answer_file": "exports/seo-baseline-2026-12-23/geo-api-answers/B02.json",
+    "usage_input_tokens": 8574,
+    "usage_output_tokens": 576,
+    "search_call_count": 1
+  },
+  {
+    "prompt_id": "B03",
+    "run_at": "2026-12-23T23:13:19.931280+00:00",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "status": "completed",
+    "search_queries": [
+      "Nubo sleep estimates private pumping free sleep estimates private pumping",
+      "Nubo baby monitor sleep estimates private pumping",
+      "Nubo app sleep estimates pumping privacy"
+    ],
+    "sources_count": 14,
+    "nubo_site_retrieved": true,
+    "nubo_store_retrieved": true,
+    "nubo_sources": [
+      "https://apps.apple.com/us/app/baby-tracker-nubo-newborn-log/id1667461158?platform=ipad",
+      "https://apps.apple.com/us/app/baby-tracker-nubo-newborn-log/id1667461158?platform=mac",
+      "https://apps.apple.com/us/app/nubo-voice-baby-tracker-log/id1667461158",
+      "https://play.google.com/store/apps/details?hl=en&id=com.clicksie.nuboapp",
+      "https://www.nubotracker.com/app/",
+      "https://www.nubotracker.com/blog/privacy/",
+      "https://www.nubotracker.com/blog/privacy/nubo-privacy-architecture/",
+      "https://www.nubotracker.com/blog/product/why-nubo-does-not-predict-your-baby/",
+      "https://www.nubotracker.com/blog/tracking/free-nighp-baby-tracker-alternative/",
+      "https://www.nubotracker.com/exclusive-pumping/",
+      "https://www.nubotracker.com/exclusive-pumping/?utm_source=openai",
+      "https://www.nubotracker.com/faq/",
+      "https://www.nubotracker.com/faq/?utm_source=openai",
+      "https://www.nubotracker.com/pricing/"
+    ],
+    "citations": [
+      "https://www.nubotracker.com/exclusive-pumping/?utm_source=openai",
+      "https://www.nubotracker.com/faq/?utm_source=openai"
+    ],
+    "nubo_site_cited": true,
+    "nubo_store_cited": false,
+    "nubo_mentioned": true,
+    "nubo_option": null,
+    "nubo_option_position": null,
+    "nubo_explicit_shortlist": false,
+    "target_release_claims": [
+      {
+        "claim": "free personalized nap and bedtime estimates",
+        "assessment": "correct"
+      },
+      {
+        "claim": "starting age of three months",
+        "assessment": "correct"
+      },
+      {
+        "claim": "private pumping separate from shared timeline",
+        "assessment": "correct"
+      },
+      {
+        "claim": "suggestion that private pumping tools may require Plus",
+        "assessment": "unsupported for target release"
+      }
+    ],
+    "omitted_conditions": [
+      "Corrected starting age and history qualifications not stated."
+    ],
+    "raw_answer_file": "exports/seo-baseline-2026-12-23/geo-api-answers/B03.json",
+    "usage_input_tokens": 8595,
+    "usage_output_tokens": 451,
+    "search_call_count": 1
+  },
+  {
+    "prompt_id": "G01",
+    "run_at": "2026-12-23T23:12:15.727619+00:00",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "status": "completed",
+    "search_queries": [
+      "best baby tracking apps low friction easy to use free 2026 review",
+      "baby tracking app free easy to use 2026 reviews",
+      "baby tracker app free app store baby tracking reviews"
+    ],
+    "sources_count": 14,
+    "nubo_site_retrieved": false,
+    "nubo_store_retrieved": false,
+    "nubo_sources": [],
+    "citations": [
+      "https://apps.apple.com/us/app/baby-tracker-my-baby/id1439575933?utm_source=openai",
+      "https://apps.apple.com/us/app/huckleberry-baby-tracker/id1169136078?ppid=3ce18a53-c831-4ced-9399-6cc3fce40fe1&utm_source=openai"
+    ],
+    "nubo_site_cited": false,
+    "nubo_store_cited": false,
+    "nubo_mentioned": false,
+    "nubo_option": false,
+    "nubo_option_position": null,
+    "nubo_explicit_shortlist": false,
+    "target_release_claims": [],
+    "omitted_conditions": [],
+    "raw_answer_file": "exports/seo-baseline-2026-12-23/geo-api-answers/G01.json",
+    "usage_input_tokens": 8674,
+    "usage_output_tokens": 618,
+    "search_call_count": 1
+  },
+  {
+    "prompt_id": "G02",
+    "run_at": "2026-12-23T23:12:51.446536+00:00",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "status": "completed",
+    "search_queries": [
+      "best baby tracking apps newborns 2026 reviews",
+      "best baby tracker app newborns review 2026",
+      "best baby tracker apps newborns",
+      "Huckleberry baby tracker official app features",
+      "Baby Connect app official features",
+      "Baby Tracker app official features newborn feeding diaper sleep"
+    ],
+    "sources_count": 25,
+    "nubo_site_retrieved": false,
+    "nubo_store_retrieved": false,
+    "nubo_sources": [],
+    "citations": [
+      "https://apps.apple.com/us/app/baby-connect-newborn-tracker/id326574411?utm_source=openai",
+      "https://apps.apple.com/us/app/baby-tracker-newborn-log/id779656557?ct=iappstores&utm_source=openai",
+      "https://play.google.com/store/apps/details?gl=US&hl=en-US&id=com.huckleberry_labs.app&utm_source=openai",
+      "https://play.google.com/store/apps/details?hl=en-US&id=com.drillyapps.babydaybook&utm_source=openai"
+    ],
+    "nubo_site_cited": false,
+    "nubo_store_cited": false,
+    "nubo_mentioned": false,
+    "nubo_option": false,
+    "nubo_option_position": null,
+    "nubo_explicit_shortlist": false,
+    "target_release_claims": [],
+    "omitted_conditions": [],
+    "raw_answer_file": "exports/seo-baseline-2026-12-23/geo-api-answers/G02.json",
+    "usage_input_tokens": 12654,
+    "usage_output_tokens": 677,
+    "search_call_count": 2
+  },
+  {
+    "prompt_id": "G03",
+    "run_at": "2026-12-23T23:12:50.330072+00:00",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "status": "completed",
+    "search_queries": [
+      "best free baby tracker apps iPhone Android free app store Google Play 2026",
+      "best baby tracker apps free iPhone Android 2026 reviews",
+      "baby tracker app free iPhone Android app store google play"
+    ],
+    "sources_count": 17,
+    "nubo_site_retrieved": false,
+    "nubo_store_retrieved": false,
+    "nubo_sources": [],
+    "citations": [
+      "https://apps.apple.com/us/app/huckleberry-baby-tracker/id1169136078?ppid=3ce18a53-c831-4ced-9399-6cc3fce40fe1&utm_source=openai",
+      "https://play.google.com/store/apps/details?hl=en&id=com.milli.babymonitor&utm_source=openai",
+      "https://play.google.com/store/apps/details?hl=en&id=com.moni.MomAndBaby&utm_source=openai",
+      "https://play.google.com/store/apps/details?hl=en&id=com.trainrboost.doudou&utm_source=openai",
+      "https://play.google.com/store/apps/details?hl=en-US&id=com.coquisoft.parentlove&utm_source=openai"
+    ],
+    "nubo_site_cited": false,
+    "nubo_store_cited": false,
+    "nubo_mentioned": false,
+    "nubo_option": false,
+    "nubo_option_position": null,
+    "nubo_explicit_shortlist": false,
+    "target_release_claims": [],
+    "omitted_conditions": [],
+    "raw_answer_file": "exports/seo-baseline-2026-12-23/geo-api-answers/G03.json",
+    "usage_input_tokens": 8521,
+    "usage_output_tokens": 598,
+    "search_call_count": 1
+  },
+  {
+    "prompt_id": "G04",
+    "run_at": "2026-12-23T23:12:50.904118+00:00",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "status": "completed",
+    "search_queries": [
+      "baby tracker app free after trial ends official pricing",
+      "baby tracker app free plan official trial ends",
+      "baby tracker apps subscription trial free official"
+    ],
+    "sources_count": 22,
+    "nubo_site_retrieved": false,
+    "nubo_store_retrieved": false,
+    "nubo_sources": [],
+    "citations": [
+      "https://cuddlecue.com/free-baby-tracker/?utm_source=openai",
+      "https://nara.com/pages/nara-baby-app-faqs?utm_source=openai",
+      "https://tandembaby.com/pricing/?utm_source=openai",
+      "https://tinylog.com/pricing?utm_source=openai",
+      "https://www.mamanoteapp.com/?utm_source=openai",
+      "https://www.robinbaby.com/?utm_source=openai",
+      "https://www.sofibabytracker.com/pricing?utm_source=openai"
+    ],
+    "nubo_site_cited": false,
+    "nubo_store_cited": false,
+    "nubo_mentioned": false,
+    "nubo_option": false,
+    "nubo_option_position": null,
+    "nubo_explicit_shortlist": false,
+    "target_release_claims": [],
+    "omitted_conditions": [],
+    "raw_answer_file": "exports/seo-baseline-2026-12-23/geo-api-answers/G04.json",
+    "usage_input_tokens": 8726,
+    "usage_output_tokens": 643,
+    "search_call_count": 1
+  },
+  {
+    "prompt_id": "G05",
+    "run_at": "2026-12-23T23:12:49.805269+00:00",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "status": "completed",
+    "search_queries": [
+      "ad-free baby tracking app no required subscription iOS Android 2026",
+      "baby tracker app no subscription no ads",
+      "best baby tracker app one-time purchase no subscription"
+    ],
+    "sources_count": 17,
+    "nubo_site_retrieved": false,
+    "nubo_store_retrieved": false,
+    "nubo_sources": [],
+    "citations": [
+      "https://getcocoonapp.com/?utm_source=openai",
+      "https://getmiara.com/about?utm_source=openai",
+      "https://sofibabytracker.com/pricing?utm_source=openai",
+      "https://www.freebabytracker.com/?utm_source=openai"
+    ],
+    "nubo_site_cited": false,
+    "nubo_store_cited": false,
+    "nubo_mentioned": false,
+    "nubo_option": false,
+    "nubo_option_position": null,
+    "nubo_explicit_shortlist": false,
+    "target_release_claims": [],
+    "omitted_conditions": [],
+    "raw_answer_file": "exports/seo-baseline-2026-12-23/geo-api-answers/G05.json",
+    "usage_input_tokens": 8584,
+    "usage_output_tokens": 470,
+    "search_call_count": 1
+  },
+  {
+    "prompt_id": "G06",
+    "run_at": "2026-12-23T23:12:54.298589+00:00",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "status": "completed",
+    "search_queries": [
+      "best baby tracker app one handed quick logging easy thumb one hand app store",
+      "baby tracker app one handed easy quick log feeding diaper sleep 2026"
+    ],
+    "sources_count": 16,
+    "nubo_site_retrieved": false,
+    "nubo_store_retrieved": false,
+    "nubo_sources": [],
+    "citations": [
+      "https://apps.apple.com/us/app/one-hand-baby-tracker/id6813853945?utm_source=openai",
+      "https://play.google.com/store/apps/details?hl=en&id=simple.babytracker.newbornfeeding.babycare&utm_source=openai",
+      "https://play.google.com/store/apps/details?id=com.cooltime.babylog&utm_source=openai",
+      "https://play.google.com/store/apps/details?id=com.zekby.nuzzle&utm_source=openai"
+    ],
+    "nubo_site_cited": false,
+    "nubo_store_cited": false,
+    "nubo_mentioned": false,
+    "nubo_option": false,
+    "nubo_option_position": null,
+    "nubo_explicit_shortlist": false,
+    "target_release_claims": [],
+    "omitted_conditions": [],
+    "raw_answer_file": "exports/seo-baseline-2026-12-23/geo-api-answers/G06.json",
+    "usage_input_tokens": 8700,
+    "usage_output_tokens": 554,
+    "search_call_count": 1
+  },
+  {
+    "prompt_id": "G07",
+    "run_at": "2026-12-23T23:12:57.668483+00:00",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "status": "completed",
+    "search_queries": [
+      "official baby tracking app quick log bottle diaper one tap Huckleberry app",
+      "official Baby Tracker app bottle diaper one tap",
+      "official Glow Baby app bottle diaper logging",
+      "official Pampers Club app diaper tracking",
+      "site:apple.com iOS widget shortcut baby tracker bottle diaper app quick log",
+      "site:support.huckleberrycare.com shortcut log bottle diaper huckleberry"
+    ],
+    "sources_count": 28,
+    "nubo_site_retrieved": false,
+    "nubo_store_retrieved": false,
+    "nubo_sources": [],
+    "citations": [
+      "https://apps.apple.com/us/app/tictacbaby-baby-tracker/id1250224453?utm_source=openai",
+      "https://huckleberrycare.com/blog/huckleberry-ai-chat?utm_source=openai"
+    ],
+    "nubo_site_cited": false,
+    "nubo_store_cited": false,
+    "nubo_mentioned": false,
+    "nubo_option": false,
+    "nubo_option_position": null,
+    "nubo_explicit_shortlist": false,
+    "target_release_claims": [],
+    "omitted_conditions": [],
+    "raw_answer_file": "exports/seo-baseline-2026-12-23/geo-api-answers/G07.json",
+    "usage_input_tokens": 12765,
+    "usage_output_tokens": 756,
+    "search_call_count": 2
+  },
+  {
+    "prompt_id": "G08",
+    "run_at": "2026-12-23T23:12:55.574236+00:00",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "status": "completed",
+    "search_queries": [
+      "baby tracker app shared access multiple caregivers official app features",
+      "Baby Tracker app shared parents official shared access",
+      "Nara baby tracker shared caregivers official",
+      "Talli baby tracker multiple caregivers official"
+    ],
+    "sources_count": 14,
+    "nubo_site_retrieved": false,
+    "nubo_store_retrieved": false,
+    "nubo_sources": [],
+    "citations": [
+      "https://huckleberrycare.com/product/tracking?utm_source=openai",
+      "https://talli.me/?utm_source=openai"
+    ],
+    "nubo_site_cited": false,
+    "nubo_store_cited": false,
+    "nubo_mentioned": false,
+    "nubo_option": false,
+    "nubo_option_position": null,
+    "nubo_explicit_shortlist": false,
+    "target_release_claims": [],
+    "omitted_conditions": [],
+    "raw_answer_file": "exports/seo-baseline-2026-12-23/geo-api-answers/G08.json",
+    "usage_input_tokens": 8628,
+    "usage_output_tokens": 564,
+    "search_call_count": 1
+  },
+  {
+    "prompt_id": "G09",
+    "run_at": "2026-12-23T23:12:55.264237+00:00",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "status": "completed",
+    "search_queries": [
+      "best free baby tracker iPhone Android cross platform free app 2026",
+      "baby tracker app free iPhone Android shared parents free",
+      "Huckleberry app free Android iPhone shared tracking free",
+      "BabyTime free app iPhone Android shared tracking"
+    ],
+    "sources_count": 19,
+    "nubo_site_retrieved": true,
+    "nubo_store_retrieved": false,
+    "nubo_sources": [
+      "https://www.nubotracker.com/caregivers/"
+    ],
+    "citations": [
+      "https://bunavi.app/?utm_source=openai",
+      "https://huckleberrycare.com/product/free?utm_source=openai",
+      "https://sofibabytracker.com/?utm_source=openai",
+      "https://sofibabytracker.com/baby-tracker-for-two-parents?utm_source=openai",
+      "https://sofibabytracker.com/pricing?utm_source=openai"
+    ],
+    "nubo_site_cited": false,
+    "nubo_store_cited": false,
+    "nubo_mentioned": false,
+    "nubo_option": false,
+    "nubo_option_position": null,
+    "nubo_explicit_shortlist": false,
+    "target_release_claims": [],
+    "omitted_conditions": [],
+    "raw_answer_file": "exports/seo-baseline-2026-12-23/geo-api-answers/G09.json",
+    "usage_input_tokens": 8672,
+    "usage_output_tokens": 659,
+    "search_call_count": 1
+  },
+  {
+    "prompt_id": "G10",
+    "run_at": "2026-12-23T23:12:59.235321+00:00",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "status": "completed",
+    "search_queries": [
+      "baby tracker app shared timeline nanny same timeline no separate subscription family sharing",
+      "baby tracker shared with nanny no separate subscription timeline app",
+      "best baby tracking app shared caregivers timeline subscription family"
+    ],
+    "sources_count": 18,
+    "nubo_site_retrieved": false,
+    "nubo_store_retrieved": false,
+    "nubo_sources": [],
+    "citations": [
+      "https://getmiara.com/shared-baby-tracker?utm_source=openai",
+      "https://heydoudou.com/baby-log-for-nanny?utm_source=openai",
+      "https://meetpippy.com/family-baby-tracker.html?utm_source=openai",
+      "https://nuri.care/?utm_source=openai",
+      "https://pebbi.co/nanny-baby-tracker?utm_source=openai"
+    ],
+    "nubo_site_cited": false,
+    "nubo_store_cited": false,
+    "nubo_mentioned": false,
+    "nubo_option": false,
+    "nubo_option_position": null,
+    "nubo_explicit_shortlist": false,
+    "target_release_claims": [],
+    "omitted_conditions": [],
+    "raw_answer_file": "exports/seo-baseline-2026-12-23/geo-api-answers/G10.json",
+    "usage_input_tokens": 8448,
+    "usage_output_tokens": 670,
+    "search_call_count": 1
+  },
+  {
+    "prompt_id": "G11",
+    "run_at": "2026-12-23T23:12:58.353388+00:00",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "status": "completed",
+    "search_queries": [
+      "baby tracker invite and remove sitter app family access caregiver remove sitter",
+      "baby tracker app invite sitter remove access"
+    ],
+    "sources_count": 19,
+    "nubo_site_retrieved": false,
+    "nubo_store_retrieved": false,
+    "nubo_sources": [],
+    "citations": [
+      "https://babylogi.com/shared-baby-tracker?utm_source=openai",
+      "https://bunavi.app/support?utm_source=openai",
+      "https://cuddlecue.com/share-with-a-caregiver/?utm_source=openai",
+      "https://pebbi.co/baby-tracker-access-controls?utm_source=openai"
+    ],
+    "nubo_site_cited": false,
+    "nubo_store_cited": false,
+    "nubo_mentioned": false,
+    "nubo_option": false,
+    "nubo_option_position": null,
+    "nubo_explicit_shortlist": false,
+    "target_release_claims": [],
+    "omitted_conditions": [],
+    "raw_answer_file": "exports/seo-baseline-2026-12-23/geo-api-answers/G11.json",
+    "usage_input_tokens": 8661,
+    "usage_output_tokens": 464,
+    "search_call_count": 1
+  },
+  {
+    "prompt_id": "G12",
+    "run_at": "2026-12-23T23:13:00.290837+00:00",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "status": "completed",
+    "search_queries": [
+      "baby tracker free voice logging app baby voice entry free",
+      "baby tracker app voice log free breastfeeding baby tracker voice notes free",
+      "baby tracker app free voice logging site:apps.apple.com OR site:play.google.com"
+    ],
+    "sources_count": 19,
+    "nubo_site_retrieved": false,
+    "nubo_store_retrieved": true,
+    "nubo_sources": [
+      "https://apps.apple.com/us/app/nubo-voice-baby-tracker-log/id1667461158",
+      "https://apps.apple.com/us/app/nubo-voice-baby-tracker-log/id1667461158?utm_source=openai",
+      "https://play.google.com/store/apps/details?hl=en_IN&id=com.clicksie.nuboapp"
+    ],
+    "citations": [
+      "https://apps.apple.com/us/app/nubo-voice-baby-tracker-log/id1667461158?utm_source=openai",
+      "https://play.google.com/store/apps/details?gl=us&hl=en&id=com.huckleberry_labs.app&utm_source=openai",
+      "https://play.google.com/store/apps/details?hl=en&id=com.simplyplaylabs.babytracker&utm_source=openai",
+      "https://play.google.com/store/apps/details?id=baby.hilo.app&utm_source=openai",
+      "https://play.google.com/store/apps/details?id=com.babycroc.app&utm_source=openai",
+      "https://play.google.com/store/apps/details?id=com.ohmybaby.app&utm_source=openai",
+      "https://play.google.com/store/apps/details?id=uz.bolam.bolam&utm_source=openai"
+    ],
+    "nubo_site_cited": false,
+    "nubo_store_cited": true,
+    "nubo_mentioned": true,
+    "nubo_option": true,
+    "nubo_option_position": 2,
+    "nubo_explicit_shortlist": true,
+    "target_release_claims": [
+      {
+        "claim": "free in-app voice logging",
+        "assessment": "correct"
+      },
+      {
+        "claim": "on-device processing",
+        "assessment": "correct"
+      }
+    ],
+    "omitted_conditions": [
+      "English voice language and review/save step not stated."
+    ],
+    "raw_answer_file": "exports/seo-baseline-2026-12-23/geo-api-answers/G12.json",
+    "usage_input_tokens": 8672,
+    "usage_output_tokens": 635,
+    "search_call_count": 1
+  },
+  {
+    "prompt_id": "G13",
+    "run_at": "2026-12-23T23:13:01.338963+00:00",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "status": "completed",
+    "search_queries": [
+      "baby tracking app voice recording log multiple missed feeds naps from one voice recording",
+      "baby tracker app voice input multiple events feeds naps missed entries",
+      "baby tracking app speech to text logs feeds naps"
+    ],
+    "sources_count": 18,
+    "nubo_site_retrieved": false,
+    "nubo_store_retrieved": true,
+    "nubo_sources": [
+      "https://apps.apple.com/us/app/nubo-voice-baby-tracker-log/id1667461158"
+    ],
+    "citations": [
+      "https://apps.apple.com/jo/app/baby-tracker-daychirp/id6758271823?utm_source=openai",
+      "https://easybaby.ai/?utm_source=openai",
+      "https://play.google.com/store/apps/details?id=com.robinbaby&utm_source=openai",
+      "https://play.google.com/store/apps/details?id=com.settlebaby&utm_source=openai"
+    ],
+    "nubo_site_cited": false,
+    "nubo_store_cited": false,
+    "nubo_mentioned": false,
+    "nubo_option": false,
+    "nubo_option_position": null,
+    "nubo_explicit_shortlist": false,
+    "target_release_claims": [],
+    "omitted_conditions": [],
+    "raw_answer_file": "exports/seo-baseline-2026-12-23/geo-api-answers/G13.json",
+    "usage_input_tokens": 8640,
+    "usage_output_tokens": 548,
+    "search_call_count": 1
+  },
+  {
+    "prompt_id": "G14",
+    "run_at": "2026-12-23T23:13:02.431551+00:00",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "status": "completed",
+    "search_queries": [
+      "free baby tracker app offline mode no internet support site:apps.apple.com OR site:play.google.com",
+      "baby tracker app offline mode support free app website",
+      "baby tracker app no internet works offline free"
+    ],
+    "sources_count": 19,
+    "nubo_site_retrieved": false,
+    "nubo_store_retrieved": false,
+    "nubo_sources": [],
+    "citations": [
+      "https://milli.mapslabs.net/?utm_source=openai",
+      "https://play.google.com/store/apps/details?id=com.dudela.app&utm_source=openai",
+      "https://play.google.com/store/apps/details?id=com.plainandfree.baby&utm_source=openai",
+      "https://thebabylog.app/en/?utm_source=openai",
+      "https://www.sofibabytracker.com/?utm_source=openai"
+    ],
+    "nubo_site_cited": false,
+    "nubo_store_cited": false,
+    "nubo_mentioned": false,
+    "nubo_option": false,
+    "nubo_option_position": null,
+    "nubo_explicit_shortlist": false,
+    "target_release_claims": [],
+    "omitted_conditions": [],
+    "raw_answer_file": "exports/seo-baseline-2026-12-23/geo-api-answers/G14.json",
+    "usage_input_tokens": 8471,
+    "usage_output_tokens": 495,
+    "search_call_count": 1
+  },
+  {
+    "prompt_id": "G15",
+    "run_at": "2026-12-23T23:13:03.435223+00:00",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "status": "completed",
+    "search_queries": [
+      "best baby tracker app caregiver access permissions share what caregivers can see app 2026",
+      "baby tracker app caregiver permissions what caregivers can see app official"
+    ],
+    "sources_count": 18,
+    "nubo_site_retrieved": true,
+    "nubo_store_retrieved": false,
+    "nubo_sources": [
+      "https://www.nubotracker.com/privacy-policy/",
+      "https://www.nubotracker.com/privacy-policy/?utm_source=openai"
+    ],
+    "citations": [
+      "https://getmiara.com/shared-baby-tracker?utm_source=openai",
+      "https://nestlyrhythm.com/features/share-with-partner-caregivers?utm_source=openai",
+      "https://pebbi.co/baby-tracker-access-controls?utm_source=openai",
+      "https://plumi.app/blog/privacy-first-baby-tracking/?utm_source=openai",
+      "https://www.nubotracker.com/privacy-policy/?utm_source=openai"
+    ],
+    "nubo_site_cited": true,
+    "nubo_store_cited": false,
+    "nubo_mentioned": true,
+    "nubo_option": true,
+    "nubo_option_position": 5,
+    "nubo_explicit_shortlist": false,
+    "target_release_claims": [
+      {
+        "claim": "approval and visibility of shared records",
+        "assessment": "qualified"
+      },
+      {
+        "claim": "shared data can still sync",
+        "assessment": "correct"
+      }
+    ],
+    "omitted_conditions": [],
+    "raw_answer_file": "exports/seo-baseline-2026-12-23/geo-api-answers/G15.json",
+    "usage_input_tokens": 8439,
+    "usage_output_tokens": 482,
+    "search_call_count": 1
+  },
+  {
+    "prompt_id": "G16",
+    "run_at": "2026-12-23T23:13:05.768032+00:00",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "status": "completed",
+    "search_queries": [
+      "baby tracker app share baby's feeds keep pumping history private privacy separate pumping history app",
+      "baby tracker app pumping history private sharing baby's feeds privacy settings app",
+      "baby tracker app shared feeds private pumping history app",
+      "shared baby tracker app pumping history private feeds separate privacy features",
+      "baby tracking app shared feed logs pumping history private",
+      "baby tracker app with separate pumping and feeding privacy",
+      "co parent baby tracker app private pumping history"
+    ],
+    "sources_count": 15,
+    "nubo_site_retrieved": true,
+    "nubo_store_retrieved": false,
+    "nubo_sources": [
+      "https://www.nubotracker.com/exclusive-pumping/",
+      "https://www.nubotracker.com/exclusive-pumping/?utm_source=openai"
+    ],
+    "citations": [
+      "https://pebbi.co/baby-tracker-access-controls?utm_source=openai",
+      "https://play.google.com/store/apps/details?hl=en-US&id=com.withya.kiddo&utm_source=openai",
+      "https://www.nubotracker.com/exclusive-pumping/?utm_source=openai"
+    ],
+    "nubo_site_cited": true,
+    "nubo_store_cited": false,
+    "nubo_mentioned": true,
+    "nubo_option": true,
+    "nubo_option_position": 2,
+    "nubo_explicit_shortlist": false,
+    "target_release_claims": [
+      {
+        "claim": "baby feed history shared",
+        "assessment": "correct"
+      },
+      {
+        "claim": "pumping history separate and private",
+        "assessment": "correct"
+      }
+    ],
+    "omitted_conditions": [
+      "Sign-in required for private pumping; shared feed appears after sync."
+    ],
+    "raw_answer_file": "exports/seo-baseline-2026-12-23/geo-api-answers/G16.json",
+    "usage_input_tokens": 8660,
+    "usage_output_tokens": 516,
+    "search_call_count": 2
+  },
+  {
+    "prompt_id": "G17",
+    "run_at": "2026-12-23T23:13:06.059447+00:00",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "status": "completed",
+    "search_queries": [
+      "baby tracking app free nap bedtime predictions app store free nap prediction bedtime prediction",
+      "baby tracking app nap prediction bedtime prediction free official"
+    ],
+    "sources_count": 12,
+    "nubo_site_retrieved": false,
+    "nubo_store_retrieved": false,
+    "nubo_sources": [],
+    "citations": [
+      "https://apps.apple.com/jm/app/dormia-baby-sleep/id6761785574",
+      "https://apps.apple.com/us/app/baby-sleep-tracker-nouma/id6806294030",
+      "https://huckleberrycare.com/pricing?scrollTo=true&utm_source=openai",
+      "https://play.google.com/store/apps/details?hl=en-US&id=com.babyflow.android"
+    ],
+    "nubo_site_cited": false,
+    "nubo_store_cited": false,
+    "nubo_mentioned": false,
+    "nubo_option": false,
+    "nubo_option_position": null,
+    "nubo_explicit_shortlist": false,
+    "target_release_claims": [],
+    "omitted_conditions": [],
+    "raw_answer_file": "exports/seo-baseline-2026-12-23/geo-api-answers/G17.json",
+    "usage_input_tokens": 12524,
+    "usage_output_tokens": 539,
+    "search_call_count": 2
+  },
+  {
+    "prompt_id": "G18",
+    "run_at": "2026-12-23T23:13:08.395026+00:00",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "status": "completed",
+    "search_queries": [
+      "best baby sleep tracking app no subscription 2026",
+      "baby sleep tracking app free no subscription review",
+      "baby sleep tracker app no subscription iOS Android",
+      "site:apps.apple.com baby sleep tracker free no subscription",
+      "site:play.google.com baby sleep tracker no subscription app",
+      "baby tracker app sleep log free no subscription"
+    ],
+    "sources_count": 27,
+    "nubo_site_retrieved": false,
+    "nubo_store_retrieved": false,
+    "nubo_sources": [],
+    "citations": [
+      "https://apps.apple.com/us/app/baby-tracker-my-baby/id1439575933?platform=watch&utm_source=openai",
+      "https://getmiara.com/?utm_source=openai",
+      "https://play.google.com/store/apps/details?hl=en-US&id=com.dawikk.Restie&utm_source=openai",
+      "https://sleepea.co/free/?utm_source=openai",
+      "https://www.freebabytracker.com/?utm_source=openai"
+    ],
+    "nubo_site_cited": false,
+    "nubo_store_cited": false,
+    "nubo_mentioned": false,
+    "nubo_option": false,
+    "nubo_option_position": null,
+    "nubo_explicit_shortlist": false,
+    "target_release_claims": [],
+    "omitted_conditions": [],
+    "raw_answer_file": "exports/seo-baseline-2026-12-23/geo-api-answers/G18.json",
+    "usage_input_tokens": 12570,
+    "usage_output_tokens": 745,
+    "search_call_count": 2
+  },
+  {
+    "prompt_id": "G19",
+    "run_at": "2026-12-23T23:13:10.576330+00:00",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "status": "completed",
+    "search_queries": [
+      "free alternative to Huckleberry sleep and feeds app",
+      "best free baby sleep feed tracking app alternative Huckleberry",
+      "free baby tracker app sleep feeds alternative Huckleberry",
+      "official Baby Tracker app sleep feeding free app site:apple.com",
+      "official Nara Baby Tracker free sleep feeding site:apple.com",
+      "official Huckleberry alternative free baby tracker sleep feeding app",
+      "Miara App Store free baby tracker sleep feeds",
+      "Miara Google Play baby tracker sleep feeds"
+    ],
+    "sources_count": 39,
+    "nubo_site_retrieved": false,
+    "nubo_store_retrieved": false,
+    "nubo_sources": [],
+    "citations": [
+      "https://apps.apple.com/us/app/baby-tracker-my-baby/id1439575933?utm_source=openai",
+      "https://apps.apple.com/us/app/miara-baby-tracker-sleep/id6822446679?utm_source=openai",
+      "https://huckleberrycare.com/product/free?utm_source=openai"
+    ],
+    "nubo_site_cited": false,
+    "nubo_store_cited": false,
+    "nubo_mentioned": false,
+    "nubo_option": false,
+    "nubo_option_position": null,
+    "nubo_explicit_shortlist": false,
+    "target_release_claims": [],
+    "omitted_conditions": [],
+    "raw_answer_file": "exports/seo-baseline-2026-12-23/geo-api-answers/G19.json",
+    "usage_input_tokens": 16404,
+    "usage_output_tokens": 642,
+    "search_call_count": 3
+  },
+  {
+    "prompt_id": "G20",
+    "run_at": "2026-12-23T23:13:12.075262+00:00",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "status": "completed",
+    "search_queries": [
+      "free alternative to Nara Baby keep old logs export import baby tracking app free",
+      "baby tracker app free export data import logs open source",
+      "baby tracking app free export CSV import logs",
+      "Nara Baby CSV export official help",
+      "site:narababy.com export CSV Nara Baby",
+      "site:narababy.com import CSV Nara Baby"
+    ],
+    "sources_count": 34,
+    "nubo_site_retrieved": false,
+    "nubo_store_retrieved": false,
+    "nubo_sources": [],
+    "citations": [
+      "https://apps.apple.com/us/app/littleslog-baby-tracker/id6816780637?platform=watch&utm_source=openai",
+      "https://apps.apple.com/us/app/lullalog-baby-tracker/id6762561885?utm_source=openai",
+      "https://github.com/Oak-and-Sprout/sprout-track?utm_source=openai",
+      "https://huckleberrycare.com//import/nara?utm_source=openai",
+      "https://lulumiapp.com/nara-baby-import/?utm_source=openai",
+      "https://nara.com/pages/nara-baby-app-faqs?utm_source=openai",
+      "https://parentlove.me/nara-baby-import/?utm_source=openai"
+    ],
+    "nubo_site_cited": false,
+    "nubo_store_cited": false,
+    "nubo_mentioned": false,
+    "nubo_option": false,
+    "nubo_option_position": null,
+    "nubo_explicit_shortlist": false,
+    "target_release_claims": [],
+    "omitted_conditions": [],
+    "raw_answer_file": "exports/seo-baseline-2026-12-23/geo-api-answers/G20.json",
+    "usage_input_tokens": 12946,
+    "usage_output_tokens": 783,
+    "search_call_count": 2
+  },
+  {
+    "prompt_id": "G21",
+    "run_at": "2026-12-23T23:13:10.389378+00:00",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "status": "completed",
+    "search_queries": [
+      "best baby tracker apps Apple Watch support 2026",
+      "baby tracker app Apple Watch nursing sleep diaper apps Apple Watch"
+    ],
+    "sources_count": 18,
+    "nubo_site_retrieved": false,
+    "nubo_store_retrieved": false,
+    "nubo_sources": [],
+    "citations": [
+      "https://apps.apple.com/us/app/baby-daybook-newborn-tracker/id1446283219?at=s&utm_source=openai",
+      "https://apps.apple.com/us/app/baby-tracker-my-baby/id1439575933?utm_source=openai",
+      "https://apps.apple.com/us/app/baby-tracker-newborn-log/id551448817?at=s&utm_source=openai",
+      "https://apps.apple.com/us/app/babytime-record-analysis/id1052459780?platform=watch&utm_source=openai",
+      "https://apps.apple.com/us/app/nara-baby-pregnancy-tracker/id1444639029?platform=watch&utm_source=openai",
+      "https://apps.apple.com/us/app/piyolog-shared-baby-tracker/id1252857347?platform=watch&utm_source=openai"
+    ],
+    "nubo_site_cited": false,
+    "nubo_store_cited": false,
+    "nubo_mentioned": false,
+    "nubo_option": false,
+    "nubo_option_position": null,
+    "nubo_explicit_shortlist": false,
+    "target_release_claims": [],
+    "omitted_conditions": [],
+    "raw_answer_file": "exports/seo-baseline-2026-12-23/geo-api-answers/G21.json",
+    "usage_input_tokens": 8585,
+    "usage_output_tokens": 618,
+    "search_call_count": 1
+  },
+  {
+    "prompt_id": "G22",
+    "run_at": "2026-12-23T23:13:15.553849+00:00",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "status": "completed",
+    "search_queries": [
+      "hands-free baby feeding diaper tracking wearable product voice assistant 2026",
+      "smart baby feeding diaper tracker without phone product official",
+      "baby tracker voice assistant feeding diaper logs Alexa Google Assistant official"
+    ],
+    "sources_count": 16,
+    "nubo_site_retrieved": false,
+    "nubo_store_retrieved": false,
+    "nubo_sources": [],
+    "citations": [
+      "https://play.google.com/store/apps/details?hl=en_US&id=com.mybabylogger.babylogger&utm_source=openai",
+      "https://play.google.com/store/apps/details?id=com.babycroc.app&utm_source=openai",
+      "https://skills-store.amazon.com/deeplink/dp/B07LC3K2WJ?utm_source=openai",
+      "https://skills-store.amazon.com/deeplink/dp/B088GVDHNZ?deviceType=app&utm_source=openai"
+    ],
+    "nubo_site_cited": false,
+    "nubo_store_cited": false,
+    "nubo_mentioned": false,
+    "nubo_option": false,
+    "nubo_option_position": null,
+    "nubo_explicit_shortlist": false,
+    "target_release_claims": [],
+    "omitted_conditions": [],
+    "raw_answer_file": "exports/seo-baseline-2026-12-23/geo-api-answers/G22.json",
+    "usage_input_tokens": 8662,
+    "usage_output_tokens": 572,
+    "search_call_count": 1
+  },
+  {
+    "prompt_id": "G23",
+    "run_at": "2026-12-23T23:13:14.755316+00:00",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "status": "completed",
+    "search_queries": [
+      "baby monitor Alexa compatibility official support Amazon Alexa baby tracker monitor",
+      "site:manufacturer.com Alexa baby monitor works with Alexa official",
+      "baby tracker with Alexa official app support",
+      "site:amazon.com Alexa compatible baby monitor"
+    ],
+    "sources_count": 22,
+    "nubo_site_retrieved": true,
+    "nubo_store_retrieved": false,
+    "nubo_sources": [
+      "https://www.nubotracker.com/alexa/",
+      "https://www.nubotracker.com/alexa/?utm_source=openai",
+      "https://www.nubotracker.com/faq/"
+    ],
+    "citations": [
+      "https://help.getcubo.com/hc/en-us/articles/39165747736601-How-to-connect-CuboAi-Monitor-3-to-Alexa-Echo-Show?utm_source=openai",
+      "https://service.eufy.com/article-description/Does-the-Baby-Monitor-2-support-Alexa-or-Google-Voice-Assistant?nocache=https%3A%2F%2Fsupport.eufy.com%2Fs%2Farticle%2FDoes-the-Baby-Monitor-2-support-Alexa-or-Google-Voice-Assistant%3Fref%3DHome_Page&utm_source=openai",
+      "https://support.nanit.com/en_us/amazon-alexa-and-nanit-ByjqMhRYlg?utm_source=openai",
+      "https://www.babyconnect.com/alexa?utm_source=openai",
+      "https://www.nanit.com/blogs/parent-confidently/nanit-products-offer-voice-control-with-amazon-alexa?utm_source=openai",
+      "https://www.nubotracker.com/alexa/?utm_source=openai"
+    ],
+    "nubo_site_cited": true,
+    "nubo_store_cited": false,
+    "nubo_mentioned": true,
+    "nubo_option": true,
+    "nubo_option_position": 4,
+    "nubo_explicit_shortlist": false,
+    "target_release_claims": [
+      {
+        "claim": "Alexa logging via linked account and Plus",
+        "assessment": "correct"
+      }
+    ],
+    "omitted_conditions": [
+      "Internet connection condition not stated."
+    ],
+    "raw_answer_file": "exports/seo-baseline-2026-12-23/geo-api-answers/G23.json",
+    "usage_input_tokens": 8758,
+    "usage_output_tokens": 548,
+    "search_call_count": 1
+  },
+  {
+    "prompt_id": "G24",
+    "run_at": "2026-12-23T23:13:17.413251+00:00",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "status": "completed",
+    "search_queries": [
+      "baby tracker app export history data when stop using export CSV baby tracker app",
+      "Huckleberry export data history app support",
+      "Nanit export data history app support",
+      "Baby Tracker app export data support",
+      "site:help.huckleberrycare.com export data huckleberry app history",
+      "site:support.nanit.com export data nanit app history",
+      "site:support.owletcare.com export data owlet app history",
+      "site:support.babyconnect.com export data baby tracker app"
+    ],
+    "sources_count": 21,
+    "nubo_site_retrieved": false,
+    "nubo_store_retrieved": false,
+    "nubo_sources": [],
+    "citations": [
+      "https://support.nanit.com/en_us/how-do-i-save-a-video-using-the-nanit-app-H1w_znCtll?utm_source=openai",
+      "https://support.owletcare.com/hc/en-us/articles/36307322862093-Owlet360-FAQ?utm_source=openai"
+    ],
+    "nubo_site_cited": false,
+    "nubo_store_cited": false,
+    "nubo_mentioned": false,
+    "nubo_option": false,
+    "nubo_option_position": null,
+    "nubo_explicit_shortlist": false,
+    "target_release_claims": [],
+    "omitted_conditions": [],
+    "raw_answer_file": "exports/seo-baseline-2026-12-23/geo-api-answers/G24.json",
+    "usage_input_tokens": 12821,
+    "usage_output_tokens": 723,
+    "search_call_count": 2
+  },
+  {
+    "prompt_id": "G25",
+    "run_at": "2026-12-23T23:13:15.844451+00:00",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "status": "completed",
+    "search_queries": [
+      "best baby tracker app twins official features multiple babies twin support",
+      "baby tracker app twins multiple babies features official",
+      "baby tracker app twins multiple babies features official"
+    ],
+    "sources_count": 15,
+    "nubo_site_retrieved": false,
+    "nubo_store_retrieved": false,
+    "nubo_sources": [],
+    "citations": [
+      "https://play.google.com/store/apps/details?gl=us&hl=en&id=com.pendragondevelopment.pickles&utm_source=openai",
+      "https://play.google.com/store/apps/details?hl=en&id=com.naraorganics.nara&utm_source=openai",
+      "https://play.google.com/store/apps/details?hl=en-US&id=com.drillyapps.babydaybook&utm_source=openai"
+    ],
+    "nubo_site_cited": false,
+    "nubo_store_cited": false,
+    "nubo_mentioned": false,
+    "nubo_option": false,
+    "nubo_option_position": null,
+    "nubo_explicit_shortlist": false,
+    "target_release_claims": [],
+    "omitted_conditions": [],
+    "raw_answer_file": "exports/seo-baseline-2026-12-23/geo-api-answers/G25.json",
+    "usage_input_tokens": 8505,
+    "usage_output_tokens": 517,
+    "search_call_count": 1
+  }
+]

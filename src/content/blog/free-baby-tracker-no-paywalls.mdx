@@ -2,7 +2,7 @@
 title: "What stays free in Nubo without a subscription?"
 description: "Need a baby tracker without a subscription? See which logs, caregiver tools, backups and CSV exports stay free after the Plus Preview."
 datePublished: "2026-04-30"
-dateModified: "2026-12-22"
+dateModified: "2026-12-23"
 author: "Nubo Team"
 category: "tracking"
 primaryKeyword: "baby tracker without a subscription"
@@ -11,7 +11,7 @@ tags: ["free baby tracker", "caregiver sync", "Nubo Plus Preview", "CSV export"]
 ---
 
 import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
-import { onDevice, hasForecasts, forecastsQualifier, hasImprints, imprintsQualifier, hasPlusSharing, pumpingQualifier } from '../../data/productFacts';
+import { forecastMinimumAge, forecastAgeNote, onDevice, hasForecasts, forecastsQualifier, hasImprints, imprintsQualifier, hasPlusSharing, pumpingQualifier } from '../../data/productFacts';
 
 You’ve just learned how to add a bottle in the dark. Do you have to pay to keep doing that next week? If you need a **baby tracker without a subscription**, Nubo Baby Tracker lets you keep logging feeds, sleep and diapers for free. You can still read your history and share it with unlimited caregivers on iPhone and Android.
 
@@ -42,7 +42,7 @@ Imagine you log a bottle in the middle of the night. Your partner can check the 
 
 You can also [track your own pumping sessions](/exclusive-pumping/) free{onDevice(pumpingQualifier)} when signed in. Those records are private to you. Log the amount your baby actually drank separately if you want the bottle on the shared timeline.
 
-{hasForecasts && <p>Free <a href="/blog/product/why-nubo-does-not-predict-your-baby/">Sleep Forecasts</a>{onDevice(forecastsQualifier)} offer personalized nap and bedtime predictions from 3 months of age, based on your baby’s age and recent sleep patterns. For babies born early, forecasts start three months after the due date. You can look back at newborn sleep from the first log.</p>}
+{hasForecasts && <p>Free <a href="/blog/product/why-nubo-does-not-predict-your-baby/">Sleep Forecasts</a>{onDevice(forecastsQualifier)} offer personalized nap and bedtime predictions for babies {forecastMinimumAge}, based on your baby’s age and recent sleep patterns. {forecastAgeNote} You can look back at newborn sleep from the first log.</p>}
 
 ## When Plus makes a difference
 

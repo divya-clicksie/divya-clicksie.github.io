@@ -14,7 +14,7 @@ const scenes = [
   { id: 'quick', parent: 'Mom', label: 'Free timer · Colorful mode with Plus', quote: 'I tap Left to start nursing, then Right when we switch sides.', alt: 'The nursing timer runs on the left, then on the right. Ella nurses for 8 minutes on the left and 6 on the right, 14 minutes in all.' },
   { id: 'lock', parent: 'Dad', label: 'Live Activities preview · Plus', quote: 'She finished nursing 46 minutes ago. I didn’t even have to unlock my phone.', alt: 'At 3 AM, Dad’s Lock Screen shows that Ella finished nursing at 2:14 AM, had a diaper change at 2:30 AM and has been asleep for 15 minutes since 2:45 AM.' },
   { id: 'pump', parent: 'Mom', label: 'Private pumping', quote: 'My pumping sessions stay private.', alt: 'The private Pumping Tracker has Combined selected. Each bar shows both pumped and collected milk.' },
-  { id: 'sitter', parent: 'Mom', label: 'Free temporary access', quote: 'I can invite Grandma for the weekend or a sitter for a few hours.', alt: 'Mom chooses Temporary access for four hours and shares the last 24 hours of logs. After four hours, she opens Nubo online to remove the sitter.' },
+  { id: 'sitter', parent: 'Mom', label: 'Free temporary access', quote: 'I can invite Grandma for the weekend or a sitter for a few hours.', alt: 'Mom chooses Temporary access for four hours and shares the last 24 hours of logs. After four hours, Nubo automatically removes the sitter’s access.' },
 ];
 
 const screens = [...scenes.filter(scene => scene.id !== 'journal'), ...journalViews];

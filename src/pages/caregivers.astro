@@ -32,7 +32,7 @@ const syncedBottle = { ...media['handoff-partner'], alt: 'On Grandma’s Android
       </div>
       <div class="intro">
         <h1>Can we both log feeds on different phones?</h1>
-        <p class="lead">Yes. You can share a log for free, even if you have an iPhone and Grandma has an Android phone. Once your phones sync, she’ll see the bottle you logged at <strong>2:14&nbsp;AM</strong> and can take the next feed while you sleep.</p>
+        <p class="lead">Yes. Nubo is a free shared baby tracker for iPhone and Android. Once your phones sync, Grandma can see the bottle you logged at <strong>2:14&nbsp;AM</strong> and take the next feed while you sleep.</p>
         <div class="bottles">
           <figure>
             <figcaption>Your iPhone</figcaption>
@@ -43,7 +43,11 @@ const syncedBottle = { ...media['handoff-partner'], alt: 'On Grandma’s Android
             <img {...syncedBottle} sizes={entrySize} loading="lazy" />
           </figure>
         </div>
-        <p class="setup">Invite as many caregivers as you like. Everyone signs in separately and needs an internet connection to sync.</p>
+        <div class="setup" id="caregiver-log-attribution">
+          <h2>Who last updated the bottle entry?</h2>
+          <p>{productFacts.caregiverAttribution.benefit}</p>
+          <p>Invite as many caregivers as you like. Everyone signs in separately and needs an internet connection to sync.</p>
+        </div>
         <p class="free">All you need is the free Nubo app.</p>
         <StoreLinks placement="hero" />
       </div>
@@ -62,12 +66,13 @@ const syncedBottle = { ...media['handoff-partner'], alt: 'On Grandma’s Android
 
     <section class="container pair temporary" id="temporary-caregiver-access" aria-labelledby="temporary-title">
       <div class="story">
-        <p class="kicker">Free on iPhone and Android</p>
-        <h2 id="temporary-title">Temporary Caregiver Access</h2>
-        <p>Your sitter may need to know when your baby last ate. You decide whether to share earlier logs. Choose <strong>Temporary</strong> and set the duration before showing the QR code.</p>
+        <p class="kicker">Temporary Caregiver Access · Free on iPhone and Android</p>
+        <h2 id="temporary-title">Can a sitter log feeds without seeing the full history?</h2>
+        <p>Yes. {productFacts.caregiverHistory.benefit}</p>
       </div>
       <div class="story">
-        <p>On iPhone, leave <strong>Share logs from the last 24 hours</strong> on to include recent feeds, naps and diaper changes. Turn it off to share only new entries.</p>
+        <p>Choose <strong>Temporary</strong> and set how long your sitter needs access before showing the QR code.</p>
+        <p>On iPhone, leave <strong>Share logs from the last 24 hours</strong> on so your sitter can check the last bottle. Turn it off to share only new entries. Your sitter can log the next bottle either way.</p>
         <p>{productFacts.temporaryCaregiverAccess.caveat}</p>
       </div>
     </section>
@@ -84,7 +89,6 @@ const syncedBottle = { ...media['handoff-partner'], alt: 'On Grandma’s Android
                 <summary>Choose what a caregiver sees</summary>
                 <p>In <strong>Caregivers</strong>, select the person and open <strong>Sharing and access</strong>. Under <strong>Nursing logged by others</strong>, choose <strong>Hide details</strong> or <strong>Show details</strong>.</p>
               </details>
-              <p>This setting changes what the sitter sees in Nubo. The full record can still sync to their phone.</p>
             </>
           ) : (
             <>
@@ -174,6 +178,8 @@ const syncedBottle = { ...media['handoff-partner'], alt: 'On Grandma’s Android
   .bottles figcaption { margin-bottom: .375rem; }
   figure img { width: 100%; }
   .setup { border-top: 1px solid var(--color-border); padding-top: 1rem; }
+  .setup h2 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -.015em; }
+  .setup p { margin-top: .5rem; }
   .free { margin-block: 1rem .625rem; max-width: 51ch; }
   nav {
     display: flex;

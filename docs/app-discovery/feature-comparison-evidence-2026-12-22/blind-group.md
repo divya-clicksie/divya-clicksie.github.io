@@ -1,5 +1,7 @@
 # Independent search comparison: nappi, Robin Baby, Huckleberry, Nubo Baby Tracker
 
+> Product policy update (December 23, 2026): Nubo Sleep Forecasts now use a minimum age of 3 months with no upper age limit in the planned app release. Earlier ranges in this dated research record are superseded.
+
 > Research appendix. This is the agent’s independent record of the public evidence it retrieved, including older snapshots and unresolved facts. The [consolidated report](../feature-comparison-audit-2026-12-22.md) reconciles conflicting sources and includes additional cross-checks.
 
 Research date: 2026-12-22 UTC. U.S. prices when identified. Web sources only. This is a two-stage observation of what a parent asking for an app comparison might see. The first stage preserves search-result evidence as returned, with no later knowledge imported into it.

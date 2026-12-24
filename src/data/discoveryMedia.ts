@@ -51,7 +51,6 @@ export const media = {
   'watch-log': screen('watch-log', 416, 496, 'Nubo on Apple Watch shows the last formula feed, a Log formula button and Saved on iPhone.'),
   'watch-diaper': screen('watch-diaper', 416, 496, 'The last diaper change was 56 minutes ago. Pee and Poop are the two logging options.'),
   'sleep-window': card('sleep-window', 436, 'Example Sleep Forecast. Sleep likely around 11:55 AM. Wind down around 11:45 AM.'),
-  'sleep-waiting': card('sleep-waiting', 420, 'Sleep Forecasts asks for a few more days of sleep logs to find a pattern.'),
   'voice-examples': screen('voice-examples', 640, 954, 'Voice review cards for a one-hour nap, a two-ounce bottle of pumped milk, a diaper change and an observation.'),
   'handoff-owner': card('handoff-owner', 319, 'On your iPhone, a 3 oz bottle logged at 2:14 AM.'),
   'handoff-partner': card('handoff-partner', 319, 'On your partner’s Android phone, the same 3 oz bottle at 2:14 AM.'),

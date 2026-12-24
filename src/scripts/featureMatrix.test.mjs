@@ -42,3 +42,24 @@ test('new comparison rows show the same Nubo plan as the feature directory', () 
   assert.equal(rows.find(row => row.label === 'Multi-activity timeline chart').plans.nubo, 'paid');
   assert.equal(rows.find(row => row.label === 'Wear OS smartwatch logging').plans.nubo, 'planned');
 });
+
+test('high-intent free features agree in the app directory and comparison matrix', () => {
+  const decisions = [
+    ['Natural-language voice logging', 'voice'],
+    ['Unlimited caregiver invites', 'family-sharing'],
+    ['Caregiver-specific log attribution', 'caregiver-log-attribution'],
+    ['Temporary Caregiver Access', 'temporary-caregiver-access'],
+    ['Caregiver logging with limited history', 'caregiver-logging-limited-history'],
+    ['Private pumping', 'private-pumping'],
+    ['Personalized nap and bedtime predictions (Sleep Forecasts)', 'sleep-forecasts'],
+    ['Apple Watch logging', 'watch'],
+    ['CSV export', 'csv-export'],
+  ];
+  for (const [label, id] of decisions) {
+    const row = rows.find(feature => feature.label === label);
+    const entry = features.find(feature => feature.id === id);
+    assert.ok(row && entry, label);
+    assert.ok(entry.benefits.some(([plan]) => plan === 'Free'), label);
+    assert.equal(row.plans.nubo, 'free', label);
+  }
+});

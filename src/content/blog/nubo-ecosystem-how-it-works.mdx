@@ -2,7 +2,7 @@
 title: "How Nubo Baby Tracker works across a family’s day"
 description: "Follow a bottle from voice review to a partner’s timeline. See when Quick Log, Apple Watch, Nubo Remote or Alexa might suit your family."
 datePublished: "2026-03-30"
-dateModified: "2026-12-22"
+dateModified: "2026-12-23"
 author: "Nubo Team"
 category: "product"
 primaryKeyword: "how Nubo Baby Tracker works"
@@ -13,7 +13,7 @@ tags: ["Nubo Baby Tracker", "Quick Log", "Apple Watch", "Nubo Remote", "Alexa", 
 import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
 import WatchPreview from '../../components/WatchPreview.astro';
 import { media } from '../../data/discoveryMedia';
-import { onDevice, hasImprints, imprintsQualifier, hasForecasts, forecastsQualifier, pumpingQualifier } from '../../data/productFacts';
+import { forecastMinimumAge, forecastAgeNote, onDevice, hasImprints, imprintsQualifier, hasForecasts, forecastsQualifier, pumpingQualifier } from '../../data/productFacts';
 
 The bottle was yours. The next shift is your partner’s. Neither of you wants to talk at 3 a.m. A single feed can show you **how Nubo Baby Tracker works**. One person saves it and the other can check it on their own phone after sync.
 
@@ -42,7 +42,7 @@ On a compatible iPhone, [Nubo Plus Live Activities](/blog/caregiver/baby-care-at
 
 ## On a walk, use your wrist or your phone
 
-If your phone is at the bottom of a bag, a compatible [Apple Watch paired with your iPhone](/app/#watch) lets you log from your wrist for free. On Android you can use Quick Log or voice, and check recent care with a Home Screen widget.
+If your phone is at the bottom of a bag, a compatible [Apple Watch paired with your iPhone](/app/#watch) lets you log from your wrist for free. On iPhone and Android, you can use Quick Log or voice and check recent care with a free Home Screen widget.
 
 <FeatureDemo art="watch" title="On the walk" caption="Choose Bottle or Diaper to see what you could log from a paired Apple Watch while your iPhone stays in the bag.">
   <WatchPreview />
@@ -56,7 +56,7 @@ Tap Sleep in the app when the nap starts and stop it when the baby wakes. If a p
 
 The Remote saves the press time. It sends the event to a nearby paired phone over Bluetooth. An internet connection then lets the app share it with other caregivers. If the only paired phone is out for the afternoon, the entry can wait for its return. [See how the Remote syncs](/blog/product/nubo-bluetooth-sync/).
 
-{hasForecasts && <p>If you’d like a <a href="/app/#sleep">Sleep Forecast</a>{onDevice(forecastsQualifier)}, stop Sleep yourself in Quick Actions on that phone when the baby wakes. Free personalized nap and bedtime predictions use your baby’s age and recent sleep patterns and are available from 3 months of age, or three months after the due date for a baby born early.</p>}
+{hasForecasts && <p>Free <a href="/app/#sleep-forecasts">Sleep Forecasts</a>{onDevice(forecastsQualifier)} use your baby’s age and recent sleep history to estimate the next nap or bedtime. They’re available for babies {forecastMinimumAge}. {forecastAgeNote}</p>}
 
 ## During dinner, ask Alexa
 

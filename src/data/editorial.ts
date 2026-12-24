@@ -1,6 +1,6 @@
 import type { CollectionEntry } from 'astro:content';
 import type { EditorialArt } from './editorialMedia';
-import { forecastsQualifier, hasForecasts, pumpingQualifier } from './productFacts';
+import { forecastMinimumAge, forecastsQualifier, hasForecasts, pumpingQualifier } from './productFacts';
 
 export type Post = CollectionEntry<'blog'>;
 export type Guide = CollectionEntry<'guides'>;
@@ -136,7 +136,7 @@ export function postData(post: Post): Post['data'] {
   return {
     ...post.data,
     title: 'How Nubo predicts naps and bedtime with Sleep Forecasts',
-    description: `Learn how free personalized nap and bedtime predictions work ${forecastsQualifier || 'in Nubo'} from 3 months of age using your baby’s age and recent sleep patterns.`,
+    description: `Learn how free personalized nap and bedtime predictions work ${forecastsQualifier || 'in Nubo'} for babies ${forecastMinimumAge} using your baby’s age and recent sleep patterns.`,
     excerpt: `A personalized Sleep Forecast ${forecastsQualifier || 'in Nubo'} gives you time to get ready for the next nap or bedtime.`,
     tags: ['Nubo Sleep Forecasts', 'nap predictions', 'bedtime predictions', 'sleep history', 'baby sleep tracker'],
   };
@@ -196,7 +196,7 @@ const thumbnails: Partial<Record<string, ArticleCover>> = {
   'free-nara-baby-alternative': feedThumbnail('plus-team'),
   'free-nighp-baby-tracker-alternative': feedThumbnail('preferences'),
   'how-many-hours-should-newborn-sleep': { src: '/images/feed/live-wallpaper-400.webp' },
-  'iphone-home-screen-widgets': feedThumbnail('widget-home'),
+  'home-screen-widgets': feedThumbnail('widget-home'),
   'is-my-newborn-eating-enough': feedThumbnail('milk-stats'),
   'newborn-diaper-output-normal': feedThumbnail('diapers'),
   'newborn-feeding-schedule': feedThumbnail('reminders'),
@@ -307,7 +307,7 @@ const articleCards: Record<string, string | undefined> = {
   'pumping-tracker-private-data': 'Who can see your pumping log? A private 4 oz pump session and a shared 3 oz bottle appear separately.',
   'returning-to-work-baby-caregiver-handoff': 'A handoff sheet for your first day back. An example handoff sheet lists a feed, diaper change and nap.',
   'screen-free-baby-tracking-clinical-guidance': 'Watching for your baby’s cues. A parent holds a baby close.',
-  'sleep-forecasts': 'How Nubo Sleep Forecasts work. An example wind-down estimate follows a logged wake with enough prior history.',
+  'sleep-forecasts': 'How Nubo uses your baby’s age and recent sleep history to estimate when to wind down for the next nap or bedtime.',
   'smart-averages-baby-tracking': 'A missed day in your baby’s feeding average. A sample log has no entries on Wednesday and just one bottle on Thursday.',
   'track-feeding-sleep-diapers-first-12-weeks': 'Feeds, sleep and diapers in the first 12 weeks. The sample log shows a bottle at 2:14 AM and a diaper change at 2:30 AM.',
   'vaccine-tracker-immunization-record': 'A vaccine log alongside the official record. A checklist for comparing a personal entry with the visit record.',

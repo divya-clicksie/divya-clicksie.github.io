@@ -1,4 +1,4 @@
-import { available, productFacts, type Capability } from './productFacts';
+import { attributionAliases, available, caregiverHistoryAliases, productFacts, type Capability } from './productFacts';
 import { comparisons, offers, rivals, type App, type Rival } from './competitorFacts';
 
 export const apps: App[] = ['nubo', ...rivals];
@@ -7,7 +7,7 @@ export const appName = (app: App) => app === 'nubo' ? 'Nubo' : comparisons[app].
 export const reviewed = '2026-12-22';
 export const comparisonHeading = 'Best baby tracker apps for 2027';
 export const recommendation = 'Nubo is our pick for families who want to share a baby log for free.';
-export const privacyDefinitions = '“Private logs” means you can keep entries on one phone without cloud sync. In Nubo, private pumping requires sign-in. Private nursing lets the profile owner hide time per side from selected caregivers for sessions logged by others. Total time stays visible and records can still sync.';
+export const privacyDefinitions = '“Private logs” means you can keep entries on one phone without cloud sync. In Nubo, private pumping requires sign-in. Private nursing lets the profile owner hide time per side from selected caregivers for sessions logged by others. Total time stays visible.';
 
 export const paidPlans = {
   nubo: { name: 'Plus', monthly: offers.nubo.monthly, yearly: offers.nubo.yearly, lifetime: `${offers.nubo.remote} (with Remote)` },
@@ -116,9 +116,13 @@ export const groups: Group[] = [
     id: 'sharing', title: 'Sharing with caregivers',
     features: [
       row('Separate caregiver logins', 'sync', 'unavailable', 'paid', 'unavailable'),
+      row(productFacts.caregiverAttribution.name, 'caregiverAttribution', 'unknown', 'unknown', 'unknown',
+        { anchor: 'caregiver-log-attribution', aliases: attributionAliases }),
       row('Unlimited caregiver invites', 'sync', 'unavailable', 'paid', 'unavailable'),
       row('Shared timers across caregiver devices', 'sync', 'free', 'paid', 'free', { anchor: 'shared-timers', aliases: 'start stop shared timer cross device' }),
       row('Temporary Caregiver Access', 'temporaryCaregiverAccess', 'unavailable', 'unlisted', 'unavailable', { aliases: 'expiring caregiver invites babysitter time limited sitter' }),
+      row(productFacts.caregiverHistory.name, 'caregiverHistory', 'unknown', 'unknown', 'unknown',
+        { anchor: 'caregiver-logging-limited-history', aliases: `${caregiverHistoryAliases} last 24 hours` }),
       row('Remove an individual caregiver’s access', 'sync', 'unavailable', 'paid', 'free', { aliases: 'revoke caregiver permissions' }),
       row('Rolling 24-hour caregiver handoff summary', 'quickLog', 'unavailable', 'unavailable', 'unavailable', { aliases: 'last 24 hours recent care catch up last feed' }),
       row('Read in-app caregiver messages', 'free', 'unlisted', 'unlisted', 'unlisted', { aliases: 'in app messaging read caregiver notes' }),

@@ -19,6 +19,12 @@ const both: Verification = { ios: 'listed', android: 'listed' };
 const released: Verification = { ios: 'release', android: 'release' };
 const iphone: Verification = { ios: 'listed', android: 'unsupported' };
 
+export const forecastMinimumAge = '3 months and older';
+export const forecastAgeNote = 'For babies born early, forecasts start three months after the due date.';
+export const productFactsReviewed = '2026-12-23';
+export const attributionAliases = 'individual caregiver tracking caregiver activity attribution who logged an event who last added edited deleted a log entry';
+export const caregiverHistoryAliases = 'log-only caregiver role logging only limited history access sitter babysitter nanny without full prior history';
+
 // Keep one independent platform decision for artwork and Plus export options.
 const imprints: Verification = { ...released };
 
@@ -64,13 +70,22 @@ export const productFacts = {
     'Backup is separate from caregiver sync.', 'Backup settings and Free plan', released),
   sync: feature('Caregiver sync', 'Invite unlimited caregivers on iPhone and Android.', 'Free',
     'Sign in, accept the invitation and connect to sync the shared timeline.', 'US store descriptions and caregiver plan', both),
+  caregiverAttribution: feature('Caregiver-specific log attribution',
+    'Nubo records who last added, edited or deleted an entry in your baby’s shared log.', 'Free',
+    '', 'Most recent action confirmed by the product owner', released),
+  caregiverListPrivacy: feature('Caregiver list privacy',
+    'Only the primary caregiver (the profile owner) can see the caregiver list. Invited caregivers can log and review the baby’s shared care records without seeing who else has access.', 'Free',
+    'Record visibility depends on each caregiver’s sharing access.', 'Caregiver list visibility confirmed by the product owner', released),
   temporaryCaregiverAccess: feature('Temporary Caregiver Access',
-    'Invite a babysitter for the evening or grandparents for the weekend. Choose whether to share full history or just the recent logs (last 24 hours). Choose how long they have access, a couple of hours to two days.', 'Free',
-    'When time is up, the caregiver access is automatically revoked.', 'Temporary caregiver access on iPhone and Android', released),
+    'Invite a babysitter for the evening or grandparents for the weekend. Choose how long they have access, from a couple of hours to two days.', 'Free',
+    'When time is up, Nubo automatically removes the caregiver’s access.', 'Temporary caregiver access on iPhone and Android', released),
+  caregiverHistory: feature('Caregiver logging with limited history',
+    'Both ongoing and temporary caregivers can log care and see new shared entries. Ongoing access includes your baby’s full shared history. With temporary access, you can share the last 24 hours of logs or no earlier entries.', 'Free',
+    '', 'Caregiver access confirmed by the product owner and the sharing settings', released),
   handoff: feature('Caregiver handoff', 'When you take over, check Quick Actions for the latest feed, nap and diaper change after sync. Read Caregiver Messages for important updates.', 'Mixed',
     'Live Activities require a compatible iPhone. Sending messages requires Plus for the profile owner.', 'Quick Actions, Live Activities and Caregiver Messages', released),
-  pumping: feature('Private pumping', 'Track pumping sessions and milk output in your own account.', 'Free',
-    'Sign in first. A bottle your baby drinks is a separate shared entry.', 'Pumping access policy and iPhone release notes',
+  pumping: feature('Private pumping', 'Track pumping sessions and milk collection separate from the shared baby timeline. These records stay private and are not shared with anyone.', 'Free',
+    '', 'Pumping access policy and iPhone release notes',
     { ios: 'listed', android: 'release' }),
   nursing: feature('Nursing details', 'Choose which caregivers see time on each side for nursing logged by others.', 'Free',
     'The profile owner sets access. Total time stays visible.', 'Sharing Access policy',
@@ -87,8 +102,8 @@ export const productFacts = {
     { ios: 'unconfirmed', android: 'unsupported' }),
   alexa: feature('Alexa', 'Log through the Nubo skill on an Alexa device.', 'Plus',
     'Link your account and stay connected. Alexa uses Amazon’s service.', 'Skill setup and Plus feature checks', released),
-  forecasts: feature('Sleep Forecasts', 'Nubo offers personalized nap and bedtime predictions from 3 months of age. Sleep Forecasts use your baby’s age and recent sleep patterns to estimate the next sleep and when to wind down.', 'Free',
-    'For babies born early, forecasts start three months after the due date.', 'Sleep Forecasts eligibility and wake rules',
+  forecasts: feature('Sleep Forecasts', `Nubo offers personalized nap and bedtime predictions for babies ${forecastMinimumAge}. Sleep Forecasts use your baby’s age and recent sleep history to estimate the next sleep and when to wind down.`, 'Free',
+    forecastAgeNote, 'Sleep Forecasts eligibility',
     released),
   sleepHistory: feature('Sleep history', 'Look back at naps and time awake between logged sleeps.', 'Free',
     'Gaps reflect logged sleep sessions.', 'US store release notes', both),
@@ -137,8 +152,8 @@ export const productFacts = {
   activityUpdates: feature('Android activity updates', 'Follow active timers in Android notifications.', 'Free',
     'The Android release switch is off.', 'Android activity updates and notification settings',
     { ios: 'unsupported', android: 'unconfirmed' }),
-  widgets: feature('Home Screen widgets', 'Check recent care from your Home Screen.', 'Free',
-    'Available widgets depend on your phone.', 'Widget setup and release configuration', released),
+  widgets: feature('Home Screen widgets', 'Check the last feed from your Home Screen or use a widget shortcut to log feeds, sleep, diapers and activities.', 'Free',
+    '', 'Widget setup and release configuration', released),
   milestones: feature('Milestones', 'Keep track of firsts as your baby grows.', 'Free',
     'Add notes to remember the details.', 'Milestone screens', released),
   allergenLog: feature('Allergen journal', 'Log foods and add observations.', 'Free',
@@ -151,7 +166,7 @@ export const productFacts = {
     'The schedule applies only to Nubo on this phone.', 'Appearance preferences', released),
   colorfulMode: feature('Colorful mode', 'Feeds, naps and diaper changes each have their own color, so you can spot the last nap without reading every entry.', 'Plus',
     'Standard dark mode remains free.', 'Appearance preferences', released),
-  preview: feature('Plus Preview', 'Eligible families can explore Plus for 14 days without subscribing.', 'Mixed',
+  preview: feature('Plus Preview', 'Eligible families can try Plus for 14 days with a one-time Preview, without subscribing.', 'Mixed',
     'The preview can start when you create a profile for a baby who has arrived or confirm their arrival. Existing Plus access or a paired Remote can affect eligibility. Earlier previews may last seven days. Free tracking continues without a charge.', 'Promotional preview activation and expiry', released),
   remote: feature('Nubo Remote', 'Log with dedicated buttons and sync by Bluetooth near a paired phone.', 'Remote',
     'Sold separately. Nubo Plus is included for the life of the Remote. Each paired phone keeps Plus with at least one Bluetooth connection every 30 days. The Remote reconnects automatically in the background when nearby.', 'Remote setup and device entitlement window', released),
@@ -210,7 +225,7 @@ export const intelligenceFeatures = [
   },
   ...(hasForecasts ? [{
     name: `Sleep forecasting${onDevice(forecastsQualifier)}`,
-    detail: 'After you stop the Sleep timer, Nubo can suggest when to wind down for the next sleep, whether it is a nap or bedtime, based on your baby’s age and recent sleep patterns.',
+    detail: 'Nubo uses your baby’s age and recent sleep history to estimate the next nap or bedtime and suggest when to wind down.',
   }] : []),
   {
     name: 'On-device voice logging',

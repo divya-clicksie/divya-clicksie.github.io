@@ -2,7 +2,7 @@
 title: "Newborn wake windows by age and how to count them"
 description: "Count from waking to the next sleep, including feeds and changes. Compare broad age ranges with your own baby’s cues and see a worked example."
 datePublished: "2026-01-05"
-dateModified: "2026-12-22"
+dateModified: "2026-12-23"
 author: "Nubo Team"
 category: "sleep"
 primaryKeyword: "newborn wake windows"
@@ -11,7 +11,7 @@ tags: ["newborn wake windows", "wake windows by age", "sleep cues", "sleep histo
 ---
 
 import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
-import { onDevice, hasForecasts, forecastsQualifier } from '../../data/productFacts';
+import { forecastMinimumAge, forecastAgeNote, onDevice, hasForecasts, forecastsQualifier } from '../../data/productFacts';
 
 The feed took 25 minutes. Then there was a change of clothes, a second diaper and a yawn. Is it already time to think about another nap?
 
@@ -61,6 +61,6 @@ If the only question at shift change is “When did she wake?”, one time is en
 
 To compare mornings, check the end of each first nap and the start of the next one. Read those times beside what you remember. A visitor, a long feed or a missed entry can change what a gap means. If bedtime has changed too, the [guide to sleep regressions](/blog/sleep/baby-sleep-regressions-every-age/) has questions to help you compare nights as your baby grows.
 
-{hasForecasts && <><p>For a newborn, Nubo shows sleep history. Free <a href="/blog/product/why-nubo-does-not-predict-your-baby/">Sleep Forecasts</a>{onDevice(forecastsQualifier)} offer personalized nap and bedtime predictions from 3 months of age, or three months after the due date for a baby born early.</p><p>The forecasts use your baby’s age and recent sleep patterns to estimate when to wind down.</p></>}
+{hasForecasts && <><p>For a newborn, Nubo shows sleep history. Free <a href="/blog/product/why-nubo-does-not-predict-your-baby/">Sleep Forecasts</a>{onDevice(forecastsQualifier)} offer personalized nap and bedtime predictions for babies {forecastMinimumAge}. {forecastAgeNote}</p><p>The forecasts use your baby’s age and recent sleep patterns to estimate when to wind down.</p></>}
 
 You can also skip the math. If your baby is ready to settle right after a feed, leave play for another time. Here’s what a [flexible eat, play, sleep routine](/blog/sleep/eat-play-sleep-routine-newborns/) can look like.

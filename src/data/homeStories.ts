@@ -1,6 +1,6 @@
 import { homePosts } from './homePosts';
 import type { homeDemos } from './homeDemos';
-import { forecastsQualifier, hasForecasts, onDevice } from './productFacts';
+import { forecastMinimumAge, forecastsQualifier, hasForecasts, onDevice } from './productFacts';
 
 type Art = keyof typeof homeDemos;
 
@@ -88,7 +88,7 @@ export const homeStories = [
     ],
     closing: 'Try your first voice entry',
     next: hasForecasts
-      ? `Voice logging in English is free. Personalized nap and bedtime predictions${onDevice(forecastsQualifier)} are free from 3 months of age.`
+      ? `Voice logging in English is free. Personalized nap and bedtime predictions${onDevice(forecastsQualifier)} are free for babies ${forecastMinimumAge}.`
       : 'Log a feed by voice in English for free, even when you’re offline.',
   },
 ].map(story => ({

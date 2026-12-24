@@ -1,5 +1,7 @@
 # Independent public-web comparison audit: Nara Baby and Baby Tracker by NIGHP
 
+> Product policy update (December 23, 2026): Nubo Sleep Forecasts now use a minimum age of 3 months with no upper age limit in the planned app release. Earlier ranges in this dated research record are superseded.
+
 > Research appendix. This is the agent’s independent record of the public evidence it retrieved, including older snapshots and unresolved facts. The [consolidated report](../feature-comparison-audit-2026-12-22.md) reconciles conflicting sources and includes additional cross-checks.
 
 Observed December 22, 2026, US pricing. This is an independent agent web-search simulation. I did not inspect the local repository, install the apps, or run a separate black-box ChatGPT consumer session. Results distinguish search-index evidence, opened snapshots, current direct HTTP responses and billing/device gates. An unverified cell does not mean the feature is unavailable. Product claims are based on public documentation and should be checked against the released app version.
@@ -39,7 +41,7 @@ Nara's current FAQ establishes a seven-day full-access trial that begins with th
 | Price for paid extras/plan | $8.99/month or $39.99/year; physical Remote separately at $89 qualifies for refreshed Plus on Bluetooth sync | $9.99/month or $99.99 lifetime; no annual plan in FAQ |
 | Add separate child profiles/twins | Free | Paid after trial |
 | Caregiver sharing, multiple contributors | Free; unlimited invites and separate logins, cross-platform; sync requires internet | Paid; unlimited caregivers and children with one family plan |
-| Caregiver access window/sitter handoff | Free time-limited invitation with selectable recent logs; owner must reconnect to remove expired access | Unverified |
+| Caregiver access window/sitter handoff | Free time-limited invitation with optional recent logs. Access ends automatically at the chosen time (confirmed by the product owner). | Unverified |
 | Breastfeeding tracker and nursing timer, side and duration | Free | Paid |
 | Bottle feeding (formula, expressed milk, amount and time) | Free; preset volume taps | Paid |
 | Breast pump tracker, per-side amount and duration | Free with sign-in | Paid |

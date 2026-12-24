@@ -1,7 +1,7 @@
 import { homeDemos, type HomeDemo } from './homeDemos';
 import { links } from './destinations';
 import {
-  available, hasForecasts, hasMondayNoticed, onDevice, qualifierFor, type Capability,
+  forecastMinimumAge, available, hasForecasts, hasMondayNoticed, onDevice, qualifierFor, type Capability,
 } from './productFacts';
 
 export interface HomePost {
@@ -36,7 +36,7 @@ const activity = '/app/#daily-activities';
 export const homePosts = [
   hasForecasts
     ? post('yawn', 'midnight', 'Free nap and bedtime predictions', ['When might she', 'sleep again?'],
-      `From 3 months of age, Sleep Forecasts${onDevice(qualifierFor('forecasts'))} use your baby’s age and recent sleep patterns to estimate the next sleep and when to wind down.`,
+      `For babies ${forecastMinimumAge}, Sleep Forecasts${onDevice(qualifierFor('forecasts'))} use your baby’s age and recent sleep patterns to estimate the next sleep and when to wind down.`,
       'A baby yawns under two golden moons, illustrating how Nubo estimates the next sleep from logged naps and nights.',
       links.sleep, 'How forecasts work', {
         intelligence: { processor: 'phone', message: 'Sleep forecasts are calculated privately on your phone.' },
@@ -119,9 +119,9 @@ export const homePosts = [
     'A baby in a peach sweater laughs with both fists raised.',
     '/app/#milestones', 'Explore milestone tracking'),
   post('widget-home', 'ocean', 'Free Home Screen widgets', ['Check feeds on', 'your Home Screen'],
-    'Add a widget to your iPhone to see the last feed and today’s totals for nursing, formula and pumped milk.',
+    'Add a widget on iPhone or Android to see the last feed and today’s totals for nursing, formula and pumped milk.',
     'A tiny house with baby care symbols in its windows represents Nubo’s Home Screen widgets.',
-    '/blog/product/iphone-home-screen-widgets/', 'Set up widgets', { feature: 'widgets' }),
+    '/blog/product/home-screen-widgets/', 'Set up widgets', { feature: 'widgets' }),
   post('share-shift', 'rust', 'Free caregiver sync', ['When did he', 'last eat?'],
     'Your partner logged three ounces at 2:14 AM. Once your phones sync, you can see the time and amount without waking them.',
     'Two parents lean over their baby at a shift change, when a shared bottle feeding log helps both caregivers.',

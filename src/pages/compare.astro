@@ -6,12 +6,13 @@ import StoreLinks from '../components/StoreLinks.astro';
 import FeatureMatrix from '../components/FeatureMatrix.astro';
 import ComparisonLink from '../components/ComparisonLink.astro';
 import { comparisonHeading, featureCount, privacyDefinitions, recommendation, reviewed } from '../data/featureMatrix';
-import { hasForecasts, hasHuckleberryImport } from '../data/productFacts';
+import { forecastMinimumAge, hasForecasts, hasHuckleberryImport, productFacts } from '../data/productFacts';
 import { comparisons, rivals, sources, type Source } from '../data/competitorFacts';
 
 const title = `${comparisonHeading} | Nubo vs Huckleberry, Nara Baby & Baby Tracker`;
 const description = `Compare US plan prices and ${featureCount} features in Nubo, Huckleberry, Nara Baby and Baby Tracker by NIGHP. See what stays free after each trial or preview.`;
 const guideHeading = 'Which baby tracker should you choose?';
+const dateModified = '2026-12-23';
 const site = 'https://www.nubotracker.com';
 const guides = rivals.map(id => ({
   label: `${comparisons[id].name} versus Nubo`,
@@ -43,7 +44,7 @@ const jsonLd = {
   name: title,
   description,
   url: site + '/compare/',
-  dateModified: reviewed,
+  dateModified,
   lastReviewed: reviewed,
   citation: references.flatMap(([, entries]) => entries.map(([key]) => sources[key])),
   publisher: { '@id': site + '/#organization' },
@@ -57,7 +58,7 @@ const jsonLd = {
     headline: guideHeading,
     description: recommendation,
     author: { '@id': site + '/#organization' },
-    dateModified: reviewed,
+    dateModified,
   },
   mainEntity: {
     '@type': 'ItemList',
@@ -91,7 +92,11 @@ const jsonLd = {
 
         <section id="multiple-caregivers">
           <h3>Which baby tracker is best for multiple caregivers?</h3>
-          <p><strong>Nubo lets you invite unlimited caregivers for free.</strong> Your partner can log a bottle at 6 a.m. and a grandparent can check the amount on their own phone after sync. Everyone gets a <a class="text-link" href="/caregivers/">separate sign-in</a>, and your pumping sessions stay private. Nara Baby also offers separate accounts on a paid plan. Huckleberry caregivers share a login, while Baby Tracker uses a sync group.</p>
+          <div>
+            <p><strong>Nubo lets you invite unlimited caregivers for free.</strong> Everyone gets a <a class="text-link" href="/caregivers/">separate sign-in</a>, and your pumping sessions stay private. {productFacts.caregiverAttribution.benefit}</p>
+            <p>A sitter can <a class="text-link" href="/caregivers/#temporary-caregiver-access">log the next bottle without seeing your baby’s full history</a>. Choose whether to share the last 24 hours of logs or only new entries during their shift.</p>
+            <p>Nara Baby also offers separate accounts on a paid plan. Huckleberry caregivers share a login, while Baby Tracker uses a sync group.</p>
+          </div>
         </section>
 
         <section id="hands-free">
@@ -101,7 +106,7 @@ const jsonLd = {
 
         <section id="sleep-tracking">
           <h3>Which baby tracker is best for sleep tracking?</h3>
-          <p>{hasForecasts && <><strong>Nubo is our pick for free nap and bedtime predictions.</strong> <a class="text-link" href="/app/#sleep-forecasts">Sleep Forecasts</a> are available from 3 months of age, based on your baby’s age and recent sleep patterns. </>}<strong>Huckleberry Premium is our pick for a personalized sleep plan.</strong> Its sleep experts tailor the plan to your child. <ComparisonLink source="hprice">Huckleberry Plus and Premium</ComparisonLink> both include SweetSpot nap and bedtime predictions from two months adjusted age.</p>
+          <p>{hasForecasts && <><strong>Nubo is our pick for free nap and bedtime predictions.</strong> <a class="text-link" href="/app/#sleep-forecasts">Sleep Forecasts</a> are available for babies {forecastMinimumAge}, based on your baby’s age and recent sleep patterns. </>}<strong>Huckleberry Premium is our pick for a personalized sleep plan.</strong> Its sleep experts tailor the plan to your child. <ComparisonLink source="hprice">Huckleberry Plus and Premium</ComparisonLink> both include SweetSpot nap and bedtime predictions from two months adjusted age.</p>
         </section>
 
         <section id="nubo-vs-huckleberry">
@@ -130,7 +135,7 @@ const jsonLd = {
           <li><strong>Photos.</strong> Huckleberry can turn <ComparisonLink source="hphoto">a photo of a handwritten daycare sheet</ComparisonLink> into entries. Nara Baby and Baby Tracker describe adding photos to records.</li>
           <li><strong>Devices.</strong> All four apps support Apple Watch logging. Only Nubo includes it free. We count official Alexa skills and dedicated tracking buttons separately from watches, phone shortcuts and third-party integrations.</li>
           <li><strong>Sharing.</strong> Nubo and Nara Baby let caregivers sign in separately. Huckleberry uses a shared account. Baby Tracker uses a sync group. All four support shared timers, and Huckleberry and Nara Baby document <ComparisonLink source="hshareTimer">shared sleep timers</ComparisonLink> or <ComparisonLink source="napp">shared Live Activities</ComparisonLink>, respectively. Their paid access can be shared within their account or family, and Baby Tracker offers Group Plus.</li>
-          <li><strong>Sleep.</strong> {hasForecasts && <>Nubo offers free personalized nap and bedtime predictions from 3 months of age, based on your baby’s recent sleep patterns. </>}Huckleberry’s SweetSpot starts at 2 months adjusted age. Nara Baby uses a wake window you choose.</li>
+          <li><strong>Sleep.</strong> {hasForecasts && <>Nubo offers free personalized nap and bedtime predictions for babies {forecastMinimumAge}, based on your baby’s recent sleep patterns. </>}Huckleberry’s SweetSpot starts at 2 months adjusted age. Nara Baby uses a wake window you choose.</li>
           <li><strong>Privacy.</strong> {privacyDefinitions} See <a class="text-link" href="/privacy/#sharing">what caregivers can see in Nubo</a> and <ComparisonLink source="bprivacy">how Baby Tracker handles sync</ComparisonLink>.</li>
           <li><strong>Voice.</strong> Nubo processes English voice entries on your phone, including offline and multiple events at once. <ComparisonLink source="hai">Huckleberry supports natural-language batch logging</ComparisonLink> with a paid membership. Siri and Wear OS are planned for Nubo. Nara Baby documents Siri commands that require an internet connection. Baby Tracker lists <ComparisonLink source="bfaq">Siri Shortcuts as paid</ComparisonLink>. Its spoken Quick Log needs iOS 26 with Apple Intelligence, and its price is unclear.</li>
           <li><strong>First foods.</strong> <ComparisonLink source="hsolids">Huckleberry offers food suggestions and serving guides for free</ComparisonLink>. Nubo Plus includes <a class="text-link" href="/app/#food-introduction-planner">Allergen SafeStart</a> with a guided plan, wait windows, re-exposure reminders and tolerance confidence scores based on recorded exposures and reactions.</li>

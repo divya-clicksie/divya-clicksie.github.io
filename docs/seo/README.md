@@ -2,6 +2,8 @@
 
 US English search and content plan · December 19, 2026 · Planning only
 
+**December 23 update:** Use the [SEO and GEO strategy](../../seo-geo-strategy-2026-12-23.md) and [P0 baseline](p0-baseline-2026-12-23.md) for the latest execution order and search measurements. The keyword research below remains useful context for subsequent decisions.
+
 **Protect the device and free app titles before the next release. Expand the existing night-shift article for dads, keep one pumping product page, and make twins the first new page.** Twins need a demonstration that the current app directory cannot give in a sentence. A second, conditional page about feeding can wait until we have evidence that the app directory leaves that task unfinished.
 
 [Open the keyword inventory](keywords.csv). Filter to **Wave 1 + Lead** for the first 20 decisions, then group by **Target path** to work on one page at a time. Filter **Evidence** to GSC or Suggest to see only phrases observed in research. Use related phrases to discover unanswered questions. Do not paste lists into a page.

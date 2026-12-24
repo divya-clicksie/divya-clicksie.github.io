@@ -94,17 +94,16 @@ const portraits = [
         </div>
       </noscript>
       <div class="opening">
-        <h1>A free baby log <span>you can share<svg aria-hidden="true" viewBox="0 0 73 54" width="0" height="0" fill="none" stroke="#c35c60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <h1><span class="category">A free baby tracker</span> <span class="highlight">you can share<svg aria-hidden="true" viewBox="0 0 73 54" width="0" height="0" fill="none" stroke="#c35c60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
           <path d="M0 21c-40-31-8-45 0-22 17-26 35-7 0 22Z" transform="translate(24 27) rotate(12)"/>
           <path d="M0 12c-21-19-5-27 0-12 10-16 22-4 0 12Z" transform="translate(59 13) rotate(24)"/>
         </svg></span></h1>
-        <p class="lead">Log feeds, naps and diapers by tap or voice. Your partner can see the last feed without waking you.</p>
+        <p class="lead">Log feeds, naps and diapers by tap or voice on iPhone and Android. Your partner can check the last feed without waking you.</p>
         <a class="rating" href={appStoreURL} target="_blank" rel="noopener noreferrer">
           <span aria-hidden="true">★★★★★</span>
           <strong>4.9/5</strong> on the US App Store
         </a>
         <StoreLinks placement="hero" />
-        <p class="optional">Start without an account. Sign in to share.</p>
         <ul class="trust" aria-label="App highlights" role="list">
           <li>Unlimited caregivers</li>
           <li>Works offline</li>
@@ -119,7 +118,7 @@ const portraits = [
     <section class="after-demo" aria-labelledby="after-demo-title">
       <div>
         <h2 id="after-demo-title">Start free. Share freely.</h2>
-        <p>Track your baby’s day and invite unlimited caregivers for free.</p>
+        <p>Nubo is a free baby tracker app with unlimited caregiver sharing.</p>
         <a class="story-link text-link" href="#features" hidden>
           See how Nubo fits your day <span aria-hidden="true">↓</span>
         </a>
@@ -262,12 +261,12 @@ const portraits = [
   h1 {
     font-size: clamp(1.875rem, 10.7vw, 3.5rem);
     line-height: 1.06;
-    letter-spacing: -.05em;
     text-wrap: pretty;
   }
-  h1 span { display: block; color: #ffda8d; }
+  h1 span { display: block; letter-spacing: -.05em; }
+  h1 .category { font-size: min(1em, 11.4cqi); }
+  h1 .highlight { color: #ffda8d; }
   h1 svg { display: none; }
-  .optional { font-size: clamp(.9375rem, 1.2vw, 1.25rem); line-height: 1.4; margin-top: -.5rem; text-wrap: balance; }
   .lead {
     font-size: 1.0625rem;
     line-height: 1.45;
@@ -376,7 +375,7 @@ const portraits = [
       --store-badge-width: clamp(10.5rem, 14vw, 12rem);
     }
     .opening h1 { font-size: min(4.9vw, 4.25rem); color: #35233f; }
-    h1 span {
+    h1 .highlight {
       position: relative;
       width: fit-content;
       color: #963954;
@@ -392,8 +391,7 @@ const portraits = [
       height: auto;
     }
     .opening .lead { font-size: clamp(1.125rem, 1.55vw, 1.3125rem); max-width: 42ch; line-height: 1.55; }
-    .rating, .optional { font-size: 1rem; }
-    .optional { color: var(--color-text-secondary); }
+    .rating { font-size: 1rem; }
     .rating span { color: #996314; }
     .opening :global(a:focus-visible) { outline-color: var(--color-brand-dark); }
     .trust {
@@ -419,7 +417,6 @@ const portraits = [
   }
   @media (35.5rem <= width < 60rem) and (max-height: 31rem) {
     .opening { gap: .5rem; padding-block: .75rem; }
-    .optional { margin-top: 0; }
   }
 
   h2 { font-size: clamp(1.875rem, 3.6vw, 3.15rem); line-height: 1.1; letter-spacing: -.04em; }

@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { onDevice, hasImprints, imprintsQualifier } from '../data/productFacts';
+import { onDevice, hasImprints, imprintsQualifier, productFacts } from '../data/productFacts';
 
 const title = 'Privacy in Plain Language | Nubo Baby Tracker';
 const description = 'A plain-language summary of what Nubo collects, who can see your baby’s records, where backups go and how to delete your information.';
@@ -72,9 +72,13 @@ const jsonLd = {
             <p>The app encrypts shared entries before sending them through our service to caregivers’ phones.</p>
           </dd>
         </div>
+        <div id="caregiver-list-privacy">
+          <dt>Caregiver list privacy</dt>
+          <dd>{productFacts.caregiverListPrivacy.benefit}</dd>
+        </div>
         <div id="temporary-caregiver-access">
           <dt>Temporary access</dt>
-          <dd>You choose how long access lasts and whether to share recent entries as well as new ones. When time runs out, connect the phone you used for the invitation to the internet and reopen Nubo. Access ends on their phone when it syncs.</dd>
+          <dd>You choose how long access lasts and whether to share recent entries as well as new ones. {productFacts.temporaryCaregiverAccess.caveat}</dd>
         </div>
         <div>
           <dt>Messages and care details</dt>

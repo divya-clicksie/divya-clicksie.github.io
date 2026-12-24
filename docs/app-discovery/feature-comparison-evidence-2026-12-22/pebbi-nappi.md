@@ -1,5 +1,7 @@
 # Independent comparisons: Nubo versus Pebbi and nappi
 
+> Product policy update (December 23, 2026): Nubo Sleep Forecasts now use a minimum age of 3 months with no upper age limit in the planned app release. Earlier ranges in this dated research record are superseded.
+
 > Research appendix. This is the agent’s independent record of the public evidence it retrieved, including older snapshots and unresolved facts. The [consolidated report](../feature-comparison-audit-2026-12-22.md) reconciles conflicting sources and includes additional cross-checks.
 
 Evidence snapshot: December 22, 2026. Fresh web retrieval without inspecting local Nubo repository. No app installations or hands-on functional tests. Vendor and store descriptions establish their publicly documented claims. Inference about what a search assistant might answer is separate from actually observing search retrieval; no separate external ChatGPT session was executed.
@@ -74,7 +76,7 @@ Short first-pass answer from initial retrieval would emphasize Nubo voice/hardwa
 | No account for basic tracking | F; sign in for sharing and pumping | F; household invitations need no email/password |
 | Ad-free and offline recording | F | F |
 | Caregiver permissions | F temporary access plus nursing side-detail controls; general view-only and log-only U | F full, view-only, log-only; full includes pump records |
-| Temporary babysitter access | F; inviter must return online to revoke; option to share recent logs | F; selected end time and deletion on sync |
+| Temporary babysitter access | F. Access ends automatically at the chosen time (confirmed by the product owner). Optional sharing of recent logs. | F; selected end time and deletion on sync |
 | Data deletion from former caregivers' devices | U beyond revoking access and separately saved copies limitation | F configurable, temporary access always removes household data in app |
 | Caregiver messages | F receive; P send when profile owner has Plus | U |
 | Care contacts/emergency details | Care Vault F invited read/unsigned owner local; P signed-in owner edit/share | U |
@@ -311,7 +313,7 @@ Additional primary sources:
 | Separate caregiver logins | F | F, 3 total | P, unlimited | F invitations without shared email/password |
 | Unlimited caregivers | F | P | P | X on stated plans, P up to 10 |
 | Multiple babies | F | Available; limit not established | P unlimited | P, up to 5 |
-| Temporary caregiver access | F, time plus sync removal | U | U | F |
+| Temporary caregiver access | F, automatic removal at the chosen time | U | U | F |
 | Pumping sessions | F | F | P | F |
 | Private pump history separate from baby timeline | F sign-in | U | U | F selective by role, full access sees pump records |
 | Per-side pump amounts & nursing | F | F | P nursing timer; side-level pump metrics U | F nursing side timer, pump side metrics U |

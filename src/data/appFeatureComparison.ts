@@ -1,4 +1,4 @@
-import { available, productFacts, qualifierFor, type Capability } from './productFacts';
+import { forecastMinimumAge, available, productFacts, qualifierFor, type Capability } from './productFacts';
 
 interface PlanRow {
   key: Capability;
@@ -33,7 +33,7 @@ export const comparisonRows = [
   row('widgets'),
   row('liveActivities', 'Lock Screen Live Activities'),
   row('sleepHistory', 'Sleep history and past wake windows'),
-  row('forecasts', 'Sleep Forecasts: nap and bedtime predictions from 3 months of age'),
+  row('forecasts', `Sleep Forecasts: nap and bedtime predictions for babies ${forecastMinimumAge}`),
   row('doctor-reports', 'Journal summaries'),
   row('imprints', 'Nubo Imprints', 'Latest original PNG', 'Original, custom and PDF'),
   row('noticed', 'Nubo Noticed', available('noticedMonday') ? 'Mondays' : 'Requires Plus', 'All week'),

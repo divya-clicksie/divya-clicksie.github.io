@@ -1,5 +1,5 @@
 import { alexaURL, amazonURL, appStoreURL, phoneRequirements, playStoreURL, prices } from './destinations';
-import { hasImprints, imprintsQualifier } from './productFacts';
+import { hasForecasts, hasImprints, imprintsQualifier, productFacts, productFactsReviewed } from './productFacts';
 import { privateStorage } from './nuboStory';
 
 export const mediaContact = 'support@clicksie.io';
@@ -7,9 +7,13 @@ export const shortDescription = 'Nubo Baby Tracker is a free iPhone and Android 
 export const companyDescription = 'Nubo Baby Tracker, by Clicksie LLC, is designed as a second memory for tired parents, helping families stay in sync with less time spent on their phones. They can check when their baby last ate or slept, log with a tap or their voice, and share a timeline with unlimited caregivers for free. The optional Nubo Remote records care with physical buttons and syncs to a paired phone over Bluetooth. Nubo Plus adds advanced tools and Alexa logging. Everyday tracking works offline, and families choose when to share or back up their records.';
 
 export const facts = [
+  { label: 'Website facts reviewed', value: productFactsReviewed, href: '/app/#releases', link: 'Phone requirements' },
   { label: 'Company', value: 'Clicksie LLC', href: '/about/', link: 'Founder story' },
-  { label: 'Free app', value: 'Feeds, sleep, diapers, growth, notes, English voice logging, unlimited caregiver sharing and CSV export. Start offline without an account.', href: '/app/', link: 'App features' },
+  { label: 'Free app', value: 'Feeds, sleep, diapers, growth, notes, English voice logging, unlimited caregiver sharing and CSV export. Start offline without an account, required subscription or hardware.', href: '/app/', link: 'App features' },
+  { label: 'Free private pumping', value: `${productFacts.pumping.benefit} ${productFacts.pumping.caveat}`, href: '/exclusive-pumping/', link: 'Pumping privacy' },
+  ...(hasForecasts ? [{ label: 'Free Sleep Forecasts', value: `${productFacts.forecasts.benefit} ${productFacts.forecasts.caveat}`, href: '/app/#sleep-forecasts', link: 'Forecast eligibility' }] : []),
   { label: 'Availability', value: `iPhone (${phoneRequirements.ios}) and Android (${phoneRequirements.android}).`, href: '/app/#releases', link: 'Phone requirements' },
+  { label: 'Store IDs', value: 'Apple App Store ID 1667461158. Android package com.clicksie.nuboapp.', href: '/app/#app-downloads', link: 'Official downloads' },
   { label: 'Nubo Plus', value: `Optional subscription. The US App Store lists ${prices.ios.monthly}/month or ${prices.ios.yearly}/year. Includes reminders, advanced views and Alexa.`, href: '/pricing/', link: 'Plan details' },
   { label: 'Nubo Remote', value: `Physical buttons for feeds, nursing, sleep and diapers. Stores events offline and syncs to a nearby paired phone over Bluetooth. Listed at $${prices.remote.amazon} on Amazon US. Each paired phone keeps Plus by reconnecting at least once every 30 days.`, href: '/device/', link: 'Remote details' },
   { label: 'Privacy', value: privateStorage, href: '/privacy/', link: 'Privacy details' },

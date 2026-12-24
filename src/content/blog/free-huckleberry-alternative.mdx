@@ -2,7 +2,7 @@
 title: "Huckleberry vs Nubo for sleep and shared care (2027)"
 description: "Compare Huckleberry SweetSpot and Nubo for nap and bedtime predictions, free caregiver tools and moving your Huckleberry logs."
 datePublished: "2026-09-20"
-dateModified: "2026-12-22"
+dateModified: "2026-12-23"
 author: "Nubo Team"
 category: "tracking"
 primaryKeyword: "Huckleberry SweetSpot"
@@ -15,7 +15,7 @@ import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
 import ImportExample from '../../components/editorial/ImportExample.astro';
 import ComparisonTable from '../../components/ComparisonTable.astro';
 import ComparisonLink from '../../components/ComparisonLink.astro';
-import { onDevice, hasForecasts, forecastsQualifier, hasHuckleberryImport, huckleberryQualifier } from '../../data/productFacts';
+import { forecastMinimumAge, forecastAgeNote, onDevice, hasForecasts, forecastsQualifier, hasHuckleberryImport, huckleberryQualifier } from '../../data/productFacts';
 
 <ComparisonTable pair="huckleberry" />
 
@@ -29,9 +29,9 @@ import { onDevice, hasForecasts, forecastsQualifier, hasHuckleberryImport, huckl
 
 ## Is there a free alternative to Huckleberry SweetSpot?
 
-{hasForecasts ? <p><strong>Yes. Nubo offers free personalized nap and bedtime predictions from 3 months of age.</strong> <a href="/app/#sleep-forecasts">Nubo Sleep Forecasts</a>{onDevice(forecastsQualifier)} use your baby’s age and recent sleep patterns to estimate the next sleep and when to start winding down. Huckleberry’s paid SweetSpot also predicts naps and bedtime and starts at <ComparisonLink source="hadj">two months adjusted age</ComparisonLink>.</p> : <p>Huckleberry’s <ComparisonLink source="hadj">SweetSpot predicts naps and bedtime from two months adjusted age</ComparisonLink>. If you just want to see how long your baby stayed awake between naps, try <a href="/app/#sleep">Nubo’s free sleep history</a>.</p>}
+{hasForecasts ? <p><strong>Yes. Nubo offers free personalized nap and bedtime predictions for babies {forecastMinimumAge}.</strong> <a href="/app/#sleep-forecasts">Nubo Sleep Forecasts</a>{onDevice(forecastsQualifier)} use your baby’s age and recent sleep patterns to estimate the next sleep and when to start winding down. Huckleberry’s paid SweetSpot also predicts naps and bedtime and starts at <ComparisonLink source="hadj">two months adjusted age</ComparisonLink>.</p> : <p>Huckleberry’s <ComparisonLink source="hadj">SweetSpot predicts naps and bedtime from two months adjusted age</ComparisonLink>. If you just want to see how long your baby stayed awake between naps, try <a href="/app/#sleep">Nubo’s free sleep history</a>.</p>}
 
-{hasForecasts && <p>For babies born early, Nubo Sleep Forecasts start three months after the due date. <a href="/blog/product/why-nubo-does-not-predict-your-baby/">See how Sleep Forecasts work.</a></p>}
+{hasForecasts && <p>{forecastAgeNote} <a href="/blog/product/why-nubo-does-not-predict-your-baby/">See how Sleep Forecasts work.</a></p>}
 
 {hasHuckleberryImport && <p>You can <a href="#import-from-huckleberry">import supported Huckleberry records</a> into Nubo for free {huckleberryQualifier || 'on iPhone and Android'}.</p>}
 

@@ -1,10 +1,14 @@
 # Search and AI Indexing Setup Guide
 
+## December 23 launch baseline
+
+The [P0 baseline and execution record](docs/seo/p0-baseline-2026-12-23.md) contains the latest available Search Console and Plausible numbers, priority URL inspection results, a repeatable retrieval benchmark and the source-aligned website changes for the December 24 app launch. On December 23, Search Console still reported 70 URLs from its December 20 sitemap read. The live site contains 81 canonical URLs. Bing ownership was verified and both XML sitemaps were submitted on December 23. Recheck both search engines after the coordinated release. The [SEO and GEO strategy](seo-geo-strategy-2026-12-23.md) defines the current priorities.
+
 ## Preflight findings, December 20, 2026
 
 The Google domain property is active and connected to Plausible. [Search Console](https://search.google.com/search-console/sitemaps?resource_id=sc-domain%3Anubotracker.com) last read the sitemap index successfully on December 14. The December 17 [sitemap coverage report](https://search.google.com/search-console/index?resource_id=sc-domain%3Anubotracker.com&pages=SITEMAP&sitemap=https%3A%2F%2Fwww.nubotracker.com%2Fsitemap-index.xml) showed 52 of 70 URLs indexed. Of the remaining URLs, Google discovered ten articles and the support redirect, and crawled three articles and four category pages without indexing them.
 
-After deployment, check the existing sitemap for 78 canonical URLs. The new build adds nine pages and drops the support redirect from the sitemap. The redirect stays active. Confirm the new URLs in Search Console after Google reads the updated file. Bing verification is unknown.
+After that deployment, the expected sitemap was 78 canonical URLs. The build added nine pages and dropped the support redirect from the sitemap. The redirect stays active. At the time of the preflight, Bing verification was unknown. The December 23 update above records the current sitemap and Bing verification.
 
 ### Pre-deployment changes
 
@@ -82,6 +86,8 @@ Check these monthly:
 ---
 
 ## Bing Webmaster Tools
+
+**December 23, 2026:** Nubo is verified in [Bing Webmaster Tools](https://www.bing.com/webmasters?siteUrl=https://www.nubotracker.com/). The verification file is `public/BingSiteAuth.xml` and was deployed in commit `db8b2d5`. Keep this file in future releases. Bing processed both `sitemap-index.xml` and `sitemap-0.xml` successfully, discovering 81 canonical URLs in the child sitemap with zero sitemap warnings or errors. Bing URL Inspection confirmed the homepage, `/app/`, `/device/`, `/pricing/` and `/compare/` are all indexed. Inspect updated priority pages again after the launch deployment.
 
 Do not skip this. Bing's index feeds **Microsoft Copilot** and also powers **ChatGPT's web search mode** (OAI-SearchBot is Bing-backed). Traffic you already see from `chatgpt.com` in Plausible that arrives via search/browse is partly driven by Bing's index of your pages.
 
@@ -167,8 +173,8 @@ No further action needed.
 - [x] Verify site in Google Search Console (use Domain property type)
 - [x] Submit `sitemap-index.xml` in GSC
 - [ ] Inspect the highest-priority canonical pages after release
-- [ ] Add site to Bing Webmaster Tools (use GSC import if available)
-- [ ] Confirm sitemap is registered in Bing
+- [x] Add site to Bing Webmaster Tools (verified via XML file)
+- [x] Confirm sitemap is registered in Bing
 - [ ] Request indexing for key pages in Bing URL Inspection
 - [x] Connect GSC to Plausible (see `plausible-setup.md` Step 1)
 
