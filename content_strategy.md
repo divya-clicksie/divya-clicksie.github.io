@@ -86,7 +86,7 @@ Blog and guide layouts provide article metadata and store links. Keep the public
 | Keep pumping private | `/blog/privacy/pumping-tracker-private-data/` | `/exclusive-pumping/`, `/blog/feeding/exclusive-pumping-tracker/` |
 | Understand a nap | `/blog/product/why-nubo-does-not-predict-your-baby/` | `/app/#sleep`, `/pricing/` |
 | Understand Nubo Intelligence | `/blog/product/nubo-intelligence/` | `/app/#journal`, `/blog/tracking/catch-up-baby-logging-after-the-fact/` |
-| Why does Nubo have no AI chatbot? | `/blog/product/why-nubo-doesnt-have-an-ai-chatbot/` | `/blog/product/nubo-intelligence/`, `/app/#journal` |
+| How does Ask Nubo answer questions privately? | `/blog/product/why-nubo-doesnt-have-an-ai-chatbot/` | `/app/#ask-nubo`, `/privacy/#ask-nubo`, `/blog/product/nubo-intelligence/` |
 | Understand Nubo’s design philosophy | `/blog/product/designing-a-second-memory-for-tired-parents/` | `/about/#philosophy`, `/app/#last-feed`, `/caregivers/` |
 | Save a keepsake when supported | `/imprints/` | Qualifying logs and completion in the app, then `/pricing/` for extras |
 | Read about data use | `/blog/privacy/nubo-privacy-architecture/` | `/privacy/`, `/privacy-policy/` |
@@ -1584,6 +1584,8 @@ These are natural minis (500-700 words). Interleave between full posts for publi
 [2026-12-22] REVISED. Reused the shared nursing privacy example in the breastfeeding and nanny articles and aligned the pumping privacy article with the 18-minute nursing total. Local changes only.
 
 [2026-12-22] REVISED. Updated Sleep Forecasts across the website, comparison articles and discovery metadata to describe free personalized nap and bedtime predictions from 3 months of age based on the child’s age and recent sleep patterns. Kept setup details in the forecast article and FAQ. Local changes only.
+
+[2026-12-24] REVISED LOCALLY. Updated the [existing AI explainer](/blog/product/why-nubo-doesnt-have-an-ai-chatbot/) and its link from Nubo Intelligence to distinguish the free Ask Nubo beta from open-ended parenting advice. The feature directory and comparison now cover offline answers about logged care. No new articles.
 
 ---
 

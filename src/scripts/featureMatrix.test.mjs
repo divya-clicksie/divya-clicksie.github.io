@@ -6,12 +6,12 @@ import { build } from 'esbuild';
 
 const { outputFiles } = await build({
   stdin: {
-    contents: "export { apps, groups, statuses } from '../data/featureMatrix'; export { directory } from '../data/featureDirectory';",
+    contents: "export { apps, groups, statuses, planLabel } from '../data/featureMatrix'; export { directory } from '../data/featureDirectory';",
     resolveDir: fileURLToPath(new URL('.', import.meta.url)),
   },
   bundle: true, write: false, format: 'esm',
 });
-const { apps, groups, statuses, directory } = await import(
+const { apps, groups, statuses, planLabel, directory } = await import(
   'data:text/javascript;base64,' + Buffer.from(outputFiles[0].contents).toString('base64')
 );
 
@@ -28,10 +28,20 @@ test('the comparison includes only the four requested apps and valid cell status
   assert.equal(new Set(anchors).size, anchors.length);
 });
 
+test('Ask Nubo is a free beta for log questions, separate from parenting advice', () => {
+  const answers = rows.find(row => row.anchor === 'ask-nubo');
+  const offline = rows.find(row => row.anchor === 'offline-ai');
+  assert.equal(planLabel(answers, 'nubo'), 'Free (beta)');
+  assert.equal(planLabel(offline, 'nubo'), 'Free (beta)');
+  assert.equal(planLabel(answers, 'huckleberry'), 'Paid');
+  assert.equal(planLabel(offline, 'huckleberry'), 'Unverified');
+  assert.equal(rows.find(row => row.label === 'Freeform AI parenting advice').plans.nubo, 'unavailable');
+});
+
 test('new comparison rows show the same Nubo plan as the feature directory', () => {
   for (const id of [
     'shared-timers', 'shared-plus', 'smart-sessions', 'food-introduction-planner',
-    'smart-averages', 'noticed-mondays', 'doctor-reports', 'csv-export',
+    'smart-averages', 'noticed-mondays', 'doctor-reports', 'csv-export', 'ask-nubo',
   ]) {
     const row = rows.find(row => row.anchor === id);
     const feature = features.find(feature => feature.id === id);

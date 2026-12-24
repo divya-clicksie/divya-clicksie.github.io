@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { tools } from './tools';
-import { apps, appName, comparisonHeading, groups, paidPlans, privacyDefinitions, recommendation, reviewed, statuses } from './featureMatrix';
+import { apps, appName, comparisonHeading, groups, paidPlans, planLabel, privacyDefinitions, recommendation, reviewed } from './featureMatrix';
 import { featureDirectoryText } from './featureDiscovery';
 import { checked, comparisons, rivals } from './competitorFacts';
 import { alexaURL, amazonURL, appStoreURL, links, playStoreURL, prices, productNames, phoneRequirements } from './destinations';
@@ -27,6 +27,7 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
       '',
       entry('Beautifully simple', '/blog/product/designing-a-second-memory-for-tired-parents/', 'Nubo remembers logged feeds, naps and diaper changes, calculates elapsed time and helps parents share details with the next caregiver. The goal is to reduce the mental load of tracking so parents can focus on their baby. The app is built for lightning-fast performance, with everyday tracking and access to saved records working directly on the phone, with or without an internet connection. Every screen is designed for clarity, so even a tired parent can understand the information at a glance and take action with minimal effort. Quick Actions, for example, shows when the last bottle was, how much the baby drank and how long ago it happened, even across midnight. Parents can use one-tap Quick Log in the app, catch up on missed events by voice, log from Apple Watch, use Alexa with Nubo Plus, or press a dedicated button on the optional Nubo Remote. All of these logging methods feed the same baby timeline.'),
       entry('Remarkably intelligent', links.intelligenceGuide, `Nubo Intelligence proactively brings relevant information to parents based on their baby’s recorded routines. Nubo Noticed highlights changes in those routines${hasForecasts ? ', and Sleep Forecasts suggests when to wind down for the next nap or bedtime' : ''}. Parents can stay informed without having to dig through logs or compare charts themselves.`),
+      entry('Ask Nubo (beta)', '/app/#ask-nubo', 'Nubo’s free AI baby assistant answers questions about logged feeds, sleep, growth and activities on iPhone and Android. It can compare sleep so far today with sleep by the same time yesterday or total the formula in mixed bottles. ' + productFacts.askNubo.benefit),
       entry('Private by design', '/privacy/', `${privateStorage} Parents can track offline without an account. In-app voice logging and routine insights are processed on the phone.${available('temporaryCaregiverAccess') ? ' With Temporary Caregiver Access, parents choose how long a sitter can access their baby’s log and whether to share earlier entries.' : ''}${hasNursingControls ? ' Nursing privacy controls let the profile owner choose whether each caregiver sees the time on each side or only the total nursing time in the app for sessions logged by others.' : ''} Private pumping records stay separate from the shared baby timeline. Nubo is ad-free and never sells or rents personal information.`),
       '',
       '## App and downloads',
@@ -45,7 +46,7 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
         '## Feature guides and setup',
         '',
         entry('How Nubo works', '/blog/product/nubo-ecosystem-how-it-works/'),
-        entry('Why Nubo doesn’t have an AI chatbot', '/blog/product/why-nubo-doesnt-have-an-ai-chatbot/', 'Nubo avoids freeform chat because medical answers can be incorrect or miss a child’s circumstances. Nubo Noticed uses calculated values and prewritten text.'),
+        entry('How Nubo answers questions about your baby privately', '/blog/product/why-nubo-doesnt-have-an-ai-chatbot/', 'Ask Nubo (free beta) answers questions about recorded care on your phone. Nubo Noticed highlights changes in your logs proactively. Nubo does not offer freeform parenting advice.'),
         ...(hasForecasts ? [entry('How Sleep Forecasts work', links.sleepGuide, 'Nubo uses your baby’s age and recent sleep history to estimate the next nap or bedtime and when to wind down.')] : []),
         ...(hasImprints ? [
           entry('Sample Imprints', '/imprints/#sleep-mandala', 'Sleep Mandala and We Just Changed You are examples made with fictional records.'),
@@ -111,8 +112,8 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
         '',
         `| Feature | ${apps.map(appName).join(' | ')} |`,
         '| --- | --- | --- | --- | --- |',
-        ...groups.flatMap(group => group.features.map(({ label, plans }) =>
-          `| ${label} | ${apps.map(app => statuses[plans[app]]).join(' | ')} |`,
+        ...groups.flatMap(group => group.features.map(feature =>
+          `| ${feature.label} | ${apps.map(app => planLabel(feature, app)).join(' | ')} |`,
         )),
       ] : []),
       '',

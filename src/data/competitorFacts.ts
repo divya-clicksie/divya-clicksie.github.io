@@ -40,6 +40,7 @@ export const sources = {
   hgrowth: 'https://huckleberry.zendesk.com/hc/en-us/articles/4416129629971-What-growth-charts-do-you-use-to-determine-percentiles',
   bprivacy: 'https://www.nighp.com/babytracker/babytracker_pp.html',
   hprice: 'https://huckleberrycare.com/pricing',
+  hberry: 'https://huckleberrycare.com/blog/berry',
   hfree: 'https://huckleberrycare.com/product/free',
   hadj: 'https://huckleberry.zendesk.com/hc/en-us/articles/46612619365139-My-baby-is-2-months-old-why-don-t-I-have-SweetSpot-yet',
   hshare: 'https://huckleberry.zendesk.com/hc/en-us/articles/360062801213-How-do-I-share-my-account-with-my-husband-wife-partner-or-another-caregiver',

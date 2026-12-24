@@ -8,6 +8,8 @@ interface Entry {
   aliases?: string;
   description?: string;
   intro?: string;
+  tagline?: string;
+  questions?: { question: string; answer?: string }[];
   // A feature can have different benefits in Free and Plus, or its benefits can have separate entries.
   split?: Partial<Record<'Free' | 'Plus', string>>;
   link?: [string, string];
@@ -48,7 +50,7 @@ const topics: Topic[] = [
       {
         key: 'voice', id: 'voice', title: 'Natural-language AI voice logging',
         aliases: 'in app speech recognition speech to log voice to text voice catch up dictate hands free offline AI logging',
-        description: 'Say “She had three ounces of formula at 2:14 AM.” Nubo’s on-device language model picks out the feed type, time and amount, even offline. Speak in English, review or correct the structured entry, then save it. A saved transcript can sync with caregivers or go into a backup.',
+        description: 'Say “She had three ounces of formula at 2:14 AM.” Nubo shows the feed type, time and amount almost instantly. Your phone processes your words without waiting for a server, even offline. Speak in English, review or correct the entry, then save it. A saved transcript can sync with caregivers or go into a backup.',
         link: ['Log a missed feed or nap', links.voiceGuide],
       },
       {
@@ -483,9 +485,8 @@ const topics: Topic[] = [
 
 const phoneNames: Record<Platform, string> = { ios: 'iPhone', android: 'Android' };
 
-const currentTopics = topics.map(topic => ({
-  ...topic,
-  entries: topic.entries.flatMap(entry => {
+function currentEntries(entries: Entry[]) {
+  return entries.flatMap(entry => {
     const platforms = platformsFor(entry.key);
     if (!platforms.length) return [];
     const fact = productFacts[entry.key];
@@ -497,7 +498,12 @@ const currentTopics = topics.map(topic => ({
       platforms,
       availability: platforms.map(phone => phoneNames[phone]).join(' and ') + (platforms.length === 1 ? ' only' : ''),
     }];
-  }),
+  });
+}
+
+const currentTopics = topics.map(topic => ({
+  ...topic,
+  entries: currentEntries(topic.entries),
 })).filter(topic => topic.entries.length);
 
 // Planned integrations participate in search and phone filters without a plan or release claim.
@@ -510,8 +516,26 @@ function upcoming(key: UpcomingEntry['key'], id: string, title: string, phone: P
 export const directory = [
   ...currentTopics,
   {
-    id: 'upcoming', title: 'Upcoming', thumbnail: '/images/editorial/voice-mic-224.webp',
+    id: 'upcoming', title: 'Beta & upcoming', thumbnail: '/images/editorial/voice-mic-224.webp',
     entries: [
+      ...currentEntries([{
+        key: 'askNubo', id: 'ask-nubo',
+        tagline: `Your private AI baby assistant · ${productFacts.askNubo.caveat}`,
+        aliases: 'conversational AI baby tracker ask questions chat baby history on-device offline comparisons averages totals',
+        intro: 'Ask about your baby’s sleep, feeds, growth or daily routines in your own words. Nubo compares the entries you’ve logged and does the math for you.',
+        questions: [
+          {
+            question: 'Has she slept more so far today than she had by this time yesterday?',
+            answer: 'Yes, 1 hr 12 min more. You logged 6 hr 35 min of sleep so far today and 5 hr 23 min by this time yesterday.',
+          },
+          { question: 'How much formula has she had in the last 24 hours? Count the mixed bottles too.' },
+          { question: 'When she wakes up, how long does it take her to fall back asleep on average?' },
+          { question: 'How long have I nursed on the left side over the past week?' },
+          { question: 'How much has her weight changed since a week ago?' },
+          { question: 'How much time has she spent outside in the last seven days?' },
+        ],
+        link: ['How Nubo protects your privacy', '/privacy/#ask-nubo'],
+      }]),
       upcoming('siri', 'siri', 'Siri voice commands', 'ios',
         'Ask Siri to log a feed in Nubo while your hands are full.', 'Siri integration voice assistant Apple Shortcuts'),
       upcoming('wearOs', 'wear-os', 'Wear OS smartwatch logging', 'android',

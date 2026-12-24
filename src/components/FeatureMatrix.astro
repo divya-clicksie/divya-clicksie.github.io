@@ -1,5 +1,5 @@
 ---
-import { appName, apps, featureCount, groups, paidPlans, statuses } from '../data/featureMatrix';
+import { appName, apps, featureCount, groups, paidPlans, planLabel, statuses } from '../data/featureMatrix';
 import { links } from '../data/destinations';
 
 // One dash for scanning, distinct labels in each cell and in the text export.
@@ -68,15 +68,17 @@ const legend = {
         <tr>
           <th id={`group-${group.id}`} scope="rowgroup" colspan={apps.length + 1}>{group.title}</th>
         </tr>
-        {group.features.map(({ label, plans, anchor, aliases }, index) => {
+        {group.features.map((feature, index) => {
+          const { label, plans, anchor, aliases } = feature;
           const id = `feature-${group.id}-${index}`;
           return (
             <tr id={anchor} tabindex={anchor ? -1 : undefined} data-aliases={aliases}>
               <th scope="row" id={id}>{label}</th>
               {apps.map(app => (
-                <td headers={`group-${group.id} ${id} app-${app}`} title={`${appName(app)} · ${label} · ${statuses[plans[app]]}`}>
+                <td headers={`group-${group.id} ${id} app-${app}`} title={`${appName(app)} · ${label} · ${planLabel(feature, app)}`}>
                   <span class:list={['mark', plans[app]]} aria-hidden="true"></span>
-                  <span class="sr-only">{statuses[plans[app]]}</span>
+                  <span class="sr-only">{planLabel(feature, app)}</span>
+                  {app === 'nubo' && feature.nuboBeta && <small aria-hidden="true">Beta</small>}
                 </td>
               ))}
             </tr>
@@ -310,7 +312,7 @@ const legend = {
   }
   @media print {
     .tools, thead { position: static; height: auto; }
-    .search:not([hidden]), .mark { display: none; }
+    .search:not([hidden]), .mark, td small[aria-hidden] { display: none; }
     .legend { display: none; }
     .matrix table { font-size: 9pt; }
     .matrix th, .matrix td { padding: .25rem; height: auto; color: black; }

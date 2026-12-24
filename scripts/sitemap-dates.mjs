@@ -4,12 +4,12 @@ import matter from 'gray-matter';
 // Record substantive edits to static pages here. CI uses a shallow checkout,
 // so neither Git history nor file timestamps reliably describe these pages.
 const dates = new Map(Object.entries({
-  '/': '2026-12-23',
+  '/': '2026-12-24',
   '/about/': '2026-12-22',
   '/alexa/': '2026-12-20',
   '/app/': '2026-12-24',
   '/caregivers/': '2026-12-23',
-  '/compare/': '2026-12-23',
+  '/compare/': '2026-12-24',
   '/compare/talli/': '2026-12-19',
   '/contact/': '2026-12-22',
   '/device/': '2026-12-20',

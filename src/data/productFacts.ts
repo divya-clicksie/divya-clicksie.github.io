@@ -22,7 +22,7 @@ const iphone: Verification = { ios: 'listed', android: 'unsupported' };
 export const forecastMinimumAge = '3 months and older';
 export const forecastAgeNote = 'For babies born early, forecasts start three months after the due date.';
 export const productFactsReviewed = '2026-12-23';
-export const aiTrainingPolicy = 'We do not use your baby’s data or your interactions with Nubo to train AI models. This includes what you say during voice logging, saved transcripts and notes you write.';
+export const aiTrainingPolicy = 'We do not use your baby’s data or your interactions with Nubo to train AI models. This includes what you say during voice logging, saved transcripts, notes you write and questions you ask Nubo.';
 export const attributionAliases = 'individual caregiver tracking caregiver activity attribution who logged an event who last added edited deleted a log entry';
 export const caregiverHistoryAliases = 'log-only caregiver role logging only limited history access sitter babysitter nanny without full prior history';
 
@@ -98,6 +98,8 @@ export const productFacts = {
     'Requires a compatible Apple Watch paired with an iPhone.', 'US App Store compatibility and release notes', iphone),
   voice: feature('In-app voice logging', 'Say what happened in English, review the entry and save it.', 'Free',
     'Voice processing runs on your phone. Saved records can sync when connected.', 'Voice logging access policy and US store descriptions', both),
+  askNubo: feature('Ask Nubo', 'Ask Nubo and in-app voice logging both work offline and respond almost instantly. Your phone does all the processing without waiting for a server. No data goes to Nubo’s servers or external AI providers to answer your questions.', 'Free',
+    'Available in beta', 'Ask Nubo beta on iPhone and Android', released),
   siri: feature('Siri', 'Siri uses a separate access check from the in-app microphone.', 'Plus',
     'An access check alone does not establish a public Siri entry point.', 'Voice logging access policy',
     { ios: 'unconfirmed', android: 'unsupported' }),

@@ -3,12 +3,12 @@ import { directory } from './featureDirectory';
 type Feature = (typeof directory)[number]['entries'][number];
 
 function details(entry: Feature): string {
-  return [entry.intro, ...entry.benefits.map(([plan, detail]) =>
+  return [entry.tagline && `${entry.tagline}.`, entry.intro, ...entry.benefits.map(([plan, detail]) =>
     `${plan === 'Remote' ? 'Sold separately' : plan}. ${detail}`,
   )].filter(Boolean).join(' ');
 }
 
-// Upcoming entries describe planned integrations and have no released benefits.
+// Include available betas, but leave out planned integrations.
 export const featureList = directory.flatMap(topic => topic.entries
   .filter(entry => entry.benefits.length > 0)
   .map(entry => `${entry.title} (${entry.availability}). ${details(entry)}`),

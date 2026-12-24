@@ -32,7 +32,13 @@ interface Feature {
   label: string;
   anchor?: string;
   aliases?: string;
+  nuboBeta?: boolean;
   plans: Record<Rival, Status> & { nubo: NuboStatus };
+}
+
+export function planLabel(feature: Feature, app: App) {
+  const plan = statuses[feature.plans[app]];
+  return app === 'nubo' && feature.nuboBeta ? `${plan} (beta)` : plan;
 }
 
 interface Group {
@@ -62,7 +68,7 @@ function row(
   label: string, nubo: Capability | NuboStatus, huckleberry: Status, nara: Status, nighp: Status,
   options?: Pick<Feature, 'anchor' | 'aliases'>,
 ): Feature {
-  return { label, ...options, plans: { nubo: nuboPlan(nubo), huckleberry, nara, nighp } };
+  return { label, ...options, nuboBeta: nubo === 'askNubo', plans: { nubo: nuboPlan(nubo), huckleberry, nara, nighp } };
 }
 
 export const groups: Group[] = [
@@ -197,7 +203,11 @@ export const groups: Group[] = [
       row('Multi-activity timeline chart', 'paid', 'free', 'paid', 'free', { aliases: 'Daily Rhythm combined overlay timeline multiple events' }),
       row('Personalized Insights', 'noticedMonday', 'paid', 'unlisted', 'unknown', { anchor: 'noticed-mondays', aliases: 'Nubo Noticed personalized routine insights all week' }),
       row('Automatic note titles and tags', 'observationTags', 'unlisted', 'unlisted', 'unlisted'),
-      row('AI Chatbot', 'unavailable', 'paid', 'unlisted', 'unlisted', { aliases: 'AI parenting chat' }),
+      row('Ask AI about your baby’s logged history', 'askNubo', 'paid', 'unlisted', 'unlisted',
+        { anchor: 'ask-nubo', aliases: 'Ask Nubo beta AI baby assistant chatbot questions about baby logs Berry' }),
+      row('Offline AI answers about your baby’s logs', 'askNubo', 'unknown', 'unlisted', 'unlisted',
+        { anchor: 'offline-ai', aliases: 'Ask Nubo beta AI baby assistant chatbot questions on device private' }),
+      row('Freeform AI parenting advice', 'unavailable', 'paid', 'unlisted', 'unlisted', { aliases: 'AI parenting chat chatbot guidance Berry' }),
       row('Photos in activity logs', 'unavailable', 'free', 'paid', 'free'),
       row('Shareable doctor reports', 'doctor-reports', 'unavailable', 'unavailable', 'listed', { anchor: 'doctor-reports', aliases: 'Journal summaries doctor summary reports pediatrician doula lactation consultant charts export PNG PDF visual' }),
       row('Keepsake art from baby logs', 'imprints', 'unlisted', 'unlisted', 'unlisted', { aliases: 'Nubo Imprints artwork' }),

@@ -107,8 +107,10 @@ const portraits = [
         <ul class="trust" aria-label="App highlights" role="list">
           <li>Unlimited caregivers</li>
           <li>Works offline</li>
-          <li>No subscription required</li>
+          <li><a href="/privacy/#ask-nubo">Private, <span>on-device AI</span></a></li>
           <li>No ads or data sales</li>
+          <li>No subscription required</li>
+          <li><a href="/app/#offline-logging">No account needed to start</a></li>
         </ul>
       </div>
     </section>
@@ -297,11 +299,17 @@ const portraits = [
     line-height: 1.3;
     text-align: left;
   }
+  @container (min-width: 24rem) {
+    .trust { letter-spacing: -.017em; }
+  }
   .trust li {
     display: flex;
     align-items: flex-start;
     gap: .45em;
+    text-wrap: balance;
   }
+  .trust a span { display: inline-block; }
+  .trust a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
   .trust li::before {
     content: "";
     width: .65em;
@@ -395,9 +403,9 @@ const portraits = [
     .rating span { color: #996314; }
     .opening :global(a:focus-visible) { outline-color: var(--color-brand-dark); }
     .trust {
-      margin-top: 1rem;
-      gap: 1rem clamp(1rem, 2.5vw, 2.25rem);
-      font-size: .9375rem;
+      margin-top: .25rem;
+      gap: .875rem clamp(.75rem, 10cqi - 1.75rem, 2.25rem);
+      font-size: clamp(.875rem, 3.4cqi, .9375rem);
       color: var(--color-text-secondary);
     }
     .trust li::before { border-color: var(--color-brand); margin-inline: .15rem; }

@@ -18,7 +18,8 @@ const { directory, featureMatcher, featureQuery } = await import(
 const entries = directory.flatMap(topic => topic.entries.map(entry => ({
   id: entry.id,
   match: featureMatcher(entry.title, entry.aliases ?? '', topic.title,
-    [entry.intro, ...entry.benefits.flat()].join(' ')),
+    [entry.tagline, entry.intro, ...entry.benefits.flat(),
+      ...(entry.questions ?? []).flatMap(({ question, answer }) => [question, answer])].join(' ')),
 })));
 
 function find(query) {
@@ -74,6 +75,10 @@ test('common comparison terms lead to distinct capabilities', () => {
     'bedtime predictor': 'sleep-forecasts',
     'bottle amount prediction': 'bottle-suggestions',
     'natural language voice logging': 'voice',
+    'conversational AI': 'ask-nubo',
+    'private AI baby assistant': 'ask-nubo',
+    'AI baby tracker': 'ask-nubo',
+    'mixed bottles': 'ask-nubo',
     'AI training': 'ai-training',
     'train AI models': 'ai-training',
     'multiple events': 'batch-voice-logging',
@@ -113,6 +118,7 @@ test('feature anchors are unique and plans and platforms stay explicit', () => {
     ['sleep-forecasts', ['Free'], ['ios', 'android']],
     ['private-pumping', ['Free'], ['ios', 'android']],
     ['voice', ['Free'], ['ios', 'android']],
+    ['ask-nubo', ['Free'], ['ios', 'android']],
     ['watch', ['Free'], ['ios']],
     ['live-activity-title', ['Plus'], ['ios']],
     ['caregiver-handoff', ['Free'], ['ios', 'android']],
