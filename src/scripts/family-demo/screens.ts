@@ -18,7 +18,7 @@ export type Phone = {
 
 export function initialPhones(): Phone[] {
   return people.map(name => ({
-    name, locked: name === 'Dad', tab: name === 'Mom' ? 'quick' : 'journal',
+    name, locked: name === 'Dad', tab: name === 'Dad' ? 'journal' : 'quick',
     chart: 'Bottles', step: 30, unit: 'oz', historyPage: 0,
   }));
 }
@@ -86,9 +86,12 @@ function summary(card: Card, rows: Entry[], now: number, phone: Phone) {
       const groups = sessions(rows);
       const session = groups[0];
       const value = duration(elapsed(session, now));
-      const detail = e.person === phone.name
-        ? ['left','right'].map(side => side[0].toUpperCase() + ' ' + duration(elapsed(session.filter(x => x.action === side), now))).join(' · ')
-        : dailyCount(groups, 'feed');
+      let detail = dailyCount(groups, 'feed');
+      if (e.person === phone.name) {
+        detail = running(e)
+          ? ['left','right'].map(side => side[0].toUpperCase() + ' ' + duration(elapsed(session.filter(x => x.action === side), now))).join(' · ')
+          : 'Ended on the ' + e.action;
+      }
       return [running(e) ? e.person + ' · ' + value : recent + ' · ' + value, detail];
     }
     case 'bath':
@@ -173,6 +176,9 @@ function renderActions(root: HTMLElement, phone: Phone, events: Entry[], now: nu
     const [value, details] = summary(card, rows, now, phone);
     const expanded = phone.expanded === card;
     const summaryButton = find(item, '.summary');
+    if (card === 'formula') {
+      find(summaryButton, '.card-label').textContent = e ? 'Formula · ' + time.format(e.at) : 'Formula feed';
+    }
     summaryButton.setAttribute('aria-expanded', String(expanded));
     find(summaryButton, 'b').textContent = value;
     find(summaryButton, 'small').textContent = details;

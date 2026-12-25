@@ -24,7 +24,7 @@ const phrases = [
         <span aria-hidden="true">›</span>
       </a>
       <h2 id="voice-title">Missed a few logs? <span>Catch up by voice.</span></h2>
-      <p>Describe your morning in one recording. Here, Nubo turns it into six entries you can review and save together.</p>
+      <p>Some mornings, there’s barely time to pick up your phone. Tell Nubo what happened when you get a moment. Watch one recording become six entries you can review and save together.</p>
       <p class="note">Voice logging is free and runs entirely on your phone. No internet connection needed.</p>
     </div>
 
@@ -39,6 +39,12 @@ const phrases = [
         aria-label="Voice logging demonstration" aria-describedby="voice-description">
         <a href="/images/voice-demo/morning.mp4">Watch the voice logging demo</a>
       </video>
+      <button class="poster-play" type="button" aria-label="Play demo, 35 seconds" hidden>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M6 3.5v17L21 12Z"/>
+        </svg>
+        Play demo <span>· 0:35</span>
+      </button>
       <p id="voice-description" class="sr-only">
         In this silent recording, a parent taps the microphone and describes a morning in short phrases.
         Nubo ends a sleep session at 7 AM, adds a wet diaper, and separates a mixed feed into
@@ -83,7 +89,8 @@ const phrases = [
   const section = document.querySelector<HTMLElement>('#voice-logging')!;
   const video = section.querySelector('video')!;
   const controls = section.querySelector<HTMLElement>('.playback')!;
-  const toggle = controls.querySelector('button.toggle')!;
+  const toggle = controls.querySelector<HTMLButtonElement>('button.toggle')!;
+  const posterPlay = section.querySelector<HTMLButtonElement>('.poster-play')!;
   const seek = controls.querySelector('input')!;
   const time = controls.querySelector('.time')!;
   const prompt = controls.querySelector('.prompt')!;
@@ -101,6 +108,11 @@ const phrases = [
     seek.setAttribute('aria-valuetext', elapsed + ' of ' + total + ' seconds');
     seek.style.setProperty('--progress', (seconds / Number(seek.max)) * 100 + '%');
     const beforePlay = video.paused && seconds === 0;
+    if (!beforePlay && document.activeElement === posterPlay) {
+      toggle.focus({ preventScroll: true });
+      if (toggle.matches(':focus-visible')) toggle.scrollIntoView({ block: 'nearest' });
+    }
+    posterPlay.hidden = !beforePlay;
     prompt.classList.toggle('current', beforePlay);
     captions.forEach((caption, i) => {
       const next = captions[i + 1];
@@ -125,6 +137,11 @@ const phrases = [
   video.addEventListener('ended', () => {
     autoPlay = false;
     updateTime();
+  });
+  posterPlay.addEventListener('click', () => {
+    autoPlay = false;
+    video.scrollIntoView({ block: 'start' });
+    play();
   });
   toggle.addEventListener('click', () => {
     autoPlay = false;
@@ -282,6 +299,29 @@ const phrases = [
     background: transparent;
   }
   button:hover { background: #ffffff1f; }
+  .poster-play { display: none; }
+  @media (width < 48rem) {
+    .poster-play:not([hidden]) {
+      position: absolute;
+      top: 15.5%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      width: max-content;
+      height: auto;
+      min-height: 44px;
+      padding: .5rem 1.1rem;
+      border-radius: 2rem;
+      background: #042d31;
+      color: white;
+      font: 700 1rem/1.25 var(--font-display);
+      box-shadow: 0 3px 10px #042d3126;
+    }
+    .poster-play svg, .poster-play span { color: #ffda8d; }
+    .poster-play:focus-visible { outline-color: #042d31; outline-offset: 3px; }
+  }
   .toggle { color: #042d31; background: #ffda8d; }
   .toggle:hover { background: white; }
   [hidden], .toggle.playing .play, .toggle:not(.playing) .pause { display: none; }

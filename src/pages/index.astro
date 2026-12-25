@@ -94,23 +94,24 @@ const portraits = [
         </div>
       </noscript>
       <div class="opening">
-        <h1><span class="category">A free baby tracker</span> <span class="highlight">you can share<svg aria-hidden="true" viewBox="0 0 73 54" width="0" height="0" fill="none" stroke="#c35c60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <h1><span class="category">A free baby tracker</span> <span class="highlight">that remembers for you.<svg aria-hidden="true" viewBox="0 0 73 54" width="0" height="0" fill="none" stroke="#c35c60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
           <path d="M0 21c-40-31-8-45 0-22 17-26 35-7 0 22Z" transform="translate(24 27) rotate(12)"/>
           <path d="M0 12c-21-19-5-27 0-12 10-16 22-4 0 12Z" transform="translate(59 13) rotate(24)"/>
         </svg></span></h1>
-        <p class="lead">Log feeds, naps and diapers by tap or voice on iPhone and Android. Your partner can check the last feed without waking you.</p>
+        <p class="lead">Tap to log feeds, naps and diapers. Missed a few? Catch up by voice. Share for free with unlimited caregivers on iPhone and Android.</p>
         <a class="rating" href={appStoreURL} target="_blank" rel="noopener noreferrer">
           <span aria-hidden="true">★★★★★</span>
           <strong>4.9/5</strong> on the US App Store
         </a>
         <StoreLinks placement="hero" />
+        <p class="account-note">Start without an account. Sign in to share.</p>
         <ul class="trust" aria-label="App highlights" role="list">
-          <li>Unlimited caregivers</li>
-          <li><a href="/faq/#backup-status">Personal encrypted backups</a></li>
-          <li><a href="/privacy/#ask-nubo">Private, <span>on-device AI</span></a></li>
-          <li>No ads or data sales</li>
-          <li>No subscription required</li>
-          <li><a href="/app/#offline-logging">Log offline without an account</a></li>
+          <li><a href="/blog/product/phone-hand-mode-one-handed/">One-handed logging</a></li>
+          <li><a href="#voice-logging">Free voice logging</a></li>
+          <li><a href="/caregivers/">Unlimited caregivers</a></li>
+          <li><a href="/app/#offline-logging">Works offline</a></li>
+          <li><a href="/privacy/">No ads or data sales</a></li>
+          <li><a href="/pricing/">No subscription required</a></li>
         </ul>
       </div>
     </section>
@@ -119,8 +120,9 @@ const portraits = [
 
     <section class="after-demo" aria-labelledby="after-demo-title">
       <div>
-        <h2 id="after-demo-title">Log it once. Everyone catches up.</h2>
-        <p>Invite unlimited caregivers to Nubo’s free baby tracker app. Your phones can sync even if you come online at different times.</p>
+        <h2 id="after-demo-title">When was the last feed?</h2>
+        <p>See how long it’s been, how much your baby drank from a bottle or which side you nursed on last.</p>
+        <p>Taking turns? Your partner can check the feed time and bottle amount without waking you.</p>
         <a class="story-link text-link" href="#features" hidden>
           See how Nubo fits your day <span aria-hidden="true">↓</span>
         </a>
@@ -179,7 +181,7 @@ const portraits = [
     <section class="closing" id="buy">
       <div class="container">
         <h2>Start with the next feed</h2>
-        <p>You can log it on your phone without an account. Sign in when you’re ready to invite someone.</p>
+        <p>Log it in Nubo’s free baby tracker app without an account. Sign in when you’re ready to invite someone.</p>
         <div class="story-actions" hidden>
           <a class="btn-primary" href={links.downloads} data-open-stores>Get Nubo</a>
           <button type="button" class="choose-again text-link">
@@ -267,7 +269,7 @@ const portraits = [
   }
   h1 span { display: block; letter-spacing: -.05em; }
   h1 .category { font-size: min(1em, 11.4cqi); }
-  h1 .highlight { color: #ffda8d; }
+  h1 .highlight { color: #ffda8d; font-size: min(1em, 9.1cqi); }
   h1 svg { display: none; }
   .lead {
     font-size: 1.0625rem;
@@ -289,6 +291,12 @@ const portraits = [
   .rating span, .rating strong { white-space: nowrap; }
   .rating span { color: #ffda8d; font-size: 1.18em; letter-spacing: .06em; }
   .rating:hover strong { text-decoration: underline; text-underline-offset: .2em; }
+  .account-note {
+    margin-top: -.75rem;
+    font-size: clamp(.8125rem, 3.9cqi, .9375rem);
+    line-height: 1.4;
+    text-wrap: balance;
+  }
   .trust {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, max-content));
@@ -308,7 +316,6 @@ const portraits = [
     gap: .45em;
     text-wrap: balance;
   }
-  .trust a span { display: inline-block; }
   .trust a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
   .trust li::before {
     content: "";
@@ -387,7 +394,7 @@ const portraits = [
       position: relative;
       width: fit-content;
       color: #963954;
-      font: italic 1.09em/1.05 var(--font-speech);
+      font: italic 9.6cqi/1.08 var(--font-speech);
       letter-spacing: -.045em;
     }
     h1 svg {
@@ -401,6 +408,7 @@ const portraits = [
     .opening .lead { font-size: clamp(1.125rem, 1.55vw, 1.3125rem); max-width: 42ch; line-height: 1.55; }
     .rating { font-size: 1rem; }
     .rating span { color: #996314; }
+    .account-note { color: var(--color-text-secondary); }
     .opening :global(a:focus-visible) { outline-color: var(--color-brand-dark); }
     .trust {
       margin-top: .25rem;
@@ -437,9 +445,10 @@ const portraits = [
     background: var(--color-canvas);
   }
   .after-demo h2 { font-size: clamp(1.5rem, 2.5vw, 2.25rem); }
-  .after-demo p { margin-top: .375rem; font-size: 1rem; line-height: 1.4; text-wrap: balance; }
+  .after-demo p { max-width: 56ch; margin: .375rem auto 0; font-size: 1rem; line-height: 1.4; text-wrap: balance; }
   .demo-qr, .closing-plans { display: none; }
   @media (min-width: 48rem) {
+    .after-demo p { margin-inline: 0; text-wrap: pretty; }
     .after-demo {
       grid-template-columns: minmax(0, max-content) 21rem;
       justify-content: center;

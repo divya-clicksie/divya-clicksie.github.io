@@ -18,10 +18,10 @@ const profiles = {
   <family-demo>
     <div class="family-layout">
       <div class="guide">
-        <h2 id="family-title">Try the Nubo demo</h2>
-        <p class="intro">Play around with the app. Log a feed, nap or diaper change, and switch between caregivers to see how everyone stays in sync.</p>
+        <h2 id="family-title">Try logging a feed</h2>
+        <p class="intro">On Mom’s phone, tap <strong>Left</strong> or <strong>Right</strong> to start nursing, or tap the bottle to add <span data-step>1 oz</span>. Switch to Grandma’s phone to see what she sees.</p>
         <div class="feedback-row">
-          <p class="feedback" role="status" data-status>Sample data. Changes reset on refresh.</p>
+          <p class="feedback" role="status" data-status>Tap a feed’s details to edit it.</p>
           <div class="tools">
             <button type="button" data-cmd="undo" disabled>Undo</button>
             <button type="button" data-cmd="reset" aria-label="Reset demo" title="Reset demo">
@@ -117,8 +117,7 @@ const profiles = {
         <p class="sharing">Free sharing · iPhone Lock Screen with Plus</p>
       </div>
       <p class="disclosure">
-        This demo shows selected features with sample data. Changes reset on refresh.
-        Logging and caregiver sharing are free. Sign in and accept an invite to share. Updates sync when online.
+        This demo uses sample data and resets on refresh. Logging and caregiver sharing are free. Sign in and accept an invite to share. Updates sync when online.
         Colorful mode and Live Activities are Plus features. Live Activities require a compatible iPhone.
       </p>
     </div>
@@ -131,7 +130,7 @@ const profiles = {
           <div class="activity" data-card={key}>
             <div class="row">
               <button class="summary" data-cmd="history" type="button" aria-expanded="false">
-                <span>{card.name}</span><b></b><small></small>
+                <span class="card-label">{card.name}</span><b></b><small></small>
                 {key === 'nursing' && <span class="privacy">Totals only</span>}
               </button>
               {card.actions.map(action => (
@@ -436,6 +435,18 @@ const profiles = {
   [data-owner="Grandma"] .row { background: linear-gradient(180deg, rgb(255 255 255 / 2.2%), transparent 22%), var(--tone); }
   .summary { display: flex; flex: 1; min-width: 0; align-self: stretch; flex-direction: column; text-align: left; justify-content: center; gap: 1cqw; padding-block: 1.5cqw; }
   .summary span { font-weight: 500; }
+  [data-step] { white-space: nowrap; }
+  .card-label::after {
+    content: "";
+    display: inline-block;
+    width: .42em;
+    height: .42em;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-.1em) rotate(-45deg);
+    margin-left: .4em;
+  }
+  .summary[aria-expanded="true"] .card-label::after { transform: translateY(-.2em) rotate(45deg); }
   .summary b { font-size: 1.15em; font-weight: 630; line-height: 1.18; letter-spacing: -.025em; }
   .summary small { font-size: max(.77rem, .84em); }
   .summary:has(.privacy) { position: relative; padding-right: 26cqw; }

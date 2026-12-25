@@ -5,9 +5,9 @@ import {
 import { amount, count, duration, find, initialPhones, names, renderPhone, switchLabel, tallScreen, time, type Phone } from './screens';
 
 const cardOrder: Record<Person, Card[]> = {
-  Mom: ['formula', 'sleep', 'nursing', 'diaper', 'bath'],
+  Mom: ['formula', 'nursing', 'sleep', 'diaper', 'bath'],
   Dad: ['sleep', 'diaper', 'bath', 'formula', 'nursing'],
-  Grandma: ['formula', 'diaper', 'sleep', 'bath', 'nursing'],
+  Grandma: ['formula', 'nursing', 'diaper', 'sleep', 'bath'],
 };
 
 function localInput(timestamp: number) {
@@ -25,6 +25,7 @@ function mount(root: HTMLElement) {
   const selectors = Array.from(root.querySelectorAll<HTMLElement>('[data-person]'));
   const live = find(root, '[data-status]');
   const initialStatus = live.textContent!;
+  const bottleStep = find(root, '[data-step]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const signal = new AbortController();
   const options = { signal: signal.signal };
@@ -156,8 +157,14 @@ function mount(root: HTMLElement) {
     feedback(message + ' · ' + time.format(e.end ?? e.at), card);
   }
 
+  function updateBottleStep() {
+    const mom = phones[people.indexOf('Mom')];
+    bottleStep.textContent = amount(mom.step, mom);
+  }
+
   function reset() {
     phones = initialPhones();
+    updateBottleStep();
     positions = ['Dad', 'Mom', 'Grandma'];
     events = sampleHistory(Date.now());
     recentId = undefined;
@@ -173,6 +180,10 @@ function mount(root: HTMLElement) {
     const pos = positions.indexOf(name);
     positions[pos] = positions[1];
     positions[1] = name;
+    const phone = current();
+    if (phone.locked) announce('Tap a Live Activity to open the log.');
+    else if (name === 'Grandma') announce('Mom chose to share nursing totals only.');
+    else announce(initialStatus);
     hideReceipts();
     render();
     if (button.classList.contains('bring')) find(front(), '.owner').focus({ preventScroll: true });
@@ -297,6 +308,7 @@ function mount(root: HTMLElement) {
       const [step, unit] = input('increment').value.split(':');
       current().unit = unit as Phone['unit'];
       current().step = Number(step);
+      updateBottleStep();
       render();
       announce('Bottle amount set to ' + amount(Number(step), current()) + ' per tap for ' + current().name + '.');
     }
