@@ -471,7 +471,7 @@ def check(root, imprints):
                "/faq/", f"FAQ JSON-LD differs from visible answer: {question}")
 
     temporary_answer = answers.get("How does Temporary Caregiver Access work?", "")
-    automatic_removal = "When time is up, Nubo automatically removes the caregiver’s access."
+    automatic_removal = "When time is up, Nubo automatically ends access and clears the shared log from the caregiver’s app."
     expect(temporary_answer.endswith(automatic_removal), "/faq/", "temporary access must end automatically")
     for route in ("/caregivers/", "/privacy/", "/app/"):
         expect(automatic_removal in main_text(route), route, "temporary access differs from FAQ")
