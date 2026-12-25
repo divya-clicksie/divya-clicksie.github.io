@@ -4,7 +4,7 @@ import { privateStorage } from './nuboStory';
 
 export const mediaContact = 'support@clicksie.io';
 export const shortDescription = 'Nubo Baby Tracker is a free iPhone and Android app for sharing feeds, sleep and diaper changes. The optional Nubo Remote lets caregivers log with dedicated buttons and sync entries over Bluetooth.';
-export const companyDescription = 'Nubo Baby Tracker, by Clicksie LLC, is designed as a second memory for tired parents, helping families stay in sync with less time spent on their phones. They can check when their baby last ate or slept, log with a tap or their voice, and share a timeline with unlimited caregivers for free. The optional Nubo Remote records care with physical buttons and syncs to a paired phone over Bluetooth. Nubo Plus adds advanced tools and Alexa logging. Everyday tracking works offline, and families choose when to share or back up their records.';
+export const companyDescription = 'Nubo Baby Tracker, by Clicksie LLC, is designed as a second memory for tired parents, helping families stay in sync with less time spent on their phones. They can check when their baby last ate or slept, log with a tap or their voice, and share a timeline with unlimited caregivers for free. The optional Nubo Remote records care with physical buttons and syncs to a paired phone over Bluetooth. Nubo Plus adds advanced tools and Alexa logging. Everyday tracking works offline. Free personal encrypted backups use the family’s own iCloud or Google Drive account.';
 
 export const facts = [
   { label: 'Website facts reviewed', value: productFactsReviewed, href: '/app/#releases', link: 'Phone requirements' },

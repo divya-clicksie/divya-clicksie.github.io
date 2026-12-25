@@ -6,7 +6,7 @@ import { featureDirectoryText } from './featureDiscovery';
 import { checked, comparisons, rivals } from './competitorFacts';
 import { alexaURL, amazonURL, appStoreURL, links, playStoreURL, prices, productNames, phoneRequirements } from './destinations';
 import { articleLink, latestFirst, postData, topics } from './editorial';
-import { available, hasForecasts, hasImprints, hasNursingControls, hasPlusSharing, productFacts } from './productFacts';
+import { available, backupLimit, caregiverRejoin, hasForecasts, hasImprints, hasNursingControls, hasPlusSharing, productFacts } from './productFacts';
 import { founderStory, philosophyIntro, privateStorage } from './nuboStory';
 
 // Both text files use the same build-time availability and canonical links as the pages.
@@ -120,9 +120,8 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
       '## Privacy and help',
       '',
       entry('Data and sharing', '/privacy/', full ? 'The app uses Firebase Analytics and Crashlytics. The website uses cookieless Plausible analytics.' : ''),
-      ...(full ? [
-        entry('Changing phones', '/faq/#account', 'Check the latest successful backup in Settings under Backup & Restore. The owner restores using the same Nubo and cloud accounts. Signing in alone cannot recover local-only entries.'),
-      ] : []),
+      entry('Lost or replacement phone', '/faq/#lost-phone', `${backupLimit} ${productFacts.backup.caveat}`),
+      entry('Moving from iOS to Android', '/faq/#iphone-to-android', `${productFacts.nuboImport.benefit} ${caregiverRejoin}`),
       entry('Privacy policy', '/privacy-policy/'),
       entry('FAQ', '/faq/', full ? 'Nubo records daily routines. It is not a medical device or a source of medical advice.' : 'Nubo is not a medical device.'),
       entry('Contact support', '/contact/'),

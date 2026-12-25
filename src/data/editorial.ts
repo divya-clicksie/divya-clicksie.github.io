@@ -79,7 +79,7 @@ export const topics: Record<Category, Topic> = {
   privacy: {
     label: 'Privacy',
     heading: 'Who can see your baby’s log?',
-    intro: 'Follow an entry from your phone to a caregiver’s screen. Check what changes when you turn on backups, share a profile or save a file.',
+    intro: 'Follow an entry from your phone to a caregiver’s screen. Check what changes when you back up your logs, share a profile or save a file.',
     question: 'What can a photo of a log reveal?',
     example: 'Before texting a screenshot of the last bottle, check the name at the top and any notes below it. If your sitter only needs the time and amount, a short message may be enough. A copy saved on another phone can stay there after sharing ends.',
     shortcuts: [

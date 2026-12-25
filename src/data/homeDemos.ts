@@ -89,11 +89,11 @@ export const homeDemos = {
   'plus-team': demo('One subscription for Mia’s caregivers',
     example('Mia’s profile after sync', ['Alex', 'Plus', 'Subscriber'], ['Sam', 'Plus', 'Approved caregiver'], ['Grandma', 'Plus', 'Approved caregiver'])),
   'privacy-hands': demo('', { kind: 'checklist', items: [
-    'Your baby’s logs live on your phones. We don’t keep a copy on our servers.',
+    'Your baby’s logs live on your phones. Nubo keeps no permanent copy on its servers.',
     'No Nubo account required to get started, even with Nubo Plus.',
     'No ads, even in the free app.',
     'We never sell or rent your baby’s data.',
-    'Optional backups are encrypted and stored in your own iCloud or Google Drive.',
+    'Nubo backs up to your own iCloud or Google Drive. Check Last Backup in Settings → Backup & Restore.',
     'When you share with caregivers, our servers may temporarily hold encrypted entries until they’re delivered to the people you approve.',
   ] }),
 
@@ -112,7 +112,8 @@ export const homeDemos = {
   tummy: demo('A one-minute session', example('Tummy time', ['10:30 AM', '1 min', 'Looked up when I started singing.'])),
   sounds: demo('', { kind: 'sounds' }),
   'live-glance': demo('Without unlocking your phone.', { kind: 'live-activities' }),
-  backup: demo('Before switching phones', example('iCloud backup', ['Last backup', 'Today', '8:15 AM'])),
+  backup: demo('Before switching phones', example('Example · iCloud',
+    ['Last Backup', 'Just now'], ['Automatic backups', 'Always on'])),
   // Day 7 in the apps’ What To Expect dataset: bf_day5_14 and diapers_day4_7.
   'voice-whisper': demo('At 7 days old', example('What To Expect',
     ['Nursing', '8–12 times a day', 'Feeds often come close together in the evening. This is called cluster feeding.'],

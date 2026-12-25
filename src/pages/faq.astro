@@ -5,20 +5,28 @@ import Footer from '../components/Footer.astro';
 import StoreLinks from '../components/StoreLinks.astro';
 import { amazonURL, links } from '../data/destinations';
 import {
-  onDevice, hasForecasts, forecastsQualifier, hasNursingControls, nursingQualifier, hasPlusSharing,
+  automaticBackups, backupLimit, backupStatus, caregiverRejoin, onDevice, hasForecasts, forecastsQualifier, hasNursingControls, nursingQualifier, hasPlusSharing,
   pumpingQualifier, productFacts, hasImprints, imprintsQualifier, hasHuckleberryImport, huckleberryQualifier,
 } from '../data/productFacts';
 
 const title = 'Nubo Baby Tracker FAQ | App, Sharing, Plus and Remote Help';
-const description = 'Find answers about free baby tracking, caregiver invites, Nubo Plus billing, switching phones, account deletion and pairing a Nubo Remote.';
+const description = 'Check your last backup, restore baby logs or move from iPhone to Android. Find help with caregiver invites, Nubo Plus billing and Nubo Remote.';
 
-const groups = [
+interface FAQGroup {
+  id: string;
+  label: string;
+  heading: string;
+  questions: { id?: string; q: string; a: string | string[] }[];
+  related: string[][];
+}
+
+const groups: FAQGroup[] = [
   {
     id: 'getting-started', label: 'Start', heading: 'Getting started',
     questions: [
       {
         q: 'Is Nubo Baby Tracker free?',
-        a: 'Yes. Track feeds, sleep, diapers, medicine, growth and notes for free on iPhone and Android. Quick Log, English voice logging, cloud backup, CSV export and unlimited caregivers are included. Nubo Plus and Nubo Remote are optional.',
+        a: 'Yes. Track feeds, sleep, diapers, medicine, growth and notes for free on iPhone and Android. Quick Log, English voice logging, personal encrypted backups, CSV export and unlimited caregivers are included. Nubo Plus and Nubo Remote are optional.',
       },
       {
         q: 'Do I need an account or internet connection?',
@@ -135,11 +143,33 @@ const groups = [
     related: [['Compare plans', '/pricing/'], ['Apple billing help', 'https://support.apple.com/en-us/118428'], ['Google Play billing help', 'https://support.google.com/googleplay/answer/7018481?hl=en']],
   },
   {
-    id: 'account', label: 'Accounts', heading: 'Backups, exports and accounts',
+    id: 'account', label: 'Backups and accounts', heading: 'Backups, switching phones and accounts',
     questions: [
       {
-        q: 'What if I lost my phone or changed phones?',
-        a: 'On a replacement phone, sign in to the same Nubo and cloud accounts. Check Backup & Restore in Settings for an existing backup in iCloud on iPhone or Google Drive on Android. The profile owner restores the backup. An invited caregiver can ask the owner to reconnect them. Signing in alone can’t recover local-only entries.',
+        id: 'backup-status',
+        q: 'How do I know if my latest logs are backed up?',
+        a: [
+          `${automaticBackups} ${backupStatus}`,
+          'If you’ve logged a feed since then or don’t see a successful backup, check your iCloud or Google Drive connection. Start a manual backup from that screen and wait for confirmation.',
+        ],
+      },
+      {
+        id: 'lost-phone',
+        q: 'What can I recover if I lose or replace my phone?',
+        a: [
+          'You can restore the logs in your last successful backup. ' + backupLimit,
+          'Primary caregivers can restore from Settings → Backup & Restore on the new phone. Use the same iCloud or Google Drive account. You don’t need the same Nubo account.',
+          caregiverRejoin,
+        ],
+      },
+      {
+        id: 'iphone-to-android',
+        q: 'I’m moving from iOS to Android. Can I take all my data with me?',
+        a: [
+          'You can move supported baby logs by CSV. An iCloud backup won’t restore on Android.',
+          'Primary caregivers can choose Export Logs to CSV on iPhone. Transfer the file privately, then import it in Nubo on Android. Check the profile and latest logs before erasing the iPhone.',
+          caregiverRejoin,
+        ],
       },
       {
         q: 'Should I sign out to troubleshoot?',
@@ -158,7 +188,7 @@ const groups = [
         a: 'Review your cloud backups first. In Nubo Settings, choose Delete Account and read the confirmation. This affects profiles you own and your connections with caregivers. Check iCloud or Google Drive and files you exported separately. Manage store subscriptions in the store that billed you.',
       },
     ],
-    related: [['Where your baby’s logs go', '/blog/privacy/nubo-privacy-architecture/'], ['Backup and deletion policy', '/privacy-policy/#deletion'], ['Get account help', '/contact/']],
+    related: [['How to rejoin a shared log', '/caregivers/#invite'], ['Where your baby’s logs go', '/blog/privacy/nubo-privacy-architecture/'], ['Backup and deletion policy', '/privacy-policy/#deletion'], ['Get account help', '/contact/']],
   },
   ...(hasImprints ? [{
     id: 'imprints', label: `Imprints${onDevice(imprintsQualifier)}`, heading: `Nubo Imprints${onDevice(imprintsQualifier)}`,
@@ -212,7 +242,7 @@ const groups = [
 const jsonLd = {
   '@type': 'FAQPage', name: title, description, url: 'https://www.nubotracker.com/faq/',
   mainEntity: groups.flatMap(group => group.questions.map(({ q, a }) => ({
-    '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a },
+    '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: Array.isArray(a) ? a.join(' ') : a },
   }))),
 };
 ---
@@ -234,10 +264,10 @@ const jsonLd = {
         {groups.map(({ id, heading, questions, related }, groupIndex) => (
           <section id={id} aria-labelledby={`title-${id}`}>
             <h2 id={`title-${id}`}>{heading}</h2>
-            {questions.map(({ q, a }, index) => (
-              <details open={groupIndex === 0 && index === 0}>
+            {questions.map(({ id, q, a }, index) => (
+              <details id={id} open={!!id || (groupIndex === 0 && index === 0)}>
                 <summary>{q}</summary>
-                <p>{a}</p>
+                {(Array.isArray(a) ? a : [a]).map(paragraph => <p>{paragraph}</p>)}
                 {groupIndex === 0 && index === 0 && <StoreLinks placement="support" />}
               </details>
             ))}

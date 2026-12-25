@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { aiTrainingPolicy, onDevice, hasImprints, imprintsQualifier, productFacts } from '../data/productFacts';
+import { aiTrainingPolicy, automaticBackups, backupLimit, onDevice, hasImprints, imprintsQualifier, productFacts } from '../data/productFacts';
 
 const title = 'Privacy in Plain Language | Nubo Baby Tracker';
 const description = 'A plain-language summary of what Nubo collects, who can see your baby’s records, where backups go and how to delete your information.';
@@ -18,7 +18,7 @@ const jsonLd = {
     <header class="container overview">
       <p class="kicker">Nubo Baby Tracker</p>
       <h1>Privacy in plain language</h1>
-      <p>You can keep your baby’s records on your phone without an account. You choose whether to share them with caregivers or back them up to iCloud or Google Drive.</p>
+      <p>You can log on your phone without a Nubo account. You choose who sees your baby’s timeline. Personal encrypted backups go to your connected iCloud or Google Drive account.</p>
       <p>We collect information about app use and crashes to improve Nubo. We don’t sell or rent your personal information.</p>
       <a href="/privacy-policy/" class="text-link">Read the full privacy policy <span aria-hidden="true">→</span></a>
     </header>
@@ -38,7 +38,7 @@ const jsonLd = {
       <dl>
         <div>
           <dt>Your baby’s records</dt>
-          <dd>Your phone saves entries such as feeds, sleep, medicines, photos and notes. Nubo Remote sends button presses and their times to your phone over Bluetooth.</dd>
+          <dd>Your phone saves entries such as feeds, sleep, medicines, photos and notes. Nubo Remote sends button presses and their times to your phone over Bluetooth. <a href="#backup-status">Check when your last backup succeeded.</a></dd>
         </div>
         <div>
           <dt>AI training</dt>
@@ -153,9 +153,19 @@ const jsonLd = {
     <section class="container guide" id="deletion">
       <h2>Backups and deletion</h2>
       <dl>
+        <div id="backup-status">
+          <dt>{productFacts.backup.name}</dt>
+          <dd>
+            <p><strong>{automaticBackups}</strong> Nubo encrypts backups before saving them to the profile owner’s iCloud or Google Drive. In <strong>Settings → Backup &amp; Restore</strong>, check <strong>Last Backup</strong> or start a backup manually.</p>
+            <p>Backing up a profile doesn’t give caregivers access. Inviting a caregiver doesn’t create a backup. You can back up pumping records separately.</p>
+          </dd>
+        </div>
         <div>
-          <dt>Where backups go</dt>
-          <dd>Backing up a profile doesn’t give caregivers access. Inviting a caregiver doesn’t create a backup. Nubo encrypts backups before saving them to the profile owner’s iCloud or Google Drive. You can back up pumping records separately.</dd>
+          <dt>What if I lose my phone?</dt>
+          <dd>
+            <p>You can restore the records in your last successful backup. {backupLimit}</p>
+            <p>{productFacts.backup.caveat} <a href="/faq/#lost-phone">See how to restore your logs</a> or <a href="/faq/#iphone-to-android">move from iPhone to Android</a>.</p>
+          </dd>
         </div>
         <div>
           <dt>Deleting your account</dt>

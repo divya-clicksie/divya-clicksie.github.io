@@ -1587,6 +1587,8 @@ These are natural minis (500-700 words). Interleave between full posts for publi
 
 [2026-12-24] REVISED LOCALLY. Updated the [existing AI explainer](/blog/product/why-nubo-doesnt-have-an-ai-chatbot/) and its link from Nubo Intelligence to distinguish the free Ask Nubo beta from open-ended parenting advice. The feature directory and comparison now cover offline answers about logged care. No new articles.
 
+[2026-12-24] REVISED LOCALLY. Updated the privacy walkthrough and free tracker guides with the Last Backup check, the limits of phone-only storage and links to restore and transfer instructions. The FAQ covers CSV transfer from iPhone to Android for primary caregivers and rejoining on a new phone for invited caregivers. No deployment.
+
 ---
 
 ## Summary Tracker

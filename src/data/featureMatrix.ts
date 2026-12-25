@@ -218,7 +218,7 @@ export const groups: Group[] = [
     id: 'moving', title: 'Backups and transfers',
     features: [
       row('Read past entries', 'logging', 'free', 'free', 'free'),
-      row('Backup to your own cloud storage', 'backup', 'unlisted', 'unlisted', 'listed', { aliases: 'iCloud Google Drive restore backup' }),
+      row('Backups to personal cloud storage', 'backup', 'unlisted', 'unlisted', 'listed', { aliases: `${productFacts.backup.name} iCloud Google Drive restore own cloud account` }),
       row('CSV import from another app', 'naraImport', 'free', 'unlisted', 'unlisted'),
       row('CSV export', 'csvExport', 'listed', 'free', 'unknown', { anchor: 'csv-export' }),
     ],

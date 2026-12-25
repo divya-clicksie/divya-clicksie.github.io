@@ -104,6 +104,14 @@ test('common comparison terms lead to distinct capabilities', () => {
     'Home Screen widgets': 'home-screen-widgets',
     'Apple Watch': 'watch',
     'CSV export': 'csv-export',
+    'personal encrypted backups': 'cloud-backup',
+    'restore from iCloud': 'cloud-backup',
+    'manual backup': 'cloud-backup',
+    'backup health': 'cloud-backup',
+    'last backup': 'cloud-backup',
+    'last successful backup': 'cloud-backup',
+    'lost phone': 'cloud-backup',
+    'moving from iOS to Android': 'nubo-import',
   })) assert.ok(find(query).includes(id), query);
   assert.ok(find('personalized insights').includes('noticed-mondays'));
   assert.ok(find('personalized insights').includes('noticed-all-week'));

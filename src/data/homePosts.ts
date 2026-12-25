@@ -1,7 +1,7 @@
 import { homeDemos, type HomeDemo } from './homeDemos';
 import { links } from './destinations';
 import {
-  forecastMinimumAge, available, hasForecasts, hasMondayNoticed, onDevice, qualifierFor, type Capability,
+  automaticBackups, forecastMinimumAge, available, hasForecasts, hasMondayNoticed, onDevice, qualifierFor, type Capability,
 } from './productFacts';
 
 export interface HomePost {
@@ -168,10 +168,10 @@ export const homePosts = [
     'See the last feed, last diaper change, and next likely nap right on your iPhone Lock Screen.',
     'A bottle and folded diapers glow in moonlight, the recent care details Nubo can show on the iPhone Lock Screen.',
     '/blog/caregiver/baby-care-at-a-glance-shared-live-activity/', 'See Live Activities', { feature: 'liveActivities' }),
-  post('backup', 'ocean', 'Free cloud backup', ['Switching phones?', 'Check your backup'],
-    'Check the date of your latest backup in Nubo. Backups use your own iCloud account on iPhone or Google Drive on Android.',
-    'Tiny knitted booties rest on a cloud, illustrating optional iCloud and Google Drive backups for Nubo logs.',
-    '/privacy/#deletion', 'Check your backup'),
+  post('backup', 'ocean', 'Free personal encrypted backups', ['Switching phones?', 'Check your backup'],
+    `${automaticBackups} Open Settings → Backup & Restore to see the last successful backup or start one now.`,
+    'Tiny knitted booties rest on a cloud, illustrating iCloud and Google Drive backups for Nubo logs.',
+    '/faq/#backup-status', 'How to check your backup'),
   post('voice-whisper', 'rust', 'Free newborn guidance', ['Get tips for the', 'first 90 days'],
     'If your baby was born at 37 weeks or later, add their birth date to see tips on feeds, sleep and diapers through day 90.',
     'A parent holds a sleeping newborn close, illustrating Nubo’s age-based reading for the first 90 days.',

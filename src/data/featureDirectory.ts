@@ -106,6 +106,7 @@ const topics: Topic[] = [
         key: 'offline', id: 'offline-logging', title: 'Offline logging without an account',
         aliases: 'no wifi internet connection airplane local account free no login sign in anonymous',
         description: 'Quick Log, English voice logging and the nursing and sleep timers work offline without an account. Sign in for caregiver sharing or private pumping. Shared entries sync when the phones reconnect.',
+        link: ['Check your backup after reconnecting', '/faq/#backup-status'],
       },
       {
         key: 'logging', id: 'profiles', title: 'Multiple children, twins and siblings',
@@ -310,8 +311,8 @@ const topics: Topic[] = [
       {
         key: 'logging', id: 'baby-data', title: 'Local data storage',
         aliases: 'private logs privacy local first on device storage account free',
-        description: 'Your baby’s logs are saved only on your phone, with or without an account.',
-        link: ['See how Nubo stores your data', '/privacy/#app'],
+        description: 'Your phone saves your baby’s logs, even offline. Caregiver sync shares updates. Free personal encrypted backups save a separate copy to your connected iCloud or Google Drive account. Check Last Backup in Settings → Backup & Restore.',
+        link: ['What can I recover if I lose my phone?', '/faq/#lost-phone'],
       },
       {
         key: 'sync', id: 'encrypted-caregiver-sharing', title: 'Encrypted caregiver sharing',
@@ -472,11 +473,17 @@ const topics: Topic[] = [
         key: 'huckleberryImport', id: 'huckleberry-import', aliases: 'switch switching migrate migration transfer history data import', description: 'Review supported records before importing. Nubo uses your phone’s current time zone, so check times around travel.',
         link: ['How to import from Huckleberry', `${links.huckleberry}#import-from-huckleberry`],
       },
-      { key: 'nuboImport', id: 'nubo-import', aliases: 'switch switching migrate migration transfer history data import', description: 'Bring supported Nubo records into a profile you own. Check the child and duplicate count before saving.' },
       {
-        key: 'backup', id: 'cloud-backup', title: 'Encrypted backup and restore with your own cloud account',
-        aliases: 'iCloud Google Drive data storage own cloud backup restore file recover change phone',
-        description: 'Sign in to save an optional encrypted backup to your own iCloud on iPhone or Google Drive on Android. The profile owner can restore with the same Nubo and cloud accounts. Backups are separate from caregiver sync.',
+        key: 'nuboImport', id: 'nubo-import',
+        aliases: 'switch switching migrate migration transfer history data import move moving from iOS to Android new phone',
+        description: `${productFacts.nuboImport.benefit} ${productFacts.nuboImport.caveat}`,
+        link: ['How to move logs or rejoin as a caregiver', '/faq/#iphone-to-android'],
+      },
+      {
+        key: 'backup', id: 'cloud-backup',
+        aliases: 'restore from iCloud Google Drive data storage own cloud backup file recover change phone automatic manual status health lost lose my phone backed up',
+        description: `${productFacts.backup.benefit} ${productFacts.backup.caveat}`,
+        link: ['Check your backup or restore your logs', '/faq/#backup-status'],
       },
       { key: 'csvExport', id: 'csv-export', title: 'CSV data export', aliases: 'spreadsheet download data logs records Excel portability', description: 'Export baby logs as a CSV file you can open in a spreadsheet. Review the entries before sharing a copy.' },
     ],

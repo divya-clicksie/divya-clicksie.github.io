@@ -6,7 +6,7 @@ export const founderStory = 'The trackers Divya and her husband tried gave them 
 
 export const philosophyIntro = 'We built Nubo to be a second memory for tired parents. We want families to get the benefits of a shared baby timeline while spending as little time on their phones as possible. Find the answer you need, put the phone down and get back to your baby.';
 
-export const privateStorage = 'Nubo keeps no permanent copy of your baby’s routine care logs on its servers. The records live on caregiver devices, with optional encrypted backups in your own iCloud or Google Drive. Shared updates are encrypted on your phone and held temporarily by Nubo for delivery to approved caregivers.';
+export const privateStorage = 'Nubo keeps no permanent copy of your baby’s routine care logs on its servers. Records live on caregivers’ phones. Nubo saves encrypted backups to your connected iCloud or Google Drive account. Check Last Backup in Settings → Backup & Restore. Shared updates are encrypted on your phone and held temporarily by Nubo for delivery to approved caregivers.';
 
 export const designPrinciples = [
   {

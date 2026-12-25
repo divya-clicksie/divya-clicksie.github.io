@@ -25,6 +25,10 @@ export const productFactsReviewed = '2026-12-23';
 export const aiTrainingPolicy = 'We do not use your baby’s data or your interactions with Nubo to train AI models. This includes what you say during voice logging, saved transcripts, notes you write and questions you ask Nubo.';
 export const attributionAliases = 'individual caregiver tracking caregiver activity attribution who logged an event who last added edited deleted a log entry';
 export const caregiverHistoryAliases = 'log-only caregiver role logging only limited history access sitter babysitter nanny without full prior history';
+export const automaticBackups = 'Automatic backups are always on.';
+export const backupStatus = 'Open Settings → Backup & Restore and look under Last Backup for the time of your most recent successful backup.';
+export const backupLimit = 'If the only copy was on a lost phone, signing in can’t bring those entries back.';
+export const caregiverRejoin = 'Invited caregivers can rejoin on the new phone with a fresh invitation. The primary caregiver can deregister the old phone.';
 
 // Keep one independent platform decision for artwork and Plus export options.
 const imprints: Verification = { ...released };
@@ -67,8 +71,9 @@ export const productFacts = {
     'Articles are available for babies born at 37 weeks or later.', 'What To Expect guide for iPhone and Android', both),
   offline: feature('Offline tracking', 'Keep logging when you lose your connection.', 'Free',
     'Caregiver updates need a connection to sync.', 'Free plan and local event storage', released),
-  backup: feature('Cloud backup', 'Back up your records to your own iCloud or Google Drive account.', 'Free',
-    'Backup is separate from caregiver sync.', 'Backup settings and Free plan', released),
+  backup: feature('Personal encrypted backups',
+    `${automaticBackups} Nubo saves an encrypted copy to your connected iCloud account on iPhone or Google Drive on Android. ${backupStatus} You can also start a backup manually.`, 'Free',
+    'To restore a backup, use the same cloud account. You don’t need the same Nubo account.', 'Backup & Restore on iPhone and Android', released),
   sync: feature('Caregiver sync', 'Invite unlimited caregivers on iPhone and Android.', 'Free',
     'Sign in, accept the invitation and connect to sync the shared timeline.', 'US store descriptions and caregiver plan', both),
   caregiverAttribution: feature('Caregiver-specific log attribution',
@@ -145,8 +150,8 @@ export const productFacts = {
     released),
   naraImport: feature('Nara Baby CSV import', 'Review supported Nara Baby records before adding them.', 'Free',
     'Some entries can become notes. Sign in to include private pumping data.', 'Nara Baby parser and import preview', { ios: 'listed', android: 'release' }),
-  nuboImport: feature('Nubo CSV import', 'Bring supported Nubo records into the app.', 'Free',
-    'Review the destination profile and duplicate count before confirming.', 'Nubo CSV parser and import preview', released),
+  nuboImport: feature('Nubo CSV import', 'Moving from iPhone to Android? As the primary caregiver, export your baby’s logs to CSV on your iPhone and import the file into Nubo on Android.', 'Free',
+    'Check the baby’s profile, dates and duplicates in the preview before importing supported records.', 'Nubo CSV parser and import preview', released),
   csvExport: feature('CSV export', 'Save baby logs as a spreadsheet file.', 'Free',
     'Review the file before sharing it.', 'CSV export access', released),
   liveActivities: feature('Live Activities', 'See timers and recent care updates on the iPhone Lock Screen.', 'Plus',
