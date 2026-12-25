@@ -317,7 +317,7 @@ const topics: Topic[] = [
       {
         key: 'sync', id: 'encrypted-caregiver-sharing', title: 'Encrypted caregiver sharing',
         aliases: 'privacy data encryption encrypted sync secure shared records family caregivers',
-        description: 'When you share your baby’s timeline, the app encrypts entries before sending them to approved caregivers.',
+        description: 'Your phone encrypts shared entries before sending them to approved caregivers. Nubo automatically checks for missed updates to keep your shared log in sync.',
         link: ['Read the privacy policy', '/privacy-policy/'],
       },
       {
