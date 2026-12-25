@@ -1,0 +1,35 @@
+---
+import ComparisonLink from '../ComparisonLink.astro';
+import PrivacyOverview from './PrivacyOverview.astro';
+import type { Source } from '../../data/competitorFacts';
+import { privacyApps, privacyReviewed } from '../../data/privacyComparison';
+
+const checked = new Date(privacyReviewed).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+---
+<p class="scope" id="privacy-scope">
+  We checked US plans and privacy policies for one baby on iPhone and Android after trials.
+  <strong>Unverified</strong> means the details were unclear. <strong>Not listed</strong> means we found no mention of the feature.
+</p>
+<PrivacyOverview />
+<details>
+  <summary>Sources checked <time datetime={privacyReviewed}>{checked}</time></summary>
+  <ul>
+    {privacyApps.map(({ name, references }) => (
+      <li>
+        <strong>{name}</strong>
+        {Object.entries(references).map(([key, label]) => (
+          <ComparisonLink source={key as Source} label={name + ' ' + label}>{label}</ComparisonLink>
+        ))}
+      </li>
+    ))}
+  </ul>
+</details>
+
+<style>
+  .scope, details { font-size: .9375rem; line-height: 1.5; color: var(--color-text-secondary); }
+  summary { padding-block: .6rem; color: var(--color-brand-dark); font-weight: 700; cursor: pointer; }
+  ul { list-style: none; padding: 0; }
+  li { display: flex; flex-wrap: wrap; align-items: center; column-gap: .9rem; }
+  li strong { min-width: 6.5rem; }
+  li :global(a) { padding-block: .5rem; }
+</style>

@@ -111,7 +111,7 @@ US English, iPhone and Android, 450 to 700 words each. Use an illustrative shift
 | --- | --- | --- | --- |
 | A08 best free baby tracker apps | `/blog/tracking/best-free-baby-tracker-apps/` | Two parents need ongoing logging and sharing for $0. Compare a third caregiver, ads, history and the cost of keeping a trial app. Medium. | Complete locally 2026-12-24 |
 | A09 best baby tracker apps for both parents | `/blog/caregiver/best-shared-baby-tracker-apps/` | Mixed phones and a sitter who must see the last feed, log and lose access after a shift. Compare read-only and limited history. Medium. | Complete locally 2026-12-24 |
-| Best private baby tracker app | `/blog/privacy/best-private-baby-tracker-apps/` | Compare where shared history lives, caregiver access and what happens when tracking ends. Light. | Complete locally 2026-12-24 |
+| Best private baby tracker app | `/blog/privacy/best-private-baby-tracker-apps/` | Compare where shared history lives, caregiver access and what happens when tracking ends. Light. | Revised locally 2026-12-25 |
 | A10 easiest baby tracker apps | `/blog/tracking/easiest-baby-tracker-apps/` | Compare one-handed tasks only after equivalent hands-on trials with versions and results. Heavy. | Awaiting study |
 | A14 free baby sleep tracker apps | `/blog/sleep/best-free-baby-sleep-tracker-apps/` | Can a family get a personal nap estimate at this age for free? Separate timers, reminders and planning. Light. | Complete locally 2026-12-24 |
 | A14 baby tracker apps with voice logging | `/blog/tracking/baby-tracker-apps-with-voice-logging/` | Recover two missed events. Compare offline speech, review, Siri and a connected speaker. Medium. | Complete locally 2026-12-24 |
@@ -1675,6 +1675,12 @@ These are natural minis (500-700 words). Interleave between full posts for publi
 [2026-12-24] REVISED LOCALLY. Simplified the [privacy comparison](src/content/blog/best-private-baby-tracker-apps.mdx) to show where shared history lives and how two people can share for free. Highlighted Nubo for that combination and retained the Vaava recommendation for local Wi-Fi. Verified the four rows fit without horizontal scrolling down to 320 px. Build, site checks and all 39 Node tests passed.
 
 [2026-12-24] REVISED LOCALLY. Updated the [vaccine tracker article](src/content/blog/vaccine-tracker-immunization-record.mdx), app feature list and FAQ to explain how families can log childhood vaccines used worldwide. Nubo provides a personal history without vaccination schedules. Verified search by name or code and custom names in the iOS and Android apps’ source code. Build, site checks, 39 Node tests and desktop and mobile browser checks passed. No deployment.
+
+[2026-12-25] REVISED LOCALLY. Added Huckleberry to the [private baby tracker comparison](src/content/blog/best-private-baby-tracker-apps.mdx). Compared free sharing, server storage and account deletion with Nubo. [Source notes](docs/seo/comparison-guides-2026-12-24.md#privacy-and-retention) record the limits of the sitter access check.
+
+[2026-12-25] REVISED LOCALLY. Expanded the [private baby tracker comparison](src/content/blog/best-private-baby-tracker-apps.mdx) to 33 questions across five apps. The [comparison data](src/data/privacyComparison.ts) links each app’s sources and distinguishes local logs, encrypted delivery, server storage, caregiver permissions, AI use and deletion.
+
+[2026-12-25] REVISED LOCALLY. Added a [symbol comparison](src/data/privacyOverview.ts) with numbered footnotes above the [detailed privacy comparison](src/content/blog/best-private-baby-tracker-apps.mdx). Removed the question about reading server copies from the 32 remaining topics.
 
 ---
 

@@ -1,0 +1,18 @@
+---
+interface Props {
+  symbol: 'free' | 'paid' | 'missing';
+  label?: string;
+}
+const { symbol, label } = Astro.props;
+const glyphs = { free: '✓', paid: '$', missing: '×' };
+---
+<b class={symbol} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
+  {glyphs[symbol]}
+</b>
+
+<style>
+  b { font-size: 1.5rem; line-height: 1; font-weight: 700; }
+  .free { color: #087448; }
+  .paid { color: var(--color-text); }
+  .missing { color: #bf3232; font-size: 1.75rem; }
+</style>

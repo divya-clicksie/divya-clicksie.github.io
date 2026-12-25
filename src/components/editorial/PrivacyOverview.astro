@@ -1,0 +1,204 @@
+---
+import FeatureLegend from '../FeatureLegend.astro';
+import FeatureMark from '../FeatureMark.astro';
+import { statuses } from '../../data/featureMatrix';
+import { privacyApps, privacySections, type PrivacyFeature } from '../../data/privacyComparison';
+import { privacyOverview } from '../../data/privacyOverview';
+
+const notes: { key: PrivacyFeature; text: string }[] = [];
+const groups = privacySections.map(({ title, features }) => ({
+  title,
+  rows: features.map(key => {
+    const { label, plans, note } = privacyOverview[key];
+    const number = note ? notes.push({ key, text: note }) : undefined;
+    return { key, label, plans, number, note };
+  }),
+}));
+---
+<div class="overview" id="privacy-overview">
+  <FeatureLegend editorial />
+  <table aria-describedby="privacy-scope">
+    <caption class="sr-only">Privacy features by app and plan</caption>
+    <thead>
+      <tr>
+        <th scope="col">Feature</th>
+        {privacyApps.map(({ name }) => (
+          <th scope="col">{name === 'Huckleberry' ? <>Huckle<wbr />berry</> : name}</th>
+        ))}
+      </tr>
+    </thead>
+    {groups.map(({ title, rows }) => (
+      <tbody>
+        <tr><th scope="rowgroup" colspan={privacyApps.length + 1}>{title}</th></tr>
+        {rows.map(({ key, label, plans, number, note }) => (
+          <tr>
+            <th scope="row">
+              {label}
+              {number && (
+                <sup>
+                  <a class="note-link" id={'ref-' + key} href={'#note-' + key}
+                    aria-label={`Footnote ${number} for ${label}`} aria-describedby={'tip-' + key}>{number}</a>
+                  <span class="note-tip" id={'tip-' + key} role="tooltip" hidden>{note}</span>
+                </sup>
+              )}
+            </th>
+            {privacyApps.map(({ name }) => (
+              <td title={`${name} · ${label} · ${statuses[plans[name]]}`}>
+                <FeatureMark status={plans[name]} editorial />
+                <span class="sr-only">{statuses[plans[name]]}</span>
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    ))}
+  </table>
+</div>
+<details class="footnotes">
+  <summary>Footnotes ({notes.length})</summary>
+  <ol id="all-privacy-notes">
+    {notes.map(({ key, text }, index) => (
+      <li id={'note-' + key} value={index + 1}>
+        <strong>{privacyOverview[key].label}.</strong> {text}
+        <a class="return" href={'#ref-' + key} aria-label={`Back to feature for footnote ${index + 1}`}>↩</a>
+      </li>
+    ))}
+  </ol>
+  <a class="all-notes" href="#all-privacy-notes">Show all footnotes</a>
+</details>
+
+<script>
+  let active: HTMLElement | undefined;
+
+  function hide() {
+    if (active) active.hidden = true;
+    active = undefined;
+  }
+
+  function position() {
+    if (!active) return;
+    const link = active.previousElementSibling!.getBoundingClientRect();
+    const { width, height } = active.getBoundingClientRect();
+    const edge = 12;
+    const left = Math.min(link.left, window.innerWidth - width - edge);
+    const below = link.bottom + height <= window.innerHeight - edge;
+    active.style.left = `${Math.max(edge, left)}px`;
+    active.style.top = `${below ? link.bottom : Math.max(edge, link.top - height)}px`;
+  }
+
+  document.querySelectorAll<HTMLElement>('#privacy-overview sup').forEach(marker => {
+    const link = marker.querySelector('a')!;
+    const tip = marker.querySelector<HTMLElement>('.note-tip')!;
+    function show() {
+      hide();
+      active = tip;
+      tip.hidden = false;
+      position();
+    }
+    marker.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') show();
+    });
+    marker.addEventListener('pointerleave', () => {
+      if (active === tip && !link.matches(':focus-visible')) hide();
+    });
+    link.addEventListener('focus', () => {
+      if (link.matches(':focus-visible')) show();
+    });
+    link.addEventListener('blur', hide);
+    link.addEventListener('click', hide);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') hide();
+  });
+  window.addEventListener('scroll', position, { passive: true });
+  window.addEventListener('resize', position);
+</script>
+
+<style>
+  .overview {
+    --span: min(56rem, 100cqi - 2 * var(--gutter));
+    width: var(--span);
+    margin: 1.25rem calc((100% - var(--span)) / 2) .75rem;
+    line-height: 1.25;
+  }
+  table {
+    width: 100%;
+    table-layout: fixed;
+    border-spacing: 0;
+    margin-top: 1rem;
+    font-size: clamp(.8125rem, 3.6vw, 1rem);
+  }
+  thead {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    font: 700 clamp(.75rem, 3.25vw, 1rem)/1.15 var(--font-display);
+  }
+  thead th {
+    padding: .75rem .0625rem;
+    background: var(--color-bg-soft);
+    box-shadow: inset 0 -1px var(--color-border);
+  }
+  thead th:first-child { width: 35%; border-radius: .75rem 0 0; }
+  thead th:last-child { border-radius: 0 .75rem 0 0; }
+  thead th:nth-child(2) { color: white; background: var(--color-brand-dark); }
+  table th:first-child { text-align: left; padding-left: .75rem; }
+  tbody th[scope="rowgroup"] {
+    background: var(--color-canvas);
+    font: 700 1.0625rem/1.2 var(--font-display);
+    color: var(--color-brand-dark);
+    padding-block: .625rem;
+  }
+  tbody th[scope="row"] { font-weight: 500; padding-block: .5rem; text-wrap: pretty; }
+  tbody th, td { border-bottom: 1px solid var(--color-border); }
+  td { text-align: center; height: 2.75rem; }
+  td:nth-child(2) { background: #edf7f6; }
+  sup { display: inline-block; line-height: 0; }
+  .note-link, .return, .all-notes { color: var(--color-brand-dark); font-weight: 700; text-decoration: underline; }
+  .note-link { display: inline-block; padding: .45rem .25rem; scroll-margin-top: 5rem; }
+  .note-tip {
+    position: fixed;
+    z-index: 70;
+    width: min(22rem, 100vw - 1.5rem);
+    padding: .75rem 1rem;
+    background: var(--color-brand-dark);
+    color: white;
+    border-radius: .625rem;
+    box-shadow: 0 .25rem 1rem #112d3b30;
+    font: 500 .9375rem/1.45 var(--font-body);
+    text-align: left;
+    text-wrap: pretty;
+  }
+  .note-link:target, .footnotes li:target { background: var(--color-brand-light); }
+  .footnotes { font-size: .9375rem; line-height: 1.5; }
+  summary { padding-block: .6rem; color: var(--color-brand-dark); font-weight: 700; }
+  ol { padding-left: 1.5rem; }
+  li { padding: .5rem; scroll-margin-top: 1rem; }
+  .return { padding: .25rem; }
+  .all-notes { display: none; }
+  .footnotes:has(li:target) li:not(:target) { display: none; }
+  .footnotes:has(li:target) .all-notes { display: inline-block; margin-block: .5rem; }
+  @media (hover: hover) {
+    tbody tr:hover > :is(th[scope="row"], td) { background: var(--color-brand-light); }
+  }
+  @container page (width < 40rem) {
+    .overview { --span: calc(100cqi - .5rem); }
+    table th:first-child { padding-left: .375rem; }
+    thead th:first-child { width: 34%; }
+    thead th:nth-child(3) { width: 18%; }
+    thead th { font-size: .75rem; }
+    tbody th[scope="rowgroup"] { font-size: .9375rem; }
+  }
+  @container page (width < 23rem) {
+    thead th:first-child { width: 31%; }
+    thead th:nth-child(3) { width: 16%; }
+    thead th { font-size: .6875rem; }
+  }
+  @media print {
+    .note-tip { display: none; }
+    .overview { width: 100%; margin-inline: 0; }
+    thead { position: static; }
+    tr { break-inside: avoid; }
+    td .sr-only { position: static; clip-path: none; white-space: normal; }
+  }
+</style>

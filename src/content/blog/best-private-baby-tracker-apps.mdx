@@ -1,40 +1,48 @@
 ---
 title: "Best private baby tracker apps for sharing care"
-description: "Compare Nubo, Vaava, Pebbi and Miara on iPhone and Android. See where your shared baby log lives, who can read it and what stays after you stop tracking."
+description: "Compare privacy in Nubo, Huckleberry, Vaava, Pebbi and Miara. Check storage, encryption, sitter access, private pumping, AI use and data deletion."
 datePublished: "2026-12-24"
-dateModified: "2026-12-24"
+dateModified: "2026-12-25"
 author: "Nubo Team"
 category: "privacy"
 primaryKeyword: "best private baby tracker app"
 hideNextStep: true
-excerpt: "Nubo is our pick for families who want to share a baby log away from home for free and keep the history on their own phones."
-tags: ["best private baby tracker app", "baby tracker privacy", "caregiver permissions", "local storage", "data deletion"]
+excerpt: "Nubo and Huckleberry both let you share a baby log for free. We’d choose Nubo for separate caregiver accounts and a shared history that stays on your family’s phones."
+tags: ["best private baby tracker app", "Huckleberry vs Nubo", "baby tracker privacy", "caregiver permissions", "local storage", "data deletion"]
 ---
 
-import GuideTable from '../../components/editorial/GuideTable.astro';
+import PrivacyMatrix from '../../components/editorial/PrivacyMatrix.astro';
 import Source from '../../components/ComparisonLink.astro';
 import { guideOffers } from '../../data/comparisonGuides';
-import { onDevice, pumpingQualifier } from '../../data/productFacts';
+import { hasNursingControls, nursingQualifier, onDevice, pumpingQualifier } from '../../data/productFacts';
 
-**Of the four apps we compared, only Nubo lets you share from work for free without the company keeping a permanent copy of your baby’s routine logs.**
+**Nubo and Huckleberry both let you share a baby log for free. We’d choose Nubo if you want separate sign-ins and no permanent copy of your routine logs on the company’s servers.**
 
-We make Nubo at Clicksie. To find the best private baby tracker app for two caregivers, we checked US free plans and privacy policies for iPhone and Android.
+We make Nubo at Clicksie. To find the best private baby tracker app for two caregivers, we looked at what each person can see, where the log goes and who can remove it.
+
+## How do five baby trackers compare on privacy?
+
+<PrivacyMatrix />
 
 ## Where does the shared history live?
 
-<GuideTable topic="privacy" />
-
-The table covers one baby and two people. It shows where each app keeps the shared history. Personal backups and temporary delivery copies are separate. We reviewed published information and didn’t conduct a security audit.
-
 **When you’re apart**, [Nubo shares updates over the internet](/caregivers/). Your phone encrypts each entry. Nubo holds it temporarily for delivery and uses account and device information to route it. Your encrypted backup goes to your own iCloud or Google Drive. The app also collects [usage and crash information](/privacy-policy/#analytics).
+
+**If you already use Huckleberry**, you can keep your history and <Source source="hprice">sync both phones for free</Source>. Huckleberry syncs logs to its servers when you’re online. With <Source source="hshare">one shared login</Source>, you can both check the last bottle. Its sharing guide lists no controls for keeping pumping sessions, nursing details, notes or photos private from another caregiver on that account.
 
 **If you only share at home**, we’d choose <Source source="vaavaPrivacy">Vaava’s local Wi-Fi sharing</Source> for pairing two phones without an account. Your log goes directly between devices. Sharing over the internet requires <Source source="vaavaSharing">Vaava Plus</Source>, which uses encrypted server storage.
 
 ## Can someone help without seeing everything?
 
+**For a shared bottle entry**, the [primary caregiver](/caregivers/#caregiver-log-attribution) can choose whether other caregivers see who logged it. A sitter can check that your baby drank 3 oz at 6 a.m. even with the name hidden.
+
 **For a partner who logs feeds**, check what happens to your personal records. In Nubo, [pumping sessions](/blog/privacy/pumping-tracker-private-data/){onDevice(pumpingQualifier)} stay in your own signed-in account. A bottle logged on your baby’s timeline is shared. In <Source source="pebbiAccess">Pebbi</Source>, Full access includes pumping records. Log only excludes them and lets someone edit only their own entries.
 
-**For a sitter**, decide how far back they need to look. Nubo lets you share the previous 24 hours or only new entries. [Temporary access](/caregivers/#temporary-caregiver-access) ends automatically. Two parents and a sitter can use it for $0. <Source source="pebbiPlans">Pebbi includes two caregivers free</Source>. Adding a third requires Premium, with a US annual option of {guideOffers.pebbi.yearly} per household.
+{hasNursingControls && <p><strong>For nursing</strong>, Nubo lets the profile owner <a href="/caregivers/#nursing">hide time per side</a>{onDevice(nursingQualifier)} from a particular caregiver for sessions logged by others. They still see the total. This changes what the app shows. The full record can still sync.</p>}
+
+**For a sitter**, imagine you want them to see the 6 a.m. bottle but skip last week’s notes. Nubo lets you share the previous 24 hours or only new entries. When [temporary access](/caregivers/#temporary-caregiver-access) ends, Nubo clears the shared log from the sitter’s app. Your family keeps the entries. Two parents and a sitter can use it for $0. With <Source source="vaavaSitter">Vaava Plus</Source>, you can pick a start date and an end time. We couldn’t verify either control in Huckleberry.
+
+**For a larger family**, Nubo and <Source source="miaraSharing">Miara</Source> let you invite unlimited caregivers for free. <Source source="vaavaFamily">Vaava Plus</Source> covers you and up to nine family members. <Source source="pebbiPlans">Pebbi includes two caregivers free</Source>. Premium covers up to ten, with a US annual option of {guideOffers.pebbi.yearly} per household.
 
 **For a grandparent who only wants to follow along**, <Source source="miaraSharing">Miara’s free Viewer role</Source> keeps them from accidentally changing an entry. Questions the parents save for the pediatrician stay out of the Caregiver and Viewer roles. We couldn’t confirm a way to set an automatic end time for a Miara Viewer.
 
@@ -43,6 +51,7 @@ The table covers one baby and two people. It shows where each app keeps the shar
 Closing the app, deleting an account and removing every copy of a log are separate steps.
 
 - **Nubo** keeps [no permanent server archive of routine care logs](/blog/privacy/nubo-privacy-architecture/). Check your family’s phones and personal backups. [Deleting your account](/privacy-policy/#deletion) starts a separate deletion process.
+- **Huckleberry** keeps your log when you <Source source="hcancel">cancel a subscription</Source>. To keep a copy, <Source source="hexport">export your CSV</Source> before you <Source source="hdelete">delete the account</Source>. Huckleberry says deletion removes your child’s records from its system. Its <Source source="hprivacy">privacy policy</Source> says it keeps anonymous data derived from your use.
 - **Vaava** keeps the <Source source="vaavaPrivacy">local Wi-Fi log on paired devices</Source>. Check each phone and whether anyone enabled Plus Family Data Sharing.
 - **Pebbi** says <Source source="pebbiPrivacy">uninstalling can leave records on its sync service</Source>. Delete the records you want removed and allow connected devices to sync.
 - **Miara** says <Source source="miaraPrivacy">deleting the only parent’s account removes that household</Source>. If another parent remains, the family keeps the records without your name.

@@ -1,6 +1,8 @@
 ---
-import { appName, apps, featureCount, groups, paidPlans, planLabel, statuses } from '../data/featureMatrix';
+import { appName, apps, featureCount, groups, paidPlans, planLabel } from '../data/featureMatrix';
 import { links } from '../data/destinations';
+import FeatureLegend from './FeatureLegend.astro';
+import FeatureMark from './FeatureMark.astro';
 import ComparisonLink from './ComparisonLink.astro';
 ---
 
@@ -12,11 +14,7 @@ import ComparisonLink from './ComparisonLink.astro';
       </svg>
       <input type="search" aria-label="Search features and prices" placeholder="Search features and prices" autocomplete="off" />
     </label>
-    <ul class="legend" aria-label="Feature availability">
-      {Object.entries(statuses).map(([key, label]) => (
-        <li><span class:list={['mark', key]} aria-hidden="true"></span>{label}</li>
-      ))}
-    </ul>
+    <FeatureLegend />
   </div>
 
   <table>
@@ -59,7 +57,7 @@ import ComparisonLink from './ComparisonLink.astro';
                 : app === 'nubo' && period === 'lifetime'
                 ? <a class="text-link" href={links.remote}>{paidPlans[app][period]}</a>
                 : paidPlans[app][period] ?? <>
-                <span class:list={['mark', period === 'yearly' ? 'unavailable' : 'unlisted']} aria-hidden="true"></span>
+                <FeatureMark status={period === 'yearly' ? 'unavailable' : 'unlisted'} />
                 <span class="sr-only">{period === 'yearly' ? 'No annual plan' : 'No lifetime plan listed'}</span>
               </>}
             </td>
@@ -85,7 +83,7 @@ import ComparisonLink from './ComparisonLink.astro';
               <th scope="row" id={id}>{label}</th>
               {apps.map(app => (
                 <td headers={`group-${group.id} ${id} app-${app}`} title={`${appName(app)} · ${label} · ${planLabel(feature, app)}`}>
-                  <span class:list={['mark', plans[app]]} aria-hidden="true"></span>
+                  <FeatureMark status={plans[app]} />
                   <span class="sr-only">{planLabel(feature, app)}</span>
                   {app === 'nubo' && feature.nuboBeta && <small aria-hidden="true">Beta</small>}
                 </td>
@@ -208,54 +206,6 @@ import ComparisonLink from './ComparisonLink.astro';
   .search:focus-within { outline: 2px solid var(--color-brand); }
   input::placeholder { color: var(--color-text-secondary); opacity: 1; }
   input { min-width: 0; flex: 1; border: 0; outline: none; color: var(--color-ink); }
-  .legend {
-    display: flex;
-    justify-content: space-between;
-    font-weight: 600;
-    font-size: clamp(.65rem, 3vw, .875rem);
-    list-style: none;
-  }
-  .legend li { display: flex; text-align: center; align-items: center; flex-direction: column; gap: .25rem; }
-  .mark {
-    width: 1.35rem;
-    height: 1.35rem;
-    display: inline-grid;
-    place-items: center;
-    vertical-align: middle;
-    border-radius: 50%;
-  }
-  .free { background: #118154; color: white; }
-  .free::before, .listed::before {
-    content: '';
-    width: .62rem;
-    height: .31rem;
-    border: solid currentColor;
-    border-width: 0 0 .15rem .15rem;
-    transform: translateY(-.06rem) rotate(-45deg);
-  }
-  .paid { color: #68737b; align-content: center; }
-  .paid::before, .paid::after {
-    content: '';
-    border: .125rem solid currentColor;
-  }
-  .paid::before {
-    width: .625rem;
-    height: .375rem;
-    border-bottom: 0;
-    border-radius: .375rem .375rem 0 0;
-  }
-  .paid::after {
-    width: .875rem;
-    height: .6875rem;
-    border-radius: .1875rem;
-  }
-  .listed { color: var(--color-brand); border: 1.5px solid; }
-  .planned { color: var(--color-brand); border: 1.5px dashed; }
-  .planned::before { content: ''; width: .35rem; height: .45rem; border-left: 1.5px solid; border-bottom: 1.5px solid; transform: translate(.1rem, -.1rem); }
-  .unknown, .unavailable { color: var(--color-text-secondary); font: 700 1rem/1 var(--font-body); }
-  .unknown::before { content: '?'; }
-  .unavailable::before { content: '×'; font-size: 1.25rem; }
-  .unlisted::before { content: ''; width: .8rem; border-top: 2px solid var(--color-text-secondary); }
   table {
     width: 100%;
     table-layout: fixed;
@@ -307,13 +257,6 @@ import ComparisonLink from './ComparisonLink.astro';
   .empty { padding: 1.5rem; text-align: center; }
   button { border: 0; background: transparent; }
   @container page (width < 40rem) {
-    /* Four plan labels above three availability labels. */
-    .legend { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); row-gap: .25rem; font-size: .75rem; }
-    .legend li { grid-column: span 3; flex-direction: row; text-align: left; }
-    .legend .mark { flex: none; width: 1.15rem; height: 1.15rem; }
-    .legend li:nth-child(n+3) { grid-column: span 5; }
-    .legend li:nth-child(4) { grid-column: span 4; }
-    .unavailable::before { font-size: 1.125rem; }
     /* Give Premium and its three-digit annual price room on small phones. */
     thead th:first-child { width: 30%; }
     #app-huckleberry { width: 19%; }
@@ -323,13 +266,10 @@ import ComparisonLink from './ComparisonLink.astro';
     thead { font-size: clamp(1rem, 1.8vw, 1.25rem); }
     thead th:last-child { width: auto; }
     td { height: 2.75rem; }
-    .mark { width: 1.5rem; height: 1.5rem; }
   }
   @container page (min-width: 65rem) {
     .matrix { --tools-height: 4.5rem; }
     .tools { flex-direction: row-reverse; align-items: center; justify-content: space-between; }
-    .legend { gap: clamp(.625rem, 1.5vw, 1.25rem); white-space: nowrap; }
-    .legend li { flex-direction: row; gap: .375rem; }
     .search { width: min(26%, 18rem); }
   }
   @media (max-height: 30rem) {
@@ -337,14 +277,9 @@ import ComparisonLink from './ComparisonLink.astro';
     tbody, tr[id] { scroll-margin-top: 4.5rem; }
     thead { top: 0; }
   }
-  @media (forced-colors: active) {
-    .free { border: 2px solid; }
-    .listed { border-style: dashed; }
-  }
   @media print {
     .tools, thead { position: static; height: auto; }
-    .search:not([hidden]), .mark, td small[aria-hidden] { display: none; }
-    .legend { display: none; }
+    .search:not([hidden]), td small[aria-hidden] { display: none; }
     .matrix table { font-size: 9pt; }
     .matrix th, .matrix td { padding: .25rem; height: auto; color: black; }
     .matrix tr { break-inside: avoid; }

@@ -23,7 +23,7 @@ export const forecastMinimumAge = '3 months and older';
 export const forecastAgeNote = 'For babies born early, forecasts start three months after the due date.';
 export const productFactsReviewed = '2026-12-23';
 export const aiTrainingPolicy = 'We do not use your baby’s data or your interactions with Nubo to train AI models. This includes what you say during voice logging, saved transcripts, notes you write and questions you ask Nubo.';
-export const attributionAliases = 'individual caregiver tracking caregiver activity attribution who logged an event who last added edited deleted a log entry';
+export const attributionAliases = 'individual caregiver tracking caregiver activity attribution who logged an event who last added edited deleted a log entry show hide caregiver names who can see who logged an entry';
 export const caregiverHistoryAliases = 'log-only caregiver role logging only limited history access sitter babysitter nanny without full prior history';
 export const automaticBackups = 'Automatic backups are always on.';
 export const backupStatus = 'Open Settings → Backup & Restore and look under Last Backup for the time of your most recent successful backup.';
@@ -79,14 +79,14 @@ export const productFacts = {
   sync: feature('Caregiver sync', 'Invite unlimited caregivers on iPhone and Android.', 'Free',
     'Sign in, accept the invitation and connect to sync the shared timeline.', 'US store descriptions and caregiver plan', both),
   caregiverAttribution: feature('Caregiver-specific log attribution',
-    'Nubo records who last added, edited or deleted an entry in your baby’s shared log.', 'Free',
-    '', 'Most recent action confirmed by the product owner', released),
+    'Nubo records who last added, edited or deleted an entry. The primary caregiver decides whether other caregivers can see who logged it.', 'Free',
+    '', 'Log attribution and visibility confirmed by the product owner', released),
   caregiverListPrivacy: feature('Caregiver list privacy',
     'Only the primary caregiver (the profile owner) can see the caregiver list. Invited caregivers can log and review the baby’s shared care records without seeing who else has access.', 'Free',
     'Record visibility depends on each caregiver’s sharing access.', 'Caregiver list visibility confirmed by the product owner', released),
   temporaryCaregiverAccess: feature('Temporary Caregiver Access',
     'Invite a babysitter for the evening or grandparents for the weekend. Choose how long they have access, from a couple of hours to two days.', 'Free',
-    'When time is up, Nubo automatically removes the caregiver’s access.', 'Temporary caregiver access on iPhone and Android', released),
+    'When time is up, Nubo automatically ends access and clears the shared log from the caregiver’s app.', 'Temporary caregiver access on iPhone and Android', released),
   caregiverHistory: feature('Caregiver logging with limited history',
     'Both ongoing and temporary caregivers can log care and see new shared entries. Ongoing access includes your baby’s full shared history. With temporary access, you can share the last 24 hours of logs or no earlier entries.', 'Free',
     '', 'Caregiver access confirmed by the product owner and the sharing settings', released),

@@ -247,7 +247,7 @@ const topics: Topic[] = [
       {
         key: 'sync', id: 'caregiver-permissions', title: 'Caregiver access management',
         aliases: 'permission roles remove revoke caregiver edit delete shared record privacy',
-        description: 'Approved caregivers can add, edit and delete shared entries. The profile owner can remove a caregiver. After sync, that caregiver loses access to the shared profile and stops receiving updates. Copies or screenshots already shared outside Nubo stay with the recipient.',
+        description: 'The profile owner can remove a caregiver. Once the change syncs, Nubo clears the shared log from that caregiver’s app and stops sending updates. They can keep screenshots and files saved elsewhere.',
         link: ['See what caregivers can view', '/privacy/#sharing'],
       },
       {

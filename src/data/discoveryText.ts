@@ -136,7 +136,7 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
       '## Parenting resources',
       '',
       entry('Resources for parents and caregivers', '/resources/'),
-      entry('Who writes our guides?', '/resources/#editorial', 'The Nubo Team at Clicksie LLC writes the guides and articles. See how the team uses sources and how to send a correction.'),
+      entry('Who writes our guides?', '/resources/#editorial', 'The Nubo Team at Clicksie LLC writes the guides and articles. See how the team uses sources.'),
       entry('Free baby care tools', '/tools/', 'No account or app needed. Entries stay in the browser and do not sync with the Nubo app.'),
       ...tools.flatMap(tool => [
         entry(tool.title, tool.href, tool.detail),

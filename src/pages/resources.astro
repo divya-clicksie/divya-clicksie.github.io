@@ -79,7 +79,6 @@ const jsonLd = collectionSchema('/resources/', title, description, [
       <div>
         <h2 id="editorial-title">Who writes our guides?</h2>
         <p>The Nubo Team at Clicksie LLC makes the app and writes our <a class="text-link" href="/guides/">guides</a> and <a class="text-link" href="/blog/">articles</a>.</p>
-        <a href="/contact/" class="text-link action">Send a correction <span aria-hidden="true">→</span></a>
       </div>
       <div>
         <p>Our <a class="text-link" href="/compare/">comparisons</a> link to the other apps’ own materials. We distinguish the features they describe from the ones we’ve tried with fictional logs.</p>
@@ -121,7 +120,6 @@ const jsonLd = collectionSchema('/resources/', title, description, [
   }
   .editorial p { max-width: 56ch; text-wrap: pretty; }
   .editorial p + p, .editorial h2 + p { margin-top: 1rem; }
-  .action { display: inline-flex; align-items: center; gap: .625rem; min-height: 44px; margin-top: .625rem; font-size: 1rem; }
   @container page (min-width: 48rem) {
     .editorial { grid-template-columns: 2fr 3fr; column-gap: clamp(2rem, 6vw, 5.5rem); }
     .directory { grid-template-columns: repeat(3, minmax(0, 1fr)); }

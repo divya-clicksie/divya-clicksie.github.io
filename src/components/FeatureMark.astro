@@ -1,0 +1,72 @@
+---
+import type { statuses } from '../data/featureMatrix';
+import GuideSymbol from './editorial/GuideSymbol.astro';
+
+interface Props {
+  status: keyof typeof statuses;
+  editorial?: boolean;
+}
+const { status, editorial = false } = Astro.props;
+const useGlyph = editorial && (status === 'paid' || status === 'unavailable' || status === 'unlisted');
+---
+{useGlyph ? (
+  <span class="mark"><GuideSymbol symbol={status === 'paid' ? 'paid' : 'missing'} /></span>
+) : (
+  <span class:list={['mark', status]} aria-hidden="true"></span>
+)}
+
+<style>
+  .mark {
+    width: var(--mark-size, 1.35rem);
+    height: var(--mark-size, 1.35rem);
+    display: inline-grid;
+    place-items: center;
+    vertical-align: middle;
+    border-radius: 50%;
+  }
+  .free { background: #118154; color: white; }
+  .free::before, .listed::before {
+    content: '';
+    width: .62rem;
+    height: .31rem;
+    border: solid currentColor;
+    border-width: 0 0 .15rem .15rem;
+    transform: translateY(-.06rem) rotate(-45deg);
+  }
+  .paid { color: #68737b; align-content: center; }
+  .paid::before, .paid::after {
+    content: '';
+    border: .125rem solid currentColor;
+  }
+  .paid::before {
+    width: .625rem;
+    height: .375rem;
+    border-bottom: 0;
+    border-radius: .375rem .375rem 0 0;
+  }
+  .paid::after {
+    width: .875rem;
+    height: .6875rem;
+    border-radius: .1875rem;
+  }
+  .listed { color: var(--color-brand); border: 1.5px solid; }
+  .planned { color: var(--color-brand); border: 1.5px dashed; }
+  .planned::before { content: ''; width: .35rem; height: .45rem; border-left: 1.5px solid; border-bottom: 1.5px solid; transform: translate(.1rem, -.1rem); }
+  .unknown, .unavailable { color: var(--color-text-secondary); font: 700 1rem/1 var(--font-body); }
+  .unknown::before { content: '?'; }
+  .unavailable::before { content: '×'; font-size: 1.25rem; }
+  .unlisted::before { content: ''; width: .8rem; border-top: 2px solid var(--color-text-secondary); }
+  @container page (width < 40rem) {
+    .unavailable::before { font-size: 1.125rem; }
+  }
+  @container page (min-width: 40rem) {
+    .mark { --mark-size: 1.5rem; }
+  }
+  @media (forced-colors: active) {
+    .free { border: 2px solid; }
+    .listed { border-style: dashed; }
+  }
+  @media print {
+    .mark { display: none; }
+  }
+</style>

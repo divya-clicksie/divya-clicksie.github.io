@@ -30,7 +30,7 @@ export const statuses = {
   unavailable: 'Unavailable',
   unlisted: 'Not listed',
 } as const;
-type Status = keyof typeof statuses;
+export type Status = keyof typeof statuses;
 type NuboStatus = 'free' | 'paid' | 'unavailable' | 'planned';
 
 interface Feature {
@@ -54,7 +54,7 @@ interface Group {
 
 // Use the same release and plan checks as /app/. For split plans, name the
 // specific benefit in the row and set its tier explicitly.
-function nuboPlan(key: Capability | NuboStatus): NuboStatus {
+export function nuboPlan(key: Capability | NuboStatus): NuboStatus {
   if (key === 'free' || key === 'paid' || key === 'unavailable' || key === 'planned') return key;
   if (!available(key)) return 'unavailable';
   switch (productFacts[key].access) {
@@ -127,7 +127,7 @@ export const groups: Group[] = [
     id: 'sharing', title: 'Sharing with caregivers',
     features: [
       row('Separate caregiver logins', 'sync', 'unavailable', 'paid', 'unavailable'),
-      row(productFacts.caregiverAttribution.name, 'caregiverAttribution', 'unknown', 'unknown', 'unknown',
+      row(productFacts.caregiverAttribution.name, 'caregiverAttribution', 'unlisted', 'unknown', 'unknown',
         { anchor: 'caregiver-log-attribution', aliases: attributionAliases }),
       row('Unlimited caregiver invites', 'sync', 'unavailable', 'paid', 'unavailable'),
       row('Shared timers across caregiver devices', 'sync', 'free', 'paid', 'free', { anchor: 'shared-timers', aliases: 'start stop shared timer cross device' }),
@@ -147,8 +147,8 @@ export const groups: Group[] = [
   {
     id: 'privacy', title: 'Privacy',
     features: [
-      row('Private pumping', 'pumping', 'unknown', 'unavailable', 'unknown', { aliases: 'with sign in separate pumping records' }),
-      row('Per-caregiver nursing privacy controls', 'nursing', 'unknown', 'unknown', 'unknown', { aliases: 'private nursing hide nursing time per side by caregiver' }),
+      row('Private pumping', 'pumping', 'unlisted', 'unavailable', 'unknown', { aliases: 'with sign in separate pumping records' }),
+      row('Per-caregiver nursing privacy controls', 'nursing', 'unlisted', 'unknown', 'unknown', { aliases: 'private nursing hide nursing time per side by caregiver' }),
       row('Account-free logging', 'logging', 'unavailable', 'unavailable', 'free', { aliases: 'logging without an account no sign in' }),
       row('Private logs on your phone', 'logging', 'unavailable', 'unlisted', 'free', { aliases: 'local only on device without cloud sync' }),
       row('Encrypt activity entries before caregiver sync', 'sync', 'unavailable', 'unavailable', 'unavailable', { aliases: 'encrypted sharing privacy' }),

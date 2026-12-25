@@ -92,6 +92,10 @@ const jsonLd = {
           <dt>Caregiver list privacy</dt>
           <dd>{productFacts.caregiverListPrivacy.benefit}</dd>
         </div>
+        <div>
+          <dt>Who logged an entry</dt>
+          <dd>{productFacts.caregiverAttribution.benefit}</dd>
+        </div>
         <div id="temporary-caregiver-access">
           <dt>Temporary access</dt>
           <dd>You choose how long access lasts and whether to share recent entries as well as new ones. {productFacts.temporaryCaregiverAccess.caveat}</dd>
@@ -106,7 +110,7 @@ const jsonLd = {
         </div>
         <div>
           <dt>Removing access</dt>
-          <dd>Remove someone in <strong>Caregivers</strong> to stop updates after the phones sync. They can keep any copies they saved.</dd>
+          <dd>Remove someone in <strong>Caregivers</strong>. Once the change syncs, Nubo clears the shared log from their app and stops sending updates. Your family keeps its log. Screenshots and saved files can remain on their phone.</dd>
         </div>
       </dl>
     </section>

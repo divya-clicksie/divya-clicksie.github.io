@@ -1,0 +1,44 @@
+---
+import { statuses } from '../data/featureMatrix';
+import FeatureMark from './FeatureMark.astro';
+
+interface Props { editorial?: boolean }
+const { editorial = false } = Astro.props;
+---
+<ul class:list={['legend', { editorial }]} aria-label="Feature availability">
+  {Object.entries(statuses).map(([key, label]) => (
+    !(editorial && key === 'unlisted') && (
+      <li>
+        <FeatureMark status={key as keyof typeof statuses} {editorial} />
+        {editorial && key === 'unavailable' ? 'Unavailable or not listed' : label}
+      </li>
+    )
+  ))}
+</ul>
+
+<style>
+  .legend {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+    font-size: clamp(.65rem, 3vw, .875rem);
+    list-style: none;
+  }
+  .legend li { display: flex; text-align: center; align-items: center; flex-direction: column; gap: .25rem; }
+  @container page (width < 40rem) {
+    /* Four plan labels above three availability labels. */
+    .legend { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); row-gap: .25rem; font-size: .75rem; }
+    .legend li { grid-column: span 3; flex-direction: row; text-align: left; }
+    .legend { --mark-size: 1.15rem; }
+    .legend li:nth-child(n+3) { grid-column: span 5; }
+    .legend li:nth-child(4) { grid-column: span 4; }
+    .editorial li:last-child { grid-column: span 10; }
+  }
+  @container page (min-width: 65rem) {
+    .legend { gap: clamp(.625rem, 1.5vw, 1.25rem); white-space: nowrap; }
+    .legend li { flex-direction: row; gap: .375rem; }
+  }
+  @media print {
+    .legend { display: none; }
+  }
+</style>

@@ -1,0 +1,80 @@
+---
+interface Props {
+  id?: string;
+  label: string;
+  count: string;
+}
+const { id, label, count } = Astro.props;
+---
+<div class="table-frame" {id}>
+  <p class="hint">Scroll sideways to compare all {count} apps.</p>
+  <div class="editorial-table" tabindex="0" role="region" aria-label={label}>
+    <slot />
+  </div>
+</div>
+
+<style>
+  .table-frame {
+    --span: min(64rem, 100cqi - 2 * var(--gutter));
+    width: var(--span);
+    margin: 1.25rem calc((100% - var(--span)) / 2) .875rem;
+    container-type: inline-size;
+  }
+  .hint { display: none; color: var(--color-text-secondary); margin-bottom: .5rem; font-size: .9375rem; }
+  .editorial-table {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    border: 1px solid var(--color-border);
+    border-radius: .875rem;
+    --label-width: 10rem;
+    scroll-padding-inline-start: var(--label-width);
+  }
+  .editorial-table :global(table) {
+    width: 100%;
+    min-width: 51rem;
+    border-spacing: 0;
+    table-layout: fixed;
+    font-size: .9375rem;
+    line-height: 1.35;
+    text-align: center;
+    text-wrap: balance;
+    font-variant-numeric: tabular-nums;
+  }
+  .editorial-table :global(th), .editorial-table :global(td) { padding: .72rem .25rem; vertical-align: middle; }
+  .editorial-table :global(thead th) { background: var(--color-brand-light); color: var(--color-brand-dark); }
+  .editorial-table :global(tbody th), .editorial-table :global(tbody td) { border-top: 1px solid var(--color-border); }
+  .editorial-table :global(th:first-child) {
+    width: var(--label-width);
+    padding-left: .75rem;
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    text-align: left;
+    box-shadow: 1px 0 var(--color-border);
+  }
+  .editorial-table :global(tbody th) { background: var(--color-bg-soft); }
+  .editorial-table :global(thead th:nth-child(2)) { width: var(--first-app-width, 9em); }
+  .editorial-table :global(td:nth-child(2)) { background: var(--color-brand-light); font-weight: 700; }
+  @container (width < 51.25rem) {
+    .hint { display: block; }
+    .editorial-table :global(table) { min-width: 49rem; }
+    .editorial-table :global(th:first-child) { padding-left: .4rem; }
+    .editorial-table { --label-width: 8.5rem; }
+  }
+  @media (max-width: 25rem) {
+    .table-frame { --span: min(22.5rem, 100cqi - .5rem); }
+    .hint { padding-inline: .5rem; }
+  }
+  @container (width < 23.25rem) {
+    .editorial-table :global(thead th:nth-child(2)) { width: var(--first-app-width, 8.8em); }
+    .editorial-table :global(table) { min-width: 47rem; font-size: .875rem; }
+    .editorial-table { --label-width: 8rem; }
+  }
+  @media print {
+    .table-frame { width: 100%; margin-inline: 0; }
+    .hint { display: none; }
+    .editorial-table { overflow: visible; }
+    .editorial-table :global(table) { font-size: 9pt; min-width: 0; }
+    .editorial-table :global(th:first-child) { width: 6rem; position: static; }
+  }
+</style>

@@ -1,4 +1,5 @@
 ---
+import GuideMatrix from './GuideMatrix.astro';
 import ComparisonLink from '../ComparisonLink.astro';
 import { freeApps, freeFeatures, reviewed } from '../../data/comparisonGuides';
 import type { Source } from '../../data/competitorFacts';
@@ -7,44 +8,41 @@ import { forecastAgeNote, forecastMinimumAge, hasForecasts } from '../../data/pr
 const features = Object.keys(freeFeatures) as (keyof typeof freeFeatures)[];
 const checked = new Date(reviewed).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 ---
-<div class="table-frame" id="conversational-ai">
-  <p class="hint">Scroll sideways to compare all six apps.</p>
-  <div class="editorial-table" tabindex="0" role="region" aria-label="Free baby tracker comparison">
-    <table aria-label="US baby tracker features for shared caregivers after trials" aria-describedby="plan-notes">
-      <thead>
-        <tr>
-          <th scope="col">Feature</th>
-          {freeApps.map(app => (
-            <th scope="col"><ComparisonLink source={app.source}>{app.name}</ComparisonLink></th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {features.map(key => (
-          <tr data-feature={key}>
-            <th scope="row">{freeFeatures[key]}</th>
-            {freeApps.map(({ features }) => (
-              <td class:list={{ included: /\b(free|included|built in)\b/i.test(features[key]), paid: features[key] === 'Paid' }}>
-                {features[key]}
-              </td>
-            ))}
-          </tr>
+<GuideMatrix id="conversational-ai" label="Free baby tracker comparison" count="six">
+  <table aria-label="US baby tracker features for shared caregivers after trials" aria-describedby="plan-notes">
+    <thead>
+      <tr>
+        <th scope="col">Feature</th>
+        {freeApps.map(app => (
+          <th scope="col"><ComparisonLink source={app.source}>{app.name}</ComparisonLink></th>
         ))}
-        <tr class="price">
-          <th scope="row">How the app is funded</th>
-          {freeApps.map(({ annual, fundingNote }) => (
-            <td>
-              {annual.map(({ plan, price }) => (
-                <div>{plan} <span>{price}/yr</span></div>
-              ))}
-              {fundingNote && <div>{fundingNote}</div>}
+      </tr>
+    </thead>
+    <tbody>
+      {features.map(key => (
+        <tr data-feature={key}>
+          <th scope="row">{freeFeatures[key]}</th>
+          {freeApps.map(({ features }) => (
+            <td class:list={{ included: /\b(free|included|built in)\b/i.test(features[key]), paid: features[key] === 'Paid' }}>
+              {features[key]}
             </td>
           ))}
         </tr>
-      </tbody>
-    </table>
-  </div>
-</div>
+      ))}
+      <tr class="price">
+        <th scope="row">How the app is funded</th>
+        {freeApps.map(({ annual, fundingNote }) => (
+          <td>
+            {annual.map(({ plan, price }) => (
+              <div>{plan} <span>{price}/yr</span></div>
+            ))}
+            {fundingNote && <div>{fundingNote}</div>}
+          </td>
+        ))}
+      </tr>
+    </tbody>
+  </table>
+</GuideMatrix>
 <div id="plan-notes">
   <p><strong>Bring your own AI</strong> means connecting <ComparisonLink source="miaraAssistants">your own assistant to Miara</ComparisonLink>. The provider’s fees and usage limits may apply. Miara also includes <ComparisonLink source="miaraVoice">basic voice commands</ComparisonLink> for free.</p>
   <p><strong>Temporary caregiver access</strong> ends automatically. “No” means the app’s instructions describe only a shared login or manual removal.</p>
@@ -65,57 +63,15 @@ const checked = new Date(reviewed).toLocaleDateString('en-US', { dateStyle: 'lon
         </li>
       ))}
     </ul>
-    <a class="text-link" href="/contact/">Suggest a correction</a>
   </details>
 </div>
 <style>
-  .table-frame {
-    --span: min(64rem, 100cqi - 2 * var(--gutter));
-    width: var(--span);
-    margin: 1.25rem calc((100% - var(--span)) / 2) .875rem;
-    container-type: inline-size;
-  }
-  .hint { display: none; color: var(--color-text-secondary); margin-bottom: .5rem; font-size: .9375rem; }
-  .editorial-table {
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    border: 1px solid var(--color-border);
-    border-radius: .875rem;
-    --label-width: 10rem;
-    scroll-padding-inline-start: var(--label-width);
-  }
-  table {
-    width: 100%;
-    min-width: 51rem;
-    border-spacing: 0;
-    table-layout: fixed;
-    font-size: .9375rem;
-    line-height: 1.35;
-    text-align: center;
-    text-wrap: balance;
-    font-variant-numeric: tabular-nums;
-  }
-  th, td { padding: .72rem .25rem; vertical-align: middle; }
-  thead th { background: var(--color-brand-light); color: var(--color-brand-dark); }
-  tbody th, tbody td { border-top: 1px solid var(--color-border); }
-  th:first-child {
-    width: var(--label-width);
-    padding-left: .75rem;
-    position: sticky;
-    left: 0;
-    z-index: 1;
-    text-align: left;
-    box-shadow: 1px 0 var(--color-border);
-  }
-  tbody th { background: var(--color-bg-soft); }
-  thead th:nth-child(2) { width: 9em; }
-  td:nth-child(2) { background: var(--color-brand-light); font-weight: 700; }
   .included { font-weight: 650; color: var(--color-brand-dark); }
   [data-feature] td { white-space: pre-line; }
   .paid { color: var(--color-text-secondary); }
   .price > * { border-top: 2px solid var(--color-border); }
-  #conversational-ai { scroll-margin-top: 5rem; }
-  #conversational-ai:target [data-feature="chat"] > * {
+  :global(#conversational-ai) { scroll-margin-top: 5rem; }
+  :global(#conversational-ai:target) [data-feature="chat"] > * {
     box-shadow: inset 0 2px var(--color-brand), inset 0 -2px var(--color-brand);
   }
   .price { font-weight: 700; white-space: pre-line; }
@@ -129,26 +85,7 @@ const checked = new Date(reviewed).toLocaleDateString('en-US', { dateStyle: 'lon
   li { display: flex; flex-wrap: wrap; align-items: center; column-gap: .9rem; }
   li strong { min-width: 6.5rem; }
   li :global(a) { padding-block: .5rem; }
-  @container (width < 51.25rem) {
-    .hint { display: block; }
-    table { min-width: 49rem; }
-    th:first-child { padding-left: .4rem; }
-    .editorial-table { --label-width: 8.5rem; }
-  }
-  @media (max-width: 25rem) {
-    .table-frame { --span: min(22.5rem, 100cqi - .5rem); }
-    .hint { padding-inline: .5rem; }
-  }
-  @container (width < 23.25rem) {
-    thead th:nth-child(2) { width: 8.8em; }
-    table { min-width: 47rem; font-size: .875rem; }
-    .editorial-table { --label-width: 8rem; }
-  }
   @media print {
-    .table-frame { width: 100%; margin-inline: 0; break-inside: avoid; }
-    .hint { display: none; }
-    .editorial-table { overflow: visible; }
-    table { font-size: 9pt; min-width: 0; }
-    th:first-child { width: 6rem; position: static; }
+    table { break-inside: avoid; }
   }
 </style>

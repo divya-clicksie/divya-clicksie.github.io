@@ -1,3 +1,4 @@
+import { privacyApps } from './privacyComparison';
 import { country, offers, sources, type Source } from './competitorFacts';
 import { forecastAgeNote, forecastMinimumAge, forecastsQualifier, hasForecasts, onDevice, productFacts } from './productFacts';
 
@@ -19,7 +20,7 @@ export const guideOffers = {
 
 // A review of these pages does not change the review date of the full matrix.
 export const reviewed = '2026-12-24';
-type Evidence = 'pricing' | 'support' | 'product' | 'privacy';
+type Evidence = 'pricing' | 'support' | 'product';
 function finding(source: Source, evidence: Evidence, text: string, unknown = '', checked = reviewed) {
   return { source, evidence, text, checked, country, unknown };
 }
@@ -35,7 +36,9 @@ const miara = finding('miaraSharing', 'product', 'Free, unlimited invitations. E
 const nubo = finding('nuboSharing', 'product', 'Free for unlimited caregivers with separate sign-ins.');
 const huckleberry = finding('hprice', 'pricing', 'Free with one shared login.');
 const pebbi = finding('pebbiPlans', 'pricing', `Two caregivers free for one baby. A third needs Premium, covering up to ten for ${guideOffers.pebbi.yearly} a year in the US.`);
-const robinVoice = finding('robinPlans', 'pricing', 'Voice needs Premium after the seven-day trial.');
+function voiceAccess(source: Source, status: 'Free' | 'Paid' | 'Beta' | 'Not listed', evidence: Evidence = 'product') {
+  return finding(source, evidence, status, '', '2026-12-25');
+}
 
 // Keep rows keyed by feature so reordering an app cannot shift another app’s values.
 export const freeFeatures = {
@@ -129,28 +132,7 @@ export const freeApps: FreeApp[] = [
   },
 ];
 
-export const guideTables: Record<Exclude<GuideTopic, 'free'>, { question: string; rows: GuideRow[] }> = {
-  privacy: {
-    question: 'Where is the shared history kept and how can two people share for free?',
-    rows: [
-      { app: 'Nubo', facts: [
-        finding('nuboData', 'privacy', 'Your phones'),
-        finding('nuboSharing', 'product', 'Home & away'),
-      ] },
-      { app: 'Vaava', facts: [
-        finding('vaavaPrivacy', 'privacy', 'Your phones'),
-        finding('vaavaSharing', 'product', 'Same Wi-Fi'),
-      ] },
-      { app: 'Pebbi', facts: [
-        finding('pebbiPrivacy', 'privacy', 'Company servers'),
-        finding('pebbiPlans', 'pricing', 'Home & away'),
-      ] },
-      { app: 'Miara', facts: [
-        finding('miaraPrivacy', 'privacy', 'Company servers'),
-        finding('miaraSharing', 'product', 'Home & away'),
-      ] },
-    ],
-  },
+export const guideTables: Record<Exclude<GuideTopic, 'free' | 'privacy'>, { question: string; rows: GuideRow[] }> = {
   shared: {
     question: 'Can two parents and a sitter share one log?',
     rows: [
@@ -170,17 +152,37 @@ export const guideTables: Record<Exclude<GuideTopic, 'free'>, { question: string
     ],
   },
   voice: {
-    question: 'What happens when I say a bottle amount?',
+    question: 'Voice logging by app after free trials',
     rows: [
-      { app: 'Nubo', facts: [finding('nuboVoice', 'product', 'Free in English on iPhone and Android, even offline. Correct entries before saving.'), finding('nuboBatch', 'product', 'You can say several events together.')] },
-      { app: 'Miara', facts: [finding('miaraVoice', 'product', 'Free in-app microphone on iPhone and Android.'), finding('miaraSiri', 'product', 'On iOS 18 or later, Siri can save a bottle directly and offer Undo.', 'Offline speech and batch entry are unverified.')] },
-      { app: 'Robin Baby', facts: [robinVoice, finding('robin', 'product', 'Review several spoken entries together before saving.'), finding('robinPrivacy', 'privacy', 'Audio goes to a server for transcription.')] },
-      { app: 'Huckleberry', facts: [finding('hai', 'support', 'Plus or Premium for voice, text or photos.'), finding('hbatch', 'product', 'You can say several events at once.', 'Offline speech and review before saving are unverified.')] },
+      // In-app voice, Siri, Alexa. Only Nubo documents an Alexa skill.
+      { app: 'Nubo', facts: [
+        voiceAccess('nuboVoice', productFacts.voice.access === 'Free' ? 'Free' : 'Paid'),
+        voiceAccess('nuboSiri', 'Beta'),
+        voiceAccess('nuboAlexa', productFacts.alexa.access === 'Free' ? 'Free' : 'Paid'),
+      ] },
+      { app: 'Miara', facts: [
+        voiceAccess('miaraVoice', 'Free'),
+        voiceAccess('miaraSiri', 'Free'),
+        voiceAccess('miaraVoice', 'Not listed'),
+      ] },
+      { app: 'Robin Baby', facts: [
+        voiceAccess('robinVoice', 'Paid'),
+        voiceAccess('robinVoice', 'Paid'),
+        voiceAccess('robinVoice', 'Not listed'),
+      ] },
+      { app: 'Huckleberry', facts: [
+        voiceAccess('hai', 'Paid', 'support'),
+        voiceAccess('hsiri', 'Paid', 'support'),
+        voiceAccess('hprice', 'Not listed', 'pricing'),
+      ] },
     ],
   },
 };
 
 export function guideCitations(topic: GuideTopic) {
+  if (topic === 'privacy') {
+    return privacyApps.flatMap(app => Object.keys(app.references).map(key => sources[key as Source]));
+  }
   if (topic === 'free') {
     return freeApps.flatMap(({ source, references }) =>
       [sources[source], ...Object.keys(references).map(key => sources[key as Source])]
