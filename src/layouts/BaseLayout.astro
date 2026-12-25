@@ -120,6 +120,7 @@ const graph = {
     <title>{title}</title>
     <meta name="description" content={description} />
     {is404 && <meta name="robots" content="noindex,follow" />}
+    {pathname === '/' && <meta name="robots" content="max-image-preview:large" />}
     <link rel="canonical" href={canonicalHref} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Nubo blog" />

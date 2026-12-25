@@ -20,6 +20,20 @@ const title = 'Nubo Baby Tracker | Free Feed, Sleep & Diaper Tracking';
 const description = hasForecasts
   ? 'Track feeds, sleep and diapers with Nubo. Get free nap and bedtime predictions and share with unlimited caregivers on iPhone and Android.'
   : 'Track feeds, sleep and diaper changes with Nubo. Invite unlimited caregivers to share one timeline for free across iPhone and Android.';
+const jsonLd = [appSchema, {
+  '@type': 'WebPage',
+  url: Astro.site!.href,
+  name: title,
+  description,
+  mainEntity: { '@id': appSchema['@id'] },
+  primaryImageOfPage: {
+    '@type': 'ImageObject',
+    url: new URL('/images/feed/nubo-quick-actions-1200.webp', Astro.site).href,
+    width: 1200,
+    height: 1200,
+    caption: 'Nubo Quick Actions shows a 3 oz bottle, the last nursing side and time awake, with buttons to log each event.',
+  },
+}];
 const screenSizes = '(min-width: 64rem) 448px, (min-width: 48rem) 42vw, (min-width: 32rem) 448px, 90vw';
 const desktop = 'screen and (min-width: 60rem)';
 const portraits = [
@@ -51,7 +65,8 @@ const portraits = [
 });
 ---
 
-<BaseLayout stickyCtaVariant="none" title={title} description={description} jsonLd={appSchema} ogImage="/images/family-social.jpg">
+<BaseLayout stickyCtaVariant="none" {title} {description} {jsonLd} ogImage="/images/nubo-caregiver-demo.jpg"
+  ogImageAlt="Three phones in the Nubo demo show the same 3 oz bottle on Dad’s Lock Screen and in Mom’s and Grandma’s Quick Actions.">
   <Header ctaLabel="Get Nubo" />
   <main id="main-content">
     <section class="welcome">
