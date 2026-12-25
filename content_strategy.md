@@ -39,7 +39,7 @@ Nubo’s design philosophy is to give tired parents a second memory. Before publ
 
 Use the server-rendered availability and platform helpers in the article, its navigation and its examples. Keep titles, descriptions, social previews, tags, schema, links, image captions and listing excerpts consistent with what is visible in a given build. The historical sleep slug is intentional. Its title and summary follow [editorial.ts](src/data/editorial.ts).
 
-- **Sleep Forecasts** offer free personalized nap and bedtime predictions from 3 months of age, based on the child’s age and recent sleep patterns. For babies born early, forecasts start three months after the due date. Explain qualifying history and local timer-stop requirements in the setup guide and FAQ. Keep the newborn guide focused on sleep history.
+- **Sleep Forecasts** offer free personalized nap and bedtime predictions from 3 months of age, based on the child’s age and recent sleep patterns. For babies born early, forecasts start three months after the due date. Follow the [Sleep Forecasts copy rule](AGENTS.md#copy-rules). Keep setup instructions about stopping the timer in the setup guide. Keep the newborn guide focused on sleep history.
 - **Nursing details** can be hidden for individual caregivers where supported. Explain what a person sees for nursing logged by others. Total time remains visible. Display settings do not determine whether underlying records sync.
 - **Shared Plus** depends on a verified, account-linked active subscription, caregiver approval for that baby and synchronization. Billing remains with the buyer. Existing subscriptions do not cancel automatically. Avoid treating a Remote window or Preview as transferable.
 - **Nubo Imprints** needs the platform gate for every reference and link. A sample is for viewing. Personal artwork needs qualifying logs and a completed period. The original PNG for the latest eligible period is free. Personalization, custom dates, parent-written designs and PDF export require Plus. Use fictional examples and remind people to review names, dates and totals before sharing.
@@ -66,6 +66,8 @@ Separate fictional amounts from feeding advice. A chart can describe recorded ac
 
 Name Nubo as publisher. Start with who should stay and who might switch. Explain actual task cost for a family, free access after a preview or trial, age and platform limits, a switching checklist and one concrete example. Use a compact comparison table, current first-party evidence and visible check dates with country and store where relevant. Distinguish a checked source, a parser test and a hands-on trial. Review monthly and after a price, release, entitlement, privacy or import change.
 
+**Make the case for Nubo through a specific family decision.** When Nubo fits, lead the answer and excerpt with who should choose it, what the family can stop remembering and what it costs. Show that advantage in a realistic example and close with something the reader can try in Nubo. Give a clear reason someone might stay with a competitor. If a requirement rules Nubo out, recommend the qualifying option and explain the limit plainly.
+
 ### Files and shared presentation
 
 Use `src/content/blog/<slug>.mdx` or `src/content/guides/<slug>.mdx`. Follow [the collection schema](src/content/config.ts). Both collections use `title`, `description`, `datePublished`, `dateModified` and an author defaulting to Nubo Team. Add `excerpt` and useful `tags`. Blog posts also take `primaryKeyword` and a category of `sleep`, `feeding`, `tracking`, `caregiver`, `privacy`, `product` or `gifts`. Optional local image fields are `heroImage` and `ogImage`.
@@ -79,6 +81,9 @@ Blog and guide layouts provide article metadata and store links. Keep the public
 | Start a newborn log | `/guides/track-feeding-sleep-diapers-first-12-weeks/` | `/app/`, `/faq/`, `/caregivers/` |
 | Recover a missed bottle | `/blog/tracking/catch-up-baby-logging-after-the-fact/` | `/app/#voice` |
 | Choose an app or switch | `/compare/` | Existing tracking articles for Huckleberry, Nara Baby and Baby Tracker by Nighp, with import steps linked from `/app/#switch` |
+| Compare ongoing free plans | `/blog/tracking/best-free-baby-tracker-apps/` | `/blog/caregiver/best-shared-baby-tracker-apps/`, `/app/#switch` |
+| Compare free sleep predictions | `/blog/sleep/best-free-baby-sleep-tracker-apps/` | `/app/#sleep-forecasts` and the Huckleberry switching guide |
+| Choose a voice workflow | `/blog/tracking/baby-tracker-apps-with-voice-logging/` | `/app/#batch-voice-logging`, `/alexa/` |
 | Check free access | `/blog/tracking/free-baby-tracker-no-paywalls/` | `/pricing/#free`, `/pricing/#plus` |
 | Share a shift | `/blog/caregiver/how-to-share-baby-tracking-with-nanny/` | `/caregivers/#invite`, `/privacy/` |
 | Stay connected from outside the NICU | `/blog/caregiver/staying-connected-with-your-baby-in-the-nicu/` | `/caregivers/#invite`, `/blog/product/fenton-preemie-growth-charts/` |
@@ -89,13 +94,27 @@ Blog and guide layouts provide article metadata and store links. Keep the public
 | How does Ask Nubo answer questions privately? | `/blog/product/why-nubo-doesnt-have-an-ai-chatbot/` | `/app/#ask-nubo`, `/privacy/#ask-nubo`, `/blog/product/nubo-intelligence/` |
 | Understand Nubo’s design philosophy | `/blog/product/designing-a-second-memory-for-tired-parents/` | `/about/#philosophy`, `/app/#last-feed`, `/caregivers/` |
 | Save a keepsake when supported | `/imprints/` | Qualifying logs and completion in the app, then `/pricing/` for extras |
-| Read about data use | `/blog/privacy/nubo-privacy-architecture/` | `/privacy/`, `/privacy-policy/` |
+| Compare privacy for a shared log | `/blog/privacy/best-private-baby-tracker-apps/` | `/blog/privacy/nubo-privacy-architecture/`, `/blog/privacy/what-data-does-baby-tracking-app-collect/` |
+| Understand Nubo’s privacy philosophy | `/blog/privacy/nubo-privacy-architecture/` | `/privacy/`, `/privacy-policy/` |
 | Choose paper, the app or buttons | `/blog/tracking/physical-baby-tracker-vs-app/` | `/compare/#hardware`, `/compare/talli/`, `/device/` |
 | Find more help | `/resources/` | `/blog/`, `/guides/`, `/faq/`, `/contact/` |
 
 ### Backlog
 
 POST-020 is superseded by the comparison hub and its three existing app comparisons. Keep the hardware comparison at its current address. There is no new four-way article to publish. Check query and support evidence before adding a separate Apple Watch walkthrough, CSV troubleshooting guide, mixed-phone Plus FAQ or further app comparison.
+
+### Focused app comparisons
+
+US English, iPhone and Android, 450 to 700 words each. Use an illustrative shift, a sourced table and a reason to keep the current app. The four-app hub and individual switching articles keep their own scope.
+
+| Brief and primary query | Destination | Decision and logging coverage | Status |
+| --- | --- | --- | --- |
+| A08 best free baby tracker apps | `/blog/tracking/best-free-baby-tracker-apps/` | Two parents need ongoing logging and sharing for $0. Compare a third caregiver, ads, history and the cost of keeping a trial app. Medium. | Complete locally 2026-12-24 |
+| A09 best baby tracker apps for both parents | `/blog/caregiver/best-shared-baby-tracker-apps/` | Mixed phones and a sitter who must see the last feed, log and lose access after a shift. Compare read-only and limited history. Medium. | Complete locally 2026-12-24 |
+| Best private baby tracker app | `/blog/privacy/best-private-baby-tracker-apps/` | Compare where shared history lives, caregiver access and what happens when tracking ends. Light. | Complete locally 2026-12-24 |
+| A10 easiest baby tracker apps | `/blog/tracking/easiest-baby-tracker-apps/` | Compare one-handed tasks only after equivalent hands-on trials with versions and results. Heavy. | Awaiting study |
+| A14 free baby sleep tracker apps | `/blog/sleep/best-free-baby-sleep-tracker-apps/` | Can a family get a personal nap estimate at this age for free? Separate timers, reminders and planning. Light. | Complete locally 2026-12-24 |
+| A14 baby tracker apps with voice logging | `/blog/tracking/baby-tracker-apps-with-voice-logging/` | Recover two missed events. Compare offline speech, review, Siri and a connected speaker. Medium. | Complete locally 2026-12-24 |
 
 ## Archived planning material
 
@@ -1585,9 +1604,75 @@ These are natural minis (500-700 words). Interleave between full posts for publi
 
 [2026-12-22] REVISED. Updated Sleep Forecasts across the website, comparison articles and discovery metadata to describe free personalized nap and bedtime predictions from 3 months of age based on the child’s age and recent sleep patterns. Kept setup details in the forecast article and FAQ. Local changes only.
 
+[2026-12-24] COMPLETED LOCALLY. Added comparison guides for free plans (A08), mixed-phone care with a sitter (A09), free sleep estimates and voice logging (A14). Linked all four from the comparison hub and connected free-plan guidance to the app, pricing, resources and existing Nubo article. See [evidence and limits](docs/seo/comparison-guides-2026-12-24.md). A10 awaits comparable device trials. No deployment.
+
+[2026-12-24] REVISED LOCALLY. Checked the four comparison guides against the [SEO and GEO plan](seo-geo-strategy-2026-12-23.md#comparison-guide-review-december-24). Added US prices and family limits, offline and sleep examples, related article links and sourced tables shared with Article metadata. Both discovery files use the visible excerpts. Kept existing article dates for link-only changes. No deployment.
+
+[2026-12-24] REVISED LOCALLY. Led the four focused guides with the family task that favors Nubo. Updated excerpts, table order and practical next steps while preserving alternative recommendations and release conditions. No price or verification dates changed.
+
+[2026-12-24] REVISED LOCALLY. The free tracker guide discloses how Nubo earns money before the table and closes with [funding, support and data questions](docs/seo/comparison-guides-2026-12-24.md#who-pays-for-free-tracking). Include what fully free providers say about their costs. Price alone tells parents little about privacy or long-term support.
+
+[2026-12-24] REVISED LOCALLY. A08 now compares six free plans in one table covering free features, upgrades and trade-offs. The guide separates [built-in insights and outside assistant costs](docs/seo/comparison-guides-2026-12-24.md#free-guide-comparison-refresh) and recommends apps by task. No deployment.
+
+[2026-12-24] REVISED LOCALLY. Transposed A08 into eight feature rows with six app columns. The final rows show Nubo’s editorial opinion of everyday use and one annual plan per app where offered. Preserve the distinction between offline entry and solo storage without sync. No deployment.
+
+[2026-12-24] REVISED LOCALLY. Added [conversational AI](docs/seo/comparison-guides-2026-12-24.md#conversational-ai-about-logged-care) to A08. Kept eight rows by moving CSV export to the opening. Updated the comparison hub’s AI link and search wording. Distinguish the free Ask Nubo beta from bringing an assistant to Miara for chat. No deployment.
+
+[2026-12-24] REVISED LOCALLY. A08 compares [data storage for two caregivers sharing a log](docs/seo/comparison-guides-2026-12-24.md#feature-table-review). Keep offline entry and optional backups separate from shared storage. No deployment.
+
+[2026-12-24] REVISED LOCALLY. A08 lists Nubo voice logging as free and shows both [Miara voice options](https://getmiara.com/voice-baby-tracker), in-app logging and a connected assistant. No deployment.
+
+[2026-12-24] REVISED LOCALLY. Narrowed the A08 row to AI voice logging. Miara’s [assistant guide](https://getmiara.com/assistants) covers spoken entries through a connected assistant. The article distinguishes basic voice commands from Nubo’s ability to log several events at once. No deployment.
+
+[2026-12-24] REVISED LOCALLY. A08 now ends the comparison table with how each app covers costs, including annual subscriptions, the one-time Remote purchase and [self-funding disclosures](docs/seo/comparison-guides-2026-12-24.md). No deployment.
+
+[2026-12-24] REVISED LOCALLY. A08 closes with “When is free not free?” and covers ongoing costs, [customer support](/contact/), free export and [account deletion](/privacy/#deletion). No deployment.
+
+[2026-12-24] REVISED LOCALLY. A08 now identifies on-device processing in both Nubo AI cells and keeps the free beta qualifier for Ask Nubo. No deployment.
+
+[2026-12-24] REVISED LOCALLY. A08 shows routine insight limits on a separate line, explains free Monday access in the text and identifies [Sofi’s sleep changes](https://www.sofibabytracker.com/baby-sleep-predictions) as the basis for its entry. No deployment.
+
+[2026-12-24] REVISED LOCALLY. A08 labels Nubo routine insights as on-device and [Miara insights](https://getmiara.com/privacy) as cloud AI. The article retains the Monday access and opt-in details. No deployment.
+
+[2026-12-24] REVISED LOCALLY. A08 separates the Ask Nubo beta label from free access in the comparison, answer, excerpt and metadata. The Nubo voice and routine insight cells show processing location on a second line. No deployment.
+
+[2026-12-24] REVISED LOCALLY. A08 moves unlimited caregivers directly below everyday tracking. Rechecked [free household limits](docs/seo/comparison-guides-2026-12-24.md#feature-table-review) and added a two-parent sitter example. No deployment.
+
+[2026-12-24] REVISED LOCALLY. Removed the offline logging row from A08. The seven remaining feature rows are followed by user experience and funding. No deployment.
+
+[2026-12-24] REVISED LOCALLY. Removed the publisher’s experience ratings from A08. The existing nap predictions row shows free access for Nubo. No deployment.
+
+[2026-12-24] REVISED LOCALLY. A08 compares [temporary caregiver access](docs/seo/comparison-guides-2026-12-24.md#feature-table-review) directly below unlimited caregivers. The table distinguishes a scheduled end time from an expiring invitation. No deployment.
+
+[2026-12-24] REVISED LOCALLY. A08 uses “No” for shared logins and manual removal. Miara’s automatic expiry remains unverified. No deployment.
+
+[2026-12-24] REVISED LOCALLY. A08 adds [widgets and Apple Watch](docs/seo/comparison-guides-2026-12-24.md#feature-table-review) immediately after everyday tracking. No deployment.
+
+[2026-12-24] REVISED LOCALLY. A08 leads with the Nubo recommendation and alternatives above the table. The [column order](docs/seo/comparison-guides-2026-12-24.md#shortlist-review) keeps Nubo beside Huckleberry and groups Miara with Sofi. No deployment.
+
+[2026-12-24] REVISED LOCALLY. A08 now leads the table with everyday tracking and AI voice logging. Caregiver access and storage stay together, followed by nap predictions, routine insights, conversational AI, widgets and Apple Watch, then funding. No deployment.
+
+[2026-12-24] REVISED LOCALLY. The [comparison table](/compare/#prices) now shows Huckleberry Plus and Premium together so families can compare monthly and yearly charges in the same order. Verified both tiers against [Huckleberry pricing](https://huckleberrycare.com/pricing) and the [US App Store](https://apps.apple.com/us/app/huckleberry-baby-tracker/id1169136078). Removed the separate Plus note. Checked the build, site tests, search, keyboard navigation, mobile and desktop layouts and full text listing.
+
 [2026-12-24] REVISED LOCALLY. Updated the [existing AI explainer](/blog/product/why-nubo-doesnt-have-an-ai-chatbot/) and its link from Nubo Intelligence to distinguish the free Ask Nubo beta from open-ended parenting advice. The feature directory and comparison now cover offline answers about logged care. No new articles.
 
 [2026-12-24] REVISED LOCALLY. Updated the privacy walkthrough and free tracker guides with the Last Backup check, the limits of phone-only storage and links to restore and transfer instructions. The FAQ covers CSV transfer from iPhone to Android for primary caregivers and rejoining on a new phone for invited caregivers. No deployment.
+
+[2026-12-24] REVISED LOCALLY. The [free baby tracker guide](src/content/blog/best-free-baby-tracker-apps.mdx) opens with one recommendation and closes with “When is free not free?” Removed the trial-only example and repeated verdicts. Kept AI, nap and Monday access conditions beside the table. Preserved existing bookmarks and checked mobile and desktop layouts. No deployment.
+
+[2026-12-24] REVISED LOCALLY. Updated the existing [Huckleberry](src/content/blog/free-huckleberry-alternative.mdx), [Nara Baby](src/content/blog/free-nara-baby-alternative.mdx) and [Baby Tracker by NIGHP](src/content/blog/free-nighp-baby-tracker-alternative.mdx) guides. Each opens with when to stay or switch and compares four tasks. Kept original URLs, dates of publication and bookmarks. [Evidence and limits](docs/seo/switching-guides-2026-12-24.md) cover forecast eligibility, family costs, ad removal and import limits. Checked the build, site checks, feature tests and keyboard navigation on narrow and desktop screens with and without JavaScript. No deployment or end-to-end app transfers.
+
+[2026-12-24] REVISED LOCALLY. Connected the [free tracker guide’s closing](src/content/blog/best-free-baby-tracker-apps.mdx) to [Divya’s story and Nubo’s design philosophy](/about/#philosophy). A nighttime bottle and a morning question illustrate how processing on the phone protects privacy and avoids per-question AI charges. The closing explains how optional purchases help fund support and updates. No deployment.
+
+[2026-12-24] REVISED LOCALLY. The [free tracker guide](src/content/blog/best-free-baby-tracker-apps.mdx) now closes with the goal of keeping everyday tracking, voice logging, unlimited caregivers and CSV export free forever. No deployment.
+
+[2026-12-24] REVISED LOCALLY. Simplified Nubo nap prediction wording in the free app guide, sleep guide, Huckleberry comparison and their previews. Added the [copy rule](AGENTS.md#copy-rules) for future edits. Keep the starting age and due-date adjustment. No deployment.
+
+[2026-12-24] REVISED LOCALLY. Rewrote the [Huckleberry](src/content/blog/free-huckleberry-alternative.mdx), [Nara Baby](src/content/blog/free-nara-baby-alternative.mdx) and [Baby Tracker by NIGHP](src/content/blog/free-nighp-baby-tracker-alternative.mdx) comparisons around what families can keep doing for $0. Five rows per pair show free and paid access. Added a different question about logged care to each page for the free, private, on-device Ask Nubo beta. [Evidence and limits](docs/seo/switching-guides-2026-12-24.md#what-stays-free-after-trials). No deployment.
+
+[2026-12-24] COMPLETE LOCALLY. Reworked [Nubo’s privacy philosophy](src/content/blog/nubo-privacy-architecture.mdx) at the original address and preserved section bookmarks. Linked from About. Added the [private baby tracker comparison](src/content/blog/best-private-baby-tracker-apps.mdx) for Nubo, Vaava, Pebbi and Miara and linked it from the comparison hub and philosophy article. The [source notes](docs/seo/comparison-guides-2026-12-24.md#privacy-and-retention) distinguish storage, delivery and deletion. Build, site checks, 39 Node tests and desktop and narrow browser checks passed. No deployment.
+
+[2026-12-24] REVISED LOCALLY. Simplified the [privacy comparison](src/content/blog/best-private-baby-tracker-apps.mdx) to show where shared history lives and how two people can share for free. Highlighted Nubo for that combination and retained the Vaava recommendation for local Wi-Fi. Verified the four rows fit without horizontal scrolling down to 320 px. Build, site checks and all 39 Node tests passed.
 
 ---
 

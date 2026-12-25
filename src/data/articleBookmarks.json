@@ -16,6 +16,10 @@
     "a-physical-button-for-a-familiar-spot": ["physical-device-on-the-counter", "what-makes-the-nubo-device-the-best-fit-for-multi-caregiver-homes"],
     "what-if-each-person-chooses-differently": ["nanny-vs-grandparent-same-problem-different-shape"]
   },
+  "best-free-baby-tracker-apps": {
+    "": ["which-app-would-we-pick", "can-i-ask-questions-about-my-babys-log"],
+    "which-baby-tracker-features-are-actually-free": ["what-stays-free-after-the-trial"]
+  },
   "co-parenting-newborn-tracking": {
     "what-would-help-the-next-person": ["the-communication-failures-that-cause-conflict", "what-data-actually-needs-to-be-shared"],
     "one-bottle-two-phones": ["how-real-time-sync-prevents-the-most-common-arguments"],
@@ -23,21 +27,22 @@
     "try-one-shift-before-changing-the-whole-routine": ["building-the-habit-together"]
   },
   "free-huckleberry-alternative": {
-    "is-there-a-free-alternative-to-huckleberry-sweetspot": ["where-huckleberry-may-be-the-better-fit"],
-    "what-stays-free-for-parents-and-caregivers": ["the-short-answer-which-app-fits-your-day", "why-try-nubo-when-huckleberry-is-also-free", "try-the-routine-before-you-decide"],
-    "import-from-huckleberry": ["move-huckleberry", "how-to-import-huckleberry-data-into-nubo"]
+    "is-there-a-free-alternative-to-huckleberry-sweetspot": ["where-huckleberry-may-be-the-better-fit", "compare-row-monthly", "compare-row-yearly"],
+    "what-stays-free-for-parents-and-caregivers": ["the-short-answer-which-app-fits-your-day", "why-try-nubo-when-huckleberry-is-also-free", "try-the-routine-before-you-decide", "voice-logging-apple-watch-and-alexa", "demo-voice-mic"],
+    "import-from-huckleberry": ["move-huckleberry", "how-to-import-huckleberry-data-into-nubo", "get-the-app", "compare-row-moving"],
+    "": ["should-you-choose-huckleberry-or-nubo", "compare-row-free"]
   },
   "free-nara-baby-alternative": {
-    "is-nara-baby-free-after-seven-days": ["the-short-answer-which-app-fits-your-family"],
     "pregnancy-journals-and-pumping-privacy": ["what-changes-after-the-switch", "ready-to-try-a-day-in-nubo"],
-    "import-from-nara-baby": ["how-to-import-a-nara-baby-csv-into-nubo", "bring-your-nara-history-into-nubo", "which-nara-baby-records-transfer", "an-overnight-sleep-log-on-the-same-android-phone"]
+    "import-from-nara-baby": ["how-to-import-a-nara-baby-csv-into-nubo", "bring-your-nara-history-into-nubo", "which-nara-baby-records-transfer", "an-overnight-sleep-log-on-the-same-android-phone", "get-the-app"],
+    "": ["should-you-choose-nara-baby-or-nubo", "the-short-answer-which-app-fits-your-family", "is-nara-baby-free-after-seven-days", "compare-row-timing", "compare-row-watch"],
+    "how-much-does-nara-baby-cost-for-a-family": ["compare-row-monthly", "compare-row-yearly", "compare-row-lifetime"]
   },
   "free-nighp-baby-tracker-alternative": {
-    "does-baby-tracker-require-a-subscription-to-remove-ads": ["the-short-answer-which-app-fits-your-family"],
-    "what-does-baby-tracker-plus-include": ["compare-the-paid-extras-only-if-you-need-them"],
+    "what-does-baby-tracker-plus-include": ["compare-the-paid-extras-only-if-you-need-them", "compare-row-plans"],
     "how-do-parents-share-logs-on-iphone-and-android": ["what-feels-different-in-everyday-use"],
-    "siri-and-in-app-voice-logging": ["do-i-need-siri-for-voice-logging"],
-    "can-i-transfer-baby-tracker-records-to-nubo": ["try-one-ordinary-day"]
+    "can-i-transfer-baby-tracker-records-to-nubo": ["try-one-ordinary-day", "get-the-app", "demo-share-shift", "compare-row-moving", "siri-and-in-app-voice-logging", "do-i-need-siri-for-voice-logging"],
+    "": ["should-you-choose-baby-tracker-by-nighp-or-nubo", "the-short-answer-which-app-fits-your-family", "does-baby-tracker-require-a-subscription-to-remove-ads"]
   },
   "grandma-baby-handoff-checklist": {
     "": ["why-the-grandma-handoff-gets-messy-so-fast"],
@@ -151,16 +156,20 @@
   },
   "nubo-privacy-architecture": {
     "": ["why-baby-data-is-uniquely-sensitive"],
-    "before-you-save": ["tracking-methods-through-a-privacy-lens", "the-alexa-skill-voice-in-encrypted-pipeline-out"],
-    "on-your-phone": ["layer-1-local-first-storage", "the-nubo-device-bluetooth-only"],
-    "on-a-caregivers-phone": [
+    "what-can-your-phone-do-on-its-own": [
+      "before-you-save", "tracking-methods-through-a-privacy-lens", "the-alexa-skill-voice-in-encrypted-pipeline-out",
+      "on-your-phone", "layer-1-local-first-storage", "the-nubo-device-bluetooth-only"
+    ],
+    "what-if-our-privacy-policy-changes-in-five-years": [
       "layer-2-end-to-end-encrypted-caregiver-sync",
       "layer-4-conflict-resolution-without-server-access",
       "the-encryption-standard"
     ],
-    "in-a-backup": ["layer-3-encrypted-backup"],
-    "what-about-app-and-website-analytics": ["what-nubo-does-not-do"],
-    "when-someone-stops-helping": ["asking-the-right-questions", "your-babys-data-should-be-boring"]
+    "what-can-each-caregiver-see": ["on-a-caregivers-phone"],
+    "who-can-see-earlier-entries": ["when-someone-stops-helping"],
+    "who-keeps-the-backup": ["in-a-backup", "layer-3-encrypted-backup"],
+    "what-does-nubo-receive": ["in-a-file-or-a-support-request", "what-about-app-and-website-analytics", "what-nubo-does-not-do"],
+    "what-happens-when-you-stop-tracking": ["asking-the-right-questions", "your-babys-data-should-be-boring"]
   },
   "pumping-tracker-private-data": {
     "": ["pumping-data-is-your-data-not-your-babys", "what-you-can-rely-on"],

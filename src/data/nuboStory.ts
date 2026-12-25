@@ -1,4 +1,4 @@
-import { hasForecasts } from './productFacts';
+import { forecastMinimumAge, hasForecasts } from './productFacts';
 
 export const founderQuote = '“My husband and I were already exhausted. Every baby tracker we tried felt like another job. We just wanted an easier way to take care of our baby together.”';
 export const founderCredit = 'Divya, mom, engineer and founder of Nubo';
@@ -17,14 +17,14 @@ export const designPrinciples = [
   },
   {
     title: 'Remarkably intelligent',
-    description: `Bring useful information to the surface when parents need it. Nubo Noticed highlights changes in recorded routines${hasForecasts ? ', and Sleep Forecasts estimates the next nap or bedtime when eligible' : ''}. Parents can plan their day without having to compare logs and charts themselves.`,
+    description: `Bring useful information to the surface when parents need it. Nubo Noticed highlights changes in recorded routines${hasForecasts ? `, and Sleep Forecasts estimates the next nap or bedtime for babies ${forecastMinimumAge}` : ''}. Parents can plan their day without having to compare logs and charts themselves.`,
     href: '/blog/product/nubo-intelligence/',
     link: 'Explore Nubo Intelligence',
   },
   {
     title: 'Private by design',
     description: `${privateStorage} English voice processing happens on your phone, and private pumping records stay separate from the shared timeline.`,
-    href: '/privacy/',
-    link: 'How Nubo handles privacy',
+    href: '/blog/privacy/nubo-privacy-architecture/',
+    link: 'Why we keep your baby’s history on your phones',
   },
 ];

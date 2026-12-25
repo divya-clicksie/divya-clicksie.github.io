@@ -24,6 +24,16 @@ COMPARISON_ARTICLES = {
     "/blog/tracking/free-nara-baby-alternative/": "nara",
     "/blog/tracking/free-nighp-baby-tracker-alternative/": "nighp",
 }
+# Focused guides have their own shortlists. Only pair pages get the comparison bar.
+FOCUSED_GUIDES = {
+    "/blog/privacy/best-private-baby-tracker-apps/": ["/blog/privacy/nubo-privacy-architecture/"],
+    "/blog/tracking/best-free-baby-tracker-apps/": [
+        "/app/", "/pricing/", "/resources/", "/blog/tracking/free-baby-tracker-no-paywalls/",
+    ],
+    "/blog/caregiver/best-shared-baby-tracker-apps/": ["/blog/caregiver/best-baby-tracker-for-nanny-grandparents/"],
+    "/blog/sleep/best-free-baby-sleep-tracker-apps/": ["/blog/product/why-nubo-does-not-predict-your-baby/"],
+    "/blog/tracking/baby-tracker-apps-with-voice-logging/": ["/blog/tracking/catch-up-baby-logging-after-the-fact/"],
+}
 COMPARISON_BAR_PAGES = {"/", "/app/", *COMPARISON_ARTICLES}
 COMPARISON_APPS = {
     "huckleberry": "1169136078", "nara": "1444639029", "nighp": "779656557",
@@ -233,17 +243,43 @@ def check(root, imprints):
         "/tools/baby-log-totalizer/": "/guides/track-feeding-sleep-diapers-first-12-weeks/",
         "/tools/caregiver-handoff-builder/": "/blog/caregiver/grandma-baby-handoff-checklist/",
     }
+    tool_apps = {}
+    tool_answers = {}
     for route, article in tools.items():
-        for source in ("/tools/", "/resources/", article):
-            expect(source in pages and route in pages[source].targets, source, f"missing link to {route}")
+        for source in ("/tools/", "/resources/", "/tools/methodology/", article):
+            expect(source in pages and route in pages[source].main_links, source, f"missing link to {route}")
         if route not in pages:
             errors.append(f"{route}  missing tool")
             continue
         page = pages[route]
-        expect("/tools/methodology/" in page.targets, route, "missing method link")
+        expect(article in page.main_links, route, "missing link back to the related guide")
         expect("tool" in page.placements and {"ios", "android"} <= {b["data-store"] for b in page.badges},
                route, "missing tool placement or store destination")
-        expect(any('"WebApplication"' in schema for schema in page.schemas), route, "missing tool schema")
+        url = ORIGIN + route
+        app = next((item for item in page.graph if item.get("@type") == "WebApplication"), {})
+        web = next((item for item in page.graph if item.get("@type") == "WebPage"), {})
+        visible = " ".join(" ".join(page.main_text).split())
+        expect(app.get("url") == url and app.get("isAccessibleForFree") is True and
+               app.get("offers", {}).get("price") == 0 and app.get("image") == page.meta.get("og:image"),
+               route, "incorrect free tool schema")
+        expect(web.get("mainEntity", {}).get("@id") == app.get("@id") == url + "#tool",
+               route, "page must identify the canonical tool")
+        citation = web.get("citation", "")
+        expect(citation.startswith(ORIGIN + "/tools/methodology/#") and
+               citation.removeprefix(ORIGIN) in page.main_links, route, "missing visible method link")
+        tool_apps[route] = f"[{app.get('name')}]({url}) {app.get('description')}"
+        expect(app.get("name", "") in visible and app.get("description", "") in visible,
+               route, "tool description differs from static HTML")
+        questions = web.get("hasPart", [])
+        expect(questions, route, "missing tool questions")
+        for question in questions:
+            anchor = question.get("@id", "")
+            prompt = question.get("name", "")
+            answer = question.get("acceptedAnswer", {}).get("text", "")
+            expect(anchor.startswith(url + "#") and urlsplit(anchor).fragment in page.ids and
+                   prompt and prompt in visible and answer and answer in visible,
+                   route, f"question or answer missing from static HTML for {anchor}")
+            tool_answers[anchor] = f"[{prompt}]({anchor}) {answer}"
     for path, name in COMPARISON_ARTICLES.items():
         expect(path in pages and "migration" in pages[path].placements, path, "missing switching action")
         if name in ("nara", "huckleberry"):
@@ -326,6 +362,24 @@ def check(root, imprints):
     expect(sellers == ["placeholder.example.com, placeholder, DIRECT, placeholder"],
            "/app-ads.txt", "expected no authorized sellers")
 
+    guide_summaries = {}
+    for route, related in FOCUSED_GUIDES.items():
+        for parent in ["/compare/", *related]:
+            expect(parent in pages and route in pages[parent].main_links, parent, f"missing guide link to {route}")
+    for route in [*FOCUSED_GUIDES, *COMPARISON_ARTICLES]:
+        if route not in pages:
+            errors.append(f"{route}  missing comparison guide")
+            continue
+        article = next((item for item in pages[route].graph if item.get("@type") == "Article"), {})
+        visible = " ".join(" ".join(pages[route].main_text).split())
+        expect(article.get("abstract") and article["abstract"] in visible, route, "guide summary differs from article")
+        guide_summaries[route] = article.get("abstract", "")
+        if route in COMPARISON_ARTICLES:
+            continue
+        citations = article.get("citation", [])
+        page_links = {urljoin(ORIGIN + route, href) for href in pages[route].main_links}
+        expect(citations and set(citations) <= page_links, route, "guide sources must appear in the article")
+
     art = "/imprints/" in pages
     summary_features = {}
     feature_entries = pages["/app/"].feature_entries
@@ -355,7 +409,17 @@ def check(root, imprints):
             summary_features = descriptions
         else:
             expect(descriptions == summary_features, name, "feature details differ from llms.txt")
+        for route, entry in tool_apps.items():
+            expect(entry in text, name, f"missing canonical tool description for {route}")
+        if name == "llms-full.txt":
+            for anchor, entry in tool_answers.items():
+                expect(entry in text, name, f"missing matching answer for {anchor}")
         links = set(re.findall(r"\]\(([^)]+)\)", text))
+        comparison_section = text.partition("\n## Comparing and switching baby tracker apps\n")[2].split("\n## ", 1)[0]
+        for route, summary in guide_summaries.items():
+            target = f"]({ORIGIN}{route})"
+            expect(target + " " + summary in comparison_section and text.count(target) == 1,
+                   name, f"check comparison link and summary for {route}")
         other = "llms-full.txt" if name == "llms.txt" else "llms.txt"
         for target in (other, "sitemap-index.xml"):
             expect(f"{ORIGIN}/{target}" in links, name, f"missing {target}")
@@ -381,6 +445,23 @@ def check(root, imprints):
     # pricing answers, which otherwise can drift from the generated directory.
     def main_text(route):
         return " ".join(" ".join(pages[route].main_text).split())
+
+    comparison = pages["/compare/"]
+    hub = next((item for item in comparison.graph if item.get("@type") == "CollectionPage"), {})
+    guide = hub.get("hasPart", {})
+    expect(guide.get("@type") == "Article" and guide.get("dateModified") == hub.get("dateModified")
+           and guide.get("about") == hub.get("about") and guide.get("author") == hub.get("publisher"),
+           "/compare/", "comparison guide and page metadata disagree")
+    for key in ("headline", "description"):
+        expect(guide.get(key) and guide[key] in main_text("/compare/"), "/compare/", f"missing guide {key}")
+    guides = hub.get("mainEntity", {}).get("itemListElement", [])
+    expect({item.get("url") for item in guides} == {ORIGIN + path for path in COMPARISON_ARTICLES}
+           and set(COMPARISON_ARTICLES) <= comparison.main_links, "/compare/", "check comparison guide links")
+    anchors = list(comparison.ids)
+    for anchor in ("recommendations", "summary-free", "summary-sharing", "summary-timing",
+                   "summary-privacy", "summary-watch", "summary-moving"):
+        expect(anchor in anchors and "prices" in anchors and anchors.index(anchor) < anchors.index("prices"),
+               "/compare/", f"expected #{anchor} before detailed prices")
 
     faq = next((item for item in pages["/faq/"].graph if item.get("@type") == "FAQPage"), {})
     answers = {item["name"]: item["acceptedAnswer"]["text"] for item in faq.get("mainEntity", [])}

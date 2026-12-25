@@ -1,18 +1,18 @@
 ---
 import ToolPage from '../../components/tools/ToolPage.astro';
-import StoreLinks from '../../components/StoreLinks.astro';
+import { babyAge } from '../../data/tools';
 import EditorialPicture from '../../components/EditorialPicture.astro';
 ---
 <ToolPage
-  title="Baby age calculator in weeks, months and days | Nubo"
-  description="Calculate your baby’s age today or on a date you choose. See exact weeks and days alongside calendar months. Free, with no account needed."
-  heading="Baby age calculator"
-  intro="Was that first smile at six weeks or seven? Enter your baby’s birth date and the date of the photo to find out."
-  ogImage="/images/article-social/what-to-expect-age-specific-guidance.jpg"
-  ogImageAlt="What to expect in the first 90 days. A sample Journal chart shows a week of sleep logs."
+  tool={babyAge}
+  title="Free baby age calculator in weeks, months and days | Nubo"
+  description="How many weeks old is my baby? Calculate exact weeks and days since birth, plus calendar months and years, for today or a date you choose. No account needed."
+  ogImageAlt="Free baby age calculator for weeks, months and days."
+  reviewed="2026-12-20"
+  relatedHeading="How old will my baby be at the next checkup?"
 >
   <section class="container work" aria-label="Age in weeks and months">
-    <noscript>To calculate by hand, count the days since birth and divide by seven. The remainder gives the extra days. Enable JavaScript for the calculator.</noscript>
+    <noscript>Enable JavaScript for the calculator or <a class="text-link" href="#age-in-weeks">calculate weeks and days by hand</a>.</noscript>
     <form autocomplete="off" hidden>
       <label>Baby’s birth date<input type="date" id="birth" required /></label>
       <label>Age on <span>(leave blank for today)</span><input type="date" id="as-of" aria-describedby="error" max="9999-12-31" /></label>
@@ -38,20 +38,11 @@ import EditorialPicture from '../../components/EditorialPicture.astro';
       <p id="feedback" role="status"></p>
     </div>
   </section>
-  <section class="container help">
-    <div>
-      <h2>Is four weeks one month?</h2>
-      <p>Four weeks is always 28 days. A month depends on the calendar. A baby born May 1 is four weeks old on May 29 and one month old on June 1.</p>
-      <p>We count the birth date as day zero. This is age since birth, without an adjustment for early arrival. See <a class="text-link" href="/tools/methodology/">how we count months and leap days</a>.</p>
-      <p class="note">Reviewed December 20, 2026</p>
-    </div>
-    <div>
-      <h2>Keeping track at night?</h2>
-      <p>See <a class="text-link" href="/guides/track-feeding-sleep-diapers-first-12-weeks/">an example of a night log</a> from the first 12 weeks.</p>
-      <p>In Nubo, <a class="text-link" href="/blog/product/what-to-expect-age-specific-guidance/">What To Expect</a> gives you free reading for your baby’s age through day 90. It’s available for babies born at 37 weeks or later with a birth date in their profile.</p>
-      <StoreLinks placement="tool" />
-    </div>
-  </section>
+  <Fragment slot="related">
+    <p>Enter the appointment date under <strong>Age on</strong>. You can copy the result into your notes alongside <a class="text-link" href="/blog/tracking/what-to-bring-newborn-pediatrician-visit/">questions for the pediatrician</a>.</p>
+    <p>Bringing feeding notes? See <a class="text-link" href="/guides/track-feeding-sleep-diapers-first-12-weeks/">a night log from the first 12 weeks</a> or <a class="text-link" href="/tools/baby-log-totalizer/">print a daily baby log</a>.</p>
+    <p>In the Nubo app, <a class="text-link" href="/blog/product/what-to-expect-age-specific-guidance/">What To Expect</a> offers free reading through day 90 for babies born at 37 weeks or later with a birth date in their profile.</p>
+  </Fragment>
 </ToolPage>
 
 <script>
@@ -161,8 +152,7 @@ import EditorialPicture from '../../components/EditorialPicture.astro';
 </script>
 
 <style>
-  .work, .help { display: grid; gap: clamp(1.5rem, 4vw, 4rem); }
-  .work { align-items: start; }
+  .work { display: grid; gap: clamp(1.5rem, 4vw, 4rem); align-items: start; }
   .answer { background: var(--color-canvas); text-align: center; padding-bottom: 1.75rem; }
   .picture { height: clamp(9rem, 17vw, 14rem); position: relative; }
   .picture :global(img) { position: absolute; inset: 0; object-position: center 40%; }
@@ -173,16 +163,15 @@ import EditorialPicture from '../../components/EditorialPicture.astro';
   label span, .note, #feedback { font-size: 1rem; font-weight: 400; color: var(--color-text-secondary); }
   form { min-width: 0; }
   input { display: block; margin-top: .375rem; width: 100%; min-width: 0; padding: .75rem; border: 1px solid var(--color-brand); border-radius: .5rem; background: white; color: inherit; min-height: 3.25rem; }
-  .note, .help p { margin-block: 1rem; }
+  .note { margin-block: 1rem; }
   #error { color: var(--color-formula-ink); }
   .controls:not([hidden]) { display: flex; flex-wrap: wrap; gap: .375rem 1.5rem; }
   .answer .controls { justify-content: center; }
   button.text-link { background: transparent; border: 0; font-size: 1rem; min-height: 44px; }
-  .help { margin-block: var(--section-space); border-top: 1px solid var(--color-border); padding-top: 2rem; }
   @container page (min-width: 48rem) {
-    .work, .help { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .work { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media print {
-    form, .help, .picture, #output, #feedback { display: none !important; }
+    form, .picture, #output, #feedback { display: none !important; }
   }
 </style>

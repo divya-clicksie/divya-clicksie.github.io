@@ -16,11 +16,11 @@ The next five actions, in order:
 
 1. Correct current product facts on the site and marketplaces, confirm the status of the December 19–22 release in Google and Bing, and record a search and AI visibility baseline.
 2. Give `/compare/` a short, answer-first buying guide above its existing detailed matrix. Clarify its date, evidence, comparison scope, and disclosure.
-3. Publish a dedicated comparison of genuinely free baby trackers, with a compact, source-driven table. Extend the same approach to shared care and easy logging.
+3. Compare what families can keep doing free after a trial or preview. Choose a separate shortlist for each decision, including shared care and easy logging.
 4. Establish evidence-backed, maintainable claims about Nubo's low-friction workflows. Reuse the app demonstrations and run repeatable, fair usability tests.
 5. Use the press kit, useful free tools and original evidence to earn relevant editorial coverage and authentic referrals. Track changes in discovery and store visits as the index refreshes.
 
-The main strategic constraint is maintenance. Nubo, Robin, nappi, Pebbi and other newer apps release changes frequently. Keep the detailed existing matrix for the currently researched competitors. Introduce a small number of verified facts about additional apps in focused comparisons, with a single reusable data source. A lightweight weekly research cycle is more sustainable than exhaustive new matrices and individual competitor articles.
+Research the strongest alternatives internally. Keep the main hub focused on established choices and include emerging apps in focused guides when they materially change a parent’s decision. Use the [competitor selection rules](#selecting-competitors) before commissioning an article or changing its shortlist.
 
 ## 2. Evidence and diagnosis
 
@@ -71,7 +71,7 @@ Nubo can compete on the practical question “How can I keep track without addin
 
 ## 3. Prioritized implementation backlog
 
-All tasks below are proposed. P0 is the first work cycle (days 1–7), P1 is the next set of high-value work (weeks 2–4), P2 is the expansion cycle (weeks 5–8), and P3 is conditional. Estimate S = up to one focused day, M = 2–4 days, L = more than 4 days or outside dependencies. Times represent effort, excluding indexing delays and third-party responses. Roles identify the proposed owner, to be assigned at review.
+See the [implementation log](#9-implementation-log-and-review-decisions) for task status. P0 is the first work cycle (days 1–7), P1 is the next set of high-value work (weeks 2–4), P2 is the expansion cycle (weeks 5–8), and P3 is conditional. Estimate S = up to one focused day, M = 2–4 days, L = more than 4 days or outside dependencies. Times represent effort, excluding indexing delays and third-party responses. Roles identify the proposed owner, to be assigned at review.
 
 | ID | Priority | Work and expected deliverable | Role / effort | Acceptance or decision gate |
 | --- | --- | --- | --- | --- |
@@ -81,7 +81,7 @@ All tasks below are proposed. P0 is the first work cycle (days 1–7), P1 is the
 | A04 | P0 | Start fixed GEO measurement set and preserve actual sources. | Growth / S | 25 prompts plus controls, fresh sessions, documented baseline and fact rubric. |
 | A05 | P0 | Make category definition prominent on home and high-intent pages. | Web + editorial / S | Static HTML contains a clear category and conditions. Mobile and keyboard review passed. |
 | A06 | P1 | Restructure `/compare/` with parent-choice summary ahead of detailed matrix. | Web + editorial / M | Quick decisions, scope, dated evidence, unknowns, trade-offs, deep links and matrix remain usable. |
-| A07 | P1 | Expand competitor facts for compact comparisons only, start weekly monitoring. | Growth + web / M | Sourced, per-market evidence for selected apps. Expiring and conflicting facts visibly qualified. |
+| A07 | P1 | Maintain a research list and choose competitors per guide. | Growth + web / M | Record the selection rationale and sources by market. Review volatile facts weekly and qualify conflicts. |
 | A08 | P1 | Ship flagship best free baby tracker apps guide. | Editorial / M | Unique multi-app free-plan decision guide, sources and fair recommendations, indexed route and links. |
 | A09 | P1 | Ship shared baby trackers comparison. | Editorial / M | Answers mixed-phone parents plus sitter costs, invitations, privacy and revocation. |
 | A10 | P1 | Publish low-effort logging evidence and guide. | Product + editorial / L | Reproducible, same-task trials with versions, steps, limits and raw results. |
@@ -117,7 +117,7 @@ The chats reported four conflicting claims. Current source inspection narrows th
 | Private pumping | Current FAQ and Nubo facts describe free with sign-in. Apple listing version 3.5.2 release notes support free. Google Play's description currently lists private pumping among reasons to upgrade. | Verify distribution builds, correct both store descriptions and public feature labels, then record evidence. |
 | Plus Preview | Current FAQ and facts say eligible 14-day Preview, earlier Previews may last 7 days, ends automatically. | Confirm new-profile/arrival and previous user cases. Preserve dates and qualifications in visible copy, FAQ and facts. |
 | Temporary caregiver access | The product owner confirmed that Nubo automatically removes the caregiver’s access when time is up. | Keep the FAQ, privacy page and product descriptions consistent on automatic removal. Test scheduled expiration and manual removal separately. |
-| Sleep estimates | Current fact source and website describe free personalized estimates from 3 months (adjusted age for preterm babies); history and how the timer ends affect availability. | Confirm both versions, timing, history and pause. Update store copy and link existing sleep article. Distinguish an estimate from a logged event or medical advice. |
+| Sleep estimates | Current fact source and website describe free personalized estimates from 3 months. For babies born early, count from the due date. Follow the [copy rule](AGENTS.md#copy-rules). | Confirm both versions, timing, history and pause. Update store copy and link existing sleep article. Distinguish an estimate from a logged event or medical advice. |
 | Apple Watch, Plus sharing, Remote | Fact ledger records free compatible Watch logging, subscription sharing rules and Remote connection window. | Confirm iOS compatible watch and Android limitations, shared subscription eligibility and expiration, purchaser billing and Remote access. Verify actual Amazon price and store prices. |
 
 Official store evidence as retrieved December 23: [US Apple listing](https://apps.apple.com/us/app/baby-tracker-nubo-newborn-log/id1667461158) and [Google Play listing](https://play.google.com/store/apps/details?id=com.clicksie.nuboapp). The Google Play listing showed an October 24 update and its upgrade paragraph includes private pumping and exports. Existing FAQ and ledger address the chat's CSV, Preview and temporary access inconsistencies in local code. The remaining work includes validating actual availability and recrawl, especially for temporary access. Earlier documents that mention Premium reflect past branding or store billing product names. Product naming now uses Nubo Baby Tracker, Nubo Plus and Nubo Remote.
@@ -143,7 +143,7 @@ On `/app/`, retain the complete directory and put platform, free logging, caregi
 
 ### A06: Enhance the general comparison hub
 
-Keep the current URL and detailed 93-feature comparison. Its headline and meta target broad app comparison. Preserve anchors, matrix filtering, price table, existing source section and app versus hardware versus paper choices. Add an editorial introduction above the matrix, for example:
+Keep the current URL and detailed comparison of Nubo, Huckleberry, Nara Baby and Baby Tracker by NIGHP. Its headline and meta target broad app comparison. Preserve anchors, matrix filtering, price table, existing source section and app versus hardware versus paper choices. Add an editorial introduction above the matrix, for example:
 
 1. A concise answer with scope and ownership (Nubo team at Clicksie develops Nubo; US plans and platforms reviewed on a stated date).
 2. Five decisions for families: keeping core logging free, sharing across two phones and sitter, low-effort entry, sleep estimates or expert coaching, privacy/data history. Mention relevant strengths of other apps and the limits of each choice based on dated evidence.
@@ -155,9 +155,24 @@ Retain the current Article entity within the CollectionPage and ensure headline,
 
 ### A07: Keep competitive facts sustainable
 
-Maintain the detailed matrix for the three established rivals already researched. Start the compact guide with Nubo and three current rivals plus a small number of highly relevant new entrants. First verify Robin, Sofi, Babylog and Pebbi as candidate compact comparisons; add Miara to the research queue because it surfaced in the fresh unbranded test. Raffy, Baby Daybook, nappi and others are conditional based on geography, intent, actual search presence and evidence. Select apps with enough verifiable coverage and genuine alternative value for the specific question.
+#### Selecting competitors
 
-The existing data files can support a two-depth system. Keep `Rival` for detailed matrix rendering where needed and add the minimum separate collection/type for compact candidates to avoid requiring 93 cells per new app. Reuse existing `sources`, row and price logic where appropriate. Generate summary tables and public links from the same records where an assertion appears on multiple pages. Each competitive cell should carry:
+Write the parent’s question, market, platforms and eligibility criteria before scoring any app. Research current category leaders, specialists and emerging alternatives. A parent searching for a Huckleberry alternative may already know Huckleberry. Introducing another unfamiliar brand earns its place when it changes what that family should do.
+
+| Decision | Who belongs in the article |
+| --- | --- |
+| General hub and annual updates | Keep the four named apps in A06. State the selection and limit conclusions to those apps. Review newer options internally each year. Expand the matrix only when recurring demand, a distinct family need and capacity to verify the full comparison justify it. |
+| Existing switching guides | Keep each Nubo comparison focused on the named app, what transfers and who should stay. Preserve the Huckleberry, Nara Baby and NIGHP routes. |
+| Free, shared, sleep, voice or other focused guides | Select the strongest relevant options for that task. Include an emerging app when its verified cost, capability or restriction changes the recommendation, or omission would mislead readers. Give it credit even when it wins. |
+| New branded comparisons | Look for repeated branded queries in Search Console or direct requests in support, a distinct switching decision and current evidence someone can maintain. Until then, cover relevant findings in an existing guide. Defer a dedicated Nubo vs Miara page. |
+
+**Research list for this cycle.** Check Robin Baby, Pebbi, nappi and Babylog for relevant workflows. Monitor Miara and Sofi closely for free-plan changes. Consider other established apps and specialists for the specific question. A search result or AI mention triggers investigation. It alone establishes neither demand for a branded page nor a reason to name the app in every guide.
+
+**Before publication or refresh.** Record the scope, candidates considered, reasons for material inclusions or omissions and what would change the shortlist. Apply the same evidence standard to Nubo. Explain selection briefly in the article and keep titles and conclusions within that scope. Retain an eligible competitor if it outperforms Nubo. If decisive evidence is missing, qualify the comparison or narrow the claim. Avoid declaring a market-wide winner from a selected sample.
+
+#### Maintaining comparison evidence
+
+Keep `Rival` for detailed matrix rendering. Store only the verified facts needed for focused guides separately so researching a new app never adds it to every public comparison. Reuse existing `sources`, row and price logic where appropriate. Generate summary tables and public links from the same records where an assertion appears on multiple pages. Each competitive cell should carry:
 
 - App/store identifier, relevant criterion, value and units, plan/eligibility, platform and region, and qualifications.
 - Evidence URL, evidence type (official pricing, support, store listing, versioned hands-on test), verification date and version when relevant.
@@ -172,6 +187,8 @@ Keep Nubo's differentiation durable: show one tap with a configured bottle, Engl
 
 ### Editorial requirements for all decision guides
 
+Write from the Nubo team’s perspective. When the evidence supports Nubo for the parent’s task, lead the answer and excerpt with that recommendation and its limits. Carry the same decision through the table, example and next step. Preserve the conditions under which another app is a better choice. Table order is editorial and carries no score.
+
 - Begin with the parent's question and an answer covering whom each option fits. Primary keyword early, sentence-case H2/H3, natural voice and no filler. Use the MDX workflow, frontmatter, category, word-count range and three-ways dosage from [content strategy](content_strategy.md). Add planned new post specs to that strategy in the implementation phase before writing and log each published post.
 - Give comparison scope, actual publisher, relevant dates, platforms, market, citations near claims and evidence distinctions. Disclose Nubo authorship. Include a genuine reason to choose or stay with another app. Use documented facts for features and measured evidence for experiential claims. A named author or reviewer must be real and attributed with permission.
 - Keep the primary decision static in HTML, include actionable examples and useful links. Add appropriate article JSON-LD using `BlogLayout` and descriptive titles, canonical URLs, descriptions and OG metadata. No fabricated reviews, false urgency or unsupported health claims.
@@ -183,24 +200,39 @@ Keep Nubo's differentiation durable: show one tap with a configured bottle, Engl
 | --- | --- | --- | --- |
 | P0 | free baby tracker app for iPhone and Android | `/app/`, supported by `/` | Refresh own-product definition and plan conditions. |
 | P1 | best baby tracker apps | `/compare/` | Broad choice guide over searchable in-depth matrix. |
-| P1 #1 | best free baby tracker apps, no subscription, no ads, what stays free | **New** `/blog/tracking/best-free-baby-tracker-apps/` | Compare actual ongoing free plans and cost. Keep `/blog/tracking/free-baby-tracker-no-paywalls/` focused on Nubo after its Preview. Include no-ads and no-subscription questions here initially. |
-| P1 #2 | best baby tracker apps for both parents, sharing with partner, iPhone/Android family | **New** `/blog/caregiver/best-shared-baby-tracker-apps/` | Distinct scenario, two parents plus sitter, invites, shared costs/permissions, lost internet, removal. Link `/caregivers/`, co-parenting, nanny/grandparent guide and handoff tool. |
-| P1 #3 | easiest baby tracker apps for newborns, one-handed / night tracking | **New** `/blog/tracking/easiest-baby-tracker-apps/` | Original controlled logging study, published methods and results. Link Phone Hand, Quick Log, voice catch-up and physical-device content. |
-| P2 #4 | free baby sleep tracker apps with nap predictions | **New** `/blog/sleep/best-free-baby-sleep-tracker-apps/` | Distinguish tracking, preset reminders, personal estimates, schedule planning, expert coaching; compare age/history, price and limits with evidence. Existing sleep article and Huckleberry alternative support Nubo's own product and switchers. |
-| P2 #5 | baby tracker apps with voice logging | **New** `/blog/tracking/baby-tracker-apps-with-voice-logging/` | Compare free access, in-app vs OS voice assistants, spoken batch logs, correction, offline, device and language conditions. Link existing voice article, app directory and Alexa/Remote pages. |
+| P1 #1 | best free baby tracker apps, no subscription, no ads, what stays free | **Ready locally** `/blog/tracking/best-free-baby-tracker-apps/` | Compare actual ongoing free plans and cost. Keep `/blog/tracking/free-baby-tracker-no-paywalls/` focused on Nubo after its Preview. Include no-ads and no-subscription questions here initially. |
+| P1 #2 | best baby tracker apps for both parents, sharing with partner, iPhone/Android family | **Ready locally** `/blog/caregiver/best-shared-baby-tracker-apps/` | Distinct scenario, two parents plus sitter, invites, shared costs/permissions, lost internet, removal. Link `/caregivers/`, co-parenting, nanny/grandparent guide and handoff tool. |
+| P1 #3 | easiest baby tracker apps for newborns, one-handed / night tracking | **Awaiting study** `/blog/tracking/easiest-baby-tracker-apps/` | Original controlled logging study, published methods and results. Link Phone Hand, Quick Log, voice catch-up and physical-device content. |
+| P2 #4 | free baby sleep tracker apps with nap predictions | **Ready locally** `/blog/sleep/best-free-baby-sleep-tracker-apps/` | Distinguish tracking, preset reminders, personal estimates, schedule planning, expert coaching; compare starting ages, prices and documented plan limits. Existing sleep article and Huckleberry alternative support Nubo's own product and switchers. |
+| P2 #5 | baby tracker apps with voice logging | **Ready locally** `/blog/tracking/baby-tracker-apps-with-voice-logging/` | Include Miara or another newer app when its verified workflow changes the choice. Compare in-app voice, OS assistants and optional connected assistants separately. Check cost, batch entry, correction, offline use, device and language. Link existing voice article, app directory and Alexa/Remote pages. |
 | P2 conditional | free Apple Watch tracking | `/app/#watch` plus existing articles; possible new `/blog/tracking/best-baby-tracker-apps-for-apple-watch/` | Test distinct Watch workflows and price; account for compatible iPhone, Android alternative wearables and limitations. |
-| P2 conditional | private baby tracker, offline app | `/privacy/`, `/blog/privacy/nubo-privacy-architecture/`, `/app/`; possible privacy comparison | Document local storage vs backup vs sync, what others can see, private pumping and exported files. New comparison only if independently verified privacy facts plus demand justify one. |
+| P2 | best private baby tracker app | **Ready locally** `/blog/privacy/best-private-baby-tracker-apps/` | Compare free sharing, storage, access and retention for two phones. Keep Nubo’s philosophy at `/blog/privacy/nubo-privacy-architecture/` and practical account guidance at `/privacy/`. |
 | P2 conditional | breastfeeding, pumping, nannies/grandparents, dad night shifts | `/exclusive-pumping/`, existing feeding/tracking and `/blog/caregiver/best-baby-tracker-for-nanny-grandparents/` | Refresh concrete tasks and link to shared guide. Test demand for separate comparisons after initial results. |
 | Maintain | free Huckleberry, Nara Baby and NIGHP alternatives | `/blog/tracking/free-huckleberry-alternative/`, `/blog/tracking/free-nara-baby-alternative/`, `/blog/tracking/free-nighp-baby-tracker-alternative/` | Keep proven comparison and migration paths, verify claim changes and import tests. A three-way query can be addressed on `/compare/`. |
 | Maintain | physical baby tracker, Alexa baby tracker, phone-free logging | `/device/`, `/alexa/`, `/blog/tracking/physical-baby-tracker-vs-app/`, `/compare/talli/` | Real dedicated button and skill workflows, Bluetooth and Plus conditions. Hardware sold through Amazon. |
-| P3 | Nubo vs Robin / Sofi / Pebbi / nappi / Babylog / Raffy / Baby Daybook | Link compact guide coverage first | Publish one focused pair page only if Search Console or support demand, current primary evidence and a distinct switching decision justify its review cost. |
+| P3 | New branded alternatives and versus queries | Use relevant focused guides first | Apply the [selection rules](#selecting-competitors) before creating a new pair page. |
 | P3 | twins, pediatrician reports, Android-specific, translations | Existing product and resources routes; examine proposed `/twins/` from [keyword plan](docs/seo/README.md) | Retain the prior research. Reassess after initial commercial intent work based on demand and genuine unique demonstration. Start US English; localize only when regional pricing, legal context, store availability and human review can be maintained. |
+
+### Comparison guide review, December 24
+
+The five new articles are ready for local review. Use these [source notes](docs/seo/comparison-guides-2026-12-24.md) and the [shared table data](src/data/comparisonGuides.ts) for the next review. Each guide addresses a family decision beyond the existing four-app matrix. Keep the matrix and the three dedicated switching guides separate.
+
+| Article | Questions from the fixed GEO panel | What to check after release |
+| --- | --- | --- |
+| [Free plans](src/content/blog/best-free-baby-tracker-apps.mdx) | G03–G05, G09, G14, G24 | Does the answer distinguish ongoing free use from no paid tier, and offline logging from sync? Does it quote the correct family size and export conditions? |
+| [Shared care](src/content/blog/best-shared-baby-tracker-apps.mdx) | G08–G11, G15–G16 | Are separate accounts, history, cost for three people, pumping visibility and automatic removal explained accurately? |
+| [Sleep](src/content/blog/best-free-baby-sleep-tracker-apps.mdx) | G17–G19 | Does the answer keep age, due date and price with each estimate? Check the Huckleberry switching page separately for G19. |
+| [Voice](src/content/blog/baby-tracker-apps-with-voice-logging.mdx) | G12–G14, G22–G23 | Are English, offline entry, review, Siri and Alexa access distinguished? Is a saved transcript treated separately from processing? |
+
+For the [privacy guide](src/content/blog/best-private-baby-tracker-apps.mdx), also check whether summaries distinguish the family’s copies from temporary delivery, local Wi-Fi from remote sync and inactivity from deletion. No new panel questions.
+
+These are review questions. No change to the baseline, panel version or scoring. Once deployed, record the live canonical and first crawl for each guide. Review impressions, clicks, competing pages and eligible citations at 14, 30, 60 and 90 days after publication. Keep store taps separate from installs.
 
 ### The first three briefs
 
-**1. Best free baby tracker apps.** Suggested title “Best free baby tracker apps in 2027: What stays free after the trial?” Address continued logging, ads, credit card/trial, caregiver limits and accounts, compatible devices, voice, nap estimates, offline, exports/history and actual one-year family costs. Clarify free downloads vs ongoing free core use vs optional paid tiers. For each app, show the strongest fit and a trade-off with evidence. The quick table can use eight criteria, and a detailed cost subsection can distinguish monthly × 12, annual charge, lifetime purchase and hardware with conditions. Choose 5–8 apps based on confirmed evidence. Keep year in title only if the reviewed evidence supports it and refresh annually or use an evergreen title. Link from `/compare/`, `/app/`, `/pricing/`, `/resources/` and existing no-paywalls article. The Nubo-only article retains its existing URL and purpose.
+**1. Best free baby tracker apps.** Suggested title “Best free baby tracker apps in 2027: What stays free after the trial?” Address continued logging, ads, credit card/trial, caregiver limits and accounts, compatible devices, voice, nap estimates, offline, exports/history and actual one-year family costs. Clarify free downloads vs ongoing free core use vs optional paid tiers. For each app, show the strongest fit and a trade-off with evidence. The quick table can use eight criteria, and a detailed cost subsection can distinguish monthly × 12, annual charge, lifetime purchase and hardware with conditions. Include Miara after rechecking its current offer. Assess Sofi on the same criteria. Give fully free options concise coverage alongside apps with an ongoing free tier. Avoid positioning Nubo as having no paid tier. A guide restricted to apps without paid tiers would exclude Nubo. Keep year in title only if the reviewed evidence supports it and refresh annually or use an evergreen title. Link from `/compare/`, `/app/`, `/pricing/`, `/resources/` and existing no-paywalls article. The Nubo-only article retains its existing URL and purpose.
 
-**2. Best baby tracker apps for shared care.** Suggested title “Best baby tracker apps for two parents and caregivers.” Use a parent on iPhone, partner on Android and occasional sitter. Compare invitation flow, distinct sign-ins, how many can join for free, shared timers, visibility of pumping/nursing, after-sync access, occasional caregiver removal and paid subscription sharing. Walk through the exact 6 a.m. last bottle, including what happens without connectivity. Provide the real cost for each supported family model, with unknowns explicit. Link existing nanny/grandparents article, mixed-phone page, privacy and free caregiver handoff tool.
+**2. Best baby tracker apps for shared care.** Suggested title “Best baby tracker apps for two parents and caregivers.” Use a parent on iPhone, partner on Android and occasional sitter. Compare invitation flow, distinct sign-ins, how many can join for free, shared timers, visibility of pumping/nursing, after-sync access, occasional caregiver removal and paid subscription sharing. Include Miara if its verified sharing model helps answer this household’s question. Distinguish invite code expiry from access ending after a shift. Verify earlier history visibility separately. Walk through the exact 6 a.m. last bottle, including what happens without connectivity. Provide the real cost for each supported family model, with unknowns explicit. Link existing nanny/grandparents article, mixed-phone page, privacy and free caregiver handoff tool.
 
 **3. Easiest apps for everyday logging.** Suggested title “Which baby tracker is easiest to use when you're holding your baby?” Publish task results after a real test, with the tested apps, versions and devices. Include missed events, quick bottle, nursing, night handoff and corrections. Give different recommendations by scenario. Link Quick Log, Phone Hand, voice demo, Watch and Remote where relevant. A reader should understand the observed effort and choose a workflow with fewer interruptions.
 
@@ -208,7 +240,7 @@ Keep Nubo's differentiation durable: show one tap with a configured bottle, Engl
 
 ### A10: Low-friction usability study
 
-Nubo's [design philosophy article](src/content/blog/designing-a-second-memory-for-tired-parents.mdx) and interactive demos are a strong foundation. Create a reproducible study using fictional baby profiles. Select Nubo, two or three relevant competitors and current versions. Record release date, device/OS, market, plan, configuration, account state, starting screen, voice language, network, accessibility and any prior setup. Run the same protocol for each app. Predefine whether actions begin on an unlocked phone home screen, app start screen or configured favorite. Track setup effort independently from repeated day-to-day entry.
+Nubo's [design philosophy article](src/content/blog/designing-a-second-memory-for-tired-parents.mdx) and interactive demos are a strong foundation. Create a reproducible study using fictional baby profiles. Select Nubo and relevant alternatives before testing. Include Miara in ease rankings only after equivalent hands-on trials. Record current versions. Record release date, device/OS, market, plan, configuration, account state, starting screen, voice language, network, accessibility and any prior setup. Run the same protocol for each app. Predefine whether actions begin on an unlocked phone home screen, app start screen or configured favorite. Track setup effort independently from repeated day-to-day entry.
 
 | Task | Record |
 | --- | --- |
@@ -294,7 +326,7 @@ Store one row per prompt/run with `run_date`, `prompt_id`, `surface`, `model_or_
 
 Score each unbranded run for Nubo mention rate, recommendation rate, top-three and first-choice rate, own-site citation rate, citation to third-party Nubo references, share of app mentions and, where actual source retrieval is visible, retrieval rate. Count explicit neutral mentions separately from recommendations. Use facts verified for the relevant release date to score each checkable claim as correct, qualified, wrong, unsupported or unknown, and separately flag important omitted conditions when the prompt calls for them. The highest-consequence errors are required subscription/hardware, free tier, plan/US price, iOS/Android support, caregiver access, CSV, voice language/privacy and forecast age. Track accuracy as correct or appropriately qualified claims divided by assessable claims; report error examples and coverage as separate counts.
 
-Weekly review asks whether the current comparison page is now among retrieved or cited sources and whether new lists bring Nubo into initial shortlists. Compare the same prompt/surface set across weeks. Search results and model answers vary, so use repeated observations and independent acquisition signals to judge direction. A material indexing lag or repeated factual error creates an immediate investigation; do not assume content quality is the cause without checking retrieval, crawl and facts.
+Weekly review asks whether the current comparison page is now among retrieved or cited sources and whether new lists bring Nubo into initial shortlists. When an answer cites Nubo’s guide, record which app it recommends for the task. Compare that result with factual accuracy and store visits per 100 eligible visits. A citation can support a rival’s recommendation. It cannot establish that inclusion caused a gain or loss. Compare the same prompt/surface set across weeks. Search results and model answers vary, so use repeated observations and independent acquisition signals to judge direction. A material indexing lag or repeated factual error creates an immediate investigation; do not assume content quality is the cause without checking retrieval, crawl and facts.
 
 ## 8. Roadmap and review gates
 
@@ -310,7 +342,7 @@ Review after 30 days: are the current `/compare/`, `/app/` and `/pricing/` versi
 
 ### Deferred items
 
-- Additional 93-row matrices or weekly head-to-head pages for all new entrants. Use compact research first.
+- Additional full matrices or weekly head-to-head pages for all new entrants. Use compact research first.
 - Bulk “best app” variants that answer the same decision. Test actual demand for each new intent.
 - Large schema or metadata overhaul, extra AI-only files, crawler permission changes, site migration, commerce flows or broad design rebuild. The current site already has standard metadata, schema, static rendering and two generated discovery files. Google Search guidance centers on ordinary SEO, useful original information and technical accessibility. [Google AI optimization guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
 - Broad new parenting articles, medical calculators, multilingual pages and unspecified original research until the relevant work has evidence, owner and maintenance capacity. Preserve existing useful content and correct outdated claims as needed.
@@ -323,8 +355,12 @@ Review after 30 days: are the current `/compare/`, `/app/` and `/pricing/` versi
 | 2026-12-23 | A01–A05 | Implemented where independently possible | See the [P0 baseline and implementation record](docs/seo/p0-baseline-2026-12-23.md). The owner confirmed the next app builds are due December 24 and store copy will be updated December 23. Website changes are prepared locally using the latest app source. Bing is verified with 81 discovered page URLs and five core routes indexed. Post-release impressions, citations, inspections and runtime checks remain. |
 | 2026-12-23 | A01 dashboard follow-up | Complete | Verified Bing sitemap processing and core indexing, captured the available Google generative AI beta figures and added both to the baseline. New Bing property reports are processing. |
 | 2026-12-23 | A06–A18 | Proposed | Next implementation cycle according to the priority list. |
+| 2026-12-24 | A06 | Implemented and verified locally | [Comparison page](src/pages/compare.astro) now opens with five family decisions and a sourced six-question table. Retained all 95 current features, prices, search and existing anchors. The guide distinguishes the December 22 comparison review from the December 23 Nubo review and December 24 edit. Build, nine Node tests and static site checks passed. Tested keyboard navigation, filtering, repeat jumps and sources in Chromium and WebKit at 320, 390 and 1280 px. Both tables work without JavaScript. Publication and index checks remain. |
+| 2026-12-24 | A07–A10, A14, A18 | Selection policy updated | Separate internal research from public coverage. Preserve the established hub and switching pairs, select newer apps per task and require recurring demand for new branded pages. At this stage, article research, testing and publication were pending. |
+| 2026-12-24 | A07, A08, A09, A11, A14 | Four guides verified locally | Added [four decision guides](#comparison-guide-review-december-24), shared sourced tables, links from relevant articles and both discovery files, and checks for guide summaries, citations and links. Build, static checks, 30 Node tests and browser checks passed. No publication or indexing claim. |
+| 2026-12-24 | A10 | Awaiting comparable app trials | The documentation review cannot establish a speed or ease winner. Keep the proposed URL unpublished until the protocol in section 6 has comparable results. |
 
-Decisions for review: confirm the first geographic focus (proposed US English), identify the release owner for product claims, approve the first three comparison briefs, select the initial compact app set based on primary-source evidence, and assign the weekly monitoring and external outreach owners. The initial search-indexing tasks should start alongside preparation of the flagship article as authorized. Use the existing repository implementation and publishing checks for each task.
+Remaining decisions include the release owner for production checks, the A10 device study and ownership of recurring evidence review and outreach. The local articles use US English. Publication, index inspection and measurement remain separate from local verification.
 
 ### References and companion documents
 

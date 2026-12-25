@@ -16,7 +16,7 @@
 | /compare/ | Compare Nubo, Huckleberry, Nara Baby and Baby Tracker | Compare free features, household costs, sleep tools, Watch support and switching. Choose the app that fits your family. |
 | /blog/product/why-nubo-does-not-predict-your-baby/ | How Nubo Predicts Naps and Bedtime with Sleep Forecasts | Learn how free personalized nap and bedtime predictions use the baby’s age and recent sleep patterns. |
 
-Keep the old sleep article’s address for its links. After rollout, open it with a short editor’s note about what changed. Explain how a flexible estimate differs from a prescribed schedule. Keep age, due-date handling, missing histories, visibility settings and optional pause together. Link to /app/#sleep and /pricing/. Until rollout, retain retrospective history wording and avoid duplicating a categorical rejection of future features. Use one authoritative explanation before considering a new sleep route.
+Keep the old sleep article’s address for its links. After rollout, open it with a short editor’s note about what changed. Explain how a flexible estimate differs from a prescribed schedule. Keep age, due-date handling, visibility settings and optional pause together. Link to /app/#sleep and /pricing/. Until rollout, retain retrospective history wording and avoid duplicating a categorical rejection of future features. Use one authoritative explanation before considering a new sleep route.
 
 ### The comparison hub
 
@@ -34,7 +34,7 @@ Lead with “Which baby tracker fits your family?” Show the four logos only wi
 > You finally got the baby down. Now someone wants to know when the last bottle was. If you’re looking for a free Huckleberry alternative, start with what you need help remembering. Both apps can log a feed. Nubo lets you catch up by voice and invite your partner to check the time. Huckleberry has a deeper paid sleep program.
 
 1. **What can I keep doing for free?** Same missed bottle, both free accounts. Acknowledge Huckleberry timers and reminders. Show Nubo’s English voice review, Watch and invited caregiver. Never imply Huckleberry Free cannot sync.
-2. **Do I need a forecast or a sleep plan?** A two-month-old and a six-month-old yield different answers. Explain timing eligibility, Schedule Creator, Premium support and how Nubo handles sparse data. After verification add “Nubo offers free personalized nap and bedtime predictions from 3 months of age, based on the baby’s age and recent sleep patterns.”
+2. **Do I need a forecast or a sleep plan?** A two-month-old and a six-month-old yield different answers. Explain timing eligibility, Schedule Creator, Premium support and when Nubo’s free estimates start. After verification add “Nubo offers free personalized nap and bedtime predictions from 3 months of age, based on the baby’s age and recent sleep patterns.”
 3. **Who signs in on the second phone?** Compare the documented shared account and invitation paths. Show when a third caregiver joins or leaves. Avoid per-seat math.
 4. **Can I keep my Huckleberry history?** Replace the start-over advice with tested steps, a review screenshot and a timezone example. Show which records become notes. Link the [export instructions](https://huckleberry.zendesk.com/hc/en-us/articles/4409286804627-Can-I-export-my-data-from-the-app).
 5. **When to stay.** If SweetSpot and personalized plans are why you pay, evaluate those on their own terms. Close with the free install buttons, [voice example](https://www.nubotracker.com/blog/tracking/catch-up-baby-logging-after-the-fact/) and plan comparison.

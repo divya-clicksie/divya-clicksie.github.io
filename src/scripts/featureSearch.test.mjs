@@ -70,6 +70,7 @@ test('import searches favor migration over incidental matches', () => {
 
 test('common comparison terms lead to distinct capabilities', () => {
   for (const [query, id] of Object.entries({
+    'sleep predictions': 'sleep-forecasts',
     'nap prediction': 'sleep-forecasts',
     'bedtime prediction': 'sleep-forecasts',
     'bedtime predictor': 'sleep-forecasts',

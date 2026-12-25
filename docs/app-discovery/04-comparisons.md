@@ -6,7 +6,7 @@
 
 - **New baby, two tired adults.** Start with Nubo Free if the question is when someone last fed or changed the baby. Install on both phones and try one handoff. No forecast is needed for this decision. Huckleberry Free is a credible alternative for families who expect to use its sleep planning later.
 - **Two months old, looking for schedule help.** Huckleberry Plus offers SweetSpot from 2 months and Schedule Creator. Nubo’s estimate begins later and is narrower. Choose Huckleberry if those tools justify the cost.
-- **Six months old, wants a rough wind-down window without paying.** Once the feature ships on their phone, choose Nubo Free† if there is enough sleep history. Choose Nighp Plus for a wider set of cues including feeding and diapers. A forecast is an estimate, never an instruction.
+- **Six months old, wants a rough wind-down window without paying.** Choose Nubo for free nap and bedtime estimates. Choose Nighp Plus for a wider set of cues including feeding and diapers. A forecast is an estimate, never an instruction.
 - **iPhone, Android, sitter and grandparent.** Choose Nubo for free ongoing invitations and private pump records†. Add Plus once for eligible caregivers† only if the household needs its extras. Choose Nara if pregnancy and postpartum records in the same family app outweigh ongoing cost. Nighp supports group sync too.
 - **Satisfied existing user.** Keep the incumbent if it already does the important task. Export and compare one day before migrating. A family with Nara lifetime access has already paid. Switching may save them nothing.
 

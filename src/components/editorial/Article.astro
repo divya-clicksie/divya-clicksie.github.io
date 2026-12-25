@@ -8,6 +8,7 @@ import StoryPicture from './StoryPicture.astro';
 import StoreLinks from '../StoreLinks.astro';
 import { chatGPTComparisonURL, comparisonChoices } from '../../data/comparisonChoices';
 import { links } from '../../data/destinations';
+import { guideCitations, guidePaths, type GuideTopic } from '../../data/comparisonGuides';
 import { articleCover, articlePreview, type Guide, type Post } from '../../data/editorial';
 
 interface Props {
@@ -31,8 +32,9 @@ const image = data.ogImage || preview?.src || '/images/shared-social.jpg';
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const chapters = headings.filter(heading => heading.depth === 2);
 const comparison = comparisonChoices.find(choice => choice.article === Astro.url.pathname);
+const topic = (Object.keys(guidePaths) as GuideTopic[]).find(key => guidePaths[key] === Astro.url.pathname);
 const contents = comparison
-  ? [{ slug: 'comparison-table', text: 'Compare prices and features' }, ...chapters]
+  ? [{ slug: 'comparison-table', text: 'Compare features' }, ...chapters]
   : chapters.length >= 4 && next ? chapters : [];
 const authorPath = author === 'Nubo Team' ? '/resources/#editorial' : '/about/';
 const jsonLd = {
@@ -48,6 +50,10 @@ const jsonLd = {
       { '@type': 'MobileApplication', '@id': new URL('/app/#app', Astro.site).href, name: 'Nubo Baby Tracker' },
       { '@type': 'MobileApplication', name: comparison.name },
     ],
+  }),
+  ...(topic && {
+    abstract: data.excerpt,
+    citation: guideCitations(topic).map(href => new URL(href, Astro.site).href),
   }),
   articleSection: section,
   author: { '@type': author === 'Nubo Team' ? 'Organization' : 'Person', name: author, url: new URL(authorPath, Astro.site).href },
@@ -78,11 +84,11 @@ const jsonLd = {
             <nav aria-label="Article navigation">
               <a href="/resources/">Resources</a>
               <span aria-hidden="true">/</span>
-              {comparison ? <a href={links.apps}>Compare apps</a> : <a href={back}>{section}</a>}
+              {comparison || topic ? <a href={links.apps}>Compare apps</a> : <a href={back}>{section}</a>}
             </nav>
             <h1><Bookmarks heading="" />{title}</h1>
             {(cover || comparison) && data.excerpt && <p class="standfirst">{data.excerpt}</p>}
-            <a class="byline" href={authorPath}>By {author}</a>
+            <a class="byline" href={authorPath}>By {author}{comparison && ' at Clicksie'}</a>
           </div>
           {comparison && (
             <nav class="topics" aria-label="In this comparison">
@@ -97,7 +103,7 @@ const jsonLd = {
       <div class="container measure body">
         {contents.length > 0 && (
           <details class:list={['contents', { 'mobile-contents': comparison }]}>
-            <summary>{comparison ? 'Our pick, prices and switching' : 'In this article'}</summary>
+            <summary>{comparison ? 'Costs and switching' : 'In this article'}</summary>
             <nav aria-label="In this article">
               {contents.map(({ slug, text }) => <a href={`#${slug}`}>{text}</a>)}
             </nav>
@@ -106,7 +112,7 @@ const jsonLd = {
         <div class="prose"><slot /></div>
         {comparison && (
           <nav class="more" aria-label="More comparisons">
-            <a class="text-link" href={links.apps}>Compare all four baby tracker apps</a>
+            <a class="text-link" href={guidePaths.free}>Compare free baby tracker apps</a>
             <a class="text-link" href={chatGPTComparisonURL(comparison.identity)} target="_blank"
               rel="noopener noreferrer" data-chatgpt={comparison.code}>
               Ask ChatGPT for a second opinion
@@ -115,12 +121,12 @@ const jsonLd = {
             </a>
           </nav>
         )}
-        <aside class="install" aria-labelledby="get-the-app">
+        {!comparison && <aside class="install" aria-labelledby="get-the-app">
           <h2 id="get-the-app">Try Nubo Baby Tracker</h2>
           <p>Free on iPhone and Android. Nubo Remote is optional.</p>
           <StoreLinks placement="article" />
           {next && <a class="text-link" href={next.link}>{next.action} <span aria-hidden="true">→</span></a>}
-        </aside>
+        </aside>}
       </div>
     </article>
   </main>
@@ -180,7 +186,7 @@ const jsonLd = {
   .topics a span:first-child { text-decoration: underline; text-underline-offset: .16em; }
   .topics a:hover span:first-child { text-decoration-thickness: .12em; }
   .more a { width: fit-content; }
-  .more + .install { margin-top: 1.5rem; }
+  .more { margin-top: 1.5rem; }
   .mobile-contents + .prose > :global(h2:first-child) { margin-top: 0; }
   .body { padding-bottom: var(--section-space); }
   .contents { margin-bottom: clamp(1.25rem, 3vw, 2rem); border-block: 1px solid var(--color-border); }

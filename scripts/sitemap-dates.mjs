@@ -21,13 +21,13 @@ const dates = new Map(Object.entries({
   '/press/': '2026-12-24',
   '/privacy/': '2026-12-24',
   '/privacy-policy/': '2026-12-24',
-  '/resources/': '2026-12-22',
+  '/resources/': '2026-12-24',
   '/terms-of-use/': '2026-12-20',
-  '/tools/': '2026-12-22',
-  '/tools/baby-age-calculator/': '2026-12-20',
-  '/tools/baby-log-totalizer/': '2026-12-22',
-  '/tools/caregiver-handoff-builder/': '2026-12-22',
-  '/tools/methodology/': '2026-12-22',
+  '/tools/': '2026-12-24',
+  '/tools/baby-age-calculator/': '2026-12-24',
+  '/tools/baby-log-totalizer/': '2026-12-24',
+  '/tools/caregiver-handoff-builder/': '2026-12-24',
+  '/tools/methodology/': '2026-12-24',
 }));
 
 // A listing can change when its own copy changes or when a member changes.

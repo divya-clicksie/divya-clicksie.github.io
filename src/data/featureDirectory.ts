@@ -287,12 +287,6 @@ const topics: Topic[] = [
     id: 'privacy', title: 'Privacy and sharing', thumbnail: '/images/editorial/pump-sides-224.webp',
     entries: [
       {
-        key: 'logging', id: 'ai-training', title: 'No AI training on your data',
-        aliases: 'artificial intelligence machine learning model training baby data privacy voice notes',
-        description: aiTrainingPolicy,
-        link: ['Read the AI training policy', '/privacy-policy/#ai-training'],
-      },
-      {
         key: 'pumping', id: 'private-pumping', title: 'Private pumping records', aliases: 'breast milk breastmilk pump pumping privacy separate personal record',
         description: `${productFacts.pumping.benefit} ${productFacts.pumping.caveat} `,
         link: ['How private pumping works', '/exclusive-pumping/'],
@@ -321,10 +315,16 @@ const topics: Topic[] = [
         link: ['Read the privacy policy', '/privacy-policy/'],
       },
       {
-        key: 'logging', id: 'ad-free', title: 'Ad-free tracking',
-        aliases: 'no ads no advertising data sales privacy',
+        key: 'logging', id: 'ad-free', title: 'No ads',
+        aliases: 'ad-free tracking no advertising data sales privacy',
         description: 'Use the free app without ads. Nubo never sells or rents your baby’s data.',
         link: ['See how Nubo handles data', '/privacy/'],
+      },
+      {
+        key: 'logging', id: 'ai-training', title: 'No AI training on your data',
+        aliases: 'artificial intelligence machine learning model training baby data privacy voice notes',
+        description: aiTrainingPolicy,
+        link: ['Read the AI training policy', '/privacy-policy/#ai-training'],
       },
     ],
   },

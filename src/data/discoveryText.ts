@@ -3,10 +3,11 @@ import { getCollection } from 'astro:content';
 import { tools } from './tools';
 import { apps, appName, comparisonHeading, groups, paidPlans, planLabel, privacyDefinitions, recommendation, reviewed } from './featureMatrix';
 import { featureDirectoryText } from './featureDiscovery';
+import { guidePaths } from './comparisonGuides';
 import { checked, comparisons, rivals } from './competitorFacts';
 import { alexaURL, amazonURL, appStoreURL, links, playStoreURL, prices, productNames, phoneRequirements } from './destinations';
 import { articleLink, latestFirst, postData, topics } from './editorial';
-import { available, backupLimit, caregiverRejoin, hasForecasts, hasImprints, hasNursingControls, hasPlusSharing, productFacts } from './productFacts';
+import { available, backupLimit, caregiverDelivery, caregiverRecovery, caregiverRejoin, hasForecasts, hasImprints, hasNursingControls, hasPlusSharing, productFacts } from './productFacts';
 import { founderStory, philosophyIntro, privateStorage } from './nuboStory';
 
 // Both text files use the same build-time availability and canonical links as the pages.
@@ -16,6 +17,7 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
     const link = (label: string, path: string) => `[${label}](${new URL(path, site).href})`;
     const entry = (label: string, path: string, body = '') => `- ${link(label, path)}${body ? ' ' + body : ''}`;
     const posts = await getCollection('blog');
+    const comparisonPaths = new Set<string>([...Object.values(guidePaths), ...rivals.map(id => comparisons[id].url)]);
     const lines = [
       `# ${productNames.app}`,
       '',
@@ -28,7 +30,9 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
       entry('Beautifully simple', '/blog/product/designing-a-second-memory-for-tired-parents/', 'Nubo remembers logged feeds, naps and diaper changes, calculates elapsed time and helps parents share details with the next caregiver. The goal is to reduce the mental load of tracking so parents can focus on their baby. The app is built for lightning-fast performance, with everyday tracking and access to saved records working directly on the phone, with or without an internet connection. Every screen is designed for clarity, so even a tired parent can understand the information at a glance and take action with minimal effort. Quick Actions, for example, shows when the last bottle was, how much the baby drank and how long ago it happened, even across midnight. Parents can use one-tap Quick Log in the app, catch up on missed events by voice, log from Apple Watch, use Alexa with Nubo Plus, or press a dedicated button on the optional Nubo Remote. All of these logging methods feed the same baby timeline.'),
       entry('Remarkably intelligent', links.intelligenceGuide, `Nubo Intelligence proactively brings relevant information to parents based on their baby’s recorded routines. Nubo Noticed highlights changes in those routines${hasForecasts ? ', and Sleep Forecasts suggests when to wind down for the next nap or bedtime' : ''}. Parents can stay informed without having to dig through logs or compare charts themselves.`),
       entry('Ask Nubo (beta)', '/app/#ask-nubo', 'Nubo’s free AI baby assistant answers questions about logged feeds, sleep, growth and activities on iPhone and Android. It can compare sleep so far today with sleep by the same time yesterday or total the formula in mixed bottles. ' + productFacts.askNubo.benefit),
-      entry('Private by design', '/privacy/', `${privateStorage} Parents can track offline without an account. In-app voice logging and routine insights are processed on the phone.${available('temporaryCaregiverAccess') ? ' With Temporary Caregiver Access, parents choose how long a sitter can access their baby’s log and whether to share earlier entries.' : ''}${hasNursingControls ? ' Nursing privacy controls let the profile owner choose whether each caregiver sees the time on each side or only the total nursing time in the app for sessions logged by others.' : ''} Private pumping records stay separate from the shared baby timeline. Nubo is ad-free and never sells or rents personal information.`),
+      entry('Private by design', '/blog/privacy/nubo-privacy-architecture/', `${privateStorage} Parents can track offline without an account. In-app voice logging and routine insights are processed on the phone.${available('temporaryCaregiverAccess') ? ' With Temporary Caregiver Access, parents choose how long a sitter can access their baby’s log and whether to share earlier entries.' : ''}${hasNursingControls ? ' Nursing privacy controls let the profile owner choose whether each caregiver sees the time on each side or only the total nursing time in the app for sessions logged by others.' : ''} Private pumping records stay separate from the shared baby timeline. Nubo is ad-free and never sells or rents personal information.`),
+      '',
+      entry('How does Nubo keep caregivers in sync?', '/faq/#sharing', `${caregiverDelivery} ${caregiverRecovery}`),
       '',
       '## App and downloads',
       '',
@@ -83,8 +87,7 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
       entry(comparisonHeading, '/compare/', full
         ? `${recommendation} See ${link('which app fits your family', '/compare/#recommendations')} for the trade-offs.`
         : 'Compare free and paid features in Nubo, Huckleberry, Nara Baby and Baby Tracker by NIGHP.'),
-      ...rivals.map(id => {
-        const { url } = comparisons[id];
+      ...[...comparisonPaths].map(url => {
         const post = posts.find(post => articleLink(post) === url);
         if (!post) throw new Error(`Missing comparison article at ${url}`);
         const { title, excerpt, description } = postData(post);
@@ -94,13 +97,14 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
         '',
         '### US paid plans',
         '',
-        `US App Store prices and Nara Baby family plans checked ${checked}. The Remote price is for Amazon US. See ${link('plan prices', '/compare/#prices')}. Prices may vary by store.`,
+        `US App Store prices and Nara Baby family plans checked ${checked}. The Remote price is for Amazon US. Nubo Plus lasts for the life of the Remote when each phone connects by Bluetooth at least once every 30 days. See ${link('plan prices', '/compare/#prices')}. Prices may vary by store.`,
         '',
         '| App | Plan | Monthly | Yearly | Lifetime |',
         '| --- | --- | --- | --- | --- |',
         ...apps.map(app => {
           const { name, monthly, yearly, lifetime } = paidPlans[app];
-          return `| ${appName(app)} | ${name} | ${monthly} | ${yearly ?? 'No annual plan'} | ${lifetime ?? 'No lifetime plan listed'} |`;
+          const cells = [appName(app), name, monthly, yearly ?? 'No annual plan', lifetime ?? 'No lifetime plan listed'];
+          return `| ${cells.map(cell => typeof cell === 'string' ? cell : cell.join(' / ')).join(' | ')} |`;
         }),
         '',
         '### Baby tracker features after trials',
@@ -133,9 +137,13 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
       '',
       entry('Resources for parents and caregivers', '/resources/'),
       entry('Who writes our guides?', '/resources/#editorial', 'The Nubo Team at Clicksie LLC writes the guides and articles. See how the team uses sources and how to send a correction.'),
-      entry('Free baby tools', '/tools/', 'No account needed. Entries stay separate from the app.'),
-      ...tools.map(tool => entry(tool.title, tool.href, full ? tool.detail : '')),
-      entry('How the tools work and save entries', '/tools/methodology/'),
+      entry('Free baby care tools', '/tools/', 'No account or app needed. Entries stay in the browser and do not sync with the Nubo app.'),
+      ...tools.flatMap(tool => [
+        entry(tool.title, tool.href, tool.detail),
+        ...(full ? tool.questions.map(({ id, question, answer }) =>
+          '  ' + entry(question, tool.href + '#' + id, answer)) : []),
+      ]),
+      entry('How Nubo calculates age and daily totals', '/tools/methodology/', 'Calendar dates, overlapping sleep, handoff copies and browser storage.'),
       entry('Gift ideas', '/gift/'),
       entry('Nubo blog', '/blog/'),
       entry('Newborn guides', '/guides/'),
@@ -152,6 +160,8 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
         if (!articles.length) continue;
         lines.push('', `## ${topic.label}`, '', entry(topic.heading, `/blog/${category}/`, topic.intro));
         for (const post of articles) {
+          // The comparison section above already links these guides with their visible answers.
+          if (comparisonPaths.has(articleLink(post))) continue;
           const { title, description } = postData(post);
           lines.push(entry(title, articleLink(post), description));
         }

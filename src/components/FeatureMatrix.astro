@@ -1,16 +1,7 @@
 ---
 import { appName, apps, featureCount, groups, paidPlans, planLabel, statuses } from '../data/featureMatrix';
 import { links } from '../data/destinations';
-
-// One dash for scanning, distinct labels in each cell and in the text export.
-const legend = {
-  free: statuses.free,
-  paid: statuses.paid,
-  listed: statuses.listed,
-  planned: statuses.planned,
-  unknown: statuses.unknown,
-  unavailable: 'No / not listed',
-};
+import ComparisonLink from './ComparisonLink.astro';
 ---
 
 <div class="matrix">
@@ -22,7 +13,7 @@ const legend = {
       <input type="search" aria-label="Search features and prices" placeholder="Search features and prices" autocomplete="off" />
     </label>
     <ul class="legend" aria-label="Feature availability">
-      {Object.entries(legend).map(([key, label]) => (
+      {Object.entries(statuses).map(([key, label]) => (
         <li><span class:list={['mark', key]} aria-hidden="true"></span>{label}</li>
       ))}
     </ul>
@@ -44,24 +35,42 @@ const legend = {
     </thead>
     <tbody id="prices" tabindex="-1">
       <tr>
-        <th id="plan-name" scope="row">Paid plan (US)</th>
-        {apps.map(app => <td headers={`plan-name app-${app}`}>{paidPlans[app].name}</td>)}
+        <th id="plan-name" scope="row">Paid plans (US)</th>
+        {apps.map(app => (
+          <td headers={`plan-name app-${app}`}>
+            {app === 'huckleberry'
+              ? <ComparisonLink source="happ">{paidPlans[app].name[0]}<span class="divider"> / </span>{paidPlans[app].name[1]}</ComparisonLink>
+              : paidPlans[app].name}
+          </td>
+        ))}
       </tr>
       {(['monthly', 'yearly', 'lifetime'] as const).map(period => (
         <tr>
           <th scope="row" id={`price-${period}`}>{period[0].toUpperCase() + period.slice(1)}</th>
           {apps.map(app => (
             <td headers={`price-${period} app-${app}`}>
-              {app === 'nubo' && period === 'lifetime'
+              {app === 'huckleberry' && period !== 'lifetime'
+                ? paidPlans[app][period].map((price, index) => (
+                  <>
+                    {index > 0 && <span class="divider" aria-hidden="true"> / </span>}
+                    <span class="sr-only">{paidPlans[app].name[index]} </span>{price}
+                  </>
+                ))
+                : app === 'nubo' && period === 'lifetime'
                 ? <a class="text-link" href={links.remote}>{paidPlans[app][period]}</a>
                 : paidPlans[app][period] ?? <>
-                <span class="mark unavailable" aria-hidden="true"></span>
+                <span class:list={['mark', period === 'yearly' ? 'unavailable' : 'unlisted']} aria-hidden="true"></span>
                 <span class="sr-only">{period === 'yearly' ? 'No annual plan' : 'No lifetime plan listed'}</span>
               </>}
             </td>
           ))}
         </tr>
       ))}
+      <tr>
+        <td class="price-note" colspan={apps.length + 1}>
+          Nubo Plus lasts for the life of the Remote when each phone connects by Bluetooth at least once every 30 days.
+        </td>
+      </tr>
     </tbody>
     {groups.map(group => (
       <tbody id={group.id} tabindex="-1">
@@ -111,8 +120,10 @@ const legend = {
     return terms.join(' ');
   }
   const prices = matrix.querySelector<HTMLElement>('#prices')!;
+  // Search the price cells without matching the Remote eligibility note.
   const priceTerms = normalize('prices pricing costs paid plans subscriptions monthly yearly annual lifetime ' +
-    matrix.querySelector('thead')!.textContent + ' ' + prices.textContent);
+    matrix.querySelector('thead')!.textContent + ' ' +
+    Array.from(prices.querySelectorAll('th, td[headers]'), cell => cell.textContent).join(' '));
   const groups = Array.from(matrix.querySelectorAll('tbody:not(#prices)'), group => ({
     group,
     rows: Array.from(group.rows).slice(1).map(row => ({
@@ -146,6 +157,15 @@ const legend = {
     filter();
   });
   empty.querySelector('button')!.addEventListener('click', () => { clear(); search.focus(); });
+  // Reveal filtered rows before native fragment navigation, even on a repeat
+  // jump to the same hash. The browser can then focus the target normally.
+  document.querySelectorAll<HTMLAnchorElement>('main a[href^="#"]').forEach(link => {
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target || !matrix.contains(target)) return;
+    link.addEventListener('click', event => {
+      if (search.value && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) clear();
+    });
+  });
   window.addEventListener('hashchange', () => {
     const target = document.getElementById(location.hash.slice(1));
     if (target && matrix.contains(target) && search.value) {
@@ -232,9 +252,10 @@ const legend = {
   .listed { color: var(--color-brand); border: 1.5px solid; }
   .planned { color: var(--color-brand); border: 1.5px dashed; }
   .planned::before { content: ''; width: .35rem; height: .45rem; border-left: 1.5px solid; border-bottom: 1.5px solid; transform: translate(.1rem, -.1rem); }
-  .unknown { color: #6e767d; font: 400 .875rem/1 var(--font-body); }
+  .unknown, .unavailable { color: var(--color-text-secondary); font: 700 1rem/1 var(--font-body); }
   .unknown::before { content: '?'; }
-  .unavailable::before, .unlisted::before { content: ''; width: .8rem; border-top: 2px solid var(--color-text-secondary); }
+  .unavailable::before { content: '×'; font-size: 1.25rem; }
+  .unlisted::before { content: ''; width: .8rem; border-top: 2px solid var(--color-text-secondary); }
   table {
     width: 100%;
     table-layout: fixed;
@@ -259,7 +280,8 @@ const legend = {
   thead th:last-child { border-radius: 0 .75rem 0 0; width: 18%; }
   thead th:nth-child(2) { background: var(--color-brand-dark); color: white; }
   small { display: block; font: 500 .8em/1.2 var(--font-body); }
-  tbody, tr[id] { scroll-margin-top: calc(var(--tools-height) + 4.5rem); }
+  tbody, tr[id], #prices :global(a) { scroll-margin-top: calc(var(--tools-height) + 4.5rem); }
+  tr:target th, tbody:target tr:first-child th { box-shadow: inset .25rem 0 var(--color-brand); }
   tbody th[scope=rowgroup] {
     background: var(--color-canvas);
     font: 700 clamp(.9375rem, 3.8vw, 1.125rem)/1.2 var(--font-display);
@@ -272,18 +294,27 @@ const legend = {
   td:nth-child(2) { background: var(--highlight); }
   #prices td { font-size: clamp(.6875rem, 3.15vw, 1rem); font-variant-numeric: tabular-nums; font-weight: 600; overflow-wrap: normal; }
   #prices a { font: inherit; }
+  #prices .price-note { text-align: left; padding: .75rem var(--pad); font: 400 .9375rem/1.5 var(--font-body); }
   #prices td[headers~="price-lifetime"] { padding-block: .375rem; text-wrap: balance; }
   #prices tr:first-child > * { background: var(--color-canvas); color: var(--color-brand-dark); font-weight: 700; }
+  @container page (width < 56rem) {
+    #prices .divider { display: block; height: 0; overflow: hidden; }
+    #prices td[headers~="app-huckleberry"] { padding-block: .375rem; }
+  }
   @media (hover: hover) {
     tbody tr:hover > :is(th[scope=row], td) { background-color: var(--color-brand-light); }
   }
   .empty { padding: 1.5rem; text-align: center; }
   button { border: 0; background: transparent; }
   @container page (width < 40rem) {
-    /* Give Premium and its three-digit annual price room on small phones. */
-    .legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .25rem .375rem; font-size: .75rem; }
-    .legend li { flex-direction: row; justify-content: flex-start; text-align: left; }
+    /* Four plan labels above three availability labels. */
+    .legend { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); row-gap: .25rem; font-size: .75rem; }
+    .legend li { grid-column: span 3; flex-direction: row; text-align: left; }
     .legend .mark { flex: none; width: 1.15rem; height: 1.15rem; }
+    .legend li:nth-child(n+3) { grid-column: span 5; }
+    .legend li:nth-child(4) { grid-column: span 4; }
+    .unavailable::before { font-size: 1.125rem; }
+    /* Give Premium and its three-digit annual price room on small phones. */
     thead th:first-child { width: 30%; }
     #app-huckleberry { width: 19%; }
     #prices td { letter-spacing: -.02em; }
@@ -294,7 +325,7 @@ const legend = {
     td { height: 2.75rem; }
     .mark { width: 1.5rem; height: 1.5rem; }
   }
-  @container page (min-width: 54rem) {
+  @container page (min-width: 65rem) {
     .matrix { --tools-height: 4.5rem; }
     .tools { flex-direction: row-reverse; align-items: center; justify-content: space-between; }
     .legend { gap: clamp(.625rem, 1.5vw, 1.25rem); white-space: nowrap; }

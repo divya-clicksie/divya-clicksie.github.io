@@ -1,71 +1,52 @@
 ---
-title: "Huckleberry vs Nubo for sleep and shared care (2027)"
-description: "Compare Huckleberry SweetSpot and Nubo for nap and bedtime predictions, free caregiver tools and moving your Huckleberry logs."
+title: "Huckleberry vs Nubo for naps and voice logging"
+description: "Compare free nap predictions in Nubo with Huckleberry SweetSpot. Check starting ages, voice logging, Apple Watch access and how to move your sleep logs."
 datePublished: "2026-09-20"
-dateModified: "2026-12-23"
+dateModified: "2026-12-24"
 author: "Nubo Team"
 category: "tracking"
 primaryKeyword: "Huckleberry SweetSpot"
 hideNextStep: true
-excerpt: "Compare nap and bedtime predictions, voice logging and caregiver accounts. Huckleberry also offers whole-day sleep planning."
+excerpt: "Choose Nubo for free English voice logging and separate caregiver accounts. Keep Huckleberry if a shared login works for you or you use its paid sleep schedule."
 tags: ["Huckleberry vs Nubo", "free Huckleberry alternative", "SweetSpot", "Huckleberry CSV"]
 ---
 
-import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
 import ImportExample from '../../components/editorial/ImportExample.astro';
 import ComparisonTable from '../../components/ComparisonTable.astro';
-import ComparisonLink from '../../components/ComparisonLink.astro';
-import { forecastMinimumAge, forecastAgeNote, onDevice, hasForecasts, forecastsQualifier, hasHuckleberryImport, huckleberryQualifier } from '../../data/productFacts';
+import Source from '../../components/ComparisonLink.astro';
+import { offers } from '../../data/competitorFacts';
+import { hasForecasts, hasHuckleberryImport, huckleberryQualifier } from '../../data/productFacts';
+
+Huckleberry SweetSpot and voice logging come with <Source source="hprice">Huckleberry Plus</Source>, listed at <Source source="happ">{offers.huckleberry.yearly.plus} a year on the US App Store</Source>. Both apps let you share a daily log for free.
 
 <ComparisonTable pair="huckleberry" />
 
-## Should you choose Huckleberry or Nubo?
-
-**Choose Nubo for shared care.** If a grandparent takes the morning shift, they can check the last bottle on their own phone after sync. You can give them a separate login for free and remove access later. Huckleberry also offers free sharing, but <ComparisonLink source="hshare">everyone uses the same login</ComparisonLink>.
-
-**Choose Huckleberry for help planning the whole day.** <ComparisonLink source="hprice">Huckleberry Plus</ComparisonLink> includes SweetSpot and Schedule Creator. Premium adds a personalized sleep plan. If daycare sends a handwritten log, both paid plans can also <ComparisonLink source="hphoto">turn a photo into entries</ComparisonLink>.
-
-**With a newborn, we’d start free.** Both apps can tell you when the last nap ended. SweetSpot starts at two months adjusted age, so paying for it in those first weeks won’t get you an earlier prediction.
+**“Has she slept more today than she had by this time yesterday?”** [Ask Nubo (beta)](/app/#ask-nubo) uses free, private [on-device conversational AI](/privacy/#ask-nubo) to compare the sleep you logged up to the same time each day, even offline.
 
 ## Is there a free alternative to Huckleberry SweetSpot?
 
-{hasForecasts ? <p><strong>Yes. Nubo offers free personalized nap and bedtime predictions for babies {forecastMinimumAge}.</strong> <a href="/app/#sleep-forecasts">Nubo Sleep Forecasts</a>{onDevice(forecastsQualifier)} use your baby’s age and recent sleep patterns to estimate the next sleep and when to start winding down. Huckleberry’s paid SweetSpot also predicts naps and bedtime and starts at <ComparisonLink source="hadj">two months adjusted age</ComparisonLink>.</p> : <p>Huckleberry’s <ComparisonLink source="hadj">SweetSpot predicts naps and bedtime from two months adjusted age</ComparisonLink>. If you just want to see how long your baby stayed awake between naps, try <a href="/app/#sleep">Nubo’s free sleep history</a>.</p>}
+{hasForecasts && <p><strong>Yes.</strong> With <Source source="nuboForecasts">Sleep Forecasts</Source>, Nubo gives you two estimates for free. For example, you might start winding down at <strong>1:20 p.m.</strong> for a nap around <strong>1:35 p.m.</strong></p>}
 
-{hasForecasts && <p>{forecastAgeNote} <a href="/blog/product/why-nubo-does-not-predict-your-baby/">See how Sleep Forecasts work.</a></p>}
-
-{hasHuckleberryImport && <p>You can <a href="#import-from-huckleberry">import supported Huckleberry records</a> into Nubo for free {huckleberryQualifier || 'on iPhone and Android'}.</p>}
-
-## Import from Huckleberry
-
-{huckleberryQualifier && <p><strong>Using {huckleberryQualifier === 'on iPhone' ? 'Android' : 'an iPhone'}?</strong> Save your Huckleberry file for your records and start in Nubo with the next feed. For now, Nubo can import that file only {huckleberryQualifier}.</p>}
-
-**Save the original file.** In Huckleberry, tap the child’s profile icon, scroll to <ComparisonLink source="hexport">Export tracking data as CSV</ComparisonLink> and confirm the email request. The download link expires after 24 hours. You can request another. Save each child’s file separately.
-
-{hasHuckleberryImport && <ol>
-  <li><strong>Open the CSV in Nubo {huckleberryQualifier || 'on iPhone and Android'}.</strong> During setup choose the import option, then <strong>Choose CSV file</strong>. If you’ve already set up Nubo, open or share the file with Nubo from your phone’s file manager.</li>
-  <li><strong>Sign in to include private pumping sessions.</strong> Choose a profile you own or create one. The export has no child profile details, so check whose file you chose before continuing.</li>
-  <li><strong>Check your time zone.</strong> Huckleberry’s CSV leaves it out. Nubo uses your phone’s current time zone. If you’ve traveled, double-check the date of a feed close to midnight.</li>
-  <li><strong>Review the dates, new logs and any duplicates to skip.</strong> A single wet and dirty diaper can become two logs. Some details appear as notes. Confirm the import, then compare a familiar bottle’s time and amount with Huckleberry.</li>
-</ol>}
-
-<ImportExample source="huckleberryImport">
-  If you track two children, give each file a name you’ll recognize when you save it. The export doesn’t include your child’s profile, so Nubo can’t tell whose naps you’re importing.
-</ImportExample>
+**Huckleberry starts earlier.** SweetSpot is available at <Source source="hadj">two calendar months adjusted age</Source> with Plus or Premium. Both include Schedule Creator. Premium adds a personalized sleep plan from experts and <Source source="hberry">parenting guidance from Berry</Source>.
 
 ## What stays free for parents and caregivers?
 
-**Huckleberry includes <ComparisonLink source="hfree">timers, reports and reminders</ComparisonLink> for free.** If you’re happy sharing a login, you can keep using those tools without paying for SweetSpot.
+In Nubo, [give a sitter their own sign-in](/caregivers/#temporary-caregiver-access). Share the last 24 hours so they can check the morning nap after sync. Set access to end when you get home. All of this stays free after the Plus Preview.
 
-In Nubo, [invite a caregiver](/caregivers/#invite) on iPhone or Android. Everyone can log offline and see shared updates once their phones connect and sync.
+If you only need to see when the last nap ended, keep <Source source="hfree">Huckleberry Free</Source> and your shared login.
 
-Nubo’s regular reminders are free. [Auto Reminders](/app/#auto-reminders), which reset after a feed, require Nubo Plus. Daily logging, sharing and [CSV export](/app/#csv-export) stay free after the optional Plus Preview ends.
+## Import from Huckleberry
 
-## Voice logging, Apple Watch and Alexa
+{huckleberryQualifier && <p>Nubo imports Huckleberry files only {huckleberryQualifier}. On another phone, keep your export and start with the next feed.</p>}
 
-Nubo includes [English voice logging](/app/#voice) on iPhone and Android, even offline. Say “Three ounces of formula at 2:14 a.m.” and review the time and amount before saving. Saved transcripts can sync with the entry. Apple Watch logging is also free with a paired iPhone.
+**Save a file for each child.** In Huckleberry, open the child’s profile and choose <Source source="hexport">Export tracking data as CSV</Source>. Download the file from the email within 24 hours or request a new link. The guide doesn’t specify which plans include export.
 
-<FeatureDemo art="voice-mic" title="Voice logging in Nubo" caption="Check the 3 oz amount and the 2:14 a.m. time in this example before saving the bottle." />
+{hasHuckleberryImport && <ol>
+  <li><strong>Import supported entries free in Nubo {huckleberryQualifier || 'on iPhone or Android'}.</strong> Tap <strong>Choose CSV file</strong> during setup or share the file with Nubo from your file manager.</li>
+  <li><strong>Choose or create a profile you own.</strong> Sign in to include private pumping sessions. Check dates and skip duplicates. A wet and dirty diaper can become two logs.</li>
+  <li><strong>Check a feed near midnight.</strong> The file omits the time zone. Nubo uses your phone’s current one. After importing, compare the date, time and amount with the original.</li>
+</ol>}
 
-Huckleberry includes Apple Watch and <ComparisonLink source="hai">AI logging by voice, text or photo</ComparisonLink> with Plus and Premium.
-
-For an Echo speaker, [Nubo’s Alexa skill](/alexa/) requires Plus, a linked account and internet access. We couldn’t verify an official Huckleberry Alexa skill.
+<ImportExample source="huckleberryImport">
+  Huckleberry’s file doesn’t identify the child. Name each copy before you open it in Nubo.
+</ImportExample>

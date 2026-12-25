@@ -29,6 +29,8 @@ export const automaticBackups = 'Automatic backups are always on.';
 export const backupStatus = 'Open Settings → Backup & Restore and look under Last Backup for the time of your most recent successful backup.';
 export const backupLimit = 'If the only copy was on a lost phone, signing in can’t bring those entries back.';
 export const caregiverRejoin = 'Invited caregivers can rejoin on the new phone with a fresh invitation. The primary caregiver can deregister the old phone.';
+export const caregiverDelivery = 'Nubo’s caregiver sync works much like message delivery in private messaging apps. Your phone encrypts each shared entry before sending it. Your caregiver’s phone can receive it later, when it comes online.';
+export const caregiverRecovery = 'If your baby’s shared log falls out of sync on two caregivers’ phones for any reason, Nubo can automatically detect and resolve differences over the internet. Neither caregiver needs to step in. Encryption protects your baby’s privacy, and this self-healing process helps keep caregiver sync reliable.';
 
 // Keep one independent platform decision for artwork and Plus export options.
 const imprints: Verification = { ...released };
@@ -110,7 +112,7 @@ export const productFacts = {
     { ios: 'unconfirmed', android: 'unsupported' }),
   alexa: feature('Alexa', 'Log through the Nubo skill on an Alexa device.', 'Plus',
     'Link your account and stay connected. Alexa uses Amazon’s service.', 'Skill setup and Plus feature checks', released),
-  forecasts: feature('Sleep Forecasts', `Nubo offers personalized nap and bedtime predictions for babies ${forecastMinimumAge}. Sleep Forecasts use your baby’s age and recent sleep history to estimate the next sleep and when to wind down.`, 'Free',
+  forecasts: feature('Sleep Forecasts', `Nubo offers free sleep predictions for babies ${forecastMinimumAge}. Sleep Forecasts use your baby’s age and recent sleep history to estimate when your baby might fall asleep and when to start winding down.`, 'Free',
     forecastAgeNote, 'Sleep Forecasts eligibility',
     released),
   sleepHistory: feature('Sleep history', 'Look back at naps and time awake between logged sleeps.', 'Free',

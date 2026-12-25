@@ -1,84 +1,92 @@
 ---
-title: "Where does a baby log go after you save it?"
-description: "Follow a Nubo entry from your phone to another caregiver, a cloud backup or a shared file. Check what changes when you log by voice or ask for help."
+title: "How we built privacy into Nubo Baby Tracker"
+description: "How Nubo protects baby tracker privacy, from on-device AI and caregiver permissions to what happens to your family’s records when you stop tracking."
 datePublished: "2026-03-28"
 dateModified: "2026-12-24"
 author: "Nubo Team"
 category: "privacy"
 primaryKeyword: "baby tracker privacy"
-excerpt: "Follow a single bottle from the voice review screen to the next caregiver’s phone. See what happens if you back it up, export it or ask for help."
-tags: ["baby tracker privacy", "caregiver sync", "cloud backup", "voice logging", "CSV import"]
+excerpt: "Your family may want to keep the first year of feeds, naps and milestones forever. Why would we need a permanent copy?"
+tags: ["baby tracker privacy", "privacy by design", "caregiver access", "on-device AI", "encrypted backup", "data retention"]
 ---
 
 import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
 import { media } from '../../data/discoveryMedia';
 import { onDevice, hasNursingControls, nursingQualifier, pumpingQualifier, hasImprints, imprintsQualifier } from '../../data/productFacts';
 
-It’s 3 a.m. and you’d rather get back to bed than read a privacy policy. If your question about baby tracker privacy is “Will anyone else see what I just said?”, the answer depends on what you save and whether you’ve shared your baby’s profile.
+**Nubo keeps no permanent copy of your baby’s routine care logs on our servers.** Your history lives on your family’s phones. Encrypted backups go to your own iCloud or Google Drive account.
 
-In Nubo Baby Tracker, speech processing happens on your phone. **A saved entry can include a transcript.** If the entry is part of a shared timeline, the words can travel with it to your caregivers. Here’s how that works for one bottle.
+We built Nubo to be [a second memory for tired parents](/blog/product/designing-a-second-memory-for-tired-parents/). The more useful that memory becomes, the more personal it gets. A year of entries can tell someone when your household wakes up, who takes the night shift and how feeding has changed.
 
-## Before you save
+Our approach to baby tracker privacy starts with three questions. What do we need to know? What does each caregiver need to see? And who keeps your history once you’ve stopped tracking?
 
-Open the microphone in Nubo and say, “She had three ounces of formula at 2:14 a.m.” Nubo Intelligence prepares an entry for review. Check the amount, time and baby before you save. If there’s something you’d rather keep to yourself, leave it out of the spoken entry and the notes on the feed.
+## What if our privacy policy changes in five years?
 
-You can use Quick Log if you’d rather tap. The optional [Alexa skill](/alexa/) works differently. It needs a linked account, an internet connection and Plus. Amazon handles the voice request, and the skill shares your child’s name and recent activities with Alexa.
+By then, your child might be starting school. You may have changed phones twice and forgotten which app you used to track naps. We don’t think you should have to keep reading our policy every year to find out what we might do with those old logs.
 
-## On your phone
+That’s why we designed caregiver sharing to **deliver updates without building a permanent archive**. Your phone encrypts shared entries before sending them. Our service uses account, profile and recipient IDs to deliver them. It can hold encrypted updates temporarily while another phone is offline. Once the phones sync, each caregiver can look back at their shared history on their own phone.
 
-You can start a local log without a Nubo account. The app stores entries on your phone so you can keep recording care offline. That can be useful on the drive home from the hospital, when someone else is driving and you remember the last feed.
+**Changing our policy can’t give us an archive we never built.** That protection matters even if you simply stop opening the app.
 
-A [Nubo Remote](/device/) adds an earlier step. It records the time of a button press, then sends the entry to a nearby paired phone over Bluetooth. The app can then share it with caregivers if you’ve set up sharing. A button press alone won’t update a phone across town.
+If you’re choosing a tracker, [compare where four apps keep your shared history](/blog/privacy/best-private-baby-tracker-apps/).
 
-## On a caregiver’s phone
+## What can your phone do on its own?
 
-When you sign in, Nubo uses account and device information to identify you and deliver updates. The profile owner invites someone to a particular baby’s timeline. That person signs in separately, joins and waits for approval.
+You can log feeds, sleep and diapers offline without a Nubo account. The optional [Nubo Remote](/device/) sends button presses and times to a nearby paired phone over Bluetooth.
 
-After approval, the app encrypts shared activity entries before sending them through Nubo’s service. The service uses identifiers for the account, profile and recipient to route those updates. Both phones need a connection to sync.
+Your phone also processes English voice entries. You can review and correct the details before saving. **A saved transcript can travel with a shared entry or backup.** Keep personal details out of a voice entry you plan to share.
 
 <FeatureDemo art="voice-mic" title="What syncs with a voice entry?" panels={[
   { kind: 'screen', label: 'Your words before saving', image: media['voice-result'] },
   { kind: 'screen', label: 'Android after sync', image: media['handoff-partner'] },
-]} caption="The bottle summary shows 3 oz at 2:14 a.m. A transcript can still be part of the shared record even when the summary shows only the feed." />
+]} caption="In this example, the summary shows 3 oz at 2:14 a.m. The saved record can also include the words you spoke." />
 
-**An invitation includes earlier entries.** Before a sitter joins, look back at the notes already on your baby’s profile. A remark about a difficult feed, for example, may have been written with just your partner in mind.
+[Ask Nubo (beta)](/privacy/#ask-nubo) can add up the formula you logged yesterday, even in mixed bottles. Your question, the records used and the answer stay on your phone during that calculation. We don’t send them to an AI provider. We [don’t train AI models](/privacy-policy/#ai-training) on your baby’s data or your interactions with Nubo, including voice entries, notes and questions.
 
-{hasNursingControls && <p>The profile owner can <a href="/caregivers/#nursing">limit nursing details</a>{onDevice(nursingQualifier)} for a particular caregiver. For a session someone else logged, the caregiver can see the total without the time on each side.</p>}
+If you link the optional [Alexa skill](/alexa/) with Nubo Plus, Amazon processes those voice requests. Alexa receives your child’s name and recent activities.
 
-[Private pumping](/blog/privacy/pumping-tracker-private-data/) is separate. Sign in to track your own sessions free{onDevice(pumpingQualifier)}. Your baby’s caregivers see a bottle of pumped milk if someone logs the feed on the shared timeline. Your output record belongs to your account.
+## What does Nubo receive?
 
-## In a backup
+[Everyday tracking is free](/blog/tracking/free-baby-tracker-no-paywalls/). Running Ask Nubo on your phone saves us the cost of paying an AI provider for each question. Families who choose Nubo Plus or the Remote help fund development and support. We don’t run ads or sell or rent your personal information.
 
-**Automatic backups are always on.** Nubo saves an encrypted copy to the primary caregiver’s connected iCloud account on iPhone or Google Drive on Android. Sharing the 2:14 a.m. bottle with your partner is separate from backing it up.
+- **Sign-in.** For sharing and private pumping, we use account and device identifiers. We receive your name, email and profile picture if supplied.
+- **Diagnostics.** Firebase Analytics and Crashlytics help us understand feature use and investigate errors. A usage event can indicate that you use pumping. Our [analytics disclosures](/privacy-policy/#analytics) also cover this website.
+- **Import help.** Your phone reads a CSV locally for import. Sending an in-app import support request uploads the file to us, including any personal notes. You can [email us without attaching it](/contact/).
 
-Open **Settings → Backup & Restore** and check **Last Backup**. If you added the bottle more recently, you can start a backup manually and wait for confirmation.
+## What can each caregiver see?
 
-<FeatureDemo art="backup" caption="In this example, the parent backed up just after logging the bottle. Last Backup shows when the copy was saved." />
+Someone can be your equal partner in caring for your baby and still have no reason to see your pumping notes. We give each caregiver a separate sign-in so you can make those decisions independently.
 
-If you lose your phone, you may lose entries saved only on it. You can [restore the last successful backup](/faq/#lost-phone) with the same cloud account, even if your Nubo account changes. [Moving from iPhone to Android](/faq/#iphone-to-android) uses a CSV file instead.
+### Your records and your baby’s records
 
-If the entry includes a transcript, that can be part of the backup too. Private pumping records can use your own cloud storage separately from caregiver sharing.
+[Private pumping](/blog/privacy/pumping-tracker-private-data/){onDevice(pumpingQualifier)} belongs to your signed-in account and stays out of caregiver sync, even when you share Plus. A bottle you log on your baby’s timeline is a separate record. Caregivers can see that feed and its notes after sync. Anyone using your own sign-in can see your private records too.
 
-## In a file or a support request
+{hasNursingControls && <p>For <a href="/caregivers/#nursing">nursing logged by others</a>{onDevice(nursingQualifier)}, the profile owner can hide the time on each side from a particular caregiver. They still see the total duration. This changes the view in the app. The underlying record can still sync.</p>}
 
-The import preview reads the file on your phone. Check the baby, dates and notes before you add anything. Records you add to a shared profile can appear on your caregivers’ phones.
+### Who can see earlier entries?
 
-If you send an in-app request for help with an import, **the CSV uploads to Nubo’s storage on Amazon Web Services**. The request also includes your email and technical details about the import. To ask for help without sending family records, [email support without attaching the file](/contact/).
+Only the profile owner sees the caregiver list. Ongoing caregivers can see the full shared history and add, edit or delete entries. Messages go to everyone on the profile and stay visible for seven days.
 
-You also decide who gets a Journal image or a CSV you export for free. Check for names, dates, routines and personal notes before sending.
+For a sitter, [temporary access](/caregivers/#temporary-caregiver-access) lets you share the previous 24 hours or start with new entries only. Both options let the sitter log care. Set an end time and Nubo removes access automatically.
 
-{hasImprints && <p>A keepsake can carry personal details too. With <a href="/privacy/#imprints">Nubo Imprints</a>{onDevice(imprintsQualifier)}, a Milk Bar picture can include the total time you pumped. Review the picture itself, even if the recipient is already a caregiver.</p>}
+You can also remove someone in **Caregivers**. Future updates stop after sync. Screenshots and files they saved separately stay with them.
 
-## What about app and website analytics?
+## Who keeps the backup?
 
-The app uses Firebase Analytics to understand feature use and Crashlytics to investigate crashes. For example, a usage event can indicate that you use pumping. That’s different from the number of ounces in a session.
+Automatic backups are always on. Nubo encrypts the backup before sending it to the profile owner’s connected iCloud account on iPhone or Google Drive on Android. Backing up doesn’t invite anyone to your timeline. Inviting someone doesn’t create a backup.
 
-This website uses Plausible for cookieless counts such as visits and store clicks. The host, GitHub Pages, records IP addresses for security. See the [privacy policy’s analytics section](/privacy-policy/#analytics) for more detail.
+<FeatureDemo art="backup" caption="Open Settings → Backup & Restore and check Last Backup for the most recent successful copy." />
 
-## When someone stops helping
+There’s a trade-off. If you lose the only phone holding an entry, we can’t retrieve it from a permanent archive. You can [restore your last successful backup](/faq/#lost-phone) using the same cloud account.
 
-Open Caregivers and remove their access. Once the change syncs, future updates stop. A screenshot or file they already saved is a separate copy.
+## What happens when you stop tracking?
 
-For your own account, open **Settings** and choose **Delete Account**. Check your [cloud backups, exported files and subscriptions separately](/privacy/#deletion). If you have a question about a particular copy, ask support where it’s stored and how to remove it.
+You probably won’t know you’ve logged your last nap when you tap Save. One day you’ll realize you haven’t needed the app in weeks.
 
-Comparing apps? Take these [questions about data collection](/blog/privacy/what-data-does-baby-tracking-app-collect/) to the next app’s privacy page.
+**If you want to keep the history**, you can [export your baby’s logs as a CSV](/app/#csv-export) for free. Open the file in a spreadsheet and check the dates and notes before sharing it. {hasImprints && <>A picture from <a href="/privacy/#imprints">Nubo Imprints</a>{onDevice(imprintsQualifier)} can also reveal personal details such as total pumping time.</>}
+
+**If you want to remove it**, you can delete individual entries or a profile in the app. To close your account, check **Backup & Restore** first, then choose **Settings → Delete Account**. Simply leaving the app unused won’t do this.
+
+Our [deletion policy](/privacy-policy/#deletion) commits us to removing associated data within 30 days of account deletion. It includes cloud backups, but the deletion screen can’t confirm removal from your own cloud account. Check there separately. A store subscription also needs to be canceled separately.
+
+[You own the records you enter](/terms-of-use/). We want you to be able to keep a copy long after you’ve stopped using Nubo, without us keeping a permanent copy too.

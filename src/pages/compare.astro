@@ -3,22 +3,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import StoreLinks from '../components/StoreLinks.astro';
+import ComparisonTable from '../components/ComparisonTable.astro';
 import FeatureMatrix from '../components/FeatureMatrix.astro';
 import ComparisonLink from '../components/ComparisonLink.astro';
 import { comparisonHeading, featureCount, privacyDefinitions, recommendation, reviewed } from '../data/featureMatrix';
-import { forecastMinimumAge, hasForecasts, hasHuckleberryImport, productFacts } from '../data/productFacts';
+import { forecastMinimumAge, hasForecasts, hasHuckleberryImport, productFactsReviewed } from '../data/productFacts';
+import { guidePaths } from '../data/comparisonGuides';
 import { comparisons, rivals, sources, type Source } from '../data/competitorFacts';
 
 const title = `${comparisonHeading} | Nubo vs Huckleberry, Nara Baby & Baby Tracker`;
 const description = `Compare US plan prices and ${featureCount} features in Nubo, Huckleberry, Nara Baby and Baby Tracker by NIGHP. See what stays free after each trial or preview.`;
-const guideHeading = 'Which baby tracker should you choose?';
 const dateModified = '2026-12-24';
 const site = 'https://www.nubotracker.com';
 const guides = rivals.map(id => ({
   label: `${comparisons[id].name} versus Nubo`,
   url: comparisons[id].url,
 }));
-const date = new Date(reviewed).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+const formatDate = (value: string) => new Date(value).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 const references: [string, [Source, string][]][] = [
   ['Huckleberry', [
     ['hprice', 'Plans'], ['hfree', 'Free tracking'], ['happ', 'App Store'], ['hplay', 'Google Play'],
@@ -38,6 +39,10 @@ const references: [string, [Source, string][]][] = [
   ]],
   ['Google Play', [['playAds', 'How Google labels apps with ads']]],
 ];
+const about = [
+  { '@id': site + '/app/#app', name: 'Nubo' },
+  ...rivals.map(id => ({ '@type': 'MobileApplication', name: comparisons[id].name })),
+];
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
@@ -48,14 +53,12 @@ const jsonLd = {
   lastReviewed: reviewed,
   citation: references.flatMap(([, entries]) => entries.map(([key]) => sources[key])),
   publisher: { '@id': site + '/#organization' },
-  about: [
-    { '@id': site + '/app/#app', name: 'Nubo' },
-    ...rivals.map(id => ({ '@type': 'MobileApplication', name: comparisons[id].name })),
-  ],
+  about,
   hasPart: {
     '@type': 'Article',
     '@id': site + '/compare/#recommendations',
-    headline: guideHeading,
+    headline: comparisonHeading,
+    about,
     description: recommendation,
     author: { '@id': site + '/#organization' },
     dateModified,
@@ -73,100 +76,131 @@ const jsonLd = {
   <Header />
   <main id="main-content" data-placement="compare">
     <div class="container tasks" id="apps">
-      <header class="intro">
-        <h1>{comparisonHeading}</h1>
-        <p>Compare prices and {featureCount} features across four apps. {recommendation}</p>
-      </header>
-      <FeatureMatrix />
-
       <article id="recommendations" aria-labelledby="guide-title">
-        <header>
-          <h2 id="guide-title">{guideHeading}</h2>
-          <p>By the Nubo team · US plans and features reviewed <time datetime={reviewed}>{date}</time></p>
+        <header class="intro">
+          <h1 id="guide-title">{comparisonHeading}</h1>
+          <p class="lead">{recommendation}</p>
+          <p class="byline">By the Nubo team at Clicksie LLC, the maker of Nubo.</p>
+          <p class="byline">US plans for iPhone and Android reviewed <time datetime={reviewed}>{formatDate(reviewed)}</time>.</p>
+          <nav class="jumps" aria-label="Jump to a comparison">
+            <a href="#at-a-glance">Side by side</a>
+            <a href="#features">Prices and {featureCount} features</a>
+            <a href="#sources">Sources and corrections</a>
+          </nav>
         </header>
 
-        <section id="free-app">
-          <h3>Which is the best free baby tracker app?</h3>
-          <p><strong>We’d choose Nubo for everyday tracking.</strong> Nubo and Huckleberry both let you log feeds, naps and diapers without ads for free. The difference comes when you want to log a bottle from your wrist. All four apps support <a class="text-link" href="#watch">Apple Watch logging</a>, but only Nubo includes it free with a paired iPhone. Baby Tracker by NIGHP shows ads on its free plan. Nara Baby requires payment for new entries after seven days.</p>
-        </section>
-
-        <section id="multiple-caregivers">
-          <h3>Which baby tracker is best for multiple caregivers?</h3>
-          <div>
-            <p><strong>Nubo lets you invite unlimited caregivers for free.</strong> Everyone gets a <a class="text-link" href="/caregivers/">separate sign-in</a>, and your pumping sessions stay private. {productFacts.caregiverAttribution.benefit}</p>
+        <section class="choices" aria-labelledby="choices-title">
+          <h2 id="choices-title">Which app fits your family?</h2>
+          <section id="free-app">
+            <h3>Can we keep logging for free?</h3>
+            <div id="nara-and-baby-tracker">
+              <p><strong>Nubo and Huckleberry</strong> keep feeds, naps and diapers free without ads. <strong>Baby Tracker by NIGHP</strong> is free with ads. Its paid <ComparisonLink source="bapp">What’s Next</ComparisonLink> tool can estimate the next feed or diaper check.</p>
+              <p><strong>Nara Baby</strong> keeps pregnancy, postpartum and baby logs together. After its <ComparisonLink source="nfaq">seven-day trial</ComparisonLink>, you pay to add entries. You can still read and export your history for free.</p>
+            </div>
+            <a class="text-link" href={guidePaths.free}>Compare six free baby tracker apps</a>
+          </section>
+          <section id="multiple-caregivers">
+            <h3>Can we use two phones and add a sitter?</h3>
+            <p><strong>Nubo</strong> gives each of you a free sign-in on iPhone or Android. After sync, either parent can check who logged the last bottle. A sitter with <a class="text-link" href="#caregiver-logging-limited-history">temporary access</a> can see new entries. You decide whether to include the previous 24 hours. <strong>Huckleberry</strong> also syncs for free, with one shared login.</p>
+            <a class="text-link" href={guidePaths.shared}>Compare sitter access across five apps</a>
+          </section>
+          <section id="hands-free">
+            <h3>How do I log a feed with my hands full?</h3>
+            <p id="nubo-vs-huckleberry">In <strong>Nubo</strong>, <a class="text-link" href="/app/#quick-log">tap a preset bottle</a> or say “Bottle, 4 oz at 2 a.m.” in English, then review and save. Both are free. For hands-free logging, <a class="text-link" href="/alexa/">link Alexa with Nubo Plus</a>. If daycare sends a handwritten sheet, <strong>Huckleberry Plus or Premium</strong> can <ComparisonLink source="hphoto">turn a photo into entries</ComparisonLink>. Nubo can’t read a photo.</p>
+            <a class="text-link" href={guidePaths.voice}>Compare voice logging and Siri commands</a>
+          </section>
+          <section id="ai-questions">
+            <h3>Has she slept more today than she had by this time yesterday?</h3>
+            <p><a class="text-link" href="/app/#ask-nubo">Ask Nubo (free beta)</a> compares the sleep you logged up to the same time each day. It works offline on your phone without a separate AI account. For open-ended parenting questions, <ComparisonLink source="hberry">Huckleberry’s Berry</ComparisonLink> offers guidance with Premium.</p>
+            <a class="text-link" href={guidePaths.free + '#conversational-ai'}>Compare AI access across six free trackers</a>
+          </section>
+          <section id="sleep-tracking">
+            <h3>Do we need a nap estimate or a sleep plan?</h3>
+            <p>{hasForecasts && <>For babies {forecastMinimumAge}, <strong>Nubo</strong> uses recent sleep logs to <a class="text-link" href="#timing">estimate naps and bedtime</a> for free. </>}<strong>Huckleberry</strong> offers SweetSpot estimates from two months adjusted age on Plus and Premium. Only <ComparisonLink source="hprice">Premium includes a custom plan from sleep experts</ComparisonLink>.</p>
+            <a class="text-link" href={guidePaths.sleep}>Compare free nap predictions by age</a>
+          </section>
+          <section id="privacy-and-history">
+            <h3>What stays private when we share a log?</h3>
+            <p>In <strong>Nubo</strong>, sign in to keep pumping sessions private for free. Log the bottle separately so your partner sees what your baby drank after sync. <strong>Nara Baby</strong> gives invited caregivers full access. If you switch apps, check <a class="text-link" href="#summary-moving">which records you can take with you</a>.</p>
             <p>Nubo keeps shared logs on caregivers’ phones. Free personal encrypted backups go to your iCloud or Google Drive. <a class="text-link" href="/faq/#backup-status">Check the last successful backup</a> in Settings → Backup &amp; Restore.</p>
-            <p>A sitter can <a class="text-link" href="/caregivers/#temporary-caregiver-access">log the next bottle without seeing your baby’s full history</a>. Choose whether to share the last 24 hours of logs or only new entries during their shift.</p>
-            <p>Nara Baby also offers separate accounts on a paid plan. Huckleberry caregivers share a login, while Baby Tracker uses a sync group.</p>
-          </div>
+            <a class="text-link" href={guidePaths.privacy}>Compare privacy and data storage across four apps</a>
+          </section>
         </section>
 
-        <section id="hands-free">
-          <h3>Which baby tracker is best for hands-free logging?</h3>
-          <p><strong>We’d pick Nubo if you use Alexa.</strong> With <a class="text-link" href="/alexa/">Nubo Plus and a linked Alexa device</a>, you can log a diaper change or ask when your baby last ate while your hands are full. On your phone, Nubo’s free <a class="text-link" href="/app/#voice">voice logging</a> lets you speak in English, review the entry and save it. If you’d rather keep the room quiet, the optional <a class="text-link" href="/device/">Nubo Remote</a> has physical buttons and is sold separately.</p>
-        </section>
+        <nav class="guides" aria-label="Compare one app with Nubo">
+          {guides.map(({ label, url }) => (
+            <a href={url}>{label} <span aria-hidden="true">→</span></a>
+          ))}
+        </nav>
 
-        <section id="sleep-tracking">
-          <h3>Which baby tracker is best for sleep tracking?</h3>
-          <p>{hasForecasts && <><strong>Nubo is our pick for free nap and bedtime predictions.</strong> <a class="text-link" href="/app/#sleep-forecasts">Sleep Forecasts</a> are available for babies {forecastMinimumAge}, based on your baby’s age and recent sleep patterns. </>}<strong>Huckleberry Premium is our pick for a personalized sleep plan.</strong> Its sleep experts tailor the plan to your child. <ComparisonLink source="hprice">Huckleberry Plus and Premium</ComparisonLink> both include SweetSpot nap and bedtime predictions from two months adjusted age.</p>
-        </section>
-
-        <section id="nubo-vs-huckleberry">
-          <h3>Is Nubo better than Huckleberry?</h3>
-          <p><strong>We’d choose Nubo for free voice logging and Huckleberry for handwritten daycare notes.</strong> In Nubo, you can say the time and amount of a bottle you forgot to log, or <a class="text-link" href="/app/#quick-log">save a preset bottle with one tap</a> as you go. If daycare sends home a whole day of feeds and naps on paper, Huckleberry’s paid AI logging can <ComparisonLink source="hphoto">turn a photo into entries</ComparisonLink>. Nubo can’t read a photo.</p>
-        </section>
-
-        <section id="nara-and-baby-tracker">
-          <h3>When would you choose Nara Baby or Baby Tracker by NIGHP?</h3>
-          <div>
-            <p><strong>Choose Nara Baby</strong> if you want a pregnancy journal, postpartum mood tracking and your baby’s daily log in one app. After the <ComparisonLink source="nfaq">seven-day trial</ComparisonLink>, you can still view and export your entries for free.</p>
-            <p><strong>Choose Baby Tracker by NIGHP</strong> if you want estimates for the next feed or diaper check. Its paid <ComparisonLink source="bapp">What’s Next feature on iPhone</ComparisonLink> uses your recent logs to suggest times. Nubo offers reminders you set yourself.</p>
-          </div>
+        <section id="at-a-glance" aria-labelledby="summary-title">
+          <h2 id="summary-title">Four baby trackers side by side</h2>
+          <ComparisonTable />
+          <nav class="guides" aria-label="Nubo guides">
+            <a href="/blog/tracking/free-baby-tracker-no-paywalls/">What stays free in Nubo</a>
+            <a href="/caregivers/#temporary-caregiver-access">Set up a sitter’s shift</a>
+            <a href="/blog/tracking/catch-up-baby-logging-after-the-fact/">Catch up by voice</a>
+            <a href="#hardware">Compare an app, buttons and paper</a>
+          </nav>
         </section>
       </article>
 
-      <details id="sources">
-        <summary>How we compared the apps and plans</summary>
-        <p>Nubo reviewed US store listings and app guides on <time datetime={reviewed}>{date}</time>. We count a feature if it’s available on at least one supported phone. Paid features require a subscription or purchase, including separate hardware.</p>
-        <p>A <strong>dash</strong> means the feature is unavailable or the app’s published guides and store listings don’t mention it. <strong>Plan unclear</strong> means we found the feature but couldn’t confirm its price. <strong>Planned</strong> means an upcoming feature. A <strong>question mark</strong> means the sources conflict or leave an important detail open.</p>
-        <ul class="notes">
-          <li><strong>Prices.</strong> We used the US App Store for <ComparisonLink source="nuboStore">Nubo Plus</ComparisonLink> (listed as Premium), <ComparisonLink source="happ">Huckleberry</ComparisonLink> and <ComparisonLink source="bapp">Baby Tracker</ComparisonLink>, and <ComparisonLink source="nfaq">Nara Baby’s family plan prices</ComparisonLink>. The <ComparisonLink source="nuboRemote">Nubo Remote price</ComparisonLink> is for Amazon US. Offers vary by store. A lock can also mean a separate purchase.</li>
-          <li><strong>Ad-free logging.</strong> We checked Google Play’s “Contains ads” label. Huckleberry has no such label. Baby Tracker shows ads on its free plan.</li>
-          <li><strong>One tap.</strong> In <a class="text-link" href="/app/#quick-log">Nubo Quick Log</a>, you can set a bottle amount and save it with one tap. Huckleberry’s <ComparisonLink source="hwidgets">One Tap Tracking widget</ComparisonLink> requires a paid plan. Its guide doesn’t say a tap saves a preset bottle amount.</li>
-          <li><strong>Timing predictions.</strong> Baby Tracker by NIGHP’s <ComparisonLink source="bapp">What’s Next</ComparisonLink> estimates the timing of a future feed or diaper check.</li>
-          <li><strong>AI answers.</strong> <a class="text-link" href="/app/#ask-nubo">Ask Nubo (free beta)</a> answers questions about recorded care on your phone, even offline. Nubo Noticed can also highlight changes in your baby’s routine without you asking. Huckleberry Premium’s <ComparisonLink source="hberry">Berry chat</ComparisonLink> can summarize recent logs and offer parenting advice. Huckleberry’s <ComparisonLink source="hoffline">offline guide</ComparisonLink> doesn’t say whether Berry can answer offline.</li>
-          <li><strong>Photos.</strong> Huckleberry can turn <ComparisonLink source="hphoto">a photo of a handwritten daycare sheet</ComparisonLink> into entries. Nara Baby and Baby Tracker describe adding photos to records.</li>
-          <li><strong>Devices.</strong> All four apps support Apple Watch logging. Only Nubo includes it free. We count official Alexa skills and dedicated tracking buttons separately from watches, phone shortcuts and third-party integrations.</li>
-          <li><strong>Sharing.</strong> Nubo and Nara Baby let caregivers sign in separately. Huckleberry uses a shared account. Baby Tracker uses a sync group. All four support shared timers, and Huckleberry and Nara Baby document <ComparisonLink source="hshareTimer">shared sleep timers</ComparisonLink> or <ComparisonLink source="napp">shared Live Activities</ComparisonLink>, respectively. Their paid access can be shared within their account or family, and Baby Tracker offers Group Plus.</li>
-          <li><strong>Sleep.</strong> {hasForecasts && <>Nubo offers free personalized nap and bedtime predictions for babies {forecastMinimumAge}, based on your baby’s recent sleep patterns. </>}Huckleberry’s SweetSpot starts at 2 months adjusted age. Nara Baby uses a wake window you choose.</li>
-          <li><strong>Privacy.</strong> {privacyDefinitions} See <a class="text-link" href="/privacy/#sharing">what caregivers can see in Nubo</a> and <ComparisonLink source="bprivacy">how Baby Tracker handles sync</ComparisonLink>.</li>
-          <li><strong>Voice.</strong> Nubo processes English voice entries on your phone, including offline and multiple events at once. <ComparisonLink source="hai">Huckleberry supports natural-language batch logging</ComparisonLink> with a paid membership. Siri and Wear OS are planned for Nubo. Nara Baby documents Siri commands that require an internet connection. Baby Tracker lists <ComparisonLink source="bfaq">Siri Shortcuts as paid</ComparisonLink>. Its spoken Quick Log needs iOS 26 with Apple Intelligence, and its price is unclear.</li>
-          <li><strong>First foods.</strong> <ComparisonLink source="hsolids">Huckleberry offers food suggestions and serving guides for free</ComparisonLink>. Nubo Plus includes <a class="text-link" href="/app/#food-introduction-planner">Allergen SafeStart</a> with a guided plan, wait windows, re-exposure reminders and tolerance confidence scores based on recorded exposures and reactions.</li>
-          <li><strong>Reports.</strong> <ComparisonLink source="hcharts">Huckleberry allows filters for multiple activities</ComparisonLink> in its basic day and week reports. Nubo has free single-activity timeline charts, Smart Averages and <a class="text-link" href="/app/#doctor-reports">shareable summaries and timeline charts as PNGs</a>. With Plus, you can also share combined Daily Rhythm charts. Baby Tracker lists <ComparisonLink source="bapp">PDF reports</ComparisonLink>; its current PDF export tier is unclear.</li>
-          <li><strong>Nubo plans.</strong> Nubo Noticed highlights changes in your baby’s routine for free on Mondays and every day with Plus. Sending messages requires Plus for the profile owner. All caregivers on the baby’s profile can read those messages for seven days. Care Vault is free for a signed-out profile owner to use locally or an invited caregiver to read when allowed. A signed-in profile owner needs Plus to edit and share it. The <a class="text-link" href="/device/">Nubo Remote</a> is sold separately.</li>
-          <li><strong>Moving records.</strong> Nubo imports supported {hasHuckleberryImport ? 'Nara Baby, Huckleberry and Nubo' : 'Nara Baby and Nubo'} entries and exports CSV files for free. Huckleberry imports selected Nara Baby records. Nara Baby lets you view and export existing entries after the trial.</li>
-        </ul>
-        <h2>Sources</h2>
-        <div class="references">
-          <strong>Nubo</strong>
-          <a class="text-link" href="/app/">Features by phone</a>
-          <a class="text-link" href="#ask-nubo">AI answers</a>
-          <a class="text-link" href="/pricing/">Plans</a>
-          <a class="text-link" href="/caregivers/">Caregiver access</a>
-          <a class="text-link" href="/blog/product/why-nubo-does-not-predict-your-baby/">Sleep estimates</a>
-        </div>
-        {references.map(([app, entries]) => (
-          <div class="references">
-            <strong>{app}</strong>
-            {entries.map(([source, label]) => <ComparisonLink source={source} label={`${app} ${label}`}>{label}</ComparisonLink>)}
-          </div>
-        ))}
-      </details>
+      <section id="features" aria-labelledby="features-title">
+        <h2 id="features-title">US prices and all {featureCount} features</h2>
+        <p>Compare access after trials and previews. A feature may work on just one platform. Paid includes subscriptions, one-time purchases and separate devices.</p>
+        <p><strong>Not listed</strong> means the guides don’t mention it. <strong>Unverified</strong> means details are unclear or conflict. <strong>Unavailable</strong> means we confirmed the app doesn’t offer it. <strong>Plan unclear</strong> means we found the feature but couldn’t verify its price.</p>
+        <nav class="topics" aria-label="Jump to a feature">
+          <a href="#prices">Prices</a>
+          <a href="#watch">Apple Watch</a>
+          <a href="#sharing">Caregivers</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#sleep">Sleep</a>
+          <a href="#ask-nubo">Conversational AI</a>
+          <a href="#csv-export">CSV export</a>
+        </nav>
+        <FeatureMatrix />
+      </section>
 
-      <nav class="guides" aria-label="Compare one app with Nubo">
-        {guides.map(({ label, url }) => (
-          <a href={url}>{label} <span aria-hidden="true">→</span></a>
-        ))}
-      </nav>
+      <section id="sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">How we compared the apps</h2>
+        <p>We checked US store listings and app guides on <time datetime={reviewed}>{formatDate(reviewed)}</time> and reviewed Nubo’s features on <time datetime={productFactsReviewed}>{formatDate(productFactsReviewed)}</time>. We updated this guide on <time datetime={dateModified}>{formatDate(dateModified)}</time>. The links in the <a class="text-link" href="#at-a-glance">short comparison</a> take you to the evidence for each answer.</p>
+        <p>Spotted a change? <a class="text-link" href="/contact/">Send us a correction</a> with the app, phone platform and a public source.</p>
+        <details>
+          <summary>Sources and notes by feature</summary>
+          <ul class="notes">
+            <li><strong>Prices.</strong> We used the US App Store for <ComparisonLink source="nuboStore">Nubo Plus</ComparisonLink> (listed as Premium), <ComparisonLink source="happ">Huckleberry</ComparisonLink> and <ComparisonLink source="bapp">Baby Tracker</ComparisonLink>, and <ComparisonLink source="nfaq">Nara Baby’s family plan prices</ComparisonLink>. The <ComparisonLink source="nuboRemote">Nubo Remote price</ComparisonLink> is for Amazon US. Offers vary by store. A lock can also mean a separate purchase.</li>
+            <li><strong>Ad-free logging.</strong> We checked Google Play’s “Contains ads” label. Huckleberry has no such label. Baby Tracker shows ads on its free plan.</li>
+            <li><strong>One tap.</strong> In <a class="text-link" href="/app/#quick-log">Nubo Quick Log</a>, you can set a bottle amount and save it with one tap. Huckleberry’s <ComparisonLink source="hwidgets">One Tap Tracking widget</ComparisonLink> requires a paid plan. Its guide doesn’t say a tap saves a preset bottle amount.</li>
+            <li><strong>Timing predictions.</strong> Baby Tracker by NIGHP’s <ComparisonLink source="bapp">What’s Next</ComparisonLink> estimates the timing of a future feed or diaper check.</li>
+            <li><strong>Conversational AI.</strong> <a class="text-link" href="/privacy/#ask-nubo">Ask Nubo (free beta)</a> processes questions and answers on your phone. Nubo Noticed can flag routine changes without a question. Huckleberry’s <ComparisonLink source="hoffline">offline guide</ComparisonLink> doesn’t say whether Berry can answer offline.</li>
+            <li><strong>Photos.</strong> Huckleberry can turn <ComparisonLink source="hphoto">a photo of a handwritten daycare sheet</ComparisonLink> into entries. Nara Baby and Baby Tracker describe adding photos to records.</li>
+            <li><strong>Devices.</strong> All four apps support Apple Watch logging. Only Nubo includes it free. We count official Alexa skills and dedicated tracking buttons separately from watches, phone shortcuts and third-party integrations.</li>
+            <li><strong>Sharing.</strong> Nubo and Nara Baby let caregivers sign in separately. Huckleberry uses a shared account. Baby Tracker uses a sync group. All four support shared timers, and Huckleberry and Nara Baby document <ComparisonLink source="hshareTimer">shared sleep timers</ComparisonLink> or <ComparisonLink source="napp">shared Live Activities</ComparisonLink>, respectively. Their paid access can be shared within their account or family, and Baby Tracker offers Group Plus.</li>
+            <li><strong>Sleep.</strong> {hasForecasts && <>Nubo offers free personalized nap and bedtime predictions for babies {forecastMinimumAge}, based on your baby’s recent sleep patterns. </>}Huckleberry’s SweetSpot starts at 2 months adjusted age. Nara Baby uses a wake window you choose.</li>
+            <li><strong>Privacy.</strong> {privacyDefinitions} See <a class="text-link" href="/privacy/#sharing">what caregivers can see in Nubo</a> and <ComparisonLink source="bprivacy">how Baby Tracker handles sync</ComparisonLink>.</li>
+            <li><strong>Voice.</strong> Nubo processes English voice entries on your phone, including offline and multiple events at once. <ComparisonLink source="hai">Huckleberry supports natural-language batch logging</ComparisonLink> with a paid membership. Siri and Wear OS are planned for Nubo. Nara Baby documents Siri commands that require an internet connection. Baby Tracker lists <ComparisonLink source="bfaq">Siri Shortcuts as paid</ComparisonLink>. Its spoken Quick Log needs iOS 26 with Apple Intelligence, and its price is unclear.</li>
+            <li><strong>First foods.</strong> <ComparisonLink source="hsolids">Huckleberry offers food suggestions and serving guides for free</ComparisonLink>. Nubo Plus includes <a class="text-link" href="/app/#food-introduction-planner">Allergen SafeStart</a> with a guided plan, wait windows, re-exposure reminders and tolerance confidence scores based on recorded exposures and reactions.</li>
+            <li><strong>Reports.</strong> <ComparisonLink source="hcharts">Huckleberry allows filters for multiple activities</ComparisonLink> in its basic day and week reports. Nubo has free single-activity timeline charts, Smart Averages and <a class="text-link" href="/app/#doctor-reports">shareable summaries and timeline charts as PNGs</a>. With Plus, you can also share combined Daily Rhythm charts. Baby Tracker lists <ComparisonLink source="bapp">PDF reports</ComparisonLink>. Its current PDF export tier is unclear.</li>
+            <li><strong>Nubo plans.</strong> Nubo Noticed highlights changes in your baby’s routine for free on Mondays and every day with Plus. Sending messages requires Plus for the profile owner. All caregivers on the baby’s profile can read those messages for seven days. Care Vault is free for a signed-out profile owner to use locally or an invited caregiver to read when allowed. A signed-in profile owner needs Plus to edit and share it. The <a class="text-link" href="/device/">Nubo Remote</a> is sold separately.</li>
+            <li><strong>Moving records.</strong> Nubo imports supported {hasHuckleberryImport ? 'Nara Baby, Huckleberry and Nubo' : 'Nara Baby and Nubo'} entries and exports CSV files for free. Huckleberry imports selected Nara Baby records. Nara Baby lets you view and export existing entries after the trial.</li>
+          </ul>
+          <h3>Sources</h3>
+          <div class="references">
+            <strong>Nubo</strong>
+            <a class="text-link" href="/app/">Features by phone</a>
+            <a class="text-link" href="/pricing/">Plans</a>
+            <a class="text-link" href="/caregivers/">Caregiver access</a>
+            <a class="text-link" href="/blog/product/why-nubo-does-not-predict-your-baby/">Sleep estimates</a>
+          </div>
+          {references.map(([app, entries]) => (
+            <div class="references">
+              <strong>{app}</strong>
+              {entries.map(([source, label]) => <ComparisonLink source={source} label={`${app} ${label}`}>{label}</ComparisonLink>)}
+            </div>
+          ))}
+        </details>
+      </section>
+
       <div class="download">
         <div>
           <h2>Try a shared log in Nubo</h2>
@@ -202,45 +236,56 @@ const jsonLd = {
 
 <style>
   .tasks { max-width: 74rem; }
-  .intro { text-align: center; margin-bottom: 1rem; }
+  .intro { text-align: center; }
   h1 {
     font-size: clamp(2rem, 5vw, 3.5rem);
     line-height: 1.08;
     letter-spacing: -.045em;
     text-wrap: balance;
   }
-  .intro p {
-    font-size: clamp(1rem, 1.5vw, 1.1875rem);
+  .lead {
+    font-size: clamp(1.125rem, 2vw, 1.375rem);
     line-height: 1.5;
-    color: var(--color-text-secondary);
     max-width: 60ch;
-    margin: .875rem auto 0;
+    margin: 1rem auto;
     text-wrap: balance;
   }
-  article { padding-top: clamp(2.5rem, 6vw, 5rem); border-bottom: 1px solid var(--color-border); }
-  article header { margin-bottom: 1.5rem; }
-  article header p { color: var(--color-text-secondary); font-size: 1rem; margin-top: .625rem; }
-  article section {
+  .byline { color: var(--color-text-secondary); font-size: .9375rem; text-wrap: balance; }
+  .byline time { white-space: nowrap; }
+  .jumps, .topics, .guides {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem clamp(1rem, 3vw, 2rem);
+    font-size: 1rem;
+    font-weight: 650;
+    color: var(--color-brand-dark);
+    text-underline-offset: .2em;
+  }
+  .jumps { justify-content: center; background: var(--color-bg-soft); border-radius: var(--radius-xl); padding: 1rem; margin-top: 1.5rem; }
+  .topics { margin-block: 1rem .5rem; }
+  .jumps a, .topics a, .guides a:hover { text-decoration: underline; }
+  .choices, #at-a-glance, #features, #sources { margin-top: clamp(2rem, 5vw, 4rem); }
+  .choices h2 { margin-bottom: 1rem; }
+  .choices section {
     display: grid;
     gap: .75rem;
-    padding-block: clamp(1.5rem, 3vw, 2.25rem);
+    padding-block: clamp(1rem, 2vw, 1.5rem);
     border-top: 1px solid var(--color-border);
   }
-  article h3 { font-size: clamp(1.375rem, 2.3vw, 1.75rem); line-height: 1.2; text-wrap: balance; }
-  article p { max-width: 70ch; text-wrap: pretty; }
-  article p + p { margin-top: .875rem; }
+  .choices h3 { font-size: clamp(1.25rem, 2vw, 1.625rem); line-height: 1.2; color: var(--color-brand-dark); }
+  .choices p { max-width: 70ch; text-wrap: pretty; }
+  .choices p + p { margin-top: .625rem; }
+  #features > p, #sources > p { margin-top: .875rem; max-width: 86ch; font-size: 1rem; text-wrap: pretty; }
   details { padding-block: 1rem; font-size: 1rem; border-bottom: 1px solid var(--color-border); }
   summary { color: var(--color-brand-dark); font-weight: 700; padding-block: .375rem; }
-  details p, .notes { margin-top: 1rem; max-width: 80ch; }
+  .notes { margin-top: 1rem; max-width: 80ch; }
   .notes { padding-left: 1.25rem; }
   .notes li + li { margin-top: .625rem; }
-  details h2 { margin-top: 1.5rem; font-size: 1.375rem; }
+  details h3 { margin-top: 1.5rem; font-size: 1.375rem; }
   .references { display: flex; flex-wrap: wrap; gap: .375rem 1rem; margin-top: 1rem; }
   .references strong { width: 100%; }
-  .guides { display: flex; gap: .75rem 2rem; flex-wrap: wrap; margin-block: 1.5rem; }
-  .guides a { font-weight: 650; color: var(--color-brand-dark); font-size: 1rem; }
-  .guides a:hover { text-decoration: underline; }
-  .download { display: grid; gap: 1.25rem; align-items: center; padding: clamp(1rem, 3vw, 2rem); background: var(--color-bg-soft); }
+  .choices + .guides { border-top: 1px solid var(--color-border); padding-top: 1.25rem; }
+  .download { display: grid; gap: 1.25rem; align-items: center; margin-top: 2rem; padding: clamp(1rem, 3vw, 2rem); background: var(--color-bg-soft); }
   .download h2 { font-size: 1.6rem; margin-bottom: .5rem; }
   .tasks, .methods { padding-block: clamp(2rem, 4vw, 3.5rem); }
   h2 { font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.1; letter-spacing: -.035em; }
@@ -251,13 +296,13 @@ const jsonLd = {
   .options h3 { font-size: clamp(1.1875rem, 2.4vw, 1.375rem); line-height: 1.25; margin-bottom: .5rem; }
   .options p { text-wrap: pretty; }
   @container page (min-width: 48rem) {
-    article section { grid-template-columns: 1fr 2fr; gap: clamp(2rem, 5vw, 5rem); }
+    .choices section { grid-template-columns: 1fr 2fr; gap: clamp(2rem, 5vw, 5rem); }
     .download { grid-template-columns: 1fr auto; }
     .guides { justify-content: space-between; }
     .options { grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 3vw, 3rem); }
   }
   @media print {
-    .download, .guides { display: none; }
+    .download, .guides, .jumps, .topics { display: none; }
     .tasks, .methods { padding-block: .625rem; }
     .methods { break-inside: avoid; background: white; }
     h1 { font-size: 24pt; }

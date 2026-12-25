@@ -1,17 +1,22 @@
 import { attributionAliases, available, caregiverHistoryAliases, productFacts, type Capability } from './productFacts';
-import { comparisons, offers, rivals, type App, type Rival } from './competitorFacts';
+import { checked, comparisons, offers, rivals, type App, type Rival } from './competitorFacts';
 
 export const apps: App[] = ['nubo', ...rivals];
 export const appName = (app: App) => app === 'nubo' ? 'Nubo' : comparisons[app].name;
 
-export const reviewed = '2026-12-22';
+export const reviewed = checked;
 export const comparisonHeading = 'Best baby tracker apps for 2027';
-export const recommendation = 'Nubo is our pick for families who want to share a baby log for free.';
+export const recommendation = 'We’d choose Nubo for free sharing with separate logins and Huckleberry Premium for a sleep plan tailored by experts.';
 export const privacyDefinitions = '“Private logs” means you can keep entries on one phone without cloud sync. In Nubo, private pumping requires sign-in. Private nursing lets the profile owner hide time per side from selected caregivers for sessions logged by others. Total time stays visible.';
 
 export const paidPlans = {
   nubo: { name: 'Plus', monthly: offers.nubo.monthly, yearly: offers.nubo.yearly, lifetime: `${offers.nubo.remote} (with Remote)` },
-  huckleberry: { name: 'Premium', monthly: offers.huckleberry.monthly.premium, yearly: offers.huckleberry.yearly.premium, lifetime: null },
+  huckleberry: {
+    name: ['Plus', 'Premium'],
+    monthly: [offers.huckleberry.monthly.plus, offers.huckleberry.monthly.premium],
+    yearly: [offers.huckleberry.yearly.plus, offers.huckleberry.yearly.premium],
+    lifetime: null,
+  },
   nara: { name: 'Family', monthly: offers.nara.monthly, yearly: null, lifetime: offers.nara.lifetime },
   nighp: { name: 'Plus', monthly: offers.nighp.monthly, yearly: offers.nighp.yearly, lifetime: null },
 } as const;
@@ -78,7 +83,7 @@ export const groups: Group[] = [
       row('Shared baby log', 'sync', 'free', 'paid', 'free', { aliases: 'family sharing caregiver sync household' }),
       row('Natural-language voice logging', 'voice', 'paid', 'unavailable', 'listed', { aliases: 'AI voice logging voice to log speech' }),
       row('Apple Watch logging', 'watch', 'paid', 'paid', 'paid', { anchor: 'watch', aliases: 'smartwatch watchOS wrist tracker' }),
-      row('Personalized nap and bedtime predictions (Sleep Forecasts)', 'forecasts', 'paid', 'unlisted', 'paid', { anchor: 'timing', aliases: 'next sleep nap estimates bedtime estimates nap predictor bedtime predictor wind down SweetSpot forecast' }),
+      row('Personalized sleep predictions for naps and bedtime (Sleep Forecasts)', 'forecasts', 'paid', 'unlisted', 'paid', { anchor: 'timing', aliases: 'next sleep nap estimates bedtime estimates nap predictor bedtime predictor wind down SweetSpot forecast' }),
       row('Home Screen widgets', 'widgets', 'paid', 'paid', 'free'),
       row('Ad-free logging', 'logging', 'free', 'paid', 'paid'),
       row('Offline logging', 'offline', 'free', 'unavailable', 'free'),
@@ -142,8 +147,8 @@ export const groups: Group[] = [
   {
     id: 'privacy', title: 'Privacy',
     features: [
-      row('Private pumping', 'pumping', 'unavailable', 'unavailable', 'unavailable', { aliases: 'with sign in separate pumping records' }),
-      row('Per-caregiver nursing privacy controls', 'nursing', 'unavailable', 'unavailable', 'unavailable', { aliases: 'private nursing hide nursing time per side by caregiver' }),
+      row('Private pumping', 'pumping', 'unknown', 'unavailable', 'unknown', { aliases: 'with sign in separate pumping records' }),
+      row('Per-caregiver nursing privacy controls', 'nursing', 'unknown', 'unknown', 'unknown', { aliases: 'private nursing hide nursing time per side by caregiver' }),
       row('Account-free logging', 'logging', 'unavailable', 'unavailable', 'free', { aliases: 'logging without an account no sign in' }),
       row('Private logs on your phone', 'logging', 'unavailable', 'unlisted', 'free', { aliases: 'local only on device without cloud sync' }),
       row('Encrypt activity entries before caregiver sync', 'sync', 'unavailable', 'unavailable', 'unavailable', { aliases: 'encrypted sharing privacy' }),
@@ -203,8 +208,8 @@ export const groups: Group[] = [
       row('Multi-activity timeline chart', 'paid', 'free', 'paid', 'free', { aliases: 'Daily Rhythm combined overlay timeline multiple events' }),
       row('Personalized Insights', 'noticedMonday', 'paid', 'unlisted', 'unknown', { anchor: 'noticed-mondays', aliases: 'Nubo Noticed personalized routine insights all week' }),
       row('Automatic note titles and tags', 'observationTags', 'unlisted', 'unlisted', 'unlisted'),
-      row('Ask AI about your baby’s logged history', 'askNubo', 'paid', 'unlisted', 'unlisted',
-        { anchor: 'ask-nubo', aliases: 'Ask Nubo beta AI baby assistant chatbot questions about baby logs Berry' }),
+      row('Conversational AI about your baby’s logs', 'askNubo', 'paid', 'unlisted', 'unlisted',
+        { anchor: 'ask-nubo', aliases: 'Ask Nubo beta AI baby assistant chatbot questions about baby logs Berry ask AI about your baby’s logged history' }),
       row('Offline AI answers about your baby’s logs', 'askNubo', 'unknown', 'unlisted', 'unlisted',
         { anchor: 'offline-ai', aliases: 'Ask Nubo beta AI baby assistant chatbot questions on device private' }),
       row('Freeform AI parenting advice', 'unavailable', 'paid', 'unlisted', 'unlisted', { aliases: 'AI parenting chat chatbot guidance Berry' }),

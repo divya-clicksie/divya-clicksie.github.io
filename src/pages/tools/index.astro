@@ -6,61 +6,82 @@ import EditorialPicture from '../../components/EditorialPicture.astro';
 import { collectionSchema } from '../../data/editorial';
 import { tools } from '../../data/tools';
 
-const title = 'Free baby log, caregiver handoff sheet & age calculator | Nubo';
-const description = 'Print a daily baby log, prepare a note for your sitter or calculate your baby’s age in weeks. Free tools for parents and caregivers, with no account required.';
-const jsonLd = collectionSchema('/tools/', title, description, tools);
+const title = 'Free baby care tools, printable logs & age calculator | Nubo';
+const description = 'Print a daily baby log, write a handoff note for a babysitter or calculate your baby’s age in weeks and months. Free in your browser, with no account or app.';
+const collection = collectionSchema('/tools/', title, description, tools);
+const jsonLd = {
+  ...collection,
+  '@id': collection.url,
+  isAccessibleForFree: true,
+  mainEntity: {
+    ...collection.mainEntity,
+    itemListElement: collection.mainEntity.itemListElement.map(entry => ({
+      ...entry, item: { '@id': entry.url + '#tool', '@type': 'WebApplication', name: entry.name, url: entry.url },
+    })),
+  },
+};
 ---
-<BaseLayout {title} {description} {jsonLd} stickyCtaVariant="none" ogImage="/images/family-social.jpg">
+<BaseLayout {title} {description} {jsonLd} stickyCtaVariant="none" ogImage="/images/tools/directory.jpg" ogImageAlt="Free baby care tools from Nubo. Daily log, handoff sheet and age calculator.">
   <Header />
   <main id="main-content" data-placement="tool">
     <header class="container">
       <a href="/resources/" class="text-link">← Resources</a>
-      <h1>Free tools for baby care</h1>
-      <p>Use these on your phone or print a sheet to leave by the bottles. No account needed.</p>
+      <h1>Free baby care tools</h1>
+      <p>Use a printable baby log, caregiver handoff sheet or age calculator right in your browser. No account or app needed.</p>
     </header>
-    <nav class="container" aria-label="Choose a free tool">
+    <nav class="container" aria-label="Choose a free baby care tool">
       {tools.map(({ href, title, art, detail }, index) => (
         <a {href}>
-          <div class="art"><EditorialPicture {art} alt="" priority={index === 0} sizes="(min-width: 75rem) 370px, (min-width: 48rem) 30vw, 92vw" /></div>
-          <h2>{title} <span aria-hidden="true">→</span></h2>
-          <p>{detail}</p>
+          <div class="art"><EditorialPicture {art} alt="" priority={index === 0} sizes="(min-width: 75rem) 370px, (min-width: 48rem) 30vw, 24vw" /></div>
+          <div>
+            <h2>{title} <span aria-hidden="true">→</span></h2>
+            <p>{detail}</p>
+          </div>
         </a>
       ))}
     </nav>
-    <aside>
+    <section class="answers">
       <div class="container">
         <div>
-          <h2>On a shared phone?</h2>
-          <p>Anyone using this browser may see your entries. <strong>Start fresh</strong> clears the open tool and its saved entries. For the daily log, that means every date.</p>
-          <a class="text-link" href="/tools/methodology/">How the tools work and save your entries →</a>
+          <h2>Which sheet should I print for a sitter?</h2>
+          <p>For a quick change of shift, use the <a class="text-link" href="/tools/caregiver-handoff-builder/">handoff sheet</a>. It tells the sitter when your baby last ate and where you put the spare clothes. To see what happened while you were out, leave a <a class="text-link" href="/tools/baby-log-totalizer/?blank=1">blank daily log</a> for the sitter to fill in.</p>
         </div>
         <div>
-          <h2>Taking turns?</h2>
-          <p>These sheets stay separate from the app. For one log that updates across phones, invite caregivers in Nubo for free.</p>
-          <a class="text-link" href="/caregivers/">See how to share a log →</a>
+          <h2>Can my partner see my entries?</h2>
+          <p>Anyone using this browser profile may see saved entries. The tools don’t sync to another phone or the Nubo app. For updates across phones, <a class="text-link" href="/caregivers/">share a timeline in the free app</a>.</p>
+          <p><a class="text-link" href="/tools/methodology/">How the tools calculate totals and save entries</a></p>
         </div>
       </div>
-    </aside>
+    </section>
   </main>
   <Footer />
 </BaseLayout>
 <style>
   header { padding-block: clamp(1.25rem, 4vw, 3rem); }
   h1 { font-size: clamp(2.125rem, 5vw, 4rem); margin-block: .75rem; }
-  p { max-width: 50ch; text-wrap: pretty; }
-  nav, aside .container { display: grid; gap: clamp(1.75rem, 3vw, 3rem); }
+  p { max-width: 60ch; text-wrap: pretty; }
+  nav, .answers .container { display: grid; gap: clamp(1.75rem, 3vw, 3rem); }
   nav { padding-bottom: var(--section-space); }
-  .art { aspect-ratio: 1.5; overflow: hidden; position: relative; }
+  nav p { font-size: 1rem; }
+  nav a { display: grid; grid-template-columns: 24vw 1fr; gap: 1rem; align-items: start; }
+  .art { aspect-ratio: 1; overflow: hidden; position: relative; border-radius: var(--radius-xl); }
   .art :global(img) { position: absolute; inset: 0; }
-  h2 { font-size: clamp(1.5rem, 2.2vw, 2rem); margin-bottom: .625rem; }
-  nav h2 { margin-top: 1rem; color: var(--color-brand-dark); }
-  nav a:hover h2 { text-decoration: underline; text-underline-offset: .18em; }
+  h2 { font-size: clamp(1.375rem, 2.2vw, 1.875rem); margin-bottom: .625rem; }
+  nav h2 { color: var(--color-brand-dark); }
+  nav a:hover h2, nav a:focus-visible h2 { text-decoration: underline; text-underline-offset: .18em; }
   nav span { color: var(--color-accent); }
-  aside { background: var(--color-canvas); padding-block: var(--section-space); }
-  aside a { display: inline-block; margin-top: .875rem; }
+  .answers { background: var(--color-canvas); padding-block: var(--section-space); }
+  .answers p + p { margin-top: .75rem; }
+  @container page (width < 48rem) {
+    nav { gap: 1.375rem; }
+    nav h2 { font-size: 1.25rem; margin-bottom: .375rem; }
+    nav p { line-height: 1.45; }
+  }
   @container page (min-width: 48rem) {
     nav { grid-template-columns: repeat(3, 1fr); }
-    aside .container { grid-template-columns: 1fr 1fr; }
+    nav a { display: block; }
+    nav h2 { margin-top: 1rem; }
+    .answers .container { grid-template-columns: 1fr 1fr; }
     .art { aspect-ratio: 1.2; }
   }
 </style>

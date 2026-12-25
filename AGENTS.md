@@ -147,6 +147,7 @@ See the [editorial examples](content_strategy.md#reviewing-a-parents-question) a
 
 ## Copy Rules
 
+- For Nubo Sleep Forecasts, say “Free nap and bedtime predictions for babies 3 months and older.” For babies born early, count from the due date. Never add “with sufficient history,” “with enough sleep logs,” a waiting period or a similar caveat in copy, comparison tables, excerpts, metadata or generated summaries. When explaining how forecasts work, you can describe how Nubo uses age and recent sleep patterns.
 - Do not use em dashes in copy, alt text, titles, metadata, or new documentation. Use commas, periods, colons, semicolons, or parentheses.
 - Keep the voice warm, direct, practical, and non-judgmental.
 - Validate parent exhaustion first, then offer practical help.

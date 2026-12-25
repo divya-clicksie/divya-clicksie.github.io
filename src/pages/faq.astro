@@ -5,7 +5,7 @@ import Footer from '../components/Footer.astro';
 import StoreLinks from '../components/StoreLinks.astro';
 import { amazonURL, links } from '../data/destinations';
 import {
-  automaticBackups, backupLimit, backupStatus, caregiverRejoin, onDevice, hasForecasts, forecastsQualifier, hasNursingControls, nursingQualifier, hasPlusSharing,
+  automaticBackups, backupLimit, backupStatus, caregiverDelivery, caregiverRecovery, caregiverRejoin, onDevice, hasForecasts, forecastsQualifier, hasNursingControls, nursingQualifier, hasPlusSharing,
   pumpingQualifier, productFacts, hasImprints, imprintsQualifier, hasHuckleberryImport, huckleberryQualifier,
 } from '../data/productFacts';
 
@@ -85,11 +85,11 @@ const groups: FAQGroup[] = [
       },
       {
         q: 'Do both phones need to be online at the same time?',
-        a: 'No. You can log a feed offline. Nubo saves it on your phone and sends the update when you reconnect. Your partner’s phone can pick it up later, when it’s back online.',
+        a: `No. ${caregiverDelivery} If you log a feed offline, Nubo saves it on your phone and sends it when you reconnect.`,
       },
       {
         q: 'What if our shared logs don’t match?',
-        a: 'Your phones can check with each other for missed updates and get back in sync automatically. If you correct a bottle from 2 oz to 3 oz, you only need to make that edit once.',
+        a: [caregiverRecovery, 'For example, if you correct a bottle from 2 oz to 3 oz, you only need to make that edit once.'],
       },
       {
         q: 'Does Nubo record who last added, edited or deleted an entry?',

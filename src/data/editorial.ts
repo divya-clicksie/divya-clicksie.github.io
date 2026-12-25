@@ -1,6 +1,6 @@
 import type { CollectionEntry } from 'astro:content';
 import type { EditorialArt } from './editorialMedia';
-import { forecastMinimumAge, forecastsQualifier, hasForecasts, pumpingQualifier } from './productFacts';
+import { forecastAgeNote, forecastMinimumAge, forecastsQualifier, hasForecasts, onDevice, pumpingQualifier } from './productFacts';
 
 export type Post = CollectionEntry<'blog'>;
 export type Guide = CollectionEntry<'guides'>;
@@ -83,7 +83,7 @@ export const topics: Record<Category, Topic> = {
     question: 'What can a photo of a log reveal?',
     example: 'Before texting a screenshot of the last bottle, check the name at the top and any notes below it. If your sitter only needs the time and amount, a short message may be enough. A copy saved on another phone can stay there after sharing ends.',
     shortcuts: [
-      ['Follow a Nubo entry from phone to backup', '/blog/privacy/nubo-privacy-architecture/'],
+      ['Why Nubo keeps your history on your phones', '/blog/privacy/nubo-privacy-architecture/'],
       ['Set an end time for a sitter’s access', '/caregivers/#temporary-caregiver-access'],
     ],
     lead: 'pumping-tracker-private-data',
@@ -132,6 +132,19 @@ export function postData(post: Post): Post['data'] {
       excerpt: `${post.data.excerpt || post.data.description} ${access}`,
     };
   }
+  if (hasForecasts && post.slug === 'free-huckleberry-alternative') {
+    return {
+      ...post.data,
+      excerpt: `For a six-month-old, Nubo includes nap predictions${onDevice(forecastsQualifier)} and English voice logging for $0 a year. Keep Huckleberry Plus if you use its full-day schedule.`,
+    };
+  }
+  if (hasForecasts && post.slug === 'best-free-baby-sleep-tracker-apps') {
+    return {
+      ...post.data,
+      description: 'Compare Nubo’s free nap and wind-down estimates with Sofi, Miara and Huckleberry. See when predictions start and which sleep tools cost extra.',
+      excerpt: `Nubo offers free nap and wind-down estimates ${forecastsQualifier || 'on iPhone and Android'} for babies ${forecastMinimumAge}. ${forecastAgeNote}`,
+    };
+  }
   if (!hasForecasts || post.slug !== 'why-nubo-does-not-predict-your-baby') return post.data;
   return {
     ...post.data,
@@ -149,6 +162,11 @@ const portraits: Partial<Record<string, EditorialArt>> = {
   'baby-tracking-for-grandparents': 'handoff',
   'best-baby-shower-gifts-for-new-parents': 'laugh-socks',
   'best-baby-tracker-for-nanny-grandparents': 'share-unlimited',
+  'baby-tracker-apps-with-voice-logging': 'voice-mic',
+  'best-free-baby-sleep-tracker-apps': 'sleep-signal',
+  'best-free-baby-tracker-apps': 'bag',
+  'best-private-baby-tracker-apps': 'privacy-hands',
+  'best-shared-baby-tracker-apps': 'why-life-pillars',
   'catch-up-baby-logging-after-the-fact': 'tap-thumb',
   'cluster-feeding-what-it-is': 'nursing-secret',
   'co-parenting-newborn-tracking': 'caregivers-newborn',
