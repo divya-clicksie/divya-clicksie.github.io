@@ -1674,6 +1674,8 @@ These are natural minis (500-700 words). Interleave between full posts for publi
 
 [2026-12-24] REVISED LOCALLY. Simplified the [privacy comparison](src/content/blog/best-private-baby-tracker-apps.mdx) to show where shared history lives and how two people can share for free. Highlighted Nubo for that combination and retained the Vaava recommendation for local Wi-Fi. Verified the four rows fit without horizontal scrolling down to 320 px. Build, site checks and all 39 Node tests passed.
 
+[2026-12-24] REVISED LOCALLY. Updated the [vaccine tracker article](src/content/blog/vaccine-tracker-immunization-record.mdx), app feature list and FAQ to explain how families can log childhood vaccines used worldwide. Nubo provides a personal history without vaccination schedules. Verified search by name or code and custom names in the iOS and Android apps’ source code. Build, site checks, 39 Node tests and desktop and mobile browser checks passed. No deployment.
+
 ---
 
 ## Summary Tracker

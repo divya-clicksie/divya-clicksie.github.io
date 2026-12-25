@@ -37,6 +37,8 @@ test('parent vocabulary reaches the relevant entries', () => {
     preemie: 'fenton-growth-charts',
     fever: 'temperature',
     shots: 'vaccines',
+    'worldwide vaccine catalog': 'vaccines',
+    'pediatric vaccines': 'vaccines',
     nanny: 'temporary-caregiver-access',
     grandma: 'shared-timers',
     doctor: 'doctor-reports',

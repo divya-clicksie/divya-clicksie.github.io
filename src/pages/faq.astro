@@ -70,11 +70,16 @@ const groups: FAQGroup[] = [
         a: 'Yes. Choose Pause today or hide forecasts for this baby on your phone. You can still use sleep timers and log sleep.',
       }] : []),
       {
+        id: 'vaccines',
+        q: 'Can I log vaccines my child received in another country?',
+        a: 'Yes. Nubo’s free vaccine log includes childhood vaccines used worldwide. If your family moves, you can keep recording doses in the same history. Nubo doesn’t provide vaccination schedules for any country or tell you when the next dose is due.',
+      },
+      {
         q: 'Can Nubo answer medical questions?',
         a: 'Nubo is for recording and reviewing daily routines. It isn’t a medical device or a source of medical advice. Take questions about your baby’s health to a qualified healthcare professional.',
       },
     ],
-    related: [['Tap example', links.quickLog], ['Voice example', links.voice], ['Sleep tracking', links.sleep], [hasForecasts ? 'How Sleep Forecasts work' : 'Reading sleep history', links.sleepGuide], ['Alexa setup', '/alexa/']],
+    related: [['Tap example', links.quickLog], ['Voice example', links.voice], ['Sleep tracking', links.sleep], [hasForecasts ? 'How Sleep Forecasts work' : 'Reading sleep history', links.sleepGuide], ['How to log a vaccine', '/blog/product/vaccine-tracker-immunization-record/#how-to-add-a-vaccine-to-nubo'], ['Alexa setup', '/alexa/']],
   },
   {
     id: 'sharing', label: 'Caregivers', heading: 'Caregivers and privacy',

@@ -178,7 +178,7 @@ const topics: Topic[] = [
         link: ['Explore the allergen introduction guide', '/blog/feeding/baby-allergen-introduction-tracker/'],
       },
       {
-        key: 'vaccines', id: 'vaccines', title: 'Vaccine and immunization record', aliases: 'shots immunizations vaccinations doctor pediatrician vaccine log',
+        key: 'vaccines', id: 'vaccines', title: 'Vaccine and immunization record', aliases: 'shots immunizations vaccinations doctor pediatrician vaccine log pediatric international catalog',
         description: productFacts.vaccines.benefit + ' ' + productFacts.vaccines.caveat,
         link: ['Keep a vaccine log', '/blog/product/vaccine-tracker-immunization-record/'],
       },
