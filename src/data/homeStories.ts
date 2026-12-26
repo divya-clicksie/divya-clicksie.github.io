@@ -81,7 +81,7 @@ export const homeStories = [
     label: 'Nubo Intelligence',
     icon: 'sparkles',
     title: 'What can a few logs tell you?',
-    intro: 'Tell Nubo about a busy morning. Over time, your logs can help you spot changes in feeds and naps.',
+    intro: 'Catch up by voice after a busy morning. Your phone turns your words into entries and looks for changes in your baby’s routine.',
     chapters: [
       chapter('How Nubo makes sense of your entries', 'voice-newborn', 'voice-mic', 'why-life-signature'),
       chapter('What Nubo can estimate or compare', hasForecasts ? 'yawn' : 'rhythm', 'growth-door', 'notice-look', 'advanced'),

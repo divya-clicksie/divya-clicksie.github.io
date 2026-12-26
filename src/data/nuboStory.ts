@@ -1,4 +1,4 @@
-import { forecastMinimumAge, hasForecasts } from './productFacts';
+import { forecastMinimumAge, hasForecasts, privateIntelligence } from './productFacts';
 
 export const founderQuote = '“My husband and I were already exhausted. Every baby tracker we tried felt like another job. We just wanted an easier way to take care of our baby together.”';
 export const founderCredit = 'Divya, mom, engineer and founder of Nubo';
@@ -16,8 +16,8 @@ export const designPrinciples = [
     link: 'How we design for tired parents',
   },
   {
-    title: 'Remarkably intelligent',
-    description: `Bring useful information to the surface when parents need it. Nubo Noticed highlights changes in recorded routines${hasForecasts ? `, and Sleep Forecasts estimates the next nap or bedtime for babies ${forecastMinimumAge}` : ''}. Parents can plan their day without having to compare logs and charts themselves.`,
+    title: privateIntelligence,
+    description: `How much formula did your baby drink overnight? Ask Nubo (free beta) adds up the amounts you logged right on your phone, even offline. Nubo Intelligence also helps you catch up by voice and spot changes in routines with Nubo Noticed.${hasForecasts ? ` Sleep Forecasts offers free nap and bedtime predictions for babies ${forecastMinimumAge}.` : ''}`,
     href: '/blog/product/nubo-intelligence/',
     link: 'Explore Nubo Intelligence',
   },

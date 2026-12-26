@@ -25,9 +25,10 @@ Nubo’s design philosophy is to give tired parents a second memory. Before publ
 | Parent’s question | What the article should explain |
 | --- | --- |
 | Can I start now? | Free daily logging without a Nubo Remote. One phone can start without signing in. Use a specific example such as a 3 oz bottle, a nap or a diaper. |
-| How do I catch up? | Quick Log, manual entry or English in-app voice with review before saving. Voice processing runs on the phone. Saved entries can include a transcript that syncs or backs up. Alexa is a separate connected service with Nubo Plus and Amazon account linking. |
+| How do I catch up? | Quick Log, manual entry or English in-app voice with review before saving. Voice processing runs on the phone. Saved entries can include a transcript that syncs or backs up. With Nubo Plus and a linked account, Alexa transcribes speech and sends the text to Nubo. Nubo’s servers interpret the request and send a reply for Alexa to read aloud or display. |
 | Can someone else see the last feed? | Unlimited caregiver sync is free. Use separate sign-ins, approval and a shared baby profile. Entries can be logged offline. The phones need to connect and sync before another person sees an update. |
 | What stays private? | Keep the signed-in parent’s free pumping record distinct from a bottle the baby drank. Use the platform qualifier. Explain exactly which records can sync or appear in a view. Avoid guarantees that nothing leaves a phone. |
+| What does Private intelligence mean? | Use Private intelligence for the brand promise and Nubo Intelligence for the feature name. Show how the phone processes speech or compares logs. Explain what can sync after saving and who processes Alexa requests. Use cloud-connected intelligence only for specific features with documented cloud processing. |
 | What changes with Plus? | Make the free and paid boundaries explicit where the decision depends on them. Reminders and CSV export are free. Auto Reminders, Midnight Ember and iPhone Live Activities require Plus. Receiving a message and sending one have different access rules. Check owner permissions for Care Vault. |
 | Is there a trial? | Check the eligibility rules for the app Preview. A one-time 14-day Preview for an eligible born profile or confirmed arrival ends without starting a charge. A subscription is a separate purchase managed in the buyer’s store. |
 | Can I log from my wrist? | A compatible Apple Watch paired with an iPhone supports free logging. Keep Watch separate from Lock Screen controls and Alexa. |
@@ -1681,6 +1682,10 @@ These are natural minis (500-700 words). Interleave between full posts for publi
 [2026-12-25] REVISED LOCALLY. Expanded the [private baby tracker comparison](src/content/blog/best-private-baby-tracker-apps.mdx) to 33 questions across five apps. The [comparison data](src/data/privacyComparison.ts) links each app’s sources and distinguishes local logs, encrypted delivery, server storage, caregiver permissions, AI use and deletion.
 
 [2026-12-25] REVISED LOCALLY. Added a [symbol comparison](src/data/privacyOverview.ts) with numbered footnotes above the [detailed privacy comparison](src/content/blog/best-private-baby-tracker-apps.mdx). Removed the question about reading server copies from the 32 remaining topics.
+
+[2026-12-25] REVISED LOCALLY. Introduced Private intelligence on the [privacy page](src/pages/privacy.astro), in the [Nubo Intelligence guide](src/content/blog/nubo-intelligence.mdx) and across the site. Updated the [privacy comparison](src/content/blog/best-private-baby-tracker-apps.mdx) with feature-specific processing examples. Reviewed [Vaava’s privacy policy](https://vaava.app/privacy/), [Miara’s privacy policy](https://getmiara.com/privacy), [Pebbi’s privacy policy](https://pebbi.co/privacy) and [Huckleberry’s offline guide](https://huckleberry.zendesk.com/hc/en-us/articles/4499354970643-Can-I-use-the-app-offline). Vaava’s offline chat availability remains unverified.
+
+[2026-12-25] REVISED LOCALLY. Clarified Alexa transcription, Nubo’s handling of the request and Alexa’s delivery of the reply in the [setup guide](src/pages/alexa.astro), [privacy policy](src/pages/privacy-policy.astro), [voice comparison](src/content/blog/baby-tracker-apps-with-voice-logging.mdx) and related product copy.
 
 ---
 

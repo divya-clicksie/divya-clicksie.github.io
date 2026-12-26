@@ -133,8 +133,8 @@ export const privacyOverview: Record<PrivacyFeature, PrivacyRow> = {
   },
   ai: {
     label: 'Ask AI about your baby’s log offline',
-    plans: plans('askNubo', 'unlisted', 'unavailable', 'unavailable', 'unavailable'),
-    note: 'Ask Nubo (beta) can answer “How much formula did she drink in the last 24 hours?” offline. Huckleberry’s offline guide lists logging and reports but doesn’t mention Berry. Vaava and Miara use online services. Pebbi uses no AI.',
+    plans: plans('askNubo', 'unlisted', 'unknown', 'unavailable', 'unavailable'),
+    note: 'Ask Nubo (beta) can answer “How much formula did she drink in the last 24 hours?” offline. Huckleberry’s offline guide lists logging and reports but doesn’t mention Berry. Vaava’s cloud AI needs internet. On eligible iPhones, its Apple option can use on-device processing or Private Cloud Compute. Miara’s connected assistants use online services. Pebbi uses no AI.',
   },
   training: {
     label: 'Keep your baby’s log out of AI training',

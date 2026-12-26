@@ -22,6 +22,8 @@ const iphone: Verification = { ios: 'listed', android: 'unsupported' };
 export const forecastMinimumAge = '3 months and older';
 export const forecastAgeNote = 'For babies born early, forecasts start three months after the due date.';
 export const productFactsReviewed = '2026-12-23';
+export const privateIntelligence = 'Private intelligence';
+export const askNuboPrivacy = 'Your question, the records used and the answer stay on your phone whether you’re online or offline.';
 export const aiTrainingPolicy = 'We do not use your baby’s data or your interactions with Nubo to train AI models. This includes what you say during voice logging, saved transcripts, notes you write and questions you ask Nubo.';
 export const attributionAliases = 'individual caregiver tracking caregiver activity attribution who logged an event who last added edited deleted a log entry show hide caregiver names who can see who logged an entry';
 export const caregiverHistoryAliases = 'log-only caregiver role logging only limited history access sitter babysitter nanny without full prior history';
@@ -105,13 +107,13 @@ export const productFacts = {
     'Requires a compatible Apple Watch paired with an iPhone.', 'US App Store compatibility and release notes', iphone),
   voice: feature('In-app voice logging', 'Say what happened in English, review the entry and save it.', 'Free',
     'Voice processing runs on your phone. Saved records can sync when connected.', 'Voice logging access policy and US store descriptions', both),
-  askNubo: feature('Ask Nubo', 'Ask Nubo and in-app voice logging both work offline and respond almost instantly. Your phone does all the processing without waiting for a server. No data goes to Nubo’s servers or external AI providers to answer your questions.', 'Free',
+  askNubo: feature('Ask Nubo', askNuboPrivacy, 'Free',
     'Available in beta', 'Ask Nubo beta on iPhone and Android', released),
   siri: feature('Siri', 'Siri uses a separate access check from the in-app microphone.', 'Plus',
     'An access check alone does not establish a public Siri entry point.', 'Voice logging access policy',
     { ios: 'unconfirmed', android: 'unsupported' }),
-  alexa: feature('Alexa', 'Log through the Nubo skill on an Alexa device.', 'Plus',
-    'Link your account and stay connected. Alexa uses Amazon’s service.', 'Skill setup and Plus feature checks', released),
+  alexa: feature('Alexa', 'Alexa transcribes what you say and sends the text to Nubo. Nubo’s servers interpret your request and log the event or answer your question. Alexa reads Nubo’s reply aloud or displays it on screen.', 'Plus',
+    'You need a linked Nubo account and an internet connection.', 'Skill setup and Plus feature checks', released),
   forecasts: feature('Sleep Forecasts', `Nubo offers free sleep predictions for babies ${forecastMinimumAge}. Sleep Forecasts use your baby’s age and recent sleep history to estimate when your baby might fall asleep and when to start winding down.`, 'Free',
     forecastAgeNote, 'Sleep Forecasts eligibility',
     released),

@@ -1,5 +1,5 @@
 import { alexaURL, amazonURL, appStoreURL, phoneRequirements, playStoreURL, prices } from './destinations';
-import { hasForecasts, hasImprints, imprintsQualifier, productFacts, productFactsReviewed } from './productFacts';
+import { hasForecasts, hasImprints, imprintsQualifier, privateIntelligence, productFacts, productFactsReviewed } from './productFacts';
 import { privateStorage } from './nuboStory';
 
 export const mediaContact = 'support@clicksie.io';
@@ -17,6 +17,8 @@ export const facts = [
   { label: 'Nubo Plus', value: `Optional subscription. The US App Store lists ${prices.ios.monthly}/month or ${prices.ios.yearly}/year. Includes reminders, advanced views and Alexa.`, href: '/pricing/', link: 'Plan details' },
   { label: 'Nubo Remote', value: `Physical buttons for feeds, nursing, sleep and diapers. Stores events offline and syncs to a nearby paired phone over Bluetooth. Listed at $${prices.remote.amazon} on Amazon US. Each paired phone keeps Plus by reconnecting at least once every 30 days.`, href: '/device/', link: 'Remote details' },
   { label: 'Privacy', value: privateStorage, href: '/privacy/', link: 'Privacy details' },
+  { label: privateIntelligence, value: 'Nubo Intelligence processes English voice entries and compares routine logs on the phone. Ask Nubo (free beta) answers questions about logged care offline. Saved transcripts can sync with caregivers.', href: '/privacy/#private-intelligence', link: 'What stays on your phone' },
+  { label: 'Alexa', value: productFacts.alexa.benefit, href: '/alexa/', link: 'Alexa skill' },
   ...(hasImprints ? [{ label: 'Nubo Imprints', value: `Turns eligible baby logs into keepsake artwork${imprintsQualifier ? ` ${imprintsQualifier}` : ''}. Original artwork for the latest eligible period is free. Plus offers personalization and print-ready PDF export.`, href: '/imprints/', link: 'Imprints gallery' }] : []),
 ];
 

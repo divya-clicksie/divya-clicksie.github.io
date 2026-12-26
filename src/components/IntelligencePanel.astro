@@ -1,7 +1,7 @@
 ---
 import IntelligenceTag from './IntelligenceTag.astro';
 import { links } from '../data/destinations';
-import { forecastMinimumAge, forecastsQualifier, hasForecasts, hasMondayNoticed, onDevice } from '../data/productFacts';
+import { askNuboPrivacy, forecastMinimumAge, forecastsQualifier, hasForecasts, hasMondayNoticed, onDevice, privateIntelligence } from '../data/productFacts';
 ---
 
 <dialog id="intelligence-panel" aria-labelledby="intelligence-title">
@@ -16,9 +16,14 @@ import { forecastMinimumAge, forecastsQualifier, hasForecasts, hasMondayNoticed,
     </form>
   </div>
   <div class="examples">
+    <p class="promise">{privateIntelligence} on your phone</p>
     <dl>
+      <dt>Ask Nubo <span>Free beta</span></dt>
+      <dd>“How much formula did she drink in the last 24 hours?” Ask Nubo adds up the formula you logged, even in mixed bottles. {askNuboPrivacy}</dd>
+      <dt>Spot changes in routines</dt>
+      <dd>With enough logs, Nubo Noticed can show how daily bottle totals have changed. {hasMondayNoticed ? 'Read available observations free on Mondays or any day with Nubo Plus.' : 'Read available observations with Nubo Plus.'}</dd>
       <dt>Log by voice <span>Free</span></dt>
-      <dd>Say when your baby ate and mention a diaper change in the same breath. Review both entries before saving. English voice logging works offline on your phone.</dd>
+      <dd>Describe a feed and a diaper change in English. Your phone processes your words offline. Review both entries before saving. A saved transcript can sync with caregivers or go into a backup.</dd>
       {hasForecasts && (
         <>
           <dt>Plan the next nap or bedtime <span>Free</span></dt>
@@ -27,8 +32,6 @@ import { forecastMinimumAge, forecastsQualifier, hasForecasts, hasMondayNoticed,
       )}
       <dt>Fill in a bottle amount <span>Free</span></dt>
       <dd>Nubo suggests an amount based on recent bottles of the same kind. Adjust it to match what your baby drank.</dd>
-      <dt>Spot changes in routines</dt>
-      <dd>With enough logs, Nubo Noticed can show how daily bottle totals have changed. {hasMondayNoticed ? 'Read available observations free on Mondays or any day with Nubo Plus.' : 'Read available observations with Nubo Plus.'}</dd>
     </dl>
     <a class="text-link" href={links.intelligenceGuide}>How Nubo Intelligence works <span aria-hidden="true">→</span></a>
   </div>
@@ -92,6 +95,7 @@ import { forecastMinimumAge, forecastsQualifier, hasForecasts, hasMondayNoticed,
   button:hover { background: #ffffff30; }
   button:focus-visible { outline-color: white; box-shadow: none; }
   .examples { padding: 1.25rem var(--inset) .75rem; font-size: 1rem; line-height: 1.45; }
+  .promise { color: var(--color-brand-dark); font-weight: 700; margin-bottom: 1rem; }
   dt {
     display: flex;
     flex-wrap: wrap;
