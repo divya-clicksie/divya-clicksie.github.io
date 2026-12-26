@@ -33,9 +33,9 @@ const topics: Topic[] = [
         link: ['Compare days in Journal', '#journal'],
       },
       {
-        key: 'logging', id: 'timeline', title: 'Baby care timeline and daily log',
-        aliases: 'event history activity history chronological newborn log baby journal records',
-        description: 'See feeds, sleep, diaper changes, medicines, activities, growth and notes in chronological order. Look back at the individual entries to see how your baby’s day went.',
+        key: 'logging', id: 'timeline', title: 'Full logging history on your phone',
+        aliases: 'unlimited logging history no time limit old entries past logs baby care timeline daily log event history activity history chronological newborn log baby journal records',
+        description: 'Nubo saves your logs on your phone. You can read them for free all the way back to your first entry, even offline. To check how much your baby drank a month ago, open Journal, choose All logs and pick the date on the calendar.',
       },
       {
         key: 'quickLog', id: 'quick-log', title: 'Quick Log: One-tap logging and presets',
