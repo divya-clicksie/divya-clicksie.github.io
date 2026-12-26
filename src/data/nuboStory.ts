@@ -11,7 +11,7 @@ export const privateStorage = 'Nubo keeps no permanent copy of your baby’s rou
 export const designPrinciples = [
   {
     title: 'Beautifully simple',
-    description: 'Every interaction is designed to take as little time as possible. Log with a tap, catch up by voice or use the optional Remote while your phone stays dark. After sync, either parent can see at a glance when the last feed happened, how much the baby drank and how long ago it was, even across midnight.',
+    description: 'Every interaction is designed to take as little time as possible. Log with a tap, catch up by voice or use the optional Remote while your phone stays dark. Either parent can see at a glance when the last feed happened, how much the baby drank and how long ago it was, even across midnight.',
     href: '/blog/product/designing-a-second-memory-for-tired-parents/',
     link: 'How we design for tired parents',
   },

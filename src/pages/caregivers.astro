@@ -107,11 +107,11 @@ const syncedBottle = { ...media['handoff-partner'], alt: 'On Grandma’s Android
           ) : (
             <>
               <h2>Which feeds are shared?</h2>
-              <p>Nursing and bottle feeds are part of your baby’s timeline. Invited caregivers can see shared entries after sync, including any notes you add to a feed.</p>
+              <p>Nursing and bottle feeds are part of your baby’s timeline. Invited caregivers can see shared entries, including any notes you add to a feed.</p>
             </>
           )}
-          <p>Sign in{onDevice(pumpingQualifier)} to <a href="/exclusive-pumping/">track pumping privately</a> for free. If you pump 4&nbsp;oz and your baby drinks 3&nbsp;oz, log the bottle separately. Your sitter sees the 3&nbsp;oz bottle after sync.</p>
-          <p>You can remove someone at any time in <strong>Caregivers</strong>. Updates stop after sync. Copies they saved separately can remain.</p>
+          <p>Sign in{onDevice(pumpingQualifier)} to <a href="/exclusive-pumping/">track pumping privately</a> for free. If you pump 4&nbsp;oz and your baby drinks 3&nbsp;oz, log the bottle separately. Your sitter sees the 3&nbsp;oz bottle.</p>
+          <p>You can remove someone at any time in <strong>Caregivers</strong>. Once the change syncs, that caregiver stops receiving updates. They may still have copies they saved separately.</p>
         </div>
         {nursingPlatforms.includes('ios') ? (
           <figure class="nursing">

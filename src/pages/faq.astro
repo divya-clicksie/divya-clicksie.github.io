@@ -126,7 +126,7 @@ const groups: FAQGroup[] = [
       },
       {
         q: 'Can someone else log a bottle without seeing my pumping history?',
-        a: `Yes. Sign in${onDevice(pumpingQualifier)} to track pumping privately for free. Your partner can use their own account to log a 3 oz bottle of pumped milk. Caregivers see the bottle after sync. Your 4 oz pump session stays private, even if a caregiver has Plus.`,
+        a: `Yes. Sign in${onDevice(pumpingQualifier)} to track pumping privately for free. Your partner can use their own account to log a 3 oz bottle of pumped milk. Caregivers see the bottle. Your 4 oz pump session stays private, even if a caregiver has Plus.`,
       },
       {
         q: 'How do I stop sharing with someone?',
@@ -145,7 +145,7 @@ const groups: FAQGroup[] = [
       {
         q: 'Who needs to subscribe?',
         a: hasPlusSharing
-          ? 'No one needs Plus for shared tracking. Any approved caregiver with a verified, active subscription linked to their Nubo account automatically shares Plus with approved caregivers on that baby’s profile after sync. It works from iPhone to Android and the other way around. The purchaser manages billing. Existing subscriptions keep renewing unless canceled separately.'
+          ? 'No one needs Plus for shared tracking. An approved caregiver can link an active subscription to their Nubo account. Once Nubo verifies it and the phones sync, everyone approved for that baby gets Plus. It works from iPhone to Android and the other way around. The purchaser manages billing. Existing subscriptions keep renewing unless canceled separately.'
           : 'No one needs Plus for shared tracking. If you want extras like Auto Reminders and Midnight Ember, check Plus access in your app. The purchaser manages billing. Each store shows its price and renewal terms before you subscribe.',
       },
       {
@@ -162,7 +162,7 @@ const groups: FAQGroup[] = [
       },
       {
         q: 'What happens when Plus expires?',
-        a: `Your logs, daily tracking, caregiver sync and CSV export remain free.${hasPlusSharing ? ' Shared access from that subscription ends after sync.' : ''} Another valid source of Plus still applies. Without one, you lose Plus tools like Auto Reminders and Midnight Ember. The owner can still read existing Care Vault entries.`,
+        a: `Your logs, daily tracking, caregiver sync and CSV export remain free.${hasPlusSharing ? ' Once the app syncs, that expired subscription no longer gives other caregivers Plus.' : ''} Another valid source of Plus still applies. Without one, you lose Plus tools like Auto Reminders and Midnight Ember. The owner can still read existing Care Vault entries.`,
       },
     ],
     related: [['Compare plans', '/pricing/'], ['Apple billing help', 'https://support.apple.com/en-us/118428'], ['Google Play billing help', 'https://support.google.com/googleplay/answer/7018481?hl=en']],

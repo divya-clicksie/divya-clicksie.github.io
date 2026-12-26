@@ -94,7 +94,7 @@ export const productFacts = {
   caregiverHistory: feature('Caregiver logging with limited history',
     'Both ongoing and temporary caregivers can log care and see new shared entries. Ongoing access includes your baby’s full shared history. With temporary access, you can share the last 24 hours of logs or no earlier entries.', 'Free',
     '', 'Caregiver access confirmed by the product owner and the sharing settings', released),
-  handoff: feature('Caregiver handoff', 'When you take over, check Quick Actions for the latest feed, nap and diaper change after sync. Read Caregiver Messages for important updates.', 'Mixed',
+  handoff: feature('Caregiver handoff', 'When you take over, check Quick Actions for the latest feed, nap and diaper change. Read Caregiver Messages for important updates.', 'Mixed',
     'Live Activities require a compatible iPhone. Sending messages requires Plus for the profile owner.', 'Quick Actions, Live Activities and Caregiver Messages', released),
   pumping: feature('Private pumping', 'Track pumping sessions and milk collection separate from the shared baby timeline. These records stay private and are not shared with anyone.', 'Free',
     '', 'Pumping access policy and iPhone release notes',

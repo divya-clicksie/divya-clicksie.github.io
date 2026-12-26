@@ -13,13 +13,13 @@ tags: ["private pumping tracker", "pumping privacy", "shared bottle log", "careg
 import PumpingExample from '../../components/editorial/PumpingExample.astro';
 import { onDevice, hasNursingControls, nursingQualifier, hasImprints, imprintsQualifier, hasPlusSharing } from '../../data/productFacts';
 
-After a difficult session, you might want to leave yourself a note about what helped. Put it in Nubo’s **private pumping tracker**. A note on your baby’s bottle goes with the shared feed when the phones sync.
+After a difficult session, you might want to leave yourself a note about what helped. Put it in Nubo’s **private pumping tracker**. A note on your baby’s bottle goes with the shared feed.
 
 ## What this looks like on two phones
 
 Say you pump from 1:14 to 1:34 a.m. You log 2 oz from each side. An hour after you started pumping, your partner gives the baby 3 oz of expressed milk. Your partner records that bottle on their phone.
 
-<PumpingExample caption="Your partner logs the 2:14 a.m. bottle. After sync you can both see it, while the 1:14 a.m. session stays in your account. Both entries are fictional." />
+<PumpingExample caption="You can both see the 2:14 a.m. bottle your partner logged. The 1:14 a.m. session stays in your account. Both entries are fictional." />
 
 The difference matters even when the numbers match. You might pump 4 oz today and give yesterday’s 4 oz bottle. There’s no reason for the person handling the next feed to need the time, side or notes from your session.
 
@@ -36,7 +36,7 @@ A caregiver pressing the pumped milk button on a Nubo Remote is also recording a
 
 No. When caregivers sign in to their own accounts, having Nubo Plus doesn’t give them access to your pumping sessions.
 
-{hasPlusSharing && <p>That holds even when a verified subscription gives approved caregivers <a href="/caregivers/#plus">shared Plus access</a> for the same baby after sync.</p>}
+{hasPlusSharing && <p>That holds even when a verified subscription gives approved caregivers <a href="/caregivers/#plus">shared Plus access</a> for the same baby.</p>}
 
 {hasNursingControls && <p>Nursing has a different control. The profile owner can <a href="/caregivers/#nursing">limit nursing details for a caregiver</a>{onDevice(nursingQualifier)}. They can still see 18 minutes of nursing logged by someone else. The ten minutes on the left and eight on the right stay out of their view. Your private pump record stays separate in either case.</p>}
 

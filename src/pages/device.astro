@@ -31,9 +31,9 @@ const features = [
   { photo: 'fridge', caption: 'Built-in magnet', alt: 'Nubo Remote attached magnetically to a stainless steel fridge door.' },
 ];
 const faq = [
-  { q: 'How do I log a bottle?', a: 'Choose the amount per press during setup and show your partner the setting. At 1 oz per press, tap the left bottle three times for 3 oz of formula. For pumped milk, use the right pump button. If your baby drank 2½ oz instead, either of you can adjust the amount in the shared log after sync.' },
-  { q: 'How do I know my tap registered?', a: 'Once you’ve paired the Remote, the small light beside the + button blinks when you tap a bottle button. Check the amount and time in the app after sync.' },
-  { q: 'What if I press the wrong button?', a: 'After sync, open the entry in the app’s log. You or your partner on the shared timeline can correct a bottle amount or delete an extra bottle entry.' },
+  { q: 'How do I log a bottle?', a: 'Choose the amount per press during setup and show your partner the setting. At 1 oz per press, tap the left bottle three times for 3 oz of formula. For pumped milk, use the right pump button. If your baby drank 2½ oz instead, either of you can adjust the amount in the shared log.' },
+  { q: 'How do I know my tap registered?', a: 'On a paired Remote, the small light beside the + button blinks when you tap a bottle button. Once the Remote syncs with a paired phone, check the amount and time in the app.' },
+  { q: 'What if I press the wrong button?', a: 'Open the entry in the app’s log. You or your partner can correct the amount or delete an extra bottle entry.' },
   { q: 'Can I lock the buttons in my bag?', a: 'Yes. Press Sleep three times to lock the Remote. Press Awake three times to unlock it when you’re ready to log again.' },
   { q: 'What comes in the box?', a: 'Along with the Remote, you’ll find a magnetic mount, lanyard, milk volume sticker and guides. The Remote uses a replaceable CR2032 coin battery. Secure the battery cover and keep the Remote, lanyard and new or used batteries out of children’s reach.' },
   { q: 'Can a grandparent press a button without a phone?', a: 'Yes. Once you’ve set up the Remote, anyone can use its buttons. Invite caregivers who want to see the timeline. Each can pair their own phone with the same Remote.' },
@@ -100,7 +100,7 @@ const jsonLd = [{
           <h2 id="night-title">Log the feed. <span>Skip the scroll.</span></h2>
           <p>It’s <strong>2:14&nbsp;AM.</strong> You meant to log a bottle. Somehow you’re reading yesterday’s group chat.</p>
           <p>With the Remote, your phone stays dark. Each press of the bottle button adds the amount you chose in setup.</p>
-          <p>Your partner can check the feed in the free app after sync. Baby left half an ounce? Either of you can adjust the amount there.</p>
+          <p>Your partner can check the feed in the free app. Baby left half an ounce? Either of you can adjust the amount there.</p>
         </div>
         <RemoteFeedDemo />
         <figure class="review">
@@ -173,7 +173,7 @@ const jsonLd = [{
         <div>
           <p class="overline">Nubo Remote</p>
           <h2>Your turn to sleep.</h2>
-          <p>Log the last feed with one hand. After sync, whoever takes the next shift can check the app and let you rest.</p>
+          <p>Log the last feed with one hand. Whoever takes the next shift can check the app and let you rest.</p>
         </div>
         <div class="actions">
           <RemoteBuyButton />

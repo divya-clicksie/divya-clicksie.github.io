@@ -29,7 +29,7 @@ const topics: Topic[] = [
       {
         key: 'quickLog', id: 'last-feed', title: 'When was the last feed?',
         aliases: 'bottle overnight recent history midnight eat ate drink drank feeding since elapsed last event',
-        description: 'Check Quick Actions to see how long ago the last logged feed was. For a bottle, you can see the time and how much your baby drank. Tap the card details for the last 24 hours, even across midnight. Other caregivers’ entries appear after sync.',
+        description: 'Check Quick Actions to see how long ago the last logged feed was. For a bottle, you can see the time and how much your baby drank. Tap the card details for the last 24 hours, even across midnight. You can also see feeds other caregivers logged.',
         link: ['Compare days in Journal', '#journal'],
       },
       {
@@ -163,7 +163,7 @@ const topics: Topic[] = [
       {
         key: 'logging', id: 'medicine', title: 'Medicine and medication tracking',
         aliases: 'medication medicine dose dosage last dose medicines administration',
-        description: 'Log the medicine name, dose and time you gave it. After sync, other caregivers can check the last entry on the shared timeline.',
+        description: 'Log the medicine name, dose and time you gave it. Other caregivers can check the last dose on the shared timeline.',
       },
       { key: 'symptoms', id: 'symptoms', title: 'Symptom tracking and severity', aliases: 'symptom diary illness fever rash health', description: productFacts.symptoms.benefit + ' ' + productFacts.symptoms.caveat },
       {
@@ -234,7 +234,7 @@ const topics: Topic[] = [
       {
         key: 'sync', id: 'shared-timers', title: 'Shared cross-device timers',
         aliases: 'shared timeline and timers timer sync synchronization Android iPhone start stop nap nursing grandma grandpa nanny sitter',
-        description: 'Start a nap timer on your iPhone and let a grandparent stop it on their Android phone after the phones sync. The timer and resulting sleep entry are part of your shared log.',
+        description: 'Start a nap timer on your iPhone and let a grandparent stop it on their Android phone. The timer and resulting sleep entry are part of your shared log.',
       },
       {
         key: 'temporaryCaregiverAccess', id: 'temporary-caregiver-access', title: 'Temporary Caregiver Access: Time-limited access for babysitters',
