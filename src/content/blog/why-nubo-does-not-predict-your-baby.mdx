@@ -2,7 +2,7 @@
 title: "How to read your baby’s sleep history in Nubo"
 description: "See when the last nap ended, work out time awake between naps and read a day with missing entries in Nubo’s free baby sleep tracker."
 datePublished: "2026-06-14"
-dateModified: "2026-12-23"
+dateModified: "2026-12-26"
 author: "Nubo Team"
 category: "product"
 primaryKeyword: "baby sleep tracker"
@@ -12,21 +12,23 @@ tags: ["baby sleep tracker", "sleep history", "wake windows"]
 
 import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
 import SleepRhythm from '../../components/SleepRhythm.astro';
-import { forecastMinimumAge, forecastAgeNote, onDevice, hasForecasts, forecastsQualifier, hasImprints, imprintsQualifier } from '../../data/productFacts';
+import { forecastOffer, forecastAgeNote, onDevice, hasForecasts, forecastsQualifier, hasImprints, imprintsQualifier } from '../../data/productFacts';
 import Example from '../../components/editorial/Example.astro';
 
 {hasForecasts && (
   <>
-    <p>After a broken night, it’s easy to lose track of how long your baby’s been awake. Nubo’s baby sleep tracker gives you free, personalized nap and bedtime predictions with Sleep Forecasts{onDevice(forecastsQualifier)}. The app uses your baby’s age and recent sleep history to estimate when they might nap or go to bed and when to start winding down.</p>
-    <p>Say your six-month-old woke at 9:55 a.m. and Nubo suggests winding down around 11:45. That’s a cue for you to draw the curtains and find the sleep sack. If your baby seems tired at 11:30, start then. If they’re still happily playing at 11:45, there’s no deadline to meet.</p>
-    <Example image="sleep-window">In this example, Nubo suggests winding down around 11:45 a.m. for a nap around 11:55 a.m.</Example>
+    <p>After a broken night, it’s easy to lose track of how long your baby’s been awake. In Nubo’s baby sleep tracker, Sleep Forecasts{onDevice(forecastsQualifier)} show two times together. One estimates when your baby might fall asleep. The wind-down prompt suggests when to start getting ready.</p>
+    <p>Say your six-month-old woke at 9:55 a.m. Based on your baby’s age and recent sleep patterns, Nubo might show “Sleep likely around 11:55 AM” and “Wind down around 11:45 AM” on the same card.</p>
+    <Example image="sleep-window">The earlier time gives you a chance to draw the curtains and find the sleep sack.</Example>
+    <h2 id="what-if-my-baby-falls-asleep-early">What if my baby falls asleep early?</h2>
+    <p>Babies don’t run on a schedule. If your baby falls asleep at 11:30 a.m., log the nap as usual. Nubo clears the old forecast. If you log an extra nap later, Nubo can use that nap and the new wake-up time to estimate the next sleep. You don’t need to adjust anything yourself.</p>
     <p>After the last nap of the day, the forecast may suggest an evening sleep time. You can use it to get the bath, pajamas and bedtime routine ready. Your baby’s recent sleep history and last wake-up help Nubo estimate that time, just as they do for a daytime nap.</p>
     <h2 id="why-nubo-doesnt-predict-the-next-feed">Why Nubo doesn’t predict the next feed</h2>
     <p>Imagine seeing “Next feed at noon” just as your baby starts looking for milk at 11:30. Even a rough estimate could make you wonder whether to wait. That’s why Nubo shows you when your baby last ate and leaves the next feed time open.</p>
     <p><strong>Follow your baby’s hunger cues.</strong> If your little one starts rooting or licking their lips sooner than you expected, you can offer milk then. If your baby’s clinician has given you a feeding plan, follow it. See the American Academy of Pediatrics’ <a href="https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/How-Often-and-How-Much-Should-Your-Baby-Eat.aspx" target="_blank" rel="noopener noreferrer">guide to hunger cues and feeding schedules</a>.</p>
     <p>With Auto Reminders in Nubo Plus, you choose how long after a logged feed you’d like a reminder. Nubo uses that interval each time you log a bottle.</p>
     <h2 id="when-a-sleep-forecast-can-appear">Who can use Sleep Forecasts?</h2>
-    <p>Sleep Forecasts are free for babies {forecastMinimumAge}. {forecastAgeNote}</p>
+    <p>{forecastOffer} {forecastAgeNote}</p>
     <p>Each caregiver can choose <strong>Pause today</strong> or hide forecasts for this baby on their phone. Sleep timers and the log still work.</p>
   </>
 )}

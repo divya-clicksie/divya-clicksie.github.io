@@ -1,7 +1,7 @@
 import { homeDemos, type HomeDemo } from './homeDemos';
 import { links } from './destinations';
 import {
-  automaticBackups, forecastMinimumAge, available, hasForecasts, hasMondayNoticed, onDevice, qualifierFor, type Capability,
+  automaticBackups, forecastOffer, available, hasForecasts, hasMondayNoticed, onDevice, qualifierFor, type Capability,
 } from './productFacts';
 
 export interface HomePost {
@@ -35,10 +35,10 @@ const activity = '/app/#daily-activities';
 // Each card heading should name a task or ask a question a parent could ask a caregiver.
 export const homePosts = [
   hasForecasts
-    ? post('yawn', 'midnight', 'Free nap and bedtime predictions', ['When might she', 'sleep again?'],
-      `For babies ${forecastMinimumAge}, Sleep Forecasts${onDevice(qualifierFor('forecasts'))} use your baby’s age and recent sleep patterns to estimate the next sleep and when to wind down.`,
+    ? post('yawn', 'midnight', `Sleep Forecasts${onDevice(qualifierFor('forecasts'))}`, ['When might she', 'sleep again?'],
+      `${forecastOffer} See when to wind down alongside the estimated sleep time. Log an early nap and Nubo clears or updates the forecast.`,
       'A baby yawns under two golden moons, illustrating how Nubo estimates the next sleep from logged naps and nights.',
-      links.sleep, 'How forecasts work', {
+      links.sleepGuide, 'How forecasts work', {
         intelligence: { processor: 'phone', message: 'Sleep forecasts are calculated privately on your phone.' },
       })
     : post('yawn', 'midnight', 'Free sleep tracking', ['How long was', 'that nap?'],
@@ -102,7 +102,7 @@ export const homePosts = [
     'A teddy bear flies a toy plane beside a pacifier-shaped cloud, illustrating offline baby tracking while traveling.',
     links.quickLog, 'What works offline'),
   post('food-face', 'teal', 'Free food journal', ['Which foods', 'has my baby tried?'],
-    'Record the food, when your baby tried it and what you noticed. You can look up the date and your notes in the food journal.',
+    'When did she try yogurt? Each allergen entry keeps the food, date, reaction severity and your notes together.',
     'A baby in a high chair looks surprised at a first taste, a moment to record in Nubo’s food journal.',
     foods, 'See how to log first foods'),
   post('nap', 'violet', 'Free sleep history', ['When did the', 'last nap end?'],
@@ -203,7 +203,7 @@ export const homePosts = [
     'A yellow rubber duck covered in bubbles illustrates bath time in Nubo’s baby activity log.',
     activity, 'Track everyday routines'),
   post('safe-wait', 'violet', 'Nubo Plus · Allergen SafeStart', ['How do we', 'introduce eggs?'],
-    'Nubo Plus offers serving ideas for nine common allergens. Use the free Allergen Tracker to record what your baby tried and any reactions you noticed.',
+    'Nubo Plus offers serving ideas for nine common allergens. In the free journal, you can save the food, date, reaction severity and your notes in one entry.',
     'Two little spoons on a yellow plate, ready for a first taste.',
     foods, 'Allergy guide', { feature: 'safeStart' }),
   post('children-more', 'forest', 'Free child profiles', ['Keep a separate', 'log for each child'],

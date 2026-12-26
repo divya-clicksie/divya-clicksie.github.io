@@ -1687,6 +1687,8 @@ These are natural minis (500-700 words). Interleave between full posts for publi
 
 [2026-12-25] REVISED LOCALLY. Clarified Alexa transcription, Nubo’s handling of the request and Alexa’s delivery of the reply in the [setup guide](src/pages/alexa.astro), [privacy policy](src/pages/privacy-policy.astro), [voice comparison](src/content/blog/baby-tracker-apps-with-voice-logging.mdx) and related product copy.
 
+[2026-12-26] REVISED LOCALLY. Updated the [allergen journal example](src/content/blog/baby-allergen-introduction-tracker.mdx) to show the food, exposure date, reaction severity and notes in one free entry. Clarified what Allergen SafeStart adds with Plus. Updated the [Sleep Forecasts article](src/content/blog/why-nubo-does-not-predict-your-baby.mdx) to show the wind-down prompt alongside the sleep estimate and explain how logging an early or extra nap changes the forecast.
+
 ---
 
 ## Summary Tracker

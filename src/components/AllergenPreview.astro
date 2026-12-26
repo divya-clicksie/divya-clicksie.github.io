@@ -1,15 +1,15 @@
 ---
 // Serving ideas from the iPhone introduction guide, paired with fictional journal entries.
 const foods = [
-  { name: 'Milk', food: 'Plain yogurt', idea: 'A small spoonful of plain, pasteurized whole-milk yogurt.', tastes: 6, last: 'Dec 12' },
-  { name: 'Eggs', food: 'Hard-boiled egg', idea: 'A little hard-boiled egg mashed into a familiar purée.', tastes: 3, last: 'Dec 11' },
-  { name: 'Peanuts', food: 'Peanut butter', idea: 'Stir a little smooth peanut butter into a familiar purée until thin and smooth.', tastes: 2, last: 'Dec 10' },
-  { name: 'Tree nuts', food: 'Almond butter', idea: 'Stir a little smooth almond butter into a familiar purée until thin and smooth.', tastes: 1, last: 'Dec 8' },
-  { name: 'Wheat', food: 'Wheat cereal', idea: 'A spoonful of smooth, cooked wheat cereal for babies.', tastes: 5, last: 'Dec 12' },
-  { name: 'Soy', food: 'Soft tofu', idea: 'A little soft tofu mashed until smooth.', tastes: 4, last: 'Dec 9' },
-  { name: 'Fish', food: 'Salmon', idea: 'Fully cooked, boneless salmon blended into a familiar purée.', tastes: 2, last: 'Dec 11' },
-  { name: 'Shellfish', food: 'Shrimp', idea: 'Blend fully cooked, peeled shrimp into a familiar purée until smooth.', tastes: 1, last: 'Dec 12' },
-  { name: 'Sesame', food: 'Tahini', idea: 'Stir a little tahini (sesame paste) into a familiar purée until thin and smooth.', tastes: 3, last: 'Dec 10' },
+  { name: 'Milk', food: 'Plain yogurt', note: 'With banana', idea: 'A small spoonful of plain, pasteurized whole-milk yogurt.', tastes: 6, last: 'Dec 6' },
+  { name: 'Eggs', food: 'Hard-boiled egg', note: 'Mixed with squash', idea: 'A little hard-boiled egg mashed into a familiar purée.', tastes: 3, last: 'Dec 11' },
+  { name: 'Peanuts', food: 'Peanut butter', note: 'Stirred into oats', idea: 'Stir a little smooth peanut butter into a familiar purée until thin and smooth.', tastes: 2, last: 'Dec 10' },
+  { name: 'Tree nuts', food: 'Almond butter', note: 'With pear purée', idea: 'Stir a little smooth almond butter into a familiar purée until thin and smooth.', tastes: 1, last: 'Dec 8' },
+  { name: 'Wheat', food: 'Wheat cereal', note: 'At breakfast', idea: 'A spoonful of smooth, cooked wheat cereal for babies.', tastes: 5, last: 'Dec 12' },
+  { name: 'Soy', food: 'Soft tofu', note: 'With rice', idea: 'A little soft tofu mashed until smooth.', tastes: 4, last: 'Dec 9' },
+  { name: 'Fish', food: 'Salmon', note: 'With potato', idea: 'Fully cooked, boneless salmon blended into a familiar purée.', tastes: 2, last: 'Dec 11' },
+  { name: 'Shellfish', food: 'Shrimp', note: 'With carrots', idea: 'Blend fully cooked, peeled shrimp into a familiar purée until smooth.', tastes: 1, last: 'Dec 12' },
+  { name: 'Sesame', food: 'Tahini', note: 'With sweet potato', idea: 'Stir a little tahini (sesame paste) into a familiar purée until thin and smooth.', tastes: 3, last: 'Dec 10' },
 ];
 const initial = 'Eggs';
 ---
@@ -25,16 +25,17 @@ const initial = 'Eggs';
   </div>
   <p>For babies ready for solids. Ask your pediatrician how to start.</p>
   <div class="example" aria-live="polite" aria-atomic="true">
-    {foods.map(({ name, food, idea, tastes, last }) => (
+    {foods.map(({ name, food, note, idea, tastes, last }) => (
       <div class="detail" aria-hidden={name !== initial}>
-        <strong>{name} · Serving idea</strong>
+        <strong>{name} · Plus serving idea</strong>
         <p>{idea}</p>
         <div class="log">
-          <strong>{food} · Example log</strong>
+          <strong>{food} · Free journal</strong>
           <dl>
             <dt>Times tried</dt><dd>{tastes}</dd>
             <dt>Last offered</dt><dd>{last}</dd>
-            <dt>Reactions</dt><dd>None logged</dd>
+            <dt>Reaction severity</dt><dd>None</dd>
+            <dt>Notes</dt><dd>{note}</dd>
           </dl>
         </div>
       </div>

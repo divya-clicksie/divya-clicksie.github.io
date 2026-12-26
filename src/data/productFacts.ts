@@ -20,7 +20,9 @@ const released: Verification = { ios: 'release', android: 'release' };
 const iphone: Verification = { ios: 'listed', android: 'unsupported' };
 
 export const forecastMinimumAge = '3 months and older';
+export const forecastOffer = `Free nap and bedtime predictions for babies ${forecastMinimumAge}.`;
 export const forecastAgeNote = 'For babies born early, forecasts start three months after the due date.';
+export const forecastUpdate = 'If your baby falls asleep early or takes an extra nap, log it as usual. Nubo removes the old forecast or uses the new sleep entry to estimate the next nap or bedtime.';
 export const productFactsReviewed = '2026-12-23';
 export const privateIntelligence = 'Private intelligence';
 export const askNuboPrivacy = 'Your question, the records used and the answer stay on your phone whether you’re online or offline.';
@@ -114,8 +116,8 @@ export const productFacts = {
     { ios: 'unconfirmed', android: 'unsupported' }),
   alexa: feature('Alexa', 'Alexa transcribes what you say and sends the text to Nubo. Nubo’s servers interpret your request and log the event or answer your question. Alexa reads Nubo’s reply aloud or displays it on screen.', 'Plus',
     'You need a linked Nubo account and an internet connection.', 'Skill setup and Plus feature checks', released),
-  forecasts: feature('Sleep Forecasts', `Nubo offers free sleep predictions for babies ${forecastMinimumAge}. Sleep Forecasts use your baby’s age and recent sleep history to estimate when your baby might fall asleep and when to start winding down.`, 'Free',
-    forecastAgeNote, 'Sleep Forecasts eligibility',
+  forecasts: feature('Sleep Forecasts', 'Each Sleep Forecast shows a suggested wind-down time alongside the estimated sleep time. Nubo uses your baby’s age and recent sleep patterns to estimate both.', 'Free',
+    `${forecastOffer} ${forecastAgeNote}`, 'Sleep Forecasts eligibility',
     released),
   sleepHistory: feature('Sleep history', 'Look back at naps and time awake between logged sleeps.', 'Free',
     'Gaps reflect logged sleep sessions.', 'US store release notes', both),
@@ -168,7 +170,7 @@ export const productFacts = {
     '', 'Widget setup and release configuration', released),
   milestones: feature('Milestones', 'Keep track of firsts as your baby grows.', 'Free',
     'Add notes to remember the details.', 'Milestone screens', released),
-  allergenLog: feature('Allergen journal', 'Log foods and add observations.', 'Free',
+  allergenLog: feature('Allergen journal', 'Record the food, exposure date and time, reaction severity and your notes in one allergen entry. You can also mark that you saw no reaction or that you’re unsure.', 'Free',
     'Ask your child’s clinician for guidance about allergies.', 'Allergen journal', released),
   safeStart: feature('Allergen SafeStart', 'Follow a guided plan for early introduction of nine common allergens as your baby starts solids. Get recommendations for which foods to try first, serving ideas and smart wait windows between new allergens. Re-exposure reminders help you offer foods regularly to support developing food tolerance. Record foods and observations, track progress, and see confidence scores for each allergen based on recorded exposures and reactions.', 'Plus',
     'Discuss food introductions and any reactions with your pediatrician. The allergen journal remains free.', 'Allergen SafeStart introduction guide, progress, confidence scores and re-exposure reminders', released),
