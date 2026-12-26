@@ -11,7 +11,7 @@ import type { HomePost } from '../data/homePosts';
 interface Props extends HomePost { first: boolean; storyOnly?: boolean }
 const { art, color, label, intelligence, heading, caption, alt, href, action, demo, first, storyOnly } = Astro.props;
 const isIntelligencePost = art === 'why-life-signature';
-const hasIntelligenceTag = isIntelligencePost || !!intelligence;
+const processor = intelligence?.processor;
 const openLabels: Record<string, string> = {
   'why-life-signature': 'See how the nap adds up',
   'share-unlimited': 'Try a sitter invitation',
@@ -38,7 +38,7 @@ const sizes = 'auto, (min-width: 60rem) 34vw, (min-width: 40rem) 50vw, 100vw';
 
 <article class:list={['post', 'demo-theme', art, color]} data-art={art} hidden={storyOnly}>
   <div class="front">
-    <div class:list={['art', { 'tagged-art': hasIntelligenceTag }]}>
+    <div class:list={['art', { 'tagged-art': processor }]}>
       {art === 'sleep-mandala' ? (
         <div class="prints" role="img" aria-label={alt}>
           {featuredImprints.map(({ image }) => (
@@ -59,7 +59,7 @@ const sizes = 'auto, (min-width: 60rem) 34vw, (min-width: 40rem) 50vw, 100vw';
     <div class="feature-heading">
       <div>
         <span class="feature" id={`${art}-label`}>{label}</span>
-        {hasIntelligenceTag && <IntelligenceTag />}
+        {processor && <IntelligenceTag {processor} />}
       </div>
       <span class="flip-cue" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -84,7 +84,7 @@ const sizes = 'auto, (min-width: 60rem) 34vw, (min-width: 40rem) 50vw, 100vw';
   <div class="back" inert>
     <h2 class="feature">
       {label}
-      {hasIntelligenceTag && <IntelligenceTag />}
+      {processor && <IntelligenceTag {processor} />}
     </h2>
     <template><HomePostDemo {art} {demo} {intelligence} /></template>
     <div class="controls">

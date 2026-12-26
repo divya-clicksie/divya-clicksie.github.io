@@ -1,5 +1,5 @@
 import { links } from './destinations';
-import { aiTrainingPolicy, attributionAliases, caregiverHistoryAliases, forecastMinimumAge, hasForecasts, hasMondayNoticed, platformsFor, productFacts, type Capability, type Platform } from './productFacts';
+import { aiTrainingPolicy, attributionAliases, caregiverHistoryAliases, forecastMinimumAge, hasForecasts, hasMondayNoticed, platformsFor, privateIntelligence, productFacts, type Capability, type Platform } from './productFacts';
 
 interface Entry {
   key: Capability;
@@ -130,14 +130,14 @@ const topics: Topic[] = [
     id: 'nubo-intelligence', title: productFacts.intelligence.name, thumbnail: '/images/editorial/why-life-signature-224.webp',
     entries: [
       {
-        key: 'intelligence', id: 'ai-assisted-tracking', title: 'Nubo Intelligence: AI-assisted baby tracking',
-        aliases: 'AI logging smart tracking artificial intelligence on device smart insights pattern recognition',
-        intro: 'Nubo Intelligence uses your logs to help you fill in an entry or spot a change in your baby’s routine. You can review and change a suggested entry before saving it.',
+        key: 'intelligence', id: 'ai-assisted-tracking', title: privateIntelligence,
+        aliases: 'Nubo Intelligence AI logging smart tracking artificial intelligence on device smart insights pattern recognition',
+        intro: 'How much formula did your baby drink in the last 24 hours? Ask Nubo adds up the formula you logged, even in mixed bottles, right on your phone. Your question and the answer stay there too.',
         split: {
-          Free: `Smart Sessions, voice logging, observation titles and tags, bottle entry suggestions and growth projections are included.${hasForecasts ? ` Personalized nap and bedtime predictions (Sleep Forecasts) are free for babies ${forecastMinimumAge}.` : ''}${hasMondayNoticed ? ' Check Nubo Noticed for changes in your baby’s routine on Mondays.' : ''}`,
-          Plus: 'Check Nubo Noticed for changes in your baby’s routine any day of the week.',
+          Free: `Ask Nubo (beta) and English voice logging work offline. You can edit suggested bottle amounts before saving. The app also includes Smart Sessions, automatic titles and tags for observations, and growth projections.${hasForecasts ? ` Free nap and bedtime predictions for babies ${forecastMinimumAge}.` : ''}${hasMondayNoticed ? ' Nubo Noticed highlights changes in your baby’s routine on Mondays.' : ''}`,
+          Plus: 'See available Nubo Noticed observations any day of the week.',
         },
-        link: ['How Nubo Intelligence works', links.intelligenceGuide],
+        link: ['What stays on your phone?', '/privacy/#private-intelligence'],
       },
       {
         key: 'smartSessions', id: 'smart-sessions', title: 'Smart Sessions: Grouping related logs',
@@ -451,7 +451,7 @@ const topics: Topic[] = [
       {
         key: 'alexa', id: 'alexa-skill', title: 'Alexa voice commands and logging',
         aliases: 'Amazon Alexa skill smart speaker hands free voice assistant voice control',
-        description: 'Link your account to log a feed or ask when your baby last ate from a connected Alexa device. Alexa uses Amazon’s voice service and needs internet access.',
+        description: `Log a feed or ask when your baby last ate. ${productFacts.alexa.benefit} ${productFacts.alexa.caveat}`,
         link: ['Set up Alexa', '/alexa/'],
       },
       {

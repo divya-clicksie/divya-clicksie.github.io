@@ -6,7 +6,7 @@ import StoreLinks from '../components/StoreLinks.astro';
 import { amazonURL, links } from '../data/destinations';
 import {
   automaticBackups, backupLimit, backupStatus, caregiverDelivery, caregiverRecovery, caregiverRejoin, onDevice, hasForecasts, forecastsQualifier, hasNursingControls, nursingQualifier, hasPlusSharing,
-  pumpingQualifier, productFacts, hasImprints, imprintsQualifier, hasHuckleberryImport, huckleberryQualifier,
+  pumpingQualifier, privateIntelligence, productFacts, hasImprints, imprintsQualifier, hasHuckleberryImport, huckleberryQualifier,
 } from '../data/productFacts';
 
 const title = 'Nubo Baby Tracker FAQ | App, Sharing, Plus and Remote Help';
@@ -56,7 +56,12 @@ const groups: FAQGroup[] = [
       },
       {
         q: 'Where does my voice go?',
-        a: 'Nubo processes English speech on your phone, even offline. A saved entry can include a transcript that syncs with caregivers once connected. Alexa uses Amazon’s voice service and requires a linked account, an internet connection and Nubo Plus.',
+        a: ['In the app, Nubo processes English speech on your phone, even offline. A saved entry can include a transcript that syncs with caregivers once connected.', `${productFacts.alexa.benefit} The skill requires Nubo Plus, a linked account and an internet connection.`],
+      },
+      {
+        id: 'private-intelligence',
+        q: `What does ${privateIntelligence} mean in Nubo?`,
+        a: `Nubo Intelligence helps you catch up by voice and spot changes in your baby’s routine on your phone. Ask Nubo (free beta) can add up the formula you logged in the last 24 hours, even in mixed bottles. ${productFacts.askNubo.benefit}`,
       },
       {
         q: 'Can I track sleep from birth?',
@@ -79,7 +84,7 @@ const groups: FAQGroup[] = [
         a: 'Nubo is for recording and reviewing daily routines. It isn’t a medical device or a source of medical advice. Take questions about your baby’s health to a qualified healthcare professional.',
       },
     ],
-    related: [['Tap example', links.quickLog], ['Voice example', links.voice], ['Sleep tracking', links.sleep], [hasForecasts ? 'How Sleep Forecasts work' : 'Reading sleep history', links.sleepGuide], ['How to log a vaccine', '/blog/product/vaccine-tracker-immunization-record/#how-to-add-a-vaccine-to-nubo'], ['Alexa setup', '/alexa/']],
+    related: [['Tap example', links.quickLog], ['Voice example', links.voice], ['What stays on your phone', '/privacy/#private-intelligence'], ['Sleep tracking', links.sleep], [hasForecasts ? 'How Sleep Forecasts work' : 'Reading sleep history', links.sleepGuide], ['How to log a vaccine', '/blog/product/vaccine-tracker-immunization-record/#how-to-add-a-vaccine-to-nubo'], ['Alexa setup', '/alexa/']],
   },
   {
     id: 'sharing', label: 'Caregivers', heading: 'Caregivers and privacy',

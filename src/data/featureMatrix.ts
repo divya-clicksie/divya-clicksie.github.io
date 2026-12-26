@@ -211,7 +211,7 @@ export const groups: Group[] = [
       row('Conversational AI about your baby’s logs', 'askNubo', 'paid', 'unlisted', 'unlisted',
         { anchor: 'ask-nubo', aliases: 'Ask Nubo beta AI baby assistant chatbot questions about baby logs Berry ask AI about your baby’s logged history' }),
       row('Offline AI answers about your baby’s logs', 'askNubo', 'unknown', 'unlisted', 'unlisted',
-        { anchor: 'offline-ai', aliases: 'Ask Nubo beta AI baby assistant chatbot questions on device private' }),
+        { anchor: 'offline-ai', aliases: 'Ask Nubo beta AI baby assistant chatbot questions on device private intelligence Nubo Intelligence' }),
       row('Freeform AI parenting advice', 'unavailable', 'paid', 'unlisted', 'unlisted', { aliases: 'AI parenting chat chatbot guidance Berry' }),
       row('Photos in activity logs', 'unavailable', 'free', 'paid', 'free'),
       row('Shareable doctor reports', 'doctor-reports', 'unavailable', 'unavailable', 'listed', { anchor: 'doctor-reports', aliases: 'Journal summaries doctor summary reports pediatrician doula lactation consultant charts export PNG PDF visual' }),

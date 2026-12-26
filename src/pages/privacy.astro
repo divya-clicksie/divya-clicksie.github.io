@@ -2,10 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { aiTrainingPolicy, automaticBackups, backupLimit, onDevice, hasImprints, imprintsQualifier, productFacts } from '../data/productFacts';
+import { aiTrainingPolicy, askNuboPrivacy, automaticBackups, backupLimit, onDevice, hasImprints, imprintsQualifier, privateIntelligence, productFacts } from '../data/productFacts';
 
 const title = 'Privacy in Plain Language | Nubo Baby Tracker';
-const description = 'A plain-language summary of what Nubo collects, who can see your baby’s records, where backups go and how to delete your information.';
+const description = 'See how Nubo answers questions on your phone, what caregivers can see, where backups go and how to delete your information.';
 const jsonLd = {
   '@type': 'WebPage', name: title, description, url: 'https://www.nubotracker.com/privacy/',
   about: { '@id': 'https://www.nubotracker.com/app/#app' },
@@ -25,6 +25,7 @@ const jsonLd = {
     <nav aria-label="Privacy topics">
       <div class="container">
         <a href="#app" class="text-link">App data</a>
+        <a href="#private-intelligence" class="text-link">{privateIntelligence}</a>
         <a href="#sharing" class="text-link">Caregiver access</a>
         <a href="#support" class="text-link">Files and support</a>
         <a href="#analytics" class="text-link">App and website use</a>
@@ -41,18 +42,6 @@ const jsonLd = {
           <dd>Your phone saves entries such as feeds, sleep, medicines, photos and notes. Nubo Remote sends button presses and their times to your phone over Bluetooth. <a href="#backup-status">Check when your last backup succeeded.</a></dd>
         </div>
         <div>
-          <dt>AI training</dt>
-          <dd>{aiTrainingPolicy}</dd>
-        </div>
-        <div id="ask-nubo">
-          <dt>Ask Nubo (Beta)</dt>
-          <dd>
-            <p>Whether you’re comparing sleep across days or adding up how much formula your baby drank from mixed bottles, Ask Nubo answers your questions entirely on your phone. It’s free and works completely offline.</p>
-            <p>Your question, the records used to answer it and the answer itself stay on your phone during this process. Nothing is sent to Nubo’s servers or external AI providers.</p>
-            <a class="text-link" href="/app/#ask-nubo">See what you can ask Nubo <span aria-hidden="true">→</span></a>
-          </dd>
-        </div>
-        <div>
           <dt>Your account</dt>
           <dd>When you sign in, we use your account and device IDs to identify caregivers and send updates. We also receive details about how you signed in and any name, email or profile photo you provide.</dd>
         </div>
@@ -61,15 +50,41 @@ const jsonLd = {
           <dd>Apple or Google handles payments. Nubo checks your purchases and subscriptions.</dd>
         </div>
         <div>
-          <dt>Voice entries</dt>
+          <dt>Children’s privacy</dt>
+          <dd>Nubo is for adults who care for a baby. We don’t knowingly collect personal information from children.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="container guide" id="private-intelligence">
+      <h2>{privateIntelligence}</h2>
+      <p>What stays on your phone? Nubo Intelligence processes your speech and compares your logs right on your phone. Sharing an entry you save is a separate step.</p>
+      <dl>
+        <div id="ask-nubo">
+          <dt>Ask Nubo (free beta)</dt>
           <dd>
-            <p>The app processes speech on your phone. When you share or back up an entry, it can include a transcript of what you said.</p>
-            <p>If you link Alexa, Amazon processes your requests. Alexa receives your child’s name and recent activities and can record entries for you.</p>
+            <p>“How much formula did she drink in the last 24 hours?” Ask Nubo adds up the formula you logged, even in mixed bottles. {askNuboPrivacy}</p>
+            <p>Nubo sends none of this information to its servers or external AI providers to answer your question.</p>
+            <a class="text-link" href="/app/#ask-nubo">See what you can ask Nubo <span aria-hidden="true">→</span></a>
           </dd>
         </div>
         <div>
-          <dt>Children’s privacy</dt>
-          <dd>Nubo is for adults who care for a baby. We don’t knowingly collect personal information from children.</dd>
+          <dt>In-app voice logging</dt>
+          <dd>
+            <p>Your phone turns spoken English into entries you can review before saving, even offline. A saved entry can include a transcript of what you said.</p>
+            <p>When you <a href="#sharing">share your baby’s timeline</a>, caregivers can read the entry and its transcript after sync. Your encrypted backup can include both.</p>
+          </dd>
+        </div>
+        <div id="alexa">
+          <dt>Alexa with Nubo Plus</dt>
+          <dd>
+            <p>{productFacts.alexa.benefit}</p>
+            <p>The skill needs an internet connection. When you link your Nubo account, you share your child’s name and recent activities with Alexa.</p>
+          </dd>
+        </div>
+        <div>
+          <dt>AI training</dt>
+          <dd>{aiTrainingPolicy}</dd>
         </div>
       </dl>
     </section>

@@ -7,7 +7,7 @@ import {
 export interface HomePost {
   art: string;
   label: string;
-  intelligence?: { processor: 'phone' | 'amazon'; message: string };
+  intelligence?: { processor: 'phone' | 'alexa'; message: string };
   color: 'midnight' | 'teal' | 'plum' | 'mauve' | 'ocean' | 'rust' | 'forest' | 'violet' | 'berry' | 'blue';
   heading: [string, string];
   caption: string;
@@ -53,7 +53,10 @@ export const homePosts = [
   post('why-life-signature', 'berry', 'Free Smart Sessions', ['One nap', 'or two?'],
     'She woke for five minutes, then settled again. Nubo can group both sleep logs into one nap and show the break. It works for every event type.',
     'A newborn sleeps against her mother’s chest while her mother holds her close.',
-    '/app/#smart-sessions', 'Smart Sessions', { feature: 'smartSessions' }),
+    '/app/#smart-sessions', 'Smart Sessions', {
+      feature: 'smartSessions',
+      intelligence: { processor: 'phone', message: 'Your phone groups the two sleep entries and keeps the break visible.' },
+    }),
   post('share-unlimited', 'teal', 'Free temporary caregiver access', ['Share the log', 'for a few hours'],
     'Invite Grandma or a sitter for four hours. Choose whether to share the last 24 hours of logs so they can check the last bottle or nap.',
     'Three caregivers gather around a sleeping baby.',
@@ -231,11 +234,11 @@ export const homePosts = [
       intelligence: { processor: 'phone', message: 'Growth calculations happen privately on your phone.' },
     }),
   post('alexa-hands', 'ocean', 'Nubo Plus · Alexa', ['Log a bottle', 'with Alexa'],
-    'Link your Nubo account and say, “Alexa, open Newborn Tracker.” You can log a bottle through a connected Alexa device.',
+    'Tell Alexa how much your baby drank. Nubo reads the transcript and logs the bottle. Alexa reads back Nubo’s confirmation.',
     'A parent balances a baby, laundry and a sock on his head, a hands-full moment for the Nubo Alexa skill.',
     '/alexa/', 'Set up the Alexa skill', {
       feature: 'alexa',
-      intelligence: { processor: 'amazon', message: 'Amazon processes voice requests through Alexa.' },
+      intelligence: { processor: 'alexa', message: 'Nubo picks out the amount and milk type from the transcript. Alexa reads back the details.' },
     }),
   post('voice-mic', 'rust', 'Free offline voice logging', ['Who can read', 'my transcript?'],
     'If you share your baby’s log, a saved transcript can sync with caregivers alongside the entry. Nubo processes spoken English on your phone, even offline.',

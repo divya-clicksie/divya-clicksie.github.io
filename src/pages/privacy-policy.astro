@@ -4,7 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/legal.css';
 import { appStoreURL, playStoreURL } from '../data/destinations';
-import { aiTrainingPolicy, hasImprints, imprintsQualifier } from '../data/productFacts';
+import { aiTrainingPolicy, hasImprints, imprintsQualifier, productFacts } from '../data/productFacts';
 
 const title = 'Privacy Policy | Nubo Baby Tracker';
 const description = 'How Clicksie LLC handles Nubo account details, baby logs, caregiver sync, voice entries, cloud backups, support files, app diagnostics and website analytics.';
@@ -53,7 +53,7 @@ const jsonLd = {
 
         <h2>3. Voice entries and Alexa</h2>
         <p>In-app voice logging processes speech on your phone. A saved entry can contain a transcript. If you share or back up that entry, the transcript can go with it.</p>
-        <p>If you link the <a href="/alexa/">Nubo skill for Alexa</a>, Amazon processes voice requests through Alexa. Linking allows the skill to record events on your behalf and shares your child’s name and recent activities with Alexa.</p>
+        <p>If you link the <a href="/alexa/">Nubo skill for Alexa</a>, you share your child’s name and recent activities with Amazon’s Alexa service. {productFacts.alexa.benefit}</p>
 
         <h2>4. Cloud backups and private pumping</h2>
         <p>A profile owner can back up baby records to their own iCloud on iPhone or Google Drive on Android. The app encrypts the backup before uploading it. Backup and restore use the connected cloud account.</p>

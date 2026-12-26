@@ -2,6 +2,7 @@
 import IntelligenceTag from './IntelligenceTag.astro';
 import IntelligencePanel from './IntelligencePanel.astro';
 import { links } from '../data/destinations';
+import { privateIntelligence } from '../data/productFacts';
 
 // The recording is silent. Follow the phrases transcribed on the phone, then the save.
 const phrases = [
@@ -25,7 +26,7 @@ const phrases = [
       </a>
       <h2 id="voice-title">Missed a few logs? <span>Catch up by voice.</span></h2>
       <p>Some mornings, there’s barely time to pick up your phone. Tell Nubo what happened when you get a moment. Watch one recording become six entries you can review and save together.</p>
-      <p class="note">Voice logging is free and runs entirely on your phone. No internet connection needed.</p>
+      <p class="note"><strong>{privateIntelligence}, right on your phone.</strong> Nubo turns spoken English into entries for free, even offline.</p>
     </div>
 
     <div class="stage">

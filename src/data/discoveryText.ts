@@ -8,7 +8,7 @@ import { checked, comparisons, rivals } from './competitorFacts';
 import { alexaURL, amazonURL, appStoreURL, links, playStoreURL, prices, productNames, phoneRequirements } from './destinations';
 import { articleLink, latestFirst, postData, topics } from './editorial';
 import { available, backupLimit, caregiverDelivery, caregiverRecovery, caregiverRejoin, hasForecasts, hasImprints, hasNursingControls, hasPlusSharing, productFacts } from './productFacts';
-import { founderStory, philosophyIntro, privateStorage } from './nuboStory';
+import { designPrinciples, founderStory, philosophyIntro, privateStorage } from './nuboStory';
 
 // Both text files use the same build-time availability and canonical links as the pages.
 export function discoveryText(format: 'summary' | 'full'): APIRoute {
@@ -28,8 +28,8 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
       philosophyIntro,
       '',
       entry('Beautifully simple', '/blog/product/designing-a-second-memory-for-tired-parents/', 'Nubo remembers logged feeds, naps and diaper changes, calculates elapsed time and helps parents share details with the next caregiver. The goal is to reduce the mental load of tracking so parents can focus on their baby. The app is built for lightning-fast performance, with everyday tracking and access to saved records working directly on the phone, with or without an internet connection. Every screen is designed for clarity, so even a tired parent can understand the information at a glance and take action with minimal effort. Quick Actions, for example, shows when the last bottle was, how much the baby drank and how long ago it happened, even across midnight. Parents can use one-tap Quick Log in the app, catch up on missed events by voice, log from Apple Watch, use Alexa with Nubo Plus, or press a dedicated button on the optional Nubo Remote. All of these logging methods feed the same baby timeline.'),
-      entry('Remarkably intelligent', links.intelligenceGuide, `Nubo Intelligence proactively brings relevant information to parents based on their baby’s recorded routines. Nubo Noticed highlights changes in those routines${hasForecasts ? ', and Sleep Forecasts suggests when to wind down for the next nap or bedtime' : ''}. Parents can stay informed without having to dig through logs or compare charts themselves.`),
-      entry('Ask Nubo (beta)', '/app/#ask-nubo', 'Nubo’s free AI baby assistant answers questions about logged feeds, sleep, growth and activities on iPhone and Android. It can compare sleep so far today with sleep by the same time yesterday or total the formula in mixed bottles. ' + productFacts.askNubo.benefit),
+      entry(designPrinciples[1].title, designPrinciples[1].href, designPrinciples[1].description),
+      entry('Ask Nubo (beta)', '/app/#ask-nubo', 'Nubo’s free AI baby assistant answers questions about logged feeds, sleep, growth and activities offline on iPhone and Android. It can compare sleep so far today with sleep by the same time yesterday or total the formula in mixed bottles. ' + productFacts.askNubo.benefit),
       entry('Private by design', '/blog/privacy/nubo-privacy-architecture/', `${privateStorage} Parents can track offline without an account. In-app voice logging and routine insights are processed on the phone.${available('temporaryCaregiverAccess') ? ' With Temporary Caregiver Access, parents choose how long a sitter can access their baby’s log and whether to share earlier entries.' : ''}${hasNursingControls ? ' Nursing privacy controls let the profile owner choose whether each caregiver sees the time on each side or only the total nursing time in the app for sessions logged by others.' : ''} Private pumping records stay separate from the shared baby timeline. Nubo is ad-free and never sells or rents personal information.`),
       '',
       entry('How does Nubo keep caregivers in sync?', '/faq/#sharing', `${caregiverDelivery} ${caregiverRecovery}`),
@@ -76,7 +76,7 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
       '',
       '## Alexa and Nubo Remote',
       '',
-      entry('Alexa skill', '/alexa/'),
+      entry('Alexa skill', '/alexa/', productFacts.alexa.benefit),
       entry('Nubo skill on Amazon', alexaURL, full ? 'Enable Nubo Baby Tracker and say “Alexa, open Newborn Tracker.” Linking shares your child’s name and recent activities with Alexa.' : ''),
       entry(productNames.remote, '/device/'),
       entry('Buy on Amazon', amazonURL, `One-time purchase. US Amazon price $${prices.remote.amazon}.${full ? ` Retail price $${prices.remote.retail}.` : ''}`),
