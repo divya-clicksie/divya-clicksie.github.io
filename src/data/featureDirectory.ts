@@ -252,10 +252,12 @@ const topics: Topic[] = [
         link: ['See what caregivers can view', '/privacy/#sharing'],
       },
       {
-        key: 'handoff', id: 'caregiver-handoff', title: 'Caregiver handoff and recent care summary',
-        aliases: 'grandma grandpa nanny sitter last feed bottle overnight shift catch up latest activity',
-        split: { Free: 'When you take over, check Quick Actions for the latest logged feed, nap and diaper change after sync. Review the previous 24 hours and read updates in Caregiver Messages.' },
-        link: ['See iPhone Lock Screen updates with Plus', '#live-activity-title'],
+        key: 'handoff', id: 'caregiver-handoff', title: 'Care Recap: Caregiver handoff and recent care summary',
+        aliases: 'grandma grandpa nanny sitter last feed bottle overnight shift catch up latest activity automatic recap what’s new longest sleep stretch wet dirty diapers caregiver messages',
+        split: {
+          Free: 'Taking over? See when your baby last ate, how many diapers were changed and how long your baby slept, including their longest stretch. Nubo picks a view based on your last visit. Switch between Overnight, Today and What’s new. Care Recap can open automatically when you return. Read handoff notes in Caregiver Messages.',
+        },
+        link: ['See how Care Recap works', '/blog/caregiver/care-recap-caregiver-handoff/'],
       },
       {
         key: 'messages', id: 'handoff', title: 'Caregiver Messages: In-app caregiver messaging',

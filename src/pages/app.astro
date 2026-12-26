@@ -7,10 +7,10 @@ import { appSchema } from '../data/appSchema';
 import { appStoreURL, playStoreURL, phoneRequirements } from '../data/destinations';
 import { media } from '../data/discoveryMedia';
 import { directory } from '../data/featureDirectory';
-import { forecastMinimumAge, hasForecasts } from '../data/productFacts';
+import { forecastMinimumAge, forecastOffer, hasForecasts } from '../data/productFacts';
 import OptionalFullPrint from '../components/imprints/OptionalFullPrint.astro';
 
-const title = 'Free Baby Tracker App for iPhone and Android | Nubo';
+const title = 'Nubo App Features | What’s Free and What Plus Adds';
 const description = hasForecasts
   ? `Track feeds, sleep and diapers for free, share with unlimited caregivers and get nap predictions for babies ${forecastMinimumAge}.`
   : 'Explore Nubo’s free daily tracking, caregiver sharing, growth, CSV import and export, and extras with Nubo Plus.';
@@ -25,8 +25,10 @@ const prints = [
   <main id="main-content" data-placement="app">
     <div class="container">
       <header class="intro" id="features">
-        <h1>Nubo app features</h1>
-        <p>Explore Nubo for iPhone and Android. See what’s included in the free app and what Nubo Plus adds.</p>
+        <h1>Free baby tracker app features</h1>
+        <div class="intro-copy">
+          <p>Nubo’s free app includes everything you need for everyday tracking including on-device private intelligence, sleep planning and fully offline usage. Nubo Plus is optional and is for added convenience.</p>
+        </div>
         <StoreLinks placement="app" />
         <a class="text-link" id="app-feature-comparison-title" href="/pricing/#compare-plans">Compare plans and prices <span aria-hidden="true">→</span></a>
       </header>
@@ -260,10 +262,10 @@ const prints = [
 <style>
   [hidden] { display: none !important; }
   .intro { display: grid; gap: .625rem; padding-block: clamp(1.75rem, 4vw, 3.25rem) 1.5rem; }
-  h1 { font-size: clamp(2.25rem, 5.2vw, 4rem); letter-spacing: -.05em; }
+  h1 { font-size: clamp(2.25rem, 4.5vw, 3.5rem); letter-spacing: -.05em; text-wrap: balance; }
   h2 { font-size: clamp(1.75rem, 3.25vw, 2.5rem); letter-spacing: -.04em; }
   h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
-  .intro p { color: var(--color-text-secondary); }
+  .intro-copy { display: grid; gap: .625rem; color: var(--color-text-secondary); }
   .intro .text-link { justify-self: start; font-size: 1rem; }
   #filters {
     display: grid;
@@ -383,9 +385,6 @@ const prints = [
     .versions { grid-template-columns: 1fr 1fr; }
   }
   @media (min-width: 56rem) {
-    .intro { grid-template-columns: 1fr 21rem; column-gap: 2rem; }
-    .intro :global(.store-links) { grid-area: 1 / 2 / 4; align-self: center; }
-    .intro p { max-width: 55ch; }
     .directory { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); padding-block: 2.75rem; }
     #topics { align-self: start; position: sticky; top: calc(var(--compare-height, 0px) + 1rem); max-height: calc(100dvh - var(--compare-height, 0px) - 2rem); overflow: auto; padding: .25rem; }
     #topics details[open] summary { display: none; }

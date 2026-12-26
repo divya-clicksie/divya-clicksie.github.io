@@ -160,6 +160,7 @@ const portraits: Partial<Record<string, EditorialArt>> = {
   'baby-care-at-a-glance-shared-live-activity': 'live-shift',
   'baby-sleep-regressions-every-age': 'night-smile',
   'baby-tracking-for-grandparents': 'handoff',
+  'care-recap-caregiver-handoff': 'morning-handoff',
   'best-baby-shower-gifts-for-new-parents': 'laugh-socks',
   'best-baby-tracker-for-nanny-grandparents': 'share-unlimited',
   'baby-tracker-apps-with-voice-logging': 'voice-mic',

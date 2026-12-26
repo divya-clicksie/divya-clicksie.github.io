@@ -87,6 +87,7 @@ Blog and guide layouts provide article metadata and store links. Keep the public
 | Choose a voice workflow | `/blog/tracking/baby-tracker-apps-with-voice-logging/` | `/app/#batch-voice-logging`, `/alexa/` |
 | Check free access | `/blog/tracking/free-baby-tracker-no-paywalls/` | `/pricing/#free`, `/pricing/#plus` |
 | Share a shift | `/blog/caregiver/how-to-share-baby-tracking-with-nanny/` | `/caregivers/#invite`, `/privacy/` |
+| Catch up after a night shift | `/blog/caregiver/care-recap-caregiver-handoff/` | `/app/#caregiver-handoff`, `/app/#handoff` |
 | Stay connected from outside the NICU | `/blog/caregiver/staying-connected-with-your-baby-in-the-nicu/` | `/caregivers/#invite`, `/blog/product/fenton-preemie-growth-charts/` |
 | Print a handoff | `/blog/caregiver/returning-to-work-baby-caregiver-handoff/` | `/blog/caregiver/grandma-baby-handoff-checklist/` |
 | Keep pumping private | `/blog/privacy/pumping-tracker-private-data/` | `/exclusive-pumping/`, `/blog/feeding/exclusive-pumping-tracker/` |
@@ -1688,6 +1689,8 @@ These are natural minis (500-700 words). Interleave between full posts for publi
 [2026-12-25] REVISED LOCALLY. Clarified Alexa transcription, Nubo’s handling of the request and Alexa’s delivery of the reply in the [setup guide](src/pages/alexa.astro), [privacy policy](src/pages/privacy-policy.astro), [voice comparison](src/content/blog/baby-tracker-apps-with-voice-logging.mdx) and related product copy.
 
 [2026-12-26] REVISED LOCALLY. Updated the [allergen journal example](src/content/blog/baby-allergen-introduction-tracker.mdx) to show the food, exposure date, reaction severity and notes in one free entry. Clarified what Allergen SafeStart adds with Plus. Updated the [Sleep Forecasts article](src/content/blog/why-nubo-does-not-predict-your-baby.mdx) to show the wind-down prompt alongside the sleep estimate and explain how logging an early or extra nap changes the forecast.
+
+[2026-12-26] DONE LOCALLY. Added [How to take over baby care with Nubo Care Recap](src/content/blog/care-recap-caregiver-handoff.mdx) and linked it from the features page. Checked the recap periods and automatic opening settings against the iPhone and Android apps. The build and site checks passed.
 
 ---
 
