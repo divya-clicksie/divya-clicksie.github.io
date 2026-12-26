@@ -5,7 +5,7 @@ import Footer from '../components/Footer.astro';
 import StoreLinks from '../components/StoreLinks.astro';
 import { amazonURL, links } from '../data/destinations';
 import {
-  automaticBackups, backupLimit, backupStatus, caregiverDelivery, caregiverRecovery, caregiverRejoin, onDevice, hasForecasts, forecastsQualifier, hasNursingControls, nursingQualifier, hasPlusSharing,
+  automaticBackups, backupLimit, backupStatus, caregiverDelivery, caregiverRecovery, caregiverRejoin, onDevice, hasForecasts, forecastsQualifier, forecastUpdate, hasNursingControls, nursingQualifier, hasPlusSharing,
   pumpingQualifier, privateIntelligence, productFacts, hasImprints, imprintsQualifier, hasHuckleberryImport, huckleberryQualifier,
 } from '../data/productFacts';
 
@@ -68,12 +68,19 @@ const groups: FAQGroup[] = [
         a: 'Yes. Start a timer when your baby falls asleep and stop it when they wake. You can look back at the last wake, nap length and time awake between logged sleeps in Journal.',
       },
       ...(hasForecasts ? [{
-        q: `Does Nubo predict naps and bedtime${onDevice(forecastsQualifier)}?`,
-        a: `Yes. ${productFacts.forecasts.benefit} ${productFacts.forecasts.caveat}`,
+        q: `How do Sleep Forecasts work${onDevice(forecastsQualifier)}?`,
+        a: [productFacts.forecasts.benefit, productFacts.forecasts.caveat],
+      }, {
+        q: 'What if my baby falls asleep before the wind-down prompt?',
+        a: forecastUpdate,
       }, {
         q: `Can I pause or hide Sleep Forecasts${onDevice(forecastsQualifier)}?`,
         a: 'Yes. Choose Pause today or hide forecasts for this baby on your phone. You can still use sleep timers and log sleep.',
       }] : []),
+      {
+        q: 'Can I log food reactions for free?',
+        a: [`Yes. ${productFacts.allergenLog.benefit}`, 'The allergen journal stays free. Nubo Plus adds Allergen SafeStart with a guided introduction plan, serving ideas and reminders to offer foods again.'],
+      },
       {
         id: 'vaccines',
         q: 'Can I log vaccines my child received in another country?',

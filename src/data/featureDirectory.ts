@@ -1,5 +1,5 @@
 import { links } from './destinations';
-import { aiTrainingPolicy, attributionAliases, caregiverHistoryAliases, forecastMinimumAge, hasForecasts, hasMondayNoticed, platformsFor, privateIntelligence, productFacts, type Capability, type Platform } from './productFacts';
+import { aiTrainingPolicy, attributionAliases, caregiverHistoryAliases, forecastOffer, forecastUpdate, hasForecasts, hasMondayNoticed, platformsFor, privateIntelligence, productFacts, type Capability, type Platform } from './productFacts';
 
 interface Entry {
   key: Capability;
@@ -134,7 +134,7 @@ const topics: Topic[] = [
         aliases: 'Nubo Intelligence AI logging smart tracking artificial intelligence on device smart insights pattern recognition',
         intro: 'How much formula did your baby drink in the last 24 hours? Ask Nubo adds up the formula you logged, even in mixed bottles, right on your phone. Your question and the answer stay there too.',
         split: {
-          Free: `Ask Nubo (beta) and English voice logging work offline. You can edit suggested bottle amounts before saving. The app also includes Smart Sessions, automatic titles and tags for observations, and growth projections.${hasForecasts ? ` Free nap and bedtime predictions for babies ${forecastMinimumAge}.` : ''}${hasMondayNoticed ? ' Nubo Noticed highlights changes in your baby’s routine on Mondays.' : ''}`,
+          Free: `Ask Nubo (beta) and English voice logging work offline. You can edit suggested bottle amounts before saving. The app also includes Smart Sessions, automatic titles and tags for observations, and growth projections.${hasForecasts ? ` ${forecastOffer}` : ''}${hasMondayNoticed ? ' Nubo Noticed highlights changes in your baby’s routine on Mondays.' : ''}`,
           Plus: 'See available Nubo Noticed observations any day of the week.',
         },
         link: ['What stays on your phone?', '/privacy/#private-intelligence'],
@@ -169,7 +169,7 @@ const topics: Topic[] = [
       {
         key: 'allergenLog', id: 'allergens', title: 'Solid food and allergen tracker',
         aliases: 'solids first foods food diary allergy exposure weaning reactions food reaction allergen journal',
-        description: 'Use the allergen journal to record solid foods your baby tried, when they tried them and what you noticed afterward, including any reactions.',
+        link: ['See a sample food journal entry', '/blog/feeding/baby-allergen-introduction-tracker/#a-food-journal-that-helps-at-the-next-visit'],
       },
       {
         key: 'safeStart', id: 'food-introduction-planner', title: 'Allergen SafeStart: Guided allergen introduction and tolerance tracking',
@@ -194,8 +194,9 @@ const topics: Topic[] = [
       },
       {
         key: 'forecasts', id: 'sleep-forecasts', title: 'Sleep Forecasts: Personalized nap and bedtime predictions',
-        aliases: 'sleep prediction nap prediction bedtime prediction nap predictor bedtime predictor forecast predictive sleep timing next sleep wind down wake window estimate smart sleep',
-        description: `${productFacts.forecasts.benefit} ${productFacts.forecasts.caveat} You can pause or hide forecasts whenever you like.`,
+        aliases: 'sleep prediction nap prediction bedtime prediction nap predictor bedtime predictor forecast predictive sleep timing next sleep wind down prompts wake window estimate smart sleep',
+        intro: productFacts.forecasts.caveat,
+        description: `${productFacts.forecasts.benefit} ${forecastUpdate} You can pause or hide forecasts whenever you like.`,
         link: ['How Sleep Forecasts work', links.sleepGuide],
       },
       {

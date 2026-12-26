@@ -5,7 +5,7 @@ import Footer from '../components/Footer.astro';
 import StoreLinks from '../components/StoreLinks.astro';
 import { appSchema } from '../data/appSchema';
 import { amazonURL, prices } from '../data/destinations';
-import { forecastMinimumAge, hasForecasts, hasPlusSharing, productFacts } from '../data/productFacts';
+import { hasForecasts, hasPlusSharing, productFacts } from '../data/productFacts';
 
 const title = 'Nubo Pricing | Free App, Nubo Plus and Nubo Remote';
 const description = 'Compare total costs over 1, 2 and 3 years for the free Nubo baby tracker, annual Nubo Plus and a one-time Nubo Remote purchase. Adding caregivers is free.';
@@ -67,11 +67,17 @@ const savings = 3 * annualCents - remoteCents;
       <div class="plan-summary" aria-label="What stays free and what Plus adds">
         <section aria-labelledby="free-heading">
           <h2 id="free-heading">Free baby tracker app</h2>
-          <p>Track feeds, sleep and diapers for free. <a class="text-link" href="/faq/#backup-status">Personal encrypted backups</a> and CSV transfers are included. Invite unlimited caregivers on iPhone and Android, log in English by voice, and track pumping privately with sign-in. {hasForecasts && <>Get free sleep predictions for babies {forecastMinimumAge}. </>}<a class="text-link" href="/app/?plan=free">See all free features.</a></p>
+          <p>Track feeds, sleep and diapers for free. <a class="text-link" href="/faq/#backup-status">Personal encrypted backups</a> and CSV transfers are included. Invite unlimited caregivers on iPhone and Android, log in English by voice, and track pumping privately with sign-in.</p>
+          <p>The <a class="text-link" href="/app/#allergens">free allergen journal</a> keeps the food, exposure date, reaction severity and notes in one entry.</p>
+          {hasForecasts && <p><a class="text-link" href="/app/#sleep-forecasts">Sleep Forecasts and wind-down prompts</a><br />{productFacts.forecasts.caveat}</p>}
+          <a class="text-link" href="/app/?plan=free">See all free features.</a>
         </section>
         <section aria-labelledby="plus-heading">
           <h2 id="plus-heading">Optional Nubo Plus</h2>
-          <p>Plus adds tools such as Auto Reminders, advanced views and Alexa logging. {productFacts.preview.benefit} <a class="text-link" href="/app/?plan=plus">See Plus features.</a></p>
+          <p>Plus adds tools such as Auto Reminders, advanced views and Alexa logging.</p>
+          <p><a class="text-link" href="/app/#food-introduction-planner">Allergen SafeStart</a> adds a guided introduction plan, serving ideas and re-exposure reminders.</p>
+          <p>{productFacts.preview.benefit}</p>
+          <a class="text-link" href="/app/?plan=plus">See Plus features.</a>
         </section>
       </div>
 
@@ -106,7 +112,7 @@ const savings = 3 * annualCents - remoteCents;
   }
   .plan-summary section { background: var(--color-bg-soft); padding: 1rem 1.25rem; border-radius: .875rem; }
   .plan-summary h2 { font-size: 1.25rem; margin-bottom: .375rem; }
-  .plan-summary p { font-size: 1rem; }
+  .plan-summary p { font-size: 1rem; margin-bottom: .75rem; }
   @media (min-width: 40rem) { .plan-summary { grid-template-columns: repeat(2, 1fr); } }
   table {
     width: 100%;
