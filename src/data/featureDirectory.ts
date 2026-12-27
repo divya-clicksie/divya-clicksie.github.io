@@ -13,6 +13,7 @@ interface Entry {
   // A feature can have different benefits in Free and Plus, or its benefits can have separate entries.
   split?: Partial<Record<'Free' | 'Plus', string>>;
   link?: [string, string];
+  relatedLink?: [string, string];
 }
 
 interface Topic {
@@ -28,9 +29,11 @@ const topics: Topic[] = [
     entries: [
       {
         key: 'quickLog', id: 'last-feed', title: 'When was the last feed?',
-        aliases: 'bottle overnight recent history midnight eat ate drink drank feeding since elapsed last event',
+        aliases: 'bottle overnight recent history midnight eat ate drink drank feeding since elapsed last event next feed prediction diaper change timing',
         description: 'Check Quick Actions to see how long ago the last logged feed was. For a bottle, you can see the time and how much your baby drank. Tap the card details for the last 24 hours, even across midnight. You can also see feeds other caregivers logged.',
         link: ['Compare days in Journal', '#journal'],
+        intro: 'Nubo leaves the next feed and diaper change times open so you can follow your baby’s hunger cues and check the diaper itself.',
+        relatedLink: ['How forecasts and reminders differ', links.careTiming],
       },
       {
         key: 'logging', id: 'timeline', title: 'Full logging history on your phone',
@@ -503,6 +506,7 @@ function currentEntries(entries: Entry[]) {
     const benefits = entry.split ?? { [fact.access]: entry.description ?? fact.benefit };
     return [{
       ...entry,
+      links: [entry.link, entry.relatedLink].filter((link): link is [string, string] => link !== undefined),
       title: entry.title ?? fact.name,
       benefits: Object.entries(benefits),
       platforms,
@@ -520,7 +524,7 @@ const currentTopics = topics.map(topic => ({
 type CurrentEntry = (typeof currentTopics)[number]['entries'][number];
 type UpcomingEntry = Omit<CurrentEntry, 'key'> & { key: 'siri' | 'wearOs' };
 function upcoming(key: UpcomingEntry['key'], id: string, title: string, phone: Platform, intro: string, aliases: string): UpcomingEntry {
-  return { key, id, title, intro, aliases, platforms: [phone], availability: `Planned for ${phoneNames[phone]}`, benefits: [] };
+  return { key, id, title, intro, aliases, platforms: [phone], availability: `Planned for ${phoneNames[phone]}`, benefits: [], links: [] };
 }
 
 export const directory = [

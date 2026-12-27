@@ -88,6 +88,7 @@ Blog and guide layouts provide article metadata and store links. Keep the public
 | Check free access | `/blog/tracking/free-baby-tracker-no-paywalls/` | `/pricing/#free`, `/pricing/#plus` |
 | Share a shift | `/blog/caregiver/how-to-share-baby-tracking-with-nanny/` | `/caregivers/#invite`, `/privacy/` |
 | Catch up after a night shift | `/blog/caregiver/care-recap-caregiver-handoff/` | `/app/#caregiver-handoff`, `/app/#handoff` |
+| Follow a baby’s cues | `/blog/caregiver/responsive-caregiving/` | `/app/#observations`, `/caregivers/` |
 | Stay connected from outside the NICU | `/blog/caregiver/staying-connected-with-your-baby-in-the-nicu/` | `/caregivers/#invite`, `/blog/product/fenton-preemie-growth-charts/` |
 | Print a handoff | `/blog/caregiver/returning-to-work-baby-caregiver-handoff/` | `/blog/caregiver/grandma-baby-handoff-checklist/` |
 | Keep pumping private | `/blog/privacy/pumping-tracker-private-data/` | `/exclusive-pumping/`, `/blog/feeding/exclusive-pumping-tracker/` |
@@ -1692,6 +1693,8 @@ These are natural minis (500-700 words). Interleave between full posts for publi
 
 [2026-12-26] DONE LOCALLY. Added [How to take over baby care with Nubo Care Recap](src/content/blog/care-recap-caregiver-handoff.mdx) and linked it from the features page. Checked the recap periods and automatic opening settings against the iPhone and Android apps. The build and site checks passed.
 
+[2026-12-26] DONE LOCALLY. Added [What is responsive caregiving? How to follow your baby’s cues](src/content/blog/responsive-caregiving.mdx) and linked it from the [feed and diaper timing FAQ](src/pages/faq.astro) and [Nubo’s design philosophy](src/content/blog/designing-a-second-memory-for-tired-parents.mdx). Checked the examples about comfort, feeding and play against the guidance linked in the article.
+
 ---
 
 ## Summary Tracker
@@ -1733,4 +1736,5 @@ Original IDs, planned lengths and completion dates are retained. See the executi
 | BONUS | How Nubo Intelligence helps before you ask | 4 | Mini | 500-800 | `DONE` | 2026-12-19 |
 | BONUS | How to stay connected with your baby in the NICU | 4 | Medium | 900-1,100 | `DONE` | 2026-12-20 |
 | BONUS | Designing a second memory for tired parents | 4 | Mini | 600-800 | `DONE` | 2026-12-22 |
+| BONUS | What is responsive caregiving? How to follow your baby’s cues | 4 | Mini | 500-800 | `DONE` | 2026-12-26 |
 | BONUS | Why Nubo doesn’t have an AI chatbot | 4 | Short | 400-450 | `DONE` | 2026-12-22 |

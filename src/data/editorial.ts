@@ -187,6 +187,7 @@ const portraits: Partial<Record<string, EditorialArt>> = {
   'nubo-privacy-architecture': 'voice-newborn',
   'phone-hand-mode-one-handed': 'onehand',
   'pumping-tracker-private-data': 'privacy-yours',
+  'responsive-caregiving': 'growth-door',
   'screen-free-baby-tracking-clinical-guidance': 'why-life-copilot',
   'staying-connected-with-your-baby-in-the-nicu': 'privacy-yours',
   'track-feeding-sleep-diapers-first-12-weeks': 'growth-door',

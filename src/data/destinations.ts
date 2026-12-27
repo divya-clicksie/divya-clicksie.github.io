@@ -33,6 +33,7 @@ export const links = {
   quickLog: '/app/#quick-log',
   voiceGuide: '/blog/tracking/catch-up-baby-logging-after-the-fact/',
   sleep: '/app/#sleep',
+  careTiming: '/faq/#feed-and-diaper-timing',
   sleepGuide: '/blog/product/why-nubo-does-not-predict-your-baby/',
   watch: '/app/#watch',
   sharing: '/app/#share',

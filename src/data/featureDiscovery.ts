@@ -22,7 +22,9 @@ export function featureDirectoryText(site: URL | undefined, full: boolean): stri
     `### ${topic.title}`,
     '',
     ...topic.entries.map(entry => {
-      const more = full && entry.link ? ` ${link(...entry.link)}` : '';
+      const more = full && entry.links.length
+        ? ` ${entry.links.map(([label, path]) => link(label, path)).join(' ')}`
+        : '';
       return `- ${link(entry.title, `#${entry.id}`)} (${entry.availability}). ${details(entry)}${more}`;
     }),
     '',

@@ -78,7 +78,7 @@ const prints = [
                 <h2 id={`heading-${topic.id}`}>{topic.title}</h2>
                 <a href="#features">Top <span aria-hidden="true">↑</span></a>
               </div>
-              {topic.entries.map(({ key, id, title, availability, platforms, benefits, intro, tagline, questions, link, aliases }) => (
+              {topic.entries.map(({ key, id, title, availability, platforms, benefits, intro, tagline, questions, links, aliases }) => (
                 <article id={id} data-feature={key} data-aliases={aliases} data-phones={platforms.join(' ')}
                   data-plans={benefits.map(([plan]) => plan).join(' ')}>
                   <h3>{title}</h3>
@@ -99,10 +99,12 @@ const prints = [
                       ))}
                     </ul>
                   )}
-                  {link && <a href={link[1]} class="more"
-                    {...(link[1].startsWith('https:') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-                    {link[0]} <span aria-hidden="true">→</span>
-                  </a>}
+                  {links.map(([label, href]) => (
+                    <a href={href} class="more"
+                      {...(href.startsWith('https:') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                      {label} <span aria-hidden="true">→</span>
+                    </a>
+                  ))}
                   {key === 'imprints' && (
                     <p data-gallery>
                       View sample prints{' '}
@@ -371,6 +373,7 @@ const prints = [
   .badge[data-plan="Free"] { background: #e0f3ed; color: #165e52; }
   .badge[data-plan="Plus"] { background: #eee8fa; color: #5c3894; }
   .more { display: inline-block; margin-top: .625rem; }
+  .more + .more { display: block; width: fit-content; }
   [data-gallery] .more { display: inline; }
   #releases { border-top: 1px solid var(--color-brand); padding-block: 2.5rem; }
   #app-downloads p { margin-top: .5rem; }

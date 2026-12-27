@@ -16,7 +16,7 @@ interface FAQGroup {
   id: string;
   label: string;
   heading: string;
-  questions: { id?: string; q: string; a: string | string[] }[];
+  questions: { id?: string; q: string; a: string | string[]; guide?: [string, string] }[];
   related: string[][];
 }
 
@@ -66,6 +66,16 @@ const groups: FAQGroup[] = [
       {
         q: 'Can I track sleep from birth?',
         a: 'Yes. Start a timer when your baby falls asleep and stop it when they wake. You can look back at the last wake, nap length and time awake between logged sleeps in Journal.',
+      },
+      {
+        id: 'feed-and-diaper-timing',
+        q: hasForecasts ? 'Why does Nubo predict naps but leave feed and diaper times open?' : 'Why doesn’t Nubo predict the next feed or diaper change?',
+        a: [
+          (hasForecasts ? 'Sleep Forecasts give you an estimate so you can get ready for a nap or bedtime. ' : '') +
+            'Nubo shows the last logged feed and diaper change. We leave the next times open so you can respond to what you see. Watch for hunger and fullness cues and follow any feeding plan from your baby’s clinician. Check diapers regularly and change them when they’re wet or dirty.',
+          'If you’d like a feeding reminder, you can choose a time for free or use Nubo Plus to set an interval after each logged feed.',
+        ],
+        guide: ['How to follow your baby’s cues with responsive caregiving', '/blog/caregiver/responsive-caregiving/'],
       },
       ...(hasForecasts ? [{
         q: `How do Sleep Forecasts work${onDevice(forecastsQualifier)}?`,
@@ -289,10 +299,11 @@ const jsonLd = {
         {groups.map(({ id, heading, questions, related }, groupIndex) => (
           <section id={id} aria-labelledby={`title-${id}`}>
             <h2 id={`title-${id}`}>{heading}</h2>
-            {questions.map(({ id, q, a }, index) => (
+            {questions.map(({ id, q, a, guide }, index) => (
               <details id={id} open={!!id || (groupIndex === 0 && index === 0)}>
                 <summary>{q}</summary>
                 {(Array.isArray(a) ? a : [a]).map(paragraph => <p>{paragraph}</p>)}
+                {guide && <p><a class="text-link" href={guide[1]}>{guide[0]}</a></p>}
                 {groupIndex === 0 && index === 0 && <StoreLinks placement="support" />}
               </details>
             ))}
