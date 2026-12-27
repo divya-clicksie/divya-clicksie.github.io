@@ -115,7 +115,15 @@ https://www.nubotracker.com/sitemap-index.xml
 
 Bing has a **URL Submission** tool. In Bing Webmaster Tools: **URL Inspection** > paste URL > **Request Indexing**. Prioritize missing canonical pages from the updated sitemap.
 
-Bing also has a URL Submissions API for automated real-time submission, but for a stable marketing site the manual approach is fine.
+### 4. Check automatic IndexNow notifications
+
+The [Pages workflow](.github/workflows/deploy.yml) uses the repository Actions secret `INDEXNOW_KEY` to publish a root verification file on `main`. To rotate it, replace the secret with a random 32-character hexadecimal value and redeploy. Keep the key out of source control.
+
+After a successful deployment, [the notification script](scripts/indexnow.py) checks the live key and sends one batch of added, changed and removed canonical URLs. The comparison uses sitemap dates plus page titles, descriptions, social images, main text, links and images. The Actions cache holds only paths, dates and content hashes. On first use or cache eviction, the workflow compares against the live sitemap captured before deployment. That fallback can miss same-day edits. Keep sitemap dates accurate and continue submitting sitemaps to Google and Bing.
+
+Check the deployment summary for the URL count and [Bing Webmaster Tools](https://www.bing.com/webmasters?siteUrl=https://www.nubotracker.com/) for IndexNow activity. An empty batch sends nothing. [HTTP 200 means receipt and 202 means verification is pending](https://www.indexnow.org/faq). Neither guarantees indexing. A failed submission leaves the previous comparison in the cache so the next deployment can retry. Check the notification step for errors and rerun the workflow on current `main` if needed. Pages stays live.
+
+Run `python3 -B scripts/test_indexnow.py` for offline tests. Local Astro builds never submit URLs.
 
 ---
 

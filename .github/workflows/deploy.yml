@@ -16,6 +16,8 @@ concurrency:
 
 jobs:
   build:
+    outputs:
+      manifest: ${{ steps.indexnow.outputs.manifest }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -36,7 +38,18 @@ jobs:
       - name: Verify published HTML, sitemap, discovery files and feature comparisons
         run: |
           node --test src/scripts/featureMatrix.test.mjs src/scripts/featureSearch.test.mjs
-          python3 scripts/check-site.py dist
+          python3 -B scripts/test_indexnow.py
+          python3 scripts/check-site.py dist --indexnow-manifest "$RUNNER_TEMP/pages.json"
+
+      - name: Prepare IndexNow verification file and canonical page list
+        id: indexnow
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: |
+          python3 scripts/indexnow.py key
+          echo "manifest=$(cat "$RUNNER_TEMP/pages.json")" >> "$GITHUB_OUTPUT"
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
@@ -50,6 +63,49 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Check out IndexNow script
+        if: needs.build.outputs.manifest != ''
+        continue-on-error: true
+        uses: actions/checkout@v6
+        with:
+          sparse-checkout: scripts
+          persist-credentials: false
+
+      - name: Restore last IndexNow comparison
+        if: needs.build.outputs.manifest != ''
+        continue-on-error: true
+        uses: actions/cache/restore@v5
+        with:
+          path: .indexnow.json
+          key: indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: indexnow-v1-
+
+      - name: Fall back to the live sitemap before deployment on cache miss
+        id: baseline
+        if: needs.build.outputs.manifest != ''
+        continue-on-error: true
+        timeout-minutes: 1
+        run: python3 scripts/indexnow.py baseline
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+      - name: Verify live key and notify IndexNow of changed URLs
+        if: steps.baseline.outcome == 'success' && steps.deployment.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          INDEXNOW_MANIFEST: ${{ needs.build.outputs.manifest }}
+        shell: bash
+        run: python3 scripts/indexnow.py submit | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # On notification failure the file still holds the previous baseline.
+      - name: Save IndexNow comparison for the next deployment
+        if: steps.baseline.outcome == 'success' && steps.deployment.outcome == 'success'
+        continue-on-error: true
+        uses: actions/cache/save@v5
+        with:
+          path: .indexnow.json
+          key: indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}

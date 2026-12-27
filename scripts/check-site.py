@@ -1,6 +1,7 @@
 """Check a local Astro build, without network requests or extra Python packages."""
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -52,8 +53,10 @@ class Page(HTMLParser):
         self.ids = Counter()
         self.targets = set()
         self.main_links = set()
+        self.main_images = []
         self.main_text = []
         self.in_main = False
+        self.ignore_text = False
         self.meta = {}
         self.badges = []
         self.placements = set()
@@ -89,6 +92,10 @@ class Page(HTMLParser):
             self.in_head = True
         if tag == "main":
             self.in_main = True
+        if tag in ("script", "style"):
+            self.ignore_text = True
+        if tag == "img" and self.in_main:
+            self.main_images.append((attrs.get("src"), attrs.get("alt")))
         if tag == "title" and self.in_head:
             self.capture = tag
         if tag == "script" and attrs.get("type") == "application/ld+json":
@@ -126,7 +133,7 @@ class Page(HTMLParser):
             self.title += data
         elif self.capture == "script":
             self.schemas[-1] += data
-        elif self.in_main:
+        elif self.in_main and not self.ignore_text:
             self.main_text.append(data)
 
     def handle_endtag(self, tag):
@@ -134,11 +141,19 @@ class Page(HTMLParser):
             self.in_head = False
         if tag == "main":
             self.in_main = False
+        if tag in ("script", "style"):
+            self.ignore_text = False
         if tag == self.capture:
             self.capture = None
 
+    def fingerprint(self):
+        # Ignore build hashes, styles, analytics, and shared navigation.
+        content = [self.title, self.meta["description"], self.meta["og:image"],
+                   " ".join(" ".join(self.main_text).split()), sorted(self.main_links), self.main_images]
+        return hashlib.sha256(json.dumps(content).encode()).hexdigest()
 
-def check(root, imprints):
+
+def check(root, imprints, indexnow_manifest=None):
     errors = []
     visibility = Path(__file__).resolve().parents[1] / "src/data/visibility.json"
     show_compare_bar = json.loads(visibility.read_text(encoding="utf-8"))["showCompareBar"]
@@ -519,11 +534,15 @@ def check(root, imprints):
     if errors:
         sys.exit("\n".join(sorted(set(errors))))
     print(f"{len(pages)} HTML pages, {len(urls)} sitemap URLs, {len(REDIRECTS)} redirects. Checks passed.")
+    if indexnow_manifest:
+        manifest = {path: [revisions[path], pages[path].fingerprint()] for path in sorted(canonical_pages)}
+        indexnow_manifest.write_text(json.dumps(manifest), encoding="utf-8")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", nargs="?", type=Path, default=Path("dist"))
     parser.add_argument("--imprints", choices=("off", "ios", "android", "both"))
+    parser.add_argument("--indexnow-manifest", type=Path, help="Write verified page revisions outside dist")
     args = parser.parse_args()
-    check(args.root, args.imprints)
+    check(args.root, args.imprints, args.indexnow_manifest)
