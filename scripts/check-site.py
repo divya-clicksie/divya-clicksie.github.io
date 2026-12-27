@@ -392,8 +392,8 @@ def check(root, imprints):
                name, "feature entries differ from the app directory")
         descriptions = {}
         for title, anchor, detail in rows:
-            # Full entries can end with a related guide link.
-            detail = re.sub(r" \[[^\]]+\]\(https://[^)]+\)$", "", detail)
+            # Full entries can end with multiple related guide links.
+            detail = re.sub(r"(?: \[[^\]]+\]\(https://[^)]+\))+$", "", detail)
             descriptions[anchor] = f"{title} {detail}"
             plans, phones = feature_entries.get(anchor, ([], []))
             phone_names = " and ".join({"ios": "iPhone", "android": "Android"}[phone] for phone in phones)

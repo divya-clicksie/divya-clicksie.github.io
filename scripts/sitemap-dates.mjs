@@ -9,7 +9,7 @@ const dates = new Map(Object.entries({
   '/alexa/': '2026-12-20',
   '/app/': '2026-12-26',
   '/caregivers/': '2026-12-25',
-  '/compare/': '2026-12-25',
+  '/compare/': '2026-12-26',
   '/compare/talli/': '2026-12-19',
   '/contact/': '2026-12-24',
   '/device/': '2026-12-20',

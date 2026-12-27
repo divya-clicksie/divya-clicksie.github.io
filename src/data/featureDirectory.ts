@@ -29,7 +29,7 @@ const topics: Topic[] = [
     entries: [
       {
         key: 'quickLog', id: 'last-feed', title: 'When was the last feed?',
-        aliases: 'bottle overnight recent history midnight eat ate drink drank feeding since elapsed last event next feed prediction diaper change timing',
+        aliases: 'bottle overnight recent history midnight eat ate drink drank feeding since elapsed last event next feed prediction timing',
         description: 'Check Quick Actions to see how long ago the last logged feed was. For a bottle, you can see the time and how much your baby drank. Tap the card details for the last 24 hours, even across midnight. You can also see feeds other caregivers logged.',
         link: ['Compare days in Journal', '#journal'],
         intro: 'Nubo leaves the next feed and diaper change times open so you can follow your baby’s hunger cues and check the diaper itself.',
