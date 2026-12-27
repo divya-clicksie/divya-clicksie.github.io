@@ -1,0 +1,35 @@
+---
+import Tagline from './Tagline.astro';
+import { positioning } from '../data/positioning';
+---
+
+<section id="why-nubo" aria-labelledby="why-nubo-title">
+  <h2 id="why-nubo-title">Why choose Nubo?</h2>
+  <p class="tagline"><Tagline /></p>
+  <p>{positioning}</p>
+</section>
+
+<style>
+  section {
+    max-width: 43rem;
+    margin: 1.25rem auto;
+    padding-block: 1.125rem;
+    border-block: 1px solid var(--color-border);
+    break-inside: avoid;
+    font-size: clamp(1rem, 1.4vw, 1.125rem);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  h2 {
+    color: var(--color-brand);
+    font: 700 .9375rem/1.4 var(--font-body);
+    letter-spacing: normal;
+  }
+  .tagline {
+    margin-block: .25rem .5rem;
+    color: var(--color-brand-dark);
+    font: 700 clamp(1.25rem, 2.1vw, 1.75rem)/1.2 var(--font-display);
+    letter-spacing: -.035em;
+    text-wrap: balance;
+  }
+</style>

@@ -1,4 +1,5 @@
 ---
+import Tagline from '../components/Tagline.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -27,7 +28,8 @@ const prints = [
       <header class="intro" id="features">
         <h1>Free baby tracker app features</h1>
         <div class="intro-copy">
-          <p>Nubo’s free app includes everything you need for everyday tracking including on-device private intelligence, sleep planning and fully offline usage. Nubo Plus is optional and is for added convenience.</p>
+          <p class="brand-line"><Tagline variant="features" /></p>
+          <p>Track feeds, sleep and diapers offline. Log by voice in English and ask about your baby’s day with Ask Nubo (free beta). Nubo Plus is optional.</p>
         </div>
         <StoreLinks placement="app" />
         <a class="text-link" id="app-feature-comparison-title" href="/pricing/#compare-plans">Compare plans and prices <span aria-hidden="true">→</span></a>

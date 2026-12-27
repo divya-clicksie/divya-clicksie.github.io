@@ -1,4 +1,5 @@
 ---
+import Tagline from '../components/Tagline.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -57,7 +58,7 @@ const jsonLd = {
     </section>
 
     <section class="container guide" id="private-intelligence">
-      <h2>{privateIntelligence}</h2>
+      <h2><Tagline variant="privacy" /></h2>
       <p>What stays on your phone? Nubo Intelligence processes your speech and compares your logs right on your phone. Sharing an entry you save is a separate step.</p>
       <dl>
         <div id="ask-nubo">

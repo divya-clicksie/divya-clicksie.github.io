@@ -1,4 +1,6 @@
 ---
+import Tagline from '../components/Tagline.astro';
+import { positioning } from '../data/positioning';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -41,6 +43,8 @@ const mediaMail = `mailto:${mediaContact}?subject=Nubo%20press%20inquiry`;
     <section class="container overview" id="about">
       <div>
         <h2>About Nubo</h2>
+        <p class="label"><Tagline /></p>
+        <p>{positioning}</p>
         <p class="label">Short description</p>
         <p>{shortDescription}</p>
         <p class="label">Company description</p>
@@ -141,7 +145,7 @@ const mediaMail = `mailto:${mediaContact}?subject=Nubo%20press%20inquiry`;
       </div>
     </section>
   </main>
-  <Footer showStores={false} />
+  <Footer showTagline={false} showStores={false} />
 </BaseLayout>
 
 <style>

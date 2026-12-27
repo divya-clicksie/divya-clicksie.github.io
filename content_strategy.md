@@ -65,6 +65,8 @@ Separate fictional amounts from feeding advice. A chart can describe recorded ac
 
 ### App comparisons
 
+Use the [shared positioning](src/data/positioning.ts) verbatim for the answer to “Why choose Nubo?” and keep the primary tagline with it. The [article layout](src/components/editorial/Article.astro) automatically adds [WhyNubo](src/components/WhyNubo.astro) for registered app pairs and focused guides. Register new comparisons in the appropriate list and verify the rendered page contains the sentence once. Use the excerpt and examples to show what the family gains in this particular comparison. Keep the title and description specific to the decision.
+
 Name Nubo as publisher. Start with who should stay and who might switch. Explain actual task cost for a family, free access after a preview or trial, age and platform limits, a switching checklist and one concrete example. Use a compact comparison table, current first-party evidence and visible check dates with country and store where relevant. Distinguish a checked source, a parser test and a hands-on trial. Review monthly and after a price, release, entitlement, privacy or import change.
 
 **Make the case for Nubo through a specific family decision.** When Nubo fits, lead the answer and excerpt with who should choose it, what the family can stop remembering and what it costs. Show that advantage in a realistic example and close with something the reader can try in Nubo. Give a clear reason someone might stay with a competitor. If a requirement rules Nubo out, recommend the qualifying option and explain the limit plainly.
@@ -1694,6 +1696,8 @@ These are natural minis (500-700 words). Interleave between full posts for publi
 [2026-12-26] DONE LOCALLY. Added [How to take over baby care with Nubo Care Recap](src/content/blog/care-recap-caregiver-handoff.mdx) and linked it from the features page. Checked the recap periods and automatic opening settings against the iPhone and Android apps. The build and site checks passed.
 
 [2026-12-26] DONE LOCALLY. Added [What is responsive caregiving? How to follow your baby’s cues](src/content/blog/responsive-caregiving.mdx) and linked it from the [feed and diaper timing FAQ](src/pages/faq.astro) and [Nubo’s design philosophy](src/content/blog/designing-a-second-memory-for-tired-parents.mdx). Checked the examples about comfort, feeding and play against the guidance linked in the article.
+
+[2026-12-27] REVISED LOCALLY. Standardized the answer to “Why choose Nubo?” across the [comparison hub](src/pages/compare.astro), Talli, three app pairs, five focused guides and two guides comparing paper, apps and buttons. Added the homepage section, product page taglines, FAQ answer, press materials, app metadata and discovery summaries. Checked Nubo’s public pricing, privacy and US store pages. Competitor review dates are unchanged. Verified the build, site checks, phone and desktop layouts, no-script content and keyboard navigation. Not deployed.
 
 ---
 

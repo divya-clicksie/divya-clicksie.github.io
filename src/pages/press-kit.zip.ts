@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { strToU8, zipSync, type Zippable } from 'fflate';
 import { brandLogoGuidance, companyDescription, facts, mediaContact, mediaGroups, mediaGuidance, medicalNote, pressLinks, priceNote, shortDescription } from '../data/pressKit';
+import { positioning, taglines } from '../data/positioning';
 import { designPrinciples, founderCredit, founderQuote, founderStory, philosophyIntro } from '../data/nuboStory';
 
 export const GET: APIRoute = async ({ site }) => {
@@ -26,6 +27,7 @@ export const GET: APIRoute = async ({ site }) => {
 
   files[`${root}/Nubo-fact-sheet.txt`] = strToU8([
     'Nubo Baby Tracker | Press kit', url('/press/'), '',
+    taglines.primary, positioning, '',
     'Short description', shortDescription, '',
     'About Nubo', companyDescription, '',
     'Founder story', founderQuote, founderCredit, founderStory, url('/about/'), '',

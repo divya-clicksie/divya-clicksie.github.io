@@ -1,8 +1,11 @@
 ---
+import { positioning, taglines } from '../data/positioning';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import StoreLinks from '../components/StoreLinks.astro';
+import WhyNubo from '../components/WhyNubo.astro';
+import { appIdentity } from '../data/appSchema';
 import ComparisonTable from '../components/ComparisonTable.astro';
 import FeatureMatrix from '../components/FeatureMatrix.astro';
 import ComparisonLink from '../components/ComparisonLink.astro';
@@ -13,8 +16,8 @@ import { links } from '../data/destinations';
 import { comparisons, rivals, sources, type Source } from '../data/competitorFacts';
 
 const title = `${comparisonHeading} | Nubo vs Huckleberry, Nara Baby & Baby Tracker`;
-const description = `Compare US plan prices and ${featureCount} features in Nubo, Huckleberry, Nara Baby and Baby Tracker by NIGHP. See what stays free after each trial or preview.`;
-const dateModified = '2026-12-26';
+const description = `Compare US prices and ${featureCount} features in Nubo, Huckleberry, Nara Baby and Baby Tracker by NIGHP. ${taglines.primary}`;
+const dateModified = '2026-12-27';
 const site = 'https://www.nubotracker.com';
 const guides = rivals.map(id => ({
   label: `${comparisons[id].name} versus Nubo`,
@@ -41,7 +44,7 @@ const references: [string, [Source, string][]][] = [
   ['Google Play', [['playAds', 'How Google labels apps with ads']]],
 ];
 const about = [
-  { '@id': site + '/app/#app', name: 'Nubo' },
+  appIdentity,
   ...rivals.map(id => ({ '@type': 'MobileApplication', name: comparisons[id].name })),
 ];
 const jsonLd = {
@@ -60,7 +63,7 @@ const jsonLd = {
     '@id': site + '/compare/#recommendations',
     headline: comparisonHeading,
     about,
-    description: recommendation,
+    description: positioning,
     author: { '@id': site + '/#organization' },
     dateModified,
   },
@@ -80,7 +83,7 @@ const jsonLd = {
       <article id="recommendations" aria-labelledby="guide-title">
         <header class="intro">
           <h1 id="guide-title">{comparisonHeading}</h1>
-          <p class="lead">{recommendation}</p>
+          <WhyNubo />
           <p class="byline">By the Nubo team at Clicksie LLC, the maker of Nubo.</p>
           <p class="byline">US plans for iPhone and Android reviewed <time datetime={reviewed}>{formatDate(reviewed)}</time>.</p>
           <nav class="jumps" aria-label="Jump to a comparison">
@@ -105,6 +108,7 @@ const jsonLd = {
 
         <section id="at-a-glance" aria-labelledby="summary-title">
           <h2 id="summary-title">Four popular baby trackers side by side</h2>
+          <p class="trade-off">{recommendation}</p>
           <ComparisonTable />
           <nav class="guides" aria-label="Compare one app with Nubo">
             {guides.map(({ label, url }) => (
@@ -205,7 +209,7 @@ const jsonLd = {
       </div>
     </section>
   </main>
-  <Footer showStores={false} />
+  <Footer showTagline={false} showStores={false} />
 </BaseLayout>
 
 <style>
@@ -217,13 +221,7 @@ const jsonLd = {
     letter-spacing: -.045em;
     text-wrap: balance;
   }
-  .lead {
-    font-size: clamp(1.125rem, 2vw, 1.375rem);
-    line-height: 1.5;
-    max-width: 60ch;
-    margin: 1rem auto;
-    text-wrap: balance;
-  }
+  .trade-off { margin-top: .875rem; max-width: 68ch; text-wrap: pretty; }
   .byline { color: var(--color-text-secondary); font-size: .9375rem; text-wrap: balance; }
   .byline time { white-space: nowrap; }
   .jumps, .topics, .guides {

@@ -485,6 +485,24 @@ def check(root, imprints, indexnow_manifest=None):
         expect(" ".join(question.split()) in main_text("/faq/") and " ".join(answer.split()) in main_text("/faq/"),
                "/faq/", f"FAQ JSON-LD differs from visible answer: {question}")
 
+    positioning = answers.get("Why choose Nubo?", "")
+    expect(bool(positioning), "/faq/", "missing Nubo positioning")
+    comparisons = {
+        "/compare/", "/compare/talli/", *COMPARISON_ARTICLES, *FOCUSED_GUIDES,
+        "/blog/tracking/physical-baby-tracker-vs-app/",
+        "/blog/caregiver/best-baby-tracker-for-nanny-grandparents/",
+    }
+    for route in ("/", "/press/", *comparisons):
+        expect(route in pages and main_text(route).count(positioning) == 1, route,
+               "expected the exact Why choose Nubo answer once in the page body")
+    for route in ("/", "/app/", "/pricing/", *comparisons):
+        if route in pages:
+            expect(positioning in json.dumps(pages[route].graph, ensure_ascii=False), route,
+                   "app positioning differs from the FAQ in JSON-LD")
+    for name in ("llms.txt", "llms-full.txt"):
+        expect((root / name).read_text(encoding="utf-8").count(positioning) == 1, name,
+               "expected the exact Why choose Nubo answer once")
+
     temporary_answer = answers.get("How does Temporary Caregiver Access work?", "")
     automatic_removal = "When time is up, Nubo automatically ends access and clears the shared log from the caregiver’s app."
     expect(temporary_answer.endswith(automatic_removal), "/faq/", "temporary access must end automatically")

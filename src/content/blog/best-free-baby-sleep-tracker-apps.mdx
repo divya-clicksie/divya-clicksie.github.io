@@ -2,7 +2,7 @@
 title: "Free baby sleep tracker apps with nap predictions"
 description: "Compare free nap and bedtime estimates in Sofi and Miara with Huckleberry’s paid SweetSpot. Check starting ages and paid features."
 datePublished: "2026-12-24"
-dateModified: "2026-12-24"
+dateModified: "2026-12-27"
 author: "Nubo Team"
 category: "sleep"
 primaryKeyword: "free baby sleep tracker apps"
@@ -15,11 +15,11 @@ import Example from '../../components/editorial/Example.astro';
 import GuideTable from '../../components/editorial/GuideTable.astro';
 import { offers } from '../../data/competitorFacts';
 import Source from '../../components/ComparisonLink.astro';
-import { forecastMinimumAge, forecastAgeNote, hasForecasts, forecastsQualifier, onDevice } from '../../data/productFacts';
+import { forecastOffer, forecastAgeNote, hasForecasts, forecastsQualifier, onDevice } from '../../data/productFacts';
 
 “If we go for a walk, when should we be home to start the nap routine?”
 
-{hasForecasts && <p><strong>We’d pick <a href="/app/#sleep-forecasts">Nubo Sleep Forecasts</a>{onDevice(forecastsQualifier)} for that question.</strong> Nubo offers free nap and bedtime predictions for babies {forecastMinimumAge}. You can also see when to start winding down. {forecastAgeNote}</p>}
+{hasForecasts && <p><strong><a href="/app/#sleep-forecasts">Nubo Sleep Forecasts</a>{onDevice(forecastsQualifier)} show when to start winding down.</strong> {forecastOffer} {forecastAgeNote}</p>}
 
 We make Nubo Baby Tracker at Clicksie. We compared free baby sleep tracker apps and Huckleberry’s paid plans using US guides for iPhone and Android. We didn’t test prediction accuracy.
 

@@ -2,6 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import WhyNubo from '../../components/WhyNubo.astro';
+import { appIdentity } from '../../data/appSchema';
 import StoreLinks from '../../components/StoreLinks.astro';
 import RemoteBuyButton from '../../components/RemoteBuyButton.astro';
 import { links } from '../../data/destinations';
@@ -37,8 +39,9 @@ const rows = [
 ];
 const jsonLd = {
   '@type': 'WebPage', name: title, description, url: 'https://www.nubotracker.com/compare/talli/',
-  dateModified: checked, lastReviewed: checked,
+  dateModified: '2026-12-27', lastReviewed: checked,
   mainEntity: { '@id': 'https://www.nubotracker.com/device/#remote' },
+  mentions: appIdentity,
   about: [
     { '@type': 'Product', '@id': 'https://www.nubotracker.com/device/#remote', name: 'Nubo Remote', url: 'https://www.nubotracker.com/device/' },
     { '@type': 'Product', name: 'Talli Baby One-Touch Tracker', url: talli },
@@ -67,6 +70,7 @@ const jsonLd = {
     </section>
 
     <div class="container">
+      <WhyNubo />
       <section class="stock spread">
         <h2>Is the Talli Baby tracker still available?</h2>
         <div>
@@ -109,7 +113,7 @@ const jsonLd = {
       </div>
     </section>
   </main>
-  <Footer showStores={false} />
+  <Footer showTagline={false} showStores={false} />
 </BaseLayout>
 
 <style>

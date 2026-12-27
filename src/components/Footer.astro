@@ -1,14 +1,16 @@
 ---
 import StoreLinks from './StoreLinks.astro';
+import Tagline from './Tagline.astro';
 import SiteLogo from './SiteLogo.astro';
 import { alexaURL, amazonURL, links } from '../data/destinations';
 import { hasImprints, imprintsQualifier } from '../data/productFacts';
 
 interface Props {
   showStores?: boolean;
+  showTagline?: boolean;
 }
 
-const { showStores = true } = Astro.props;
+const { showStores = true, showTagline = true } = Astro.props;
 const currentYear = new Date().getFullYear();
 const sections = [
   {
@@ -66,7 +68,7 @@ const sections = [
         <a href="/" class="footer-logo" aria-label="Nubo Baby Tracker home">
           <SiteLogo loading="lazy" />
         </a>
-        <p>Free baby tracking on iPhone and Android.</p>
+        <p>{showTagline ? <Tagline /> : 'Free baby tracking on iPhone and Android.'}</p>
         {showStores && <StoreLinks placement="footer" />}
       </div>
 
@@ -139,6 +141,7 @@ const sections = [
   .footer-brand p {
     margin: .375rem 0 .875rem;
     max-width: 24ch;
+    text-wrap: balance;
     color: var(--color-text);
     font-size: 1.0625rem;
   }

@@ -1,4 +1,5 @@
 ---
+import Tagline from '../components/Tagline.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -25,6 +26,7 @@ const jsonLd = {
         <p class="founding-story">{founderStory}</p>
         <section class="origin" id="philosophy">
           <h2>Our design philosophy</h2>
+          <p class="brand-line"><Tagline variant="families" /></p>
           <p>{philosophyIntro}</p>
           <div class="principles">
             {designPrinciples.map(principle => (

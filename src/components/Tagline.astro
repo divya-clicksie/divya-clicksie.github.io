@@ -1,0 +1,17 @@
+---
+import { taglines } from '../data/positioning';
+
+interface Props {
+  variant?: keyof typeof taglines;
+}
+
+const { variant = 'primary' } = Astro.props;
+const phrases = taglines[variant].split(/(?<=\.) /);
+---
+
+{phrases.map((phrase, index) => <>{index > 0 && ' '}<span>{phrase}</span></>)}
+
+<style>
+  /* Wrap between phrases first, while still allowing zoomed text to fit. */
+  span { display: inline-block; max-width: 100%; text-wrap: balance; }
+</style>
