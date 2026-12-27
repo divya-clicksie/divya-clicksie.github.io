@@ -82,6 +82,8 @@ test('common comparison terms lead to distinct capabilities', () => {
     'natural language voice logging': 'voice',
     'photo scanning': 'photo-logging',
     'daycare sheet': 'photo-logging',
+    'daycare app screenshot': 'photo-logging',
+    'paste screenshot': 'photo-logging',
     'clipboard': 'photo-logging',
     'handwritten log': 'photo-logging',
     'conversational AI': 'ask-nubo',

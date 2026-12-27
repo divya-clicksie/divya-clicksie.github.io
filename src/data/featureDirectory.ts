@@ -145,7 +145,7 @@ const topics: Topic[] = [
       {
         key: 'photoLogging', id: 'photo-logging', tagline: 'Nubo Plus · Cloud-connected intelligence',
         aliases: photoAliases,
-        intro: 'Came home with a daycare sheet? Read it aloud or scan it. You decide. Free voice logging lets you read several entries aloud in English. Your phone processes your words, even offline.',
+        intro: 'Does your daycare use an app? Scan a screenshot or read the report aloud. You decide. Free English voice logging works on your phone, even offline.',
         description: `${productFacts.photoLogging.benefit} ${productFacts.photoLogging.caveat}`,
         link: ['How photo logging protects your privacy', '/privacy/#photo-logging'],
         relatedLink: ['Try voice logging', '#voice'],

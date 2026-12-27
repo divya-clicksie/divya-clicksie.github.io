@@ -121,7 +121,7 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
         '### Baby tracker features after trials',
         '',
         `US comparison reviewed by Nubo on ${reviewed}. See ${link('sources and plan details', '/compare/#sources')}. A feature may be limited to one platform. Paid includes separate purchases. Plan unclear means the feature is listed but pricing is unconfirmed. Planned means an upcoming feature. Unavailable indicates a confirmed limitation. Not listed means the publisher’s guides and store listings did not document the feature. Unverified means details are ambiguous or conflicting.`,
-        'One-tap bottle logging means saving a preset amount in one tap. Huckleberry documents a paid One Tap Tracking widget. Photo logging means creating entries from an image. Device rows cover official integrations.',
+        'One-tap bottle logging means saving a preset amount in one tap. Huckleberry documents a paid One Tap Tracking widget. Photo logging means creating entries from a screenshot or photo. Device rows cover official integrations.',
         'Baby Tracker by NIGHP lists PDF reports, with the current tier unverified.',
         privacyDefinitions,
         '',
