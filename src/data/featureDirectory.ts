@@ -370,10 +370,10 @@ const topics: Topic[] = [
         link: ['Explore the CDC milestone checklists', 'https://www.cdc.gov/act-early/index.html'],
       },
       {
-        key: 'newbornGuidance', id: 'newborn-guidance', title: 'What To Expect: Age-based newborn articles',
-        aliases: 'newborn development guidance age specific baby guides educational feeding sleep diapers',
+        key: 'newbornGuidance', id: 'newborn-guidance', title: 'What To Expect: Newborn guidance by age',
+        aliases: 'newborn development guidance age specific baby guides educational feeding sleep diapers daily totals comparison',
         description: productFacts.newbornGuidance.benefit + ' ' + productFacts.newbornGuidance.caveat,
-        link: ['Find newborn guidance', '/blog/product/what-to-expect-age-specific-guidance/'],
+        link: ['See a sample comparison', '/blog/product/what-to-expect-age-specific-guidance/'],
       },
     ],
   },

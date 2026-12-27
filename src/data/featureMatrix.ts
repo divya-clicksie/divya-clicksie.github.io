@@ -196,7 +196,7 @@ export const groups: Group[] = [
       row('Growth projections', 'growthProjections', 'unlisted', 'unlisted', 'unlisted'),
       row('Growth Z-scores', 'advancedGrowth', 'unlisted', 'unlisted', 'unlisted'),
       row('Milestones', 'milestones', 'free', 'paid', 'free'),
-      row('Age-based baby guides', 'newbornGuidance', 'paid', 'paid', 'unlisted', { aliases: 'What To Expect newborn articles' }),
+      row('Age-based baby guides', 'newbornGuidance', 'paid', 'paid', 'unlisted', { aliases: 'What To Expect newborn guidance compare logs with age guide' }),
     ],
   },
   {

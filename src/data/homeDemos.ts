@@ -119,9 +119,9 @@ export const homeDemos = {
   backup: demo('Before switching phones', example('Example · iCloud',
     ['Last Backup', 'Just now'], ['Automatic backups', 'Always on'])),
   // Day 7 in the apps’ What To Expect dataset: bf_day5_14 and diapers_day4_7.
-  'voice-whisper': demo('At 7 days old', example('What To Expect',
-    ['Nursing', '8–12 times a day', 'Feeds often come close together in the evening. This is called cluster feeding.'],
-    ['Wet diapers', '6 or more a day', 'If you count fewer than six in 24 hours, call your baby’s doctor.'])),
+  'voice-whisper': demo('What to expect at 1 week', example('Example · Age guide and logs',
+    ['Nursing', '8–12 feeds a day', 'Your baby’s log · 9 nursing sessions'],
+    ['Wet diapers', '6 or more a day', 'Your baby’s log · 7 wet diapers'])),
   reminders: demo('Two hours after the feed', example('Formula · 2-hour reminder', ['Bottle logged', '10:10 AM'], ['Reminder', '12:10 PM'])),
   vault: demo('', { kind: 'vault' }),
   reading: demo('A reading note', example('Reading', ['The Yellow Duck', '11:15 AM', 'We read this book twice before lunch.'])),
