@@ -148,7 +148,7 @@ const topics: Topic[] = [
         intro: 'Does your daycare use an app? Scan a screenshot or read the report aloud. You decide. Free English voice logging works on your phone, even offline.',
         description: `${productFacts.photoLogging.benefit} ${productFacts.photoLogging.caveat}`,
         link: ['How photo logging protects your privacy', '/privacy/#photo-logging'],
-        relatedLink: ['Try voice logging', '#voice'],
+        relatedLink: ['Try private on-device voice logging for free', '#voice'],
       },
       {
         key: 'smartSessions', id: 'smart-sessions', title: 'Smart Sessions: Grouping related logs',
