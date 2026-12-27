@@ -14,7 +14,7 @@ tags: ["best private baby tracker app", "Huckleberry vs Nubo", "baby tracker pri
 import PrivacyMatrix from '../../components/editorial/PrivacyMatrix.astro';
 import Source from '../../components/ComparisonLink.astro';
 import { guideOffers } from '../../data/comparisonGuides';
-import { hasNursingControls, nursingQualifier, onDevice, pumpingQualifier } from '../../data/productFacts';
+import { hasNursingControls, nursingQualifier, photoRetention, onDevice, pumpingQualifier } from '../../data/productFacts';
 
 **Can my partner see the last bottle without sharing my password?** In Nubo, yes. Your partner signs in separately and sees the bottle after sync. Nubo keeps no permanent copy of your routine logs on its servers.
 
@@ -36,7 +36,9 @@ We make Nubo at Clicksie. To find the best private baby tracker app for two care
 
 **On your phone.** With [private intelligence in Nubo](/privacy/#private-intelligence), you can ask how much formula your baby drank in the last 24 hours. Ask Nubo (free beta) adds up the amounts you logged, including formula in mixed bottles, even offline. <Source source="miaraPrivacy">Miara’s spoken notes</Source> also use your phone for transcription.
 
-**Cloud-connected intelligence.** <Source source="vaavaPrivacy">Vaava Plus dictation</Source> sends audio to an AI provider for transcription. With <Source source="miaraPrivacy">Miara insights</Source> turned on, Miara sends a summary of your logs to an AI provider. For chat and summaries, Vaava also offers an Apple option on eligible iPhones that can process requests on your phone or through Apple Private Cloud Compute.
+**Cloud-connected intelligence.** [Nubo Plus photo logging](/privacy/#photo-logging) uses OpenAI to read the photo of a care log you choose to scan. {photoRetention} You can also read the sheet aloud with [free on-device voice logging](/app/#voice).
+
+<Source source="vaavaPrivacy">Vaava Plus dictation</Source> sends audio to an AI provider for transcription. With <Source source="miaraPrivacy">Miara insights</Source> turned on, Miara sends a summary of your logs to an AI provider. For chat and summaries, Vaava also offers an Apple option on eligible iPhones that can process requests on your phone or through Apple Private Cloud Compute.
 
 **Other approaches.** Huckleberry’s <Source source="hoffline">offline guide</Source> doesn’t say whether Berry can answer offline. <Source source="pebbiPrivacy">Pebbi</Source> calculates insights on your phone without AI.
 

@@ -8,7 +8,7 @@ import { guidePaths } from './comparisonGuides';
 import { checked, comparisons, rivals } from './competitorFacts';
 import { alexaURL, amazonURL, appStoreURL, links, playStoreURL, prices, productNames, phoneRequirements } from './destinations';
 import { articleLink, latestFirst, postData, topics } from './editorial';
-import { available, backupLimit, caregiverDelivery, caregiverRecovery, caregiverRejoin, forecastOffer, hasForecasts, hasImprints, hasNursingControls, hasPlusSharing, privateIntelligence, productFacts } from './productFacts';
+import { available, backupLimit, caregiverDelivery, caregiverRecovery, caregiverRejoin, forecastOffer, hasForecasts, hasImprints, hasNursingControls, hasPlusSharing, photoDisclosure, privateIntelligence, productFacts } from './productFacts';
 import { designPrinciples, founderStory, philosophyIntro, privateStorage } from './nuboStory';
 
 // Both text files use the same build-time availability and canonical links as the pages.
@@ -138,6 +138,7 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
       entry('Lost or replacement phone', '/faq/#lost-phone', `${backupLimit} ${productFacts.backup.caveat}`),
       entry('Moving from iOS to Android', '/faq/#iphone-to-android', `${productFacts.nuboImport.benefit} ${caregiverRejoin}`),
       entry('Privacy policy', '/privacy-policy/'),
+      entry('Optional photo logging with Nubo Plus', '/privacy/#photo-logging', photoDisclosure),
       entry('FAQ', '/faq/', full ? 'Nubo records daily routines. It is not a medical device or a source of medical advice.' : 'Nubo is not a medical device.'),
       entry('Contact support', '/contact/'),
       entry('Terms of use', '/terms-of-use/'),

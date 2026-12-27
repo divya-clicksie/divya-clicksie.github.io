@@ -4,10 +4,10 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/legal.css';
 import { appStoreURL, playStoreURL } from '../data/destinations';
-import { aiTrainingPolicy, hasImprints, imprintsQualifier, productFacts } from '../data/productFacts';
+import { aiTrainingPolicy, hasImprints, imprintsQualifier, photoDisclosure, productFacts } from '../data/productFacts';
 
 const title = 'Privacy Policy | Nubo Baby Tracker';
-const description = 'How Clicksie LLC handles Nubo account details, baby logs, caregiver sync, voice entries, cloud backups, support files, app diagnostics and website analytics.';
+const description = 'How Clicksie LLC handles Nubo accounts, baby logs, caregiver sync, voice entries, photo scanning with OpenAI, backups, support files and analytics.';
 const jsonLd = {
   '@type': 'WebPage', name: title, description, url: 'https://www.nubotracker.com/privacy-policy/',
   publisher: { '@id': 'https://www.nubotracker.com/#organization' },
@@ -28,11 +28,12 @@ const jsonLd = {
 
     <article class="container document">
       <div class="index">
-        <p class="date">Last updated <time datetime="2026-12-24">December 24, 2026</time></p>
+        <p class="date">Last updated <time datetime="2026-12-27">December 27, 2026</time></p>
         <nav aria-label="Privacy policy sections">
           <a href="#app">App data</a>
           <a href="#ai-training">AI training</a>
           <a href="#sharing">Sharing</a>
+          <a href="#photo-logging">Photo logging</a>
           <a href="#support">Support files</a>
           <a href="#analytics">Analytics</a>
           <a href="#deletion">Deletion</a>
@@ -51,8 +52,11 @@ const jsonLd = {
         <p>Messages go to caregivers on the profile and stay visible for seven days. If you enable Care Vault sharing, care instructions and emergency contacts can sync to connected devices even when hidden in the app.</p>
         <p>You can <a href="/caregivers/">manage caregivers</a> and remove access. Changes need a connection to sync. Removing access cannot recall copies someone saved or shared separately.</p>
 
-        <h2>3. Voice entries and Alexa</h2>
+        <h2>3. Voice entries, photo logging and Alexa</h2>
         <p>In-app voice logging processes speech on your phone. A saved entry can contain a transcript. If you share or back up that entry, the transcript can go with it.</p>
+        <p id="photo-logging"><strong>Photo logging.</strong> If you choose to scan a photo with Nubo Plus, we send the image, current date, language and region settings and time zone to OpenAI to extract proposed care entries. We explain this processing in the app before you scan.</p>
+        <p class="notice">{photoDisclosure}</p>
+        <p>You choose which entries to save. Saved entries become part of your baby’s records and follow your caregiver sharing and backup settings.</p>
         <p>If you link the <a href="/alexa/">Nubo skill for Alexa</a>, you share your child’s name and recent activities with Amazon’s Alexa service. {productFacts.alexa.benefit}</p>
 
         <h2>4. Cloud backups and private pumping</h2>
@@ -60,7 +64,7 @@ const jsonLd = {
         <p>Private pumping records belong to the signed-in person and stay separate from caregiver sync. They can use private storage in iCloud or Google Drive for recovery. A bottle of pumped milk saved in a shared baby profile is a separate entry visible to caregivers.</p>
 
         <h2 id="support">5. Imports, support and exports</h2>
-        <p>When you select a file for import, the app reads it on your phone. Records you add to a shared baby profile can sync with caregivers.</p>
+        <p>When you select a CSV file for import, the app reads it on your phone. Records you add to a shared baby profile can sync with caregivers.</p>
         <p>If you contact support, we receive the information you send. In-app feedback uses Formspree to deliver the message, email address and technical details such as device model and app version. A request for import support includes the source app and import diagnostics.</p>
         <p><strong>Sending an in-app import support request uploads the CSV file.</strong> The file can include names, dates, care logs and personal notes. It goes to Nubo’s storage on Amazon Web Services for investigation. If you prefer to ask for help without sending the file, <a href="/contact/">email us</a> without an attachment.</p>
         <p>You choose where to save or send exported files and Journal images. {hasImprints && <>A picture from <a href="/privacy/#imprints">Nubo Imprints{imprintsQualifier && ` ${imprintsQualifier}`}</a> may show routines, dates or total pumping time. </>}Check the contents before sharing. Copies outside Nubo remain under the control of the recipient or storage provider.</p>

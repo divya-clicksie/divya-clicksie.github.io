@@ -2,7 +2,7 @@
 title: "How we built privacy into Nubo Baby Tracker"
 description: "How Nubo protects baby tracker privacy, from on-device AI and caregiver permissions to what happens to your family’s records when you stop tracking."
 datePublished: "2026-03-28"
-dateModified: "2026-12-25"
+dateModified: "2026-12-27"
 author: "Nubo Team"
 category: "privacy"
 primaryKeyword: "baby tracker privacy"
@@ -12,7 +12,7 @@ tags: ["baby tracker privacy", "privacy by design", "caregiver access", "on-devi
 
 import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
 import { media } from '../../data/discoveryMedia';
-import { onDevice, hasNursingControls, nursingQualifier, pumpingQualifier, hasImprints, imprintsQualifier } from '../../data/productFacts';
+import { onDevice, hasNursingControls, nursingQualifier, photoRetention, pumpingQualifier, hasImprints, imprintsQualifier } from '../../data/productFacts';
 
 **Nubo keeps no permanent copy of your baby’s routine care logs on our servers.** Your history lives on your family’s phones. Encrypted backups go to your own iCloud or Google Drive account.
 
@@ -42,6 +42,10 @@ Your phone also processes English voice entries. You can review and correct the 
 ]} caption="In this example, the summary shows 3 oz at 2:14 a.m. The saved record can also include the words you spoke." />
 
 Here’s what we mean by [private intelligence](/privacy/#private-intelligence). Ask Nubo (free beta) can add up the formula you logged yesterday, even in mixed bottles. Your question, the records used and the answer stay on your phone during that calculation. We don’t send them to an AI provider. We [don’t train AI models](/privacy-policy/#ai-training) on your baby’s data or your interactions with Nubo, including voice entries, notes and questions.
+
+## When does Nubo use online services?
+
+With [optional photo logging in Nubo Plus](/privacy/#photo-logging), OpenAI reads a care sheet and suggests entries for you to review. {photoRetention} You can always read the sheet aloud and let your phone do the processing instead.
 
 If you link the optional [Alexa skill](/alexa/) with Nubo Plus, Alexa transcribes your words and sends the text to Nubo. Nubo’s servers interpret the request and send a reply for Alexa to read aloud or display. Linking shares your child’s name and recent activities with Alexa.
 

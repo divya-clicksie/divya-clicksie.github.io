@@ -26,7 +26,11 @@ export const forecastUpdate = 'If your baby falls asleep early or takes an extra
 export const productFactsReviewed = '2026-12-23';
 export const privateIntelligence = 'Private intelligence';
 export const askNuboPrivacy = 'Your question, the records used and the answer stay on your phone whether you’re online or offline.';
-export const aiTrainingPolicy = 'We do not use your baby’s data or your interactions with Nubo to train AI models. This includes what you say during voice logging, saved transcripts, notes you write and questions you ask Nubo.';
+export const aiTrainingPolicy = 'We do not use your baby’s data or your interactions with Nubo to train AI models. This includes what you say during voice logging, saved transcripts, notes you write, questions you ask Nubo, photos you scan and the details extracted from them.';
+// Match the notice shown before "Scan photo" in the app.
+export const photoRetention = 'Nubo’s scanning service retains no photos or extracted details. OpenAI may retain data for up to 30 days for safety monitoring.';
+export const photoDisclosure = `Nubo and OpenAI process your photo. ${photoRetention} Your data is not used to train AI models.`;
+export const photoAliases = 'photo logging scan scanning daycare sheet handwritten care log camera photo library screenshot clipboard image recognition AI logging';
 export const attributionAliases = 'individual caregiver tracking caregiver activity attribution who logged an event who last added edited deleted a log entry show hide caregiver names who can see who logged an entry';
 export const caregiverHistoryAliases = 'log-only caregiver role logging only limited history access sitter babysitter nanny without full prior history';
 export const automaticBackups = 'Automatic backups are always on.';
@@ -51,6 +55,8 @@ function feature(
 }
 
 export const productFacts = {
+  photoLogging: feature('Photo logging', 'Use your camera to photograph the sheet, choose an image from your photo library or paste a screenshot from your clipboard. Nubo turns the details into draft entries you can check, edit and select before saving.', 'Plus',
+    'Photo logging uses cloud AI. Nubo explains how your photo is processed before you scan it.', 'Nubo Plus photo logging on iPhone and Android, confirmed for December 27, 2026', released),
   intelligence: feature('Nubo Intelligence', 'When you log a bottle, Nubo suggests an amount based on recent feeds of the same kind. You can change it to match what your baby drank.', 'Mixed',
     'Nubo Noticed needs enough recent and earlier logs. Access to Nubo Noticed depends on the plan and day of the week.', 'Voice logging, feed entry, growth charts and Nubo Noticed on iPhone and Android', released),
   bottleSuggestions: feature('Suggested bottle amounts', 'When you log a bottle, Nubo suggests an amount based on recent feeds of the same kind. Change the suggestion to the amount your baby actually drank.', 'Free',

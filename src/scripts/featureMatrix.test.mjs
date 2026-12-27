@@ -28,6 +28,14 @@ test('the comparison includes only the four requested apps and valid cell status
   assert.equal(new Set(anchors).size, anchors.length);
 });
 
+test('photo logging needs Plus on both platforms and is distinct from attaching a photo', () => {
+  const photo = features.find(entry => entry.id === 'photo-logging');
+  assert.deepEqual(photo.platforms, ['ios', 'android']);
+  assert.deepEqual(photo.benefits.map(([plan]) => plan), ['Plus']);
+  assert.equal(rows.find(row => row.anchor === photo.id).plans.nubo, 'paid');
+  assert.equal(rows.find(row => row.label === 'Photos in activity logs').plans.nubo, 'unavailable');
+});
+
 test('Ask Nubo is a free beta for log questions, separate from parenting advice', () => {
   const answers = rows.find(row => row.anchor === 'ask-nubo');
   const offline = rows.find(row => row.anchor === 'offline-ai');

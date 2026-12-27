@@ -1,5 +1,5 @@
 import { links } from './destinations';
-import { aiTrainingPolicy, attributionAliases, caregiverHistoryAliases, forecastOffer, forecastUpdate, hasForecasts, hasMondayNoticed, platformsFor, privateIntelligence, productFacts, type Capability, type Platform } from './productFacts';
+import { aiTrainingPolicy, attributionAliases, caregiverHistoryAliases, forecastOffer, forecastUpdate, hasForecasts, hasMondayNoticed, photoAliases, platformsFor, privateIntelligence, productFacts, type Capability, type Platform } from './productFacts';
 
 interface Entry {
   key: Capability;
@@ -141,6 +141,14 @@ const topics: Topic[] = [
           Plus: 'See available Nubo Noticed observations any day of the week.',
         },
         link: ['What stays on your phone?', '/privacy/#private-intelligence'],
+      },
+      {
+        key: 'photoLogging', id: 'photo-logging', tagline: 'Nubo Plus · Cloud-connected intelligence',
+        aliases: photoAliases,
+        intro: 'Came home with a daycare sheet? Read it aloud or scan it. You decide. Free voice logging lets you read several entries aloud in English. Your phone processes your words, even offline.',
+        description: `${productFacts.photoLogging.benefit} ${productFacts.photoLogging.caveat}`,
+        link: ['How photo logging protects your privacy', '/privacy/#photo-logging'],
+        relatedLink: ['Try voice logging', '#voice'],
       },
       {
         key: 'smartSessions', id: 'smart-sessions', title: 'Smart Sessions: Grouping related logs',

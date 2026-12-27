@@ -1,12 +1,11 @@
 ---
-import Tagline from '../components/Tagline.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { aiTrainingPolicy, askNuboPrivacy, automaticBackups, backupLimit, onDevice, hasImprints, imprintsQualifier, privateIntelligence, productFacts } from '../data/productFacts';
+import { aiTrainingPolicy, askNuboPrivacy, automaticBackups, backupLimit, onDevice, hasImprints, imprintsQualifier, photoDisclosure, privateIntelligence, productFacts } from '../data/productFacts';
 
 const title = 'Privacy in Plain Language | Nubo Baby Tracker';
-const description = 'See how Nubo answers questions on your phone, what caregivers can see, where backups go and how to delete your information.';
+const description = 'See what Nubo processes on your phone, how optional photo logging uses cloud AI, what caregivers can see and where backups go.';
 const jsonLd = {
   '@type': 'WebPage', name: title, description, url: 'https://www.nubotracker.com/privacy/',
   about: { '@id': 'https://www.nubotracker.com/app/#app' },
@@ -26,7 +25,8 @@ const jsonLd = {
     <nav aria-label="Privacy topics">
       <div class="container">
         <a href="#app" class="text-link">App data</a>
-        <a href="#private-intelligence" class="text-link">{privateIntelligence}</a>
+        <a href="#private-intelligence" class="text-link">Nubo Intelligence</a>
+        <a href="#photo-logging" class="text-link">Photo logging</a>
         <a href="#sharing" class="text-link">Caregiver access</a>
         <a href="#support" class="text-link">Files and support</a>
         <a href="#analytics" class="text-link">App and website use</a>
@@ -58,8 +58,9 @@ const jsonLd = {
     </section>
 
     <section class="container guide" id="private-intelligence">
-      <h2><Tagline variant="privacy" /></h2>
-      <p>What stays on your phone? Nubo Intelligence processes your speech and compares your logs right on your phone. Sharing an entry you save is a separate step.</p>
+      <h2>Where does Nubo Intelligence work?</h2>
+      <p>Most of Nubo Intelligence works right on your phone. Some optional features use online services. You choose when to use them.</p>
+      <h3>{privateIntelligence}</h3>
       <dl>
         <div id="ask-nubo">
           <dt>Ask Nubo (free beta)</dt>
@@ -76,6 +77,19 @@ const jsonLd = {
             <p>When you <a href="#sharing">share your baby’s timeline</a>, caregivers can read the entry and its transcript. Your encrypted backup can include both.</p>
           </dd>
         </div>
+      </dl>
+      <h3>Cloud-connected intelligence</h3>
+      <dl>
+        <div id="photo-logging">
+          <dt>Photo logging with Nubo Plus</dt>
+          <dd>
+            <p>You can crop a daycare sheet to leave out names or other details before you scan it. Before you tap <strong>Scan photo</strong>, the app explains how the scan works.</p>
+            <p>{photoDisclosure}</p>
+            <p>You review the suggested entries and choose which ones to save. Your usual <a href="#sharing">caregiver sharing</a> and backup settings apply to saved entries.</p>
+            <p>Prefer to skip the upload? Read the sheet aloud in English with <a href="/app/#voice">free voice logging</a>. Your phone processes your words, even offline.</p>
+            <a class="text-link" href="/privacy-policy/#photo-logging">Read the photo logging policy <span aria-hidden="true">→</span></a>
+          </dd>
+        </div>
         <div id="alexa">
           <dt>Alexa with Nubo Plus</dt>
           <dd>
@@ -83,11 +97,9 @@ const jsonLd = {
             <p>The skill needs an internet connection. When you link your Nubo account, you share your child’s name and recent activities with Alexa.</p>
           </dd>
         </div>
-        <div>
-          <dt>AI training</dt>
-          <dd>{aiTrainingPolicy}</dd>
-        </div>
       </dl>
+      <h3>AI training</h3>
+      <p>{aiTrainingPolicy}</p>
     </section>
 
     <section class="container guide" id="sharing">
@@ -230,6 +242,8 @@ const jsonLd = {
   h1, h2 { line-height: 1.08; letter-spacing: -.045em; }
   h1 { font-size: clamp(2rem, 9.2vw, 3.75rem); }
   h2 { font-size: clamp(1.85rem, 3.6vw, 3rem); }
+  h3 { font-size: clamp(1.4rem, 2.4vw, 2rem); margin-block: 2rem .75rem; }
+  h3 + dl { margin-top: 0; }
   p, dd { text-wrap: pretty; }
   p + p, h1 + p, h2 + p { margin-top: .875rem; }
   .overview p:not(.kicker) { font-size: clamp(1.0625rem, 1.65vw, 1.3rem); line-height: 1.5; max-width: 65ch; }

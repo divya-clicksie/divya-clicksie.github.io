@@ -1,4 +1,4 @@
-import { attributionAliases, available, caregiverHistoryAliases, productFacts, type Capability } from './productFacts';
+import { attributionAliases, available, caregiverHistoryAliases, photoAliases, productFacts, type Capability } from './productFacts';
 import { checked, comparisons, offers, rivals, type App, type Rival } from './competitorFacts';
 
 export const apps: App[] = ['nubo', ...rivals];
@@ -119,7 +119,8 @@ export const groups: Group[] = [
       row('Left- or right-handed layout', 'phoneHand', 'unlisted', 'unlisted', 'unlisted', { aliases: 'phone hand one handed logging' }),
       row('Batch voice logging of multiple events', 'voice', 'paid', 'unlisted', 'unknown', { aliases: 'voice catch up AI logging retrospective multiple events' }),
       row('Offline natural-language voice logging', 'voice', 'unknown', 'unavailable', 'unknown', { aliases: 'on device voice speech processing' }),
-      row('Create log entries from a photo', 'unavailable', 'paid', 'unlisted', 'unlisted'),
+      row('Create log entries from a photo', 'photoLogging', 'paid', 'unlisted', 'unlisted',
+        { anchor: 'photo-logging', aliases: photoAliases }),
       row('Physical tracker with buttons', 'remote', 'unlisted', 'unlisted', 'unlisted'),
     ],
   },
