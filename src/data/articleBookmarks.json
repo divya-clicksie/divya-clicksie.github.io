@@ -21,8 +21,18 @@
   },
   "best-free-baby-tracker-apps": {
     "which-app-fits-your-routine": ["which-app-would-we-pick"],
-    "can-i-ask-about-last-nights-bottles-for-free": ["conversational-ai", "can-i-ask-questions-about-my-babys-log"],
-    "which-baby-tracker-features-are-actually-free": ["what-stays-free-after-the-trial", "nubo-vs-robin-baby"]
+    "which-baby-tracker-features-are-actually-free": [
+      "what-stays-free-after-the-trial",
+      "nubo-vs-robin-baby",
+      "can-grandma-and-the-sitter-both-log-bottles",
+      "what-should-i-check-before-choosing-a-free-baby-tracker",
+      "can-i-see-patterns-without-asking-a-question",
+      "can-a-reminder-restart-after-each-bottle",
+      "can-i-scan-a-daycare-report-for-free",
+      "which-sleep-predictions-are-free",
+      "can-i-bring-my-robin-baby-history-into-nubo"
+    ],
+    "conversational-ai": ["can-i-ask-about-last-nights-bottles-for-free", "can-i-ask-questions-about-my-babys-log"]
   },
   "co-parenting-newborn-tracking": {
     "what-would-help-the-next-person": ["the-communication-failures-that-cause-conflict", "what-data-actually-needs-to-be-shared"],

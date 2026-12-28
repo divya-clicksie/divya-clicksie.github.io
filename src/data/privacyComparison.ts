@@ -68,7 +68,7 @@ export const privacyApps = [
     name: 'Miara',
     references: {
       miaraPrivacy: 'Privacy policy', miaraSharing: 'Caregiver roles', miaraSupport: 'Invites',
-      miaraFunding: 'Export and plans', miaraLog: 'Offline logging',
+      miaraFunding: 'Export and plans', miaraLog: 'Offline logging', miaraAssistants: 'Assistant access', miaraSiri: 'Siri',
     },
   },
 ] as const satisfies PrivacyApp[];

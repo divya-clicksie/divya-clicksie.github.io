@@ -43,6 +43,7 @@ export const freeFeatures = {
   voice: 'Two parents log by voice',
   milk: 'Track freezer bags',
   sharing: 'People sharing for free',
+  roles: 'Role-based data access',
   temporary: 'Timed sitter access',
   photo: 'Scan a paper log',
   naps: 'Nap predictions',
@@ -50,13 +51,14 @@ export const freeFeatures = {
   ads: 'Ads in the app',
   charts: 'Charts and statistics',
   insights: 'Personalized insights',
-  chat: 'Conversational AI',
+  chat: 'Ask about logs in the app',
+  offlineQuestions: 'Ask about logs offline',
+  assistant: 'Give AI assistants access to baby logs',
   storage: 'Data storage',
   csv: 'CSV export',
   imports: 'Example CSV imports',
   widgets: 'Home Screen widgets',
   watch: 'Apple Watch',
-  funding: 'How the app is funded',
 } as const;
 
 interface FreeApp {
@@ -70,14 +72,16 @@ export const freeApps: FreeApp[] = [
   {
     name: 'Nubo', source: 'nuboFree',
     features: {
-      daily: productFacts.logging.access, three: 'Free', four: 'Free', sharing: 'Unlimited', temporary: 'Free\nSet end time',
+      daily: productFacts.logging.access, three: 'Free', four: 'Free', sharing: 'Unlimited',
+      roles: productFacts.caregiverHistory.access, temporary: 'Free\nSet end time',
       voice: 'Free\nEnglish, offline', photo: productFacts.photoLogging.access,
       naps: hasForecasts ? productFacts.forecasts.access : 'Not listed',
       reminders: productFacts.autoReminders.access, milk: 'No inventory', ads: 'None',
-      charts: productFacts.charts.access, insights: 'Free (Mondays)\nPlus (anytime)', chat: `${productFacts.askNubo.name} (beta)\nFree on device`,
+      charts: productFacts.charts.access, insights: 'On device\nFree Mondays\nPlus anytime',
+      chat: `${productFacts.askNubo.name} (beta)\nFree on device`,
+      offlineQuestions: 'Free (beta)\nOnly verified option', assistant: 'No',
       storage: 'Caregivers’ phones', csv: productFacts.csvExport.access, imports: 'Nara, Huckleberry, Nubo',
       widgets: productFacts.widgets.access, watch: productFacts.watch.access,
-      funding: 'Plus and the optional Remote',
     },
     references: {
       nuboSharing: 'Sharing', nuboData: 'Privacy', nuboBatch: 'Voice',
@@ -89,42 +93,43 @@ export const freeApps: FreeApp[] = [
   {
     name: 'Huckleberry', source: 'hprice',
     features: {
-      daily: 'Free', three: 'Limit unclear', four: 'Limit unclear', sharing: 'One shared login', temporary: 'None',
+      daily: 'Free', three: 'Limit unclear', four: 'Limit unclear', sharing: 'One shared login', roles: 'No', temporary: 'None',
       voice: 'Plus', photo: 'Plus', naps: 'Plus', reminders: 'Free',
       milk: 'Not verified', ads: 'None', charts: 'Free', insights: 'Plus',
-      chat: 'Berry\n(Premium)', storage: 'Servers', csv: 'Plan unclear', imports: 'Nara',
+      chat: 'Recent logs (Plus)\nBerry (Premium)', offlineQuestions: 'Not verified', assistant: 'None listed',
+      storage: 'Servers', csv: 'Plan unclear', imports: 'Nara',
       widgets: 'Plus', watch: 'Plus',
-      funding: 'Plus and Premium',
     },
     references: {
-      hshare: 'Sharing', hreminders: 'Reminders',
+      hshare: 'Sharing', hreminders: 'Reminders', hoffline: 'Offline use',
       hreports: 'Charts', hai: 'Recent entries', hplay: 'Google Play', hphoto: 'Photos', hberry: 'Berry chat', himport: 'Import', hexport: 'Export', happ: 'US App Store',
     },
   },
   {
     name: 'Miara', source: 'miaraFree',
     features: {
-      daily: 'Free', three: 'Free', four: 'Free', sharing: 'Unlimited', temporary: 'Not verified',
-      voice: 'Free\nBasic commands', photo: 'Not verified', naps: 'Free', reminders: 'Free\nUsual gap',
-      milk: 'No inventory', ads: 'None', charts: 'Free', insights: 'Free\nCloud AI',
-      chat: 'Each caregiver connects their own AI', storage: 'Servers', csv: 'Free', imports: 'Nara, Huckleberry',
+      daily: 'Free', three: 'Free', four: 'Free', sharing: 'Unlimited', roles: 'Free', temporary: 'Not verified',
+      voice: 'Free\nBasic commands', photo: 'None listed', naps: 'Free', reminders: 'Free\nUsual gap',
+      milk: 'No inventory', ads: 'None', charts: 'Free', insights: 'Free\nOptional cloud AI',
+      chat: 'No', offlineQuestions: 'No',
+      assistant: 'Optional',
+      storage: 'Servers', csv: 'Free', imports: 'Nara, Huckleberry',
       widgets: 'Free', watch: 'Free',
-      funding: 'Self-funded',
     },
     references: {
       miaraPumping: 'Pumping', miaraSiri: 'Siri', miaraVoice: 'Voice', miaraSleep: 'Sleep predictions', miaraAssistants: 'AI connections', miaraPrivacy: 'Privacy',
-      miaraSharing: 'Sharing', miaraSupport: 'Invite codes', miaraFunding: 'Funding',
+      miaraSharing: 'Sharing and roles', miaraComparison: 'Paper log comparison', miaraSupport: 'Invite codes', miaraFunding: 'Funding',
     },
   },
   {
     name: comparisons.nighp.name, source: 'bplay',
     features: {
       daily: 'Free with ads', three: 'Free\nSync group', four: 'Free\nSync group', sharing: '4 devices tested',
-      temporary: 'None', voice: 'Paid Siri Shortcuts\nQuick Log plan unclear', photo: 'Not verified',
+      roles: 'None', temporary: 'None', voice: 'Paid Siri Shortcuts\nQuick Log plan unclear', photo: 'Not verified',
       naps: 'Plus', reminders: 'Reset unclear', milk: 'Not verified', ads: 'Yes on Free',
-      charts: 'Free', insights: 'Not verified', chat: 'Not verified', storage: 'Servers',
+      charts: 'Free', insights: 'Not verified', chat: 'Not verified', offlineQuestions: 'Not listed',
+      assistant: 'None listed', storage: 'Servers',
       csv: 'Free', imports: 'Not verified', widgets: 'iOS\nPlan unclear', watch: 'Paid upgrade',
-      funding: 'Ads, Plus and Group Plus',
     },
     references: {
       bapp: 'iPhone and Plus', bfaq: 'iPhone sync and Watch', bafaq: 'Android sync', bprivacy: 'Privacy',
@@ -133,30 +138,30 @@ export const freeApps: FreeApp[] = [
   {
     name: 'Robin Baby', source: 'robinPlans',
     features: {
-      daily: 'Free', three: 'Free', four: 'Premium', sharing: '3 people total', temporary: 'Manual removal',
+      daily: 'Free', three: 'Free', four: 'Premium', sharing: '3 people total', roles: 'No', temporary: 'Manual removal',
       voice: 'Premium', photo: 'Premium', naps: 'Premium', reminders: 'Free', milk: 'Free',
       ads: 'None', charts: 'Free\nLast 14 days', insights: 'Free\nNap changes', chat: 'Ask Robin\n(Premium)',
+      offlineQuestions: 'No', assistant: 'Optional, Premium for ChatGPT',
       storage: 'Servers', csv: 'Free', imports: 'Nara, Huckleberry, Baby Tracker',
       widgets: 'Premium', watch: 'Premium',
-      funding: 'Premium',
     },
     references: {
-      robinFree: 'Free plan and milk storage', robinPrivacy: 'Privacy', robinSupport: 'Access',
-      robinUpdates: 'Offline and reminders',
+      robinFree: 'Free plan and milk storage', robinPrivacy: 'Privacy', robinSupport: 'Access', robinTerms: 'Family permissions',
+      robinUpdates: 'Offline and reminders', robinAssistants: 'AI connections', robinChatGPT: 'ChatGPT plan',
     },
   },
   {
     name: 'Pebbi', source: 'pebbiPlans',
     features: {
-      daily: 'Free', three: 'Premium', four: 'Premium', sharing: '2 people total', temporary: 'Free for two\nSet end date',
+      daily: 'Free', three: 'Premium', four: 'Premium', sharing: '2 people total', roles: 'Free for two', temporary: 'Free for two\nSet end date',
       voice: 'Not verified', photo: 'Not verified', naps: 'Premium', reminders: 'Free',
       milk: 'Not verified', ads: 'None', charts: 'Free', insights: 'Free\nOn device',
-      chat: 'Not verified', storage: 'Servers', csv: 'Free', imports: 'Nara, Pebbi',
+      chat: 'No AI', offlineQuestions: 'No AI', assistant: 'Planned\nChatGPT and Claude',
+      storage: 'Servers', csv: 'Free', imports: 'Nara, Pebbi',
       widgets: 'Planned', watch: 'Planned',
-      funding: 'Premium',
     },
     references: {
-      pebbiRoadmap: 'Widgets and watches', pebbiPrivacy: 'Storage', pebbiAccess: 'Access',
+      pebbiRoadmap: 'Planned assistants, widgets and watches', pebbiPrivacy: 'Storage and AI', pebbiAccess: 'Access',
       pebbiReminders: 'Reminders', pebbiExport: 'Export',
     },
   },
@@ -217,7 +222,7 @@ export const guideTables: Record<Exclude<GuideTopic, 'free' | 'privacy'>, { ques
 const articleSources: Record<Exclude<GuideTopic, 'free' | 'privacy'>, Source[]> = {
   shared: ['hshareTimer'],
   sleep: ['robinPlans', 'hprice'],
-  voice: ['miaraAssistants', 'robinFree', 'robinPlans', 'robinSupport', 'robinPrivacy', 'hphoto'],
+  voice: ['miaraAssistants', 'robinFree', 'robinPlans', 'robinSupport', 'robinPrivacy', 'robinChatGPT', 'hphoto'],
 };
 
 export function guideCitations(topic: GuideTopic) {

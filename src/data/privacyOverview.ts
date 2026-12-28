@@ -139,12 +139,12 @@ export const privacyOverview: Record<PrivacyFeature, PrivacyRow> = {
   training: {
     label: 'Keep your baby’s log out of AI training',
     plans: plans('free', 'unlisted', 'unlisted', 'free', 'free'),
-    note: 'Nubo and Miara say they keep your data out of AI training. Pebbi uses no AI. Huckleberry excludes Berry chats from training public models. Vaava excludes chats, summaries, dictation and growth scans. Neither Huckleberry nor Vaava gives that guarantee for the entire log.',
+    note: 'Nubo and Miara say they don’t train AI on your log. Miara’s Insights providers also exclude training. If you connect your own assistant, its provider’s policies apply to the records it receives. Pebbi uses no AI. Huckleberry excludes Berry chats from training public models. Vaava excludes chats, summaries, dictation and growth scans. Neither Huckleberry nor Vaava gives that guarantee for the entire log.',
   },
   assistants: {
     label: 'Connect Siri, Alexa or another assistant',
     plans: plans('alexa', 'paid', 'unlisted', 'unlisted', 'free'),
-    note: 'Nubo Plus connects to Alexa. Huckleberry Plus includes Siri. Miara supports optional assistant connections with access based on your role.',
+    note: 'Nubo Plus connects to Alexa. Huckleberry Plus includes Siri. Miara includes Siri and lets you connect a separate AI assistant for free. Each caregiver authorizes access within their role. The assistant’s own plan applies.',
   },
   ads: {
     label: 'Use the app without ads',

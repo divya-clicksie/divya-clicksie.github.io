@@ -29,7 +29,7 @@ Recheck [Sofi’s joining behavior](https://www.sofibabytracker.com/baby-tracker
 
 ## Feature table review
 
-The free guide’s nine feature rows cover the daily log, AI voice logging, unlimited caregivers, temporary caregiver access, shared data storage, nap predictions, routine insights, conversational AI, and widgets and Apple Watch. All six include CSV export, covered in the introduction.
+Use the [current free guide rows](../../src/data/comparisonGuides.ts) for family routines, daily care, history and tools. Keep in-app voice entry separate from chat. Compare personalized insights, in-app questions, offline answers and connections to outside AI assistants independently. CSV export has its own row.
 
 - Compare where two caregivers’ shared log history resides. Exclude temporary delivery copies and independent backups from this row. [Nubo](https://www.nubotracker.com/privacy-policy/#sharing) keeps logs on caregivers’ phones and encrypts shared entries before sending them through its service. Server code saves updates for delivery and schedules cleanup of delivered events. No precise retention time assumed. Cloud backup is a separate choice.
 - For new US families after trials, [Nubo](https://www.nubotracker.com/app/#watch), [Miara](https://getmiara.com/free-baby-tracker) and [Sofi](https://www.sofibabytracker.com/pricing) include iPhone widgets and Apple Watch for free. Sofi lists iOS widgets specifically. [Huckleberry](https://huckleberrycare.com/pricing) and [Robin Baby](https://www.robinbaby.com/press/) charge for both. [Pebbi](https://pebbi.co/roadmap) lists both as planned. This row excludes Wear OS and Live Activities.
@@ -41,9 +41,34 @@ The free guide’s nine feature rows cover the daily log, AI voice logging, unli
 
 ### Conversational AI about logged care
 
-The owner confirmed the free Ask Nubo beta. The [release facts](../../src/data/productFacts.ts), [feature examples](../../src/data/featureDirectory.ts) and [privacy details](../../src/pages/privacy.astro) cover on-device answers about recorded care on iPhone and Android. Keep the beta label and distinguish questions from proactive observations and open-ended parenting advice.
+**AI availability and accessibility, reviewed December 28, 2026.** Use the same parent question across apps. “How much formula did we log overnight?” Look for a documented way to ask inside the tracker, then check offline use and any route through another app. Do not infer support for this exact calculation from a general chat feature. A last-bottle lookup or an automatically written card answers a different need.
 
-[Miara’s voice guide](https://getmiara.com/voice-baby-tracker) separates in-app voice and optional insights from [chat through a connected assistant](https://getmiara.com/assistants). The AI voice logging row compares logging through an AI assistant or model. Miara documents speaking through a connected assistant. Its free in-app microphone and Siri examples cover individual entries. Multiple events in one request remain unverified for Miara. [Berry](https://huckleberrycare.com/blog/berry) and [Ask Robin](https://www.robinbaby.com/press/) require Premium. [Pebbi](https://pebbi.co/privacy) explicitly states that its app uses no AI. We found no chat feature in [Sofi’s catalog](https://www.sofibabytracker.com/).
+| App | Inside the tracker | Outside the tracker |
+| --- | --- | --- |
+| Nubo | [Ask Nubo](../../src/data/featureDirectory.ts) answers about recorded care on iPhone and Android in the free beta. [Questions, records used and answers stay on the phone](../../src/data/productFacts.ts), including offline. Available Nubo Noticed observations are free on Mondays and accessible all week with Plus. | No assistant account needed. Alexa logging is a separate Plus feature. Keep open-ended parenting advice outside the Ask Nubo claim. |
+| Miara | [Basic voice commands and optional Insights](https://getmiara.com/voice-baby-tracker) are free without an assistant. A parent enables Insights. [An AI provider receives a summary that can include recent notes](https://getmiara.com/privacy) and writes the cards. We found no documented in-app chat. | [Remote MCP](https://getmiara.com/assistants) lets a caregiver authorize ChatGPT, Claude or Gemini to access records within their role. Chat happens in that assistant, online. Miara charges nothing for the connection. Provider eligibility, plan and privacy terms apply. |
+| Robin Baby | [Ask Robin](https://www.robinbaby.com/press/) requires Premium after the trial. [Section 3.7](https://www.robinbaby.com/privacy/) says the service processes questions remotely. A saved question or preview does not establish offline answers. | [Robin’s MCP connector](https://www.robinbaby.com/connectors/) supports several assistants. The user signs in, chooses a child and approves access. [ChatGPT requires Robin Premium](https://www.robinbaby.com/chatgpt/). We couldn't confirm the Robin plan for Claude. |
+| Huckleberry | [Plus supports recent-log questions](https://huckleberry.zendesk.com/hc/en-us/articles/38422287914515-What-is-the-AI-logging-feature). [Berry](https://huckleberrycare.com/blog/berry) requires Premium. [Offline use for questions](https://huckleberry.zendesk.com/hc/en-us/articles/4499354970643-Can-I-use-the-app-offline) remains unverified. | A third-party connector alone does not establish official support. |
+
+Only Nubo has verified offline answers among these six apps. Count a new question answered from saved logs without internet. [Huckleberry](https://huckleberry.zendesk.com/hc/en-us/articles/4499354970643-Can-I-use-the-app-offline) documents offline logging and reports. Offline questions remain unverified. The NIGHP [iOS](https://apps.apple.com/us/app/baby-tracker-newborn-log/id779656557) and [Android](https://play.google.com/store/apps/details?id=com.nighp.babytracker_android) listings do not describe offline questions. Limit the claim to this shortlist and recheck it when any app changes.
+
+The supplied Miara screens show a five-step ChatGPT setup path, a phone alternative and a role-based authorization screen. Treat this as evidence for that path only. Someone who has already connected an assistant can ask directly in a familiar chat. We did not connect an account or measure completion time. Miara’s [Siri lookup](https://getmiara.com/siri) and in-app microphone do not require this setup. Multiple events in a single in-app voice command remain unverified for Miara.
+
+### External assistant access, December 28
+
+Count an official connection that lets a parent authorize an outside assistant to read directly from a tracker’s log. Exclude manual exports, unofficial integrations, built-in chat and voice commands. “None listed” means the publisher’s materials reviewed did not list a connection. Reserve “No” for confirmed absence.
+
+- **Huckleberry, none listed.** [Berry](https://huckleberry.zendesk.com/hc/en-us/articles/44561361627667-What-is-Berry) uses logged care inside the app. The [iPhone](https://apps.apple.com/us/app/huckleberry-baby-tracker/id1169136078) and [Android](https://play.google.com/store/apps/details?id=com.huckleberry_labs.app) listings describe no outside assistant connection.
+- **Baby Tracker by NIGHP, none listed.** The [iPhone listing](https://apps.apple.com/us/app/baby-tracker-newborn-log/id779656557) describes Siri Quick Log. Neither it nor the [Android listing](https://play.google.com/store/apps/details?id=com.nighp.babytracker_android) lists an outside assistant connection. The [privacy policy](https://www.nighp.com/babytracker/babytracker_pp.html) discusses model training separately. [Newborn Log](https://newbornlog.com/) explicitly identifies itself as a different product. Its connector does not belong to NIGHP.
+- **Pebbi, planned.** Its [roadmap](https://pebbi.co/roadmap) and [FAQ](https://pebbi.co/faq) list ChatGPT and Claude as upcoming. [Current summaries](https://pebbi.co/privacy) use on-device calculations without AI. Recheck the roadmap before changing availability.
+
+We found no chat feature in [Sofi’s catalog](https://www.sofibabytracker.com/).
+
+### Caregiver permissions and paper logs, December 28
+
+Count role-based data access when a family can give caregivers different visibility or editing rights. [Nubo](../../src/data/productFacts.ts) limits history for temporary caregivers. [Miara](https://getmiara.com/shared-baby-tracker) offers Parent, Caregiver and Viewer. [Pebbi](https://pebbi.co/baby-tracker-access-controls) includes all access levels for two people free. [Robin Baby section 11](https://www.robinbaby.com/terms/) gives all invited caregivers the same access to every child’s records, even though the admin can remove people. [Huckleberry](https://huckleberry.zendesk.com/hc/en-us/articles/360062801213-How-do-I-share-my-account-with-my-husband-wife-partner-or-another-caregiver) shares a login. [NIGHP on iPhone](https://www.nighp.com/babytracker/babytracker_faq.html) and [Android](https://nighp.com/babytracker/babytracker_faq_android.html) describe one shared sync group.
+
+[Miara’s comparison](https://getmiara.com/compare/robin-baby) lists daycare sheet scanning for Robin Baby only. Use “None listed” for Miara. Printing a blank log or attaching a photo does not turn a paper sheet into entries.
 
 ## Sources and limits
 
@@ -57,7 +82,7 @@ The owner confirmed the free Ask Nubo beta. The [release facts](../../src/data/p
 
 ## Shortlist review
 
-The free guide opens with Nubo and Huckleberry for a side-by-side comparison on phones. Miara and Sofi have no paid tier. Robin Baby and Pebbi follow with three and two people respectively on the free plan. This is an editorial grouping with no ranking scores.
+The free guide opens with Nubo and Huckleberry for side-by-side comparison on phones. Miara, Baby Tracker by NIGHP, Robin Baby and Pebbi follow. The order is editorial and carries no ranking score.
 
 [Babylog](https://thebabylog.com/) offers two free caregivers and web access. The website and monitor are outside the two-phone task. [nappi](https://www.nappi.app/press) documents shared timers and offline logs. The reviewed evidence did not settle a distinct free sitter or forecast advantage. [Baby Tracker by NIGHP](https://www.nighp.com/babytracker/babytracker_faq.html) has group sync and remains covered by the hub and switching guide. [Pippy](https://meetpippy.com/) distinguishes offline button logs from connected chat. The reviewed page did not establish offline multi-event speech with review. Revisit if any adds a materially different permission, language, platform, free tier or prediction condition. Recheck promoted volatile facts within a week and the other claims monthly, or sooner if plans or releases change.
 

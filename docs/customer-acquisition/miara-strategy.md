@@ -1,6 +1,6 @@
 # Competing with Miara when the family pays $0
 
-Internal decision brief for Nubo · December 24, 2026 · US iPhone and Android
+Internal decision brief for Nubo · December 24, 2026 · AI access reviewed December 28 · US iPhone and Android
 
 **“Can our sitter check the last bottle and log the next one without seeing months of family history?”** For two parents on different phones, that is a reason to choose Nubo even if Miara stays free indefinitely. Both apps offer free shared tracking. Lead with exactly what the next person can see, what they can add and when access ends.
 
@@ -18,14 +18,22 @@ Based on official pages and US listings checked December 24. No hands-on speed, 
 
 | Family priority | Recommendation and boundary |
 | --- | --- |
-| Everything in one free plan | Choose [Miara](https://getmiara.com/free-baby-tracker) if any paid tier rules an app out. It advertises no ads, purchases or subscription. Its promise to update the page if pricing changes gives no date or intention to charge. A family already happy there has little reason to move for routine logging. |
+| A tracker with no paid tier | Choose [Miara](https://getmiara.com/free-baby-tracker) if any paid tier rules an app out. It advertises no ads, purchases or subscription. Its promise to update the page if pricing changes gives no date or intention to charge. A family already happy there has little reason to move for routine logging. |
 | Two parents and a sitter | Both cost $0 for shared logging. [Miara](https://getmiara.com/shared-baby-tracker) documents unlimited invitations and a read-only Viewer role. For a sitter who must log with limited history, choose [Nubo Temporary Access](https://www.nubotracker.com/caregivers/#temporary-caregiver-access). Share the last 24 hours or only new entries. Access ends automatically. [Miara’s seven-day code expiry](https://getmiara.com/support) describes an unused invitation. Equivalent limits after joining remain unverified. |
 | Catch up after a busy morning | [Nubo](https://www.nubotracker.com/app/#voice) documents free English speech processing offline, several events in one request and corrections before save. [Saved transcripts](https://www.nubotracker.com/privacy/) can sync or be backed up. [Miara](https://getmiara.com/voice-baby-tracker) also advertises in-app voice, Siri and undo. Compare the complete task before claiming any advantage in speed. |
 | Remember what the pediatrician said | Choose [Miara’s recorder](https://getmiara.com/pediatrician-visit-recorder) if recording with everyone’s agreement is essential. Miara says it deletes audio after producing draft notes for parent review. [Nubo’s free Journal reports](https://www.nubotracker.com/app/#doctor-reports) help a parent show what happened before the visit. They do not capture the conversation. |
 
-**What BYOA changes.** Miara lets a parent [connect an existing AI assistant](https://getmiara.com/assistants) through MCP. The assistant account must support that connection. This can shift some chat processing to the provider. [Miara’s privacy policy](https://getmiara.com/privacy) separately describes Google AI processing for visit audio and optional insights. Its operating costs and funding are unknown. Budget as though the free offer lasts.
+## AI availability and accessibility
 
-**AI scope.** [Nubo Intelligence](https://www.nubotracker.com/app/#journal) can surface changes in logged routines when enough history exists. Available Nubo Noticed observations are free on Mondays and available throughout the week with Plus. [Nubo has no freeform in-app chatbot](../../src/content/blog/why-nubo-doesnt-have-an-ai-chatbot.mdx).
+**“How much formula did we log overnight?”** Show a parent asking inside [Ask Nubo (free beta)](../../src/data/featureDirectory.ts) on iPhone or Android, including a mixed bottle. The phone calculates from saved entries offline without a separate AI account. The [question and answer stay on the phone](../../src/data/productFacts.ts). A shared entry can still sync. Keep [open-ended parenting advice](../../src/content/blog/why-nubo-doesnt-have-an-ai-chatbot.mdx) out of this demonstration.
+
+**When a family already uses an assistant**, [Miara’s free MCP connection](https://getmiara.com/assistants) lets them work in a familiar conversation. Each person who wants chat connects a compatible account, authorizes access within their role and asks online in ChatGPT, Claude or Gemini. The provider’s plan and privacy terms apply. We found no documented chat inside Miara. Free shared tracking, [basic voice entry and Siri](https://getmiara.com/voice-baby-tracker) work without setting up this connection.
+
+**When a parent wants to see a pattern without asking**, credit [Miara’s free, optional Insights](https://getmiara.com/privacy). Parents enable the cards inside Miara. An AI provider writes them using a summary that can include recent notes. Nubo Noticed checks patterns on the phone. Available observations are free on Mondays and accessible all week with Plus. Compare access across the week as well as processing location.
+
+**Use Robin Baby as a cross-check.** [Ask Robin](https://www.robinbaby.com/press/) is an in-app Premium feature. [Robin’s MCP connections](https://www.robinbaby.com/connectors/) are separate. [ChatGPT requires Robin Premium](https://www.robinbaby.com/chatgpt/) after the trial. Confirm other assistants individually. A connector alone tells us nothing about whether a tracker also has in-app questions.
+
+**Measure first use and repeat use separately.** With fictional records, have each caregiver find an overnight total from a fresh install, then repeat after setup and again offline. Record accounts, plan eligibility, permissions, app switches, time and whether the answer matches the log. Also test a family already using a compatible assistant. Report setup barriers separately from answer quality. See the [evidence and limits](../seo/comparison-guides-2026-12-24.md#conversational-ai-about-logged-care).
 
 ## First 30 days
 
@@ -50,7 +58,7 @@ Use two short real-device clips for the store and parent communities. Show a shi
 ### Days 15 to 30 · Research and editorial
 
 - Recruit eight mixed-phone households for a directional test. Alternate app order, use fictional profiles with identical history, disclose the publisher and keep paid previews out of the test. Have each household find a pre-midnight bottle, correct an amount, add two missed events and set up one evening of limited sharing. Check the sitter’s screen after expiry and reconnect. Count unaided completion, mistakes, time and unexpected visibility per task. Record unsupported tasks separately from failed attempts. Stop promotion of any permission claim that fails verification.
-- Include Miara in the [planned free and shared guides](../../seo-geo-strategy-2026-12-23.md) at `/blog/tracking/best-free-baby-tracker-apps/` and `/blog/caregiver/best-shared-baby-tracker-apps/`. Credit its free plan and recorder. Keep the four-app matrix on `/compare/` scoped to its researched products. Refresh the existing Huckleberry alternative with the verified switching steps. Recheck Miara weekly while promoting these guides.
+- Keep Miara in the [free and shared guides](../../seo-geo-strategy-2026-12-23.md) at `/blog/tracking/best-free-baby-tracker-apps/` and `/blog/caregiver/best-shared-baby-tracker-apps/`. Credit its free plan and recorder. Keep the four-app matrix on `/compare/` scoped to its researched products. Refresh the existing Huckleberry alternative with the verified switching steps. Recheck Miara weekly while promoting these guides.
 
 ## Product and revenue decisions
 

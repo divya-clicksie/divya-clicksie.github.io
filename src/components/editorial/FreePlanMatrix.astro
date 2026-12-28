@@ -1,5 +1,6 @@
 ---
 import GuideMatrix from './GuideMatrix.astro';
+import Bookmarks from './Bookmarks.astro';
 import ComparisonLink from '../ComparisonLink.astro';
 import { freeApps, freeFeatures, reviewed } from '../../data/comparisonGuides';
 import type { Source } from '../../data/competitorFacts';
@@ -15,7 +16,7 @@ const groups = [
 const checked = new Date(reviewed).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 ---
 <div id="free-plans">
-  <p class="key">US plans for new families after trials, checked <time datetime={reviewed}>{checked}</time>. Plus and Premium are paid plans.</p>
+  <p class="key">US plans for new families after trials, checked <time datetime={reviewed}>{checked}</time>. Plus and Premium are paid plans. We reviewed AI access, caregiver roles and paper scanning on <time datetime="2026-12-28">December 28, 2026</time>.</p>
   <label hidden>
     Compare Nubo with
     <select aria-controls="plan-tables">
@@ -38,7 +39,10 @@ const checked = new Date(reviewed).toLocaleDateString('en-US', { dateStyle: 'lon
           <tbody>
             {keys.map(key => (
               <tr data-feature={key}>
-                <th scope="row">{freeFeatures[key]}</th>
+                <th scope="row" id={key === 'chat' ? 'conversational-ai' : undefined}>
+                  {key === 'chat' && <Bookmarks heading="conversational-ai" />}
+                  {freeFeatures[key]}
+                </th>
                 {freeApps.map(app => (
                   <td data-app={app.name} class:list={{ included: /^(Free|Unlimited)/.test(app.features[key]) }}>
                     {app.features[key]}
@@ -53,8 +57,11 @@ const checked = new Date(reviewed).toLocaleDateString('en-US', { dateStyle: 'lon
   </div>
 </div>
 <div id="plan-notes">
+  <p>Role-based data access lets you choose what each caregiver can see or change in the log. For example, you can limit a sitter’s history in Nubo or give Grandma read-only access in Miara or Pebbi.</p>
+  <p>“Give AI assistants access to baby logs” means you can authorize an outside assistant to read directly from your log. Its own plan and privacy policy apply. We count only connections the tracker officially supports. Uploading an exported file shares a separate copy.</p>
+  <p>We found no such connection listed for Huckleberry or Baby Tracker by NIGHP. <ComparisonLink source="hberry">Huckleberry’s Berry</ComparisonLink> answers inside the tracker. <ComparisonLink source="pebbiRoadmap">Pebbi plans to support ChatGPT and Claude</ComparisonLink>.</p>
   <p><a href="/privacy/#sharing">Nubo keeps shared history on caregivers’ phones</a>. Servers hold encrypted updates temporarily for delivery. <a href="/privacy/#backup-status">Personal backups</a> go to iCloud or Google Drive.</p>
-  <p><ComparisonLink source="bapp">Quick Log in Baby Tracker by NIGHP</ComparisonLink> uses Siri on iOS 26 with Apple Intelligence.</p>
+  <p><ComparisonLink source="bapp">Quick Log in Baby Tracker by NIGHP</ComparisonLink> uses Siri on iOS 26 with Apple Intelligence. We compare <a href="/blog/tracking/baby-tracker-apps-with-voice-logging/">Siri and Alexa voice commands</a> separately.</p>
   <details>
     <summary>Sources for the six apps</summary>
     <ul>
@@ -73,7 +80,7 @@ const checked = new Date(reviewed).toLocaleDateString('en-US', { dateStyle: 'lon
   .included { font-weight: 650; color: var(--color-brand-dark); }
   [data-feature] td { white-space: pre-line; }
   .key, label { font-size: 1rem; line-height: 1.5; }
-  #free-plans { scroll-margin-top: 5rem; }
+  #free-plans, #conversational-ai { scroll-margin-top: 5rem; }
   .key { color: var(--color-text-secondary); }
   label:not([hidden]) {
     display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem;

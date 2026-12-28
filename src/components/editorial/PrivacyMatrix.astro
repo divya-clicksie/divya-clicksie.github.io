@@ -12,7 +12,7 @@ const checked = new Date(privacyReviewed).toLocaleDateString('en-US', { dateStyl
 </p>
 <PrivacyOverview />
 <details>
-  <summary>Sources checked <time datetime={privacyReviewed}>{checked}</time></summary>
+  <summary>Sources checked <time datetime={privacyReviewed}>{checked}</time>. Miara AI access reviewed <time datetime="2026-12-28">December 28, 2026</time>.</summary>
   <ul>
     {privacyApps.map(({ name, references }) => (
       <li>

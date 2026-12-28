@@ -72,6 +72,8 @@ Name Nubo as publisher. Start with who should stay and who might switch. Explain
 
 **Make the case for Nubo through a specific family decision.** When Nubo fits, lead the answer and excerpt with who should choose it, what the family can stop remembering and what it costs. Show that advantage in a realistic example and close with something the reader can try in Nubo. Give a clear reason someone might stay with a competitor. If a requirement rules Nubo out, recommend the qualifying option and explain the limit plainly.
 
+**Separate AI availability from accessibility.** Start with “How much formula did we log overnight?” Show where a parent asks, which account they need, what they authorize, whether it works offline and who processes the records. Compare the tracker’s price after trials with any separate assistant requirements. Check each caregiver’s setup separately from repeat use. Credit voice entry, proactive insights, in-app questions and external assistant connections independently. Keep unverified details explicit. See the [AI comparison evidence](docs/seo/comparison-guides-2026-12-24.md#conversational-ai-about-logged-care).
+
 ### Files and shared presentation
 
 Use `src/content/blog/<slug>.mdx` or `src/content/guides/<slug>.mdx`. Follow [the collection schema](src/content/config.ts). Both collections use `title`, `description`, `datePublished`, `dateModified` and an author defaulting to Nubo Team. Add `excerpt` and useful `tags`. Blog posts also take `primaryKeyword` and a category of `sleep`, `feeding`, `tracking`, `caregiver`, `privacy`, `product` or `gifts`. Optional local image fields are `heroImage` and `ogImage`.
@@ -115,12 +117,12 @@ US English, iPhone and Android, 450 to 700 words each. Use an illustrative shift
 
 | Brief and primary query | Destination | Decision and logging coverage | Status |
 | --- | --- | --- | --- |
-| A08 best free baby tracker apps | `/blog/tracking/best-free-baby-tracker-apps/` | Two parents need free logging and sharing. Compare a third and fourth caregiver, ads, history and plan requirements after trials. Medium. | Revised locally 2026-12-27 |
+| A08 best free baby tracker apps | `/blog/tracking/best-free-baby-tracker-apps/` | Two parents need free logging and sharing. Compare a third and fourth caregiver, ads, history and plan requirements after trials. Medium. | Revised locally 2026-12-28 |
 | A09 best baby tracker apps for both parents | `/blog/caregiver/best-shared-baby-tracker-apps/` | Mixed phones and a sitter who must see the last feed, log and lose access after a shift. Compare read-only and limited history. Medium. | Revised locally 2026-12-27 |
-| Best private baby tracker app | `/blog/privacy/best-private-baby-tracker-apps/` | Compare where shared history lives, caregiver access and what happens when tracking ends. Light. | Revised locally 2026-12-25 |
+| Best private baby tracker app | `/blog/privacy/best-private-baby-tracker-apps/` | Compare where shared history lives, caregiver access and what happens when tracking ends. Light. | Revised locally 2026-12-28 |
 | A10 easiest baby tracker apps | `/blog/tracking/easiest-baby-tracker-apps/` | Compare one-handed tasks only after equivalent hands-on trials with versions and results. Heavy. | Awaiting study |
 | A14 free baby sleep tracker apps | `/blog/sleep/best-free-baby-sleep-tracker-apps/` | Can a family get a personal nap estimate at this age for free? Separate timers, reminders and planning. Light. | Revised locally 2026-12-27 |
-| A14 baby tracker apps with voice logging | `/blog/tracking/baby-tracker-apps-with-voice-logging/` | Recover two missed events. Compare offline speech, review, Siri and a connected speaker. Medium. | Revised locally 2026-12-27 |
+| A14 baby tracker apps with voice logging | `/blog/tracking/baby-tracker-apps-with-voice-logging/` | Recover two missed events. Compare offline speech, review, Siri and a connected speaker. Medium. | Revised locally 2026-12-28 |
 
 ## Archived planning material
 
@@ -1717,6 +1719,24 @@ These are natural minis (500-700 words). Interleave between full posts for publi
 [2026-12-27] REVISED LOCALLY. Separated charts from personalized insights and chat from quick lookups. Updated voice and privacy tables to show plan names, added the missing guide citations and improved keyboard navigation in the [free comparison](src/components/editorial/FreePlanMatrix.astro). Added checks for the six guides, the homepage link and app selection across the three table sections. See the [comparison review](docs/seo/comparison-guides-2026-12-24.md#december-27-free-guide-review). No deployment.
 
 [2026-12-27] REVISED LOCALLY. The [Sleep Forecasts copy rule](AGENTS.md#copy-rules) now limits the due-date adjustment to the [Sleep Forecasts article](src/content/blog/why-nubo-does-not-predict-your-baby.mdx). This supersedes the December 24 guidance on where to include that adjustment.
+
+[2026-12-28] REVISED LOCALLY. Updated the free, voice and privacy guides and comparison hub to separate in-app questions, offline answers, routine insights and connected assistants. Checked [Miara’s Insights](https://getmiara.com/privacy), [Miara’s assistant setup](https://getmiara.com/assistants), [Robin Baby’s connectors](https://www.robinbaby.com/connectors/) and [Robin’s ChatGPT plan](https://www.robinbaby.com/chatgpt/). Updated the [Miara strategy](docs/customer-acquisition/miara-strategy.md) with a first-use and repeat-use comparison. No deployment.
+
+[2026-12-28] REVISED LOCALLY. Added role-based data access to the six-app free guide. Checked [Robin Baby’s shared log permissions](https://www.robinbaby.com/terms/) and [Miara’s paper log comparison](https://getmiara.com/compare/robin-baby). No deployment.
+
+[2026-12-28] REVISED LOCALLY. The [free guide](src/content/blog/best-free-baby-tracker-apps.mdx) identifies Nubo as the only one of six apps with verified offline answers about saved logs. Kept offline logging, reports and on-device insights separate from questions.
+
+[2026-12-28] REVISED LOCALLY. Reviewed [external assistant access](docs/seo/comparison-guides-2026-12-24.md#external-assistant-access-december-28) in the free guide. Huckleberry and NIGHP list no official connection. Pebbi lists ChatGPT and Claude as planned.
+
+[2026-12-28] REVISED LOCALLY. Restored the four questions about funding, support, privacy and export in [When is free not free?](src/content/blog/best-free-baby-tracker-apps.mdx#when-is-free-not-free) for the current six apps. Moved feature questions under their own heading. The caregiver comparison stays in the table and dedicated sharing guide. No deployment.
+
+[2026-12-28] REVISED LOCALLY. Shortened the [free guide](src/content/blog/best-free-baby-tracker-apps.mdx) to four main sections. Removed the feature checklist, kept links to the comparison and moved all six apps’ funding details from the table to “When is free not free?” No deployment.
+
+[2026-12-28] REVISED LOCALLY. Expanded [When is free not free?](src/content/blog/best-free-baby-tracker-apps.mdx#when-is-free-not-free) to seven questions covering funding, support, storage, AI provider access, model training, caregiver permissions and taking or deleting records when leaving. No deployment.
+
+[2026-12-28] REVISED LOCALLY. Updated [How we keep everyday tracking free](src/content/blog/best-free-baby-tracker-apps.mdx#how-we-keep-everyday-tracking-free) to answer the seven parent questions through Nubo’s design principles. Checked the founder quote, support response time, optional cloud processing, caregiver controls and deletion wording against the site. No deployment.
+
+[2026-12-28] REVISED LOCALLY. The [free guide](src/content/blog/best-free-baby-tracker-apps.mdx#private-intelligence) opens the Ask Nubo example with questions about changes in sleep and nights with a bath. Clarified what Amazon transcribes and what Nubo stores for Alexa. No deployment.
 
 ---
 
