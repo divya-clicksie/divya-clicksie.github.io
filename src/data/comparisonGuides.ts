@@ -97,7 +97,7 @@ export const freeApps: FreeApp[] = [
       voice: 'Plus', photo: 'Plus', naps: 'Plus', reminders: 'Free',
       milk: 'Not verified', ads: 'None', charts: 'Free', insights: 'Plus',
       chat: 'Recent logs (Plus)\nBerry (Premium)', offlineQuestions: 'Not verified', assistant: 'None listed',
-      storage: 'Servers', csv: 'Plan unclear', imports: 'Nara',
+      storage: 'Servers', csv: 'Free', imports: 'Nara',
       widgets: 'Plus', watch: 'Plus',
     },
     references: {
@@ -108,7 +108,7 @@ export const freeApps: FreeApp[] = [
   {
     name: 'Miara', source: 'miaraFree',
     features: {
-      daily: 'Free', three: 'Free', four: 'Free', sharing: 'Unlimited', roles: 'Free', temporary: 'Not verified',
+      daily: 'Free', three: 'Free', four: 'Free', sharing: 'Unlimited', roles: 'Free', temporary: 'None listed',
       voice: 'Free\nBasic commands', photo: 'None listed', naps: 'Free', reminders: 'Free\nUsual gap',
       milk: 'No inventory', ads: 'None', charts: 'Free', insights: 'Free\nOptional cloud AI',
       chat: 'No', offlineQuestions: 'No',
@@ -125,11 +125,11 @@ export const freeApps: FreeApp[] = [
     name: comparisons.nighp.name, source: 'bplay',
     features: {
       daily: 'Free with ads', three: 'Free\nSync group', four: 'Free\nSync group', sharing: '4 devices tested',
-      roles: 'None', temporary: 'None', voice: 'Paid Siri Shortcuts\nQuick Log plan unclear', photo: 'Not verified',
+      roles: 'None', temporary: 'None', voice: 'Paid Siri Shortcuts\nQuick Log plan unclear', photo: 'None',
       naps: 'Plus', reminders: 'Reset unclear', milk: 'Not verified', ads: 'Yes on Free',
       charts: 'Free', insights: 'Not verified', chat: 'Not verified', offlineQuestions: 'Not listed',
       assistant: 'None listed', storage: 'Servers',
-      csv: 'Free', imports: 'Not verified', widgets: 'iOS\nPlan unclear', watch: 'Paid upgrade',
+      csv: 'Free', imports: 'Not listed', widgets: 'iOS\nPlan unclear', watch: 'Paid upgrade',
     },
     references: {
       bapp: 'iPhone and Plus', bfaq: 'iPhone sync and Watch', bafaq: 'Android sync', bprivacy: 'Privacy',
@@ -219,7 +219,8 @@ export const guideTables: Record<Exclude<GuideTopic, 'free' | 'privacy'>, { ques
 };
 
 // Sources used by the article outside its comparison table.
-const articleSources: Record<Exclude<GuideTopic, 'free' | 'privacy'>, Source[]> = {
+const articleSources: Record<Exclude<GuideTopic, 'privacy'>, Source[]> = {
+  free: ['hfree'],
   shared: ['hshareTimer'],
   sleep: ['robinPlans', 'hprice'],
   voice: ['miaraAssistants', 'robinFree', 'robinPlans', 'robinSupport', 'robinPrivacy', 'robinChatGPT', 'hphoto'],
@@ -230,9 +231,10 @@ export function guideCitations(topic: GuideTopic) {
     return privacyApps.flatMap(app => Object.keys(app.references).map(key => sources[key as Source]));
   }
   if (topic === 'free') {
-    return freeApps.flatMap(({ source, references }) =>
+    const tableSources = freeApps.flatMap(({ source, references }) =>
       [sources[source], ...Object.keys(references).map(key => sources[key as Source])]
     );
+    return [...tableSources, ...articleSources.free.map(key => sources[key])];
   }
   const tableSources = guideTables[topic].rows.flatMap(row => row.facts.map(fact => fact.source));
   return [...new Set([...tableSources, ...articleSources[topic]].map(key => sources[key]))];

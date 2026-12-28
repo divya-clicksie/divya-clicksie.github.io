@@ -114,7 +114,7 @@ test('role-based access requires different log permissions for caregivers', () =
 test('temporary caregiver access distinguishes invite expiry', () => {
   assert.equal(freeFeatures.temporary, 'Timed sitter access');
   assert.deepEqual(Object.fromEntries(freeApps.map(({ name, features }) => [name, features.temporary])), {
-    Nubo: 'Free\nSet end time', Huckleberry: 'None', Miara: 'Not verified',
+    Nubo: 'Free\nSet end time', Huckleberry: 'None', Miara: 'None listed',
     'Robin Baby': 'Manual removal', Pebbi: 'Free for two\nSet end date', 'Baby Tracker by NIGHP': 'None',
   });
 });
@@ -129,8 +129,9 @@ test('free guide shows data storage and plan access', () => {
   assert.equal(byApp.Huckleberry.voice, 'Plus');
   assert.equal(byApp.Nubo.naps, 'Free');
   assert.equal(byApp.Nubo.csv, 'Free');
-  assert.equal(byApp.Huckleberry.csv, 'Plan unclear');
+  assert.equal(byApp.Huckleberry.csv, 'Free');
   assert.equal(byApp['Baby Tracker by NIGHP'].csv, 'Free');
+  assert.equal(byApp['Baby Tracker by NIGHP'].imports, 'Not listed');
   assert.equal(byApp['Robin Baby'].milk, 'Free');
   assert.equal(byApp.Nubo.milk, 'No inventory');
 });
@@ -157,6 +158,7 @@ test('free guide distinguishes voice logging and optional insights', () => {
     assert.deepEqual(Object.keys(features).sort(), Object.keys(freeFeatures).sort());
   }
   assert.equal(app('Miara').features.photo, 'None listed');
+  assert.equal(app('Baby Tracker by NIGHP').features.photo, 'None');
   assert.equal(app('Nubo').features.photo, 'Plus');
   assert.equal(app('Nubo').features.reminders, 'Plus');
   assert.equal(app('Robin Baby').features.photo, 'Premium');
