@@ -141,7 +141,7 @@ export function postData(post: Post): Post['data'] {
   if (hasForecasts && post.slug === 'best-free-baby-sleep-tracker-apps') {
     return {
       ...post.data,
-      description: 'Compare Nubo’s free nap and wind-down estimates with Sofi, Miara and Huckleberry. See when predictions start and which sleep tools cost extra.',
+      description: 'Compare free nap predictions in Nubo, Sofi and Miara. See when forecasts start and when Robin Baby and Huckleberry charge for sleep planning.',
       excerpt: `Nubo offers free nap and wind-down estimates ${forecastsQualifier || 'on iPhone and Android'} for babies ${forecastMinimumAge}. ${forecastAgeNote}`,
     };
   }
@@ -298,6 +298,7 @@ const articleCards: Record<string, string | undefined> = {
   'baby-tracking-for-grandparents': 'Baby tracking for grandparents. A grandmother holds a smiling baby cheek to cheek.',
   'best-baby-shower-gifts-for-new-parents': 'Baby shower gifts parents can use. A parent opens a baby shower gift.',
   'best-baby-tracker-for-nanny-grandparents': 'Choosing a log for a nanny or grandparent. A sample nap appears on a family’s shared timeline.',
+  'best-free-baby-tracker-apps': 'Best free baby tracker apps. Six apps for iPhone and Android. A phone shows a bottle, moon and diaper beside a teddy bear.',
   'catch-up-baby-logging-after-the-fact': 'How to log a bottle or nap by voice. A spoken example becomes a 3 oz formula feed at 2:14 AM for review.',
   'cluster-feeding-what-it-is': 'When does cluster feeding end? An example nursing log shows a 14-minute session.',
   'co-parenting-newborn-tracking': 'One baby log for both parents. The same example bottle appears on iPhone and Android.',

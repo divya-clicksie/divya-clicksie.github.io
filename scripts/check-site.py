@@ -29,7 +29,7 @@ COMPARISON_ARTICLES = {
 FOCUSED_GUIDES = {
     "/blog/privacy/best-private-baby-tracker-apps/": ["/blog/privacy/nubo-privacy-architecture/"],
     "/blog/tracking/best-free-baby-tracker-apps/": [
-        "/app/", "/pricing/", "/resources/", "/blog/tracking/free-baby-tracker-no-paywalls/",
+        "/", "/app/", "/pricing/", "/resources/", "/blog/tracking/free-baby-tracker-no-paywalls/",
     ],
     "/blog/caregiver/best-shared-baby-tracker-apps/": ["/blog/caregiver/best-baby-tracker-for-nanny-grandparents/"],
     "/blog/sleep/best-free-baby-sleep-tracker-apps/": ["/blog/product/why-nubo-does-not-predict-your-baby/"],
@@ -53,6 +53,7 @@ class Page(HTMLParser):
         self.ids = Counter()
         self.targets = set()
         self.main_links = set()
+        self.citation_links = set()
         self.main_images = []
         self.main_text = []
         self.in_main = False
@@ -121,6 +122,8 @@ class Page(HTMLParser):
                 self.unprotected.append(attrs.get("href"))
         if self.in_main and tag == "a" and attrs.get("href"):
             self.main_links.add(attrs["href"])
+            if "citation" in attrs.get("class", "").split() and attrs["href"].startswith("https://"):
+                self.citation_links.add(attrs["href"])
         if tag == "a" and attrs.get("data-store"):
             self.badges.append(attrs)
         if tag == "a" and attrs.get("data-chatgpt") and attrs.get("href"):
@@ -377,6 +380,12 @@ def check(root, imprints, indexnow_manifest=None):
     expect(sellers == ["placeholder.example.com, placeholder, DIRECT, placeholder"],
            "/app-ads.txt", "expected no authorized sellers")
 
+    for route in [*FOCUSED_GUIDES, "/blog/tracking/free-baby-tracker-no-paywalls/"]:
+        if route in pages:
+            page = pages[route]
+            copy = " ".join(page.main_text + [page.title, page.meta["description"], json.dumps(page.graph)])
+            expect("$" not in copy, route, "use plan names instead of dollar values or symbols")
+
     guide_summaries = {}
     for route, related in FOCUSED_GUIDES.items():
         for parent in ["/compare/", *related]:
@@ -391,9 +400,20 @@ def check(root, imprints, indexnow_manifest=None):
         guide_summaries[route] = article.get("abstract", "")
         if route in COMPARISON_ARTICLES:
             continue
+        if route == "/blog/tracking/best-free-baby-tracker-apps/":
+            apps = article.get("mentions", [])
+            names = {app.get("alternateName", app.get("name")) for app in apps if isinstance(app, dict)}
+            expect(names == {"Nubo", "Huckleberry", "Miara", "Robin Baby", "Baby Tracker by NIGHP", "Pebbi"}
+                   and len(apps) == len(names) and all(name in visible for name in names),
+                   route, "free guide must identify each compared app once in Article mentions")
+            expect(article.get("image") == pages[route].meta.get("og:image") == pages[route].meta.get("twitter:image")
+                   == ORIGIN + "/images/article-social/best-free-baby-tracker-apps.jpg",
+                   route, "free guide preview differs across Article and social cards")
         citations = article.get("citation", [])
         page_links = {urljoin(ORIGIN + route, href) for href in pages[route].main_links}
         expect(citations and set(citations) <= page_links, route, "guide sources must appear in the article")
+        missing = pages[route].citation_links - set(citations)
+        expect(not missing, route, f"missing Article citations: {sorted(missing)}")
 
     art = "/imprints/" in pages
     summary_features = {}

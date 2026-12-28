@@ -5,6 +5,8 @@ import { statuses } from '../../data/featureMatrix';
 import { privacyApps, privacySections, type PrivacyFeature } from '../../data/privacyComparison';
 import { privacyOverview } from '../../data/privacyOverview';
 
+// The paid protections in this comparison all start with Plus.
+const paidPlan = 'Plus';
 const notes: { key: PrivacyFeature; text: string }[] = [];
 const groups = privacySections.map(({ title, features }) => ({
   title,
@@ -16,7 +18,7 @@ const groups = privacySections.map(({ title, features }) => ({
 }));
 ---
 <div class="overview" id="privacy-overview">
-  <FeatureLegend editorial />
+  <FeatureLegend editorial {paidPlan} />
   <table aria-describedby="privacy-scope">
     <caption class="sr-only">Privacy features by app and plan</caption>
     <thead>
@@ -43,9 +45,13 @@ const groups = privacySections.map(({ title, features }) => ({
               )}
             </th>
             {privacyApps.map(({ name }) => (
-              <td title={`${name} · ${label} · ${statuses[plans[name]]}`}>
-                <FeatureMark status={plans[name]} editorial />
-                <span class="sr-only">{statuses[plans[name]]}</span>
+              <td title={`${name} · ${label} · ${plans[name] === 'paid' ? paidPlan : statuses[plans[name]]}`}>
+                {plans[name] === 'paid' ? <strong>{paidPlan}</strong> : (
+                  <>
+                    <FeatureMark status={plans[name]} editorial />
+                    <span class="sr-only">{statuses[plans[name]]}</span>
+                  </>
+                )}
               </td>
             ))}
           </tr>

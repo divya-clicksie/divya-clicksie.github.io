@@ -2,14 +2,16 @@
 import { statuses } from '../data/featureMatrix';
 import FeatureMark from './FeatureMark.astro';
 
-interface Props { editorial?: boolean }
-const { editorial = false } = Astro.props;
+interface Props { editorial?: boolean; paidPlan?: string }
+const { editorial = false, paidPlan } = Astro.props;
 ---
 <ul class:list={['legend', { editorial }]} aria-label="Feature availability">
   {Object.entries(statuses).map(([key, label]) => (
     !(editorial && key === 'unlisted') && (
       <li>
-        <FeatureMark status={key as keyof typeof statuses} {editorial} />
+        {key === 'paid' && paidPlan
+          ? <strong>{paidPlan}</strong>
+          : <FeatureMark status={key as keyof typeof statuses} {editorial} />}
         {editorial && key === 'unavailable' ? 'Unavailable or not listed' : label}
       </li>
     )

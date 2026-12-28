@@ -16,9 +16,13 @@
     "a-physical-button-for-a-familiar-spot": ["physical-device-on-the-counter", "what-makes-the-nubo-device-the-best-fit-for-multi-caregiver-homes"],
     "what-if-each-person-chooses-differently": ["nanny-vs-grandparent-same-problem-different-shape"]
   },
+  "baby-tracker-apps-with-voice-logging": {
+    "which-plans-include-voice-logging-after-the-trial": ["what-does-voice-logging-cost-after-a-trial"]
+  },
   "best-free-baby-tracker-apps": {
-    "": ["which-app-would-we-pick", "can-i-ask-questions-about-my-babys-log"],
-    "which-baby-tracker-features-are-actually-free": ["what-stays-free-after-the-trial"]
+    "which-app-fits-your-routine": ["which-app-would-we-pick"],
+    "can-i-ask-about-last-nights-bottles-for-free": ["conversational-ai", "can-i-ask-questions-about-my-babys-log"],
+    "which-baby-tracker-features-are-actually-free": ["what-stays-free-after-the-trial", "nubo-vs-robin-baby"]
   },
   "co-parenting-newborn-tracking": {
     "what-would-help-the-next-person": ["the-communication-failures-that-cause-conflict", "what-data-actually-needs-to-be-shared"],

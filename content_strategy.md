@@ -66,7 +66,7 @@ Separate fictional amounts from feeding advice. A chart can describe recorded ac
 
 ### App comparisons
 
-Use the [shared positioning](src/data/positioning.ts) verbatim for the answer to “Why choose Nubo?” and keep the primary tagline with it. The [article layout](src/components/editorial/Article.astro) automatically adds [WhyNubo](src/components/WhyNubo.astro) for registered app pairs and focused guides. Register new comparisons in the appropriate list and verify the rendered page contains the sentence once. Use the excerpt and examples to show what the family gains in this particular comparison. Keep the title and description specific to the decision.
+Use the [shared positioning](src/data/positioning.ts) verbatim for the answer to “Why choose Nubo?” and keep the primary tagline with it. The [article layout](src/components/editorial/Article.astro) automatically adds [WhyNubo](src/components/WhyNubo.astro) for registered app pairs and focused guides, except the free comparison, which places the same block after its selection criteria. Register new comparisons in the appropriate list and verify the rendered page contains the sentence once. Use the excerpt and examples to show what the family gains in this particular comparison. Keep the title and description specific to the decision.
 
 Name Nubo as publisher. Start with who should stay and who might switch. Explain actual task cost for a family, free access after a preview or trial, age and platform limits, a switching checklist and one concrete example. Use a compact comparison table, current first-party evidence and visible check dates with country and store where relevant. Distinguish a checked source, a parser test and a hands-on trial. Review monthly and after a price, release, entitlement, privacy or import change.
 
@@ -115,12 +115,12 @@ US English, iPhone and Android, 450 to 700 words each. Use an illustrative shift
 
 | Brief and primary query | Destination | Decision and logging coverage | Status |
 | --- | --- | --- | --- |
-| A08 best free baby tracker apps | `/blog/tracking/best-free-baby-tracker-apps/` | Two parents need ongoing logging and sharing for $0. Compare a third caregiver, ads, history and the cost of keeping a trial app. Medium. | Complete locally 2026-12-24 |
-| A09 best baby tracker apps for both parents | `/blog/caregiver/best-shared-baby-tracker-apps/` | Mixed phones and a sitter who must see the last feed, log and lose access after a shift. Compare read-only and limited history. Medium. | Complete locally 2026-12-24 |
+| A08 best free baby tracker apps | `/blog/tracking/best-free-baby-tracker-apps/` | Two parents need free logging and sharing. Compare a third and fourth caregiver, ads, history and plan requirements after trials. Medium. | Revised locally 2026-12-27 |
+| A09 best baby tracker apps for both parents | `/blog/caregiver/best-shared-baby-tracker-apps/` | Mixed phones and a sitter who must see the last feed, log and lose access after a shift. Compare read-only and limited history. Medium. | Revised locally 2026-12-27 |
 | Best private baby tracker app | `/blog/privacy/best-private-baby-tracker-apps/` | Compare where shared history lives, caregiver access and what happens when tracking ends. Light. | Revised locally 2026-12-25 |
 | A10 easiest baby tracker apps | `/blog/tracking/easiest-baby-tracker-apps/` | Compare one-handed tasks only after equivalent hands-on trials with versions and results. Heavy. | Awaiting study |
-| A14 free baby sleep tracker apps | `/blog/sleep/best-free-baby-sleep-tracker-apps/` | Can a family get a personal nap estimate at this age for free? Separate timers, reminders and planning. Light. | Complete locally 2026-12-24 |
-| A14 baby tracker apps with voice logging | `/blog/tracking/baby-tracker-apps-with-voice-logging/` | Recover two missed events. Compare offline speech, review, Siri and a connected speaker. Medium. | Complete locally 2026-12-24 |
+| A14 free baby sleep tracker apps | `/blog/sleep/best-free-baby-sleep-tracker-apps/` | Can a family get a personal nap estimate at this age for free? Separate timers, reminders and planning. Light. | Revised locally 2026-12-27 |
+| A14 baby tracker apps with voice logging | `/blog/tracking/baby-tracker-apps-with-voice-logging/` | Recover two missed events. Compare offline speech, review, Siri and a connected speaker. Medium. | Revised locally 2026-12-27 |
 
 ## Archived planning material
 
@@ -1703,6 +1703,18 @@ These are natural minis (500-700 words). Interleave between full posts for publi
 [2026-12-27] REVISED LOCALLY. Added [photo logging](src/data/featureDirectory.ts) for the confirmed iPhone and Android Plus rollout. Updated the comparison matrix, voice and privacy comparisons, pricing, FAQ, Nubo Intelligence and privacy articles, policy and discovery summaries. Matched the in-app notice about OpenAI safety monitoring and checked Huckleberry’s image logging and plan documentation.
 
 [2026-12-27] REVISED LOCALLY. Led photo logging examples with screenshots from daycare apps, distinguished Clipboard from Photos and kept Camera for paper sheets. Updated the feature directory, comparison, FAQ, privacy copy and related articles.
+
+[2026-12-27] REVISED LOCALLY. Updated the [free tracker guide](src/content/blog/best-free-baby-tracker-apps.mdx) with six app recommendations, optional side-by-side views and a family cost comparison for Nubo and Robin Baby. Linked it from the homepage and comparison hub. Revised the free Nubo, shared care, sleep and voice guides and clarified reminders and optional photo logging in the website press kit. Used the website’s confirmed Nubo plans, including the planned photo logging rollout, and reviewed the other apps’ published plans and instructions. No hands-on app tests or marketplace edits.
+
+[2026-12-27] REVISED LOCALLY. Folded family costs into the [six-app comparison](src/content/blog/best-free-baby-tracker-apps.mdx). The main table and selected pairs now cover the same five routines. Updated the shared-care link and kept the previous bookmark working.
+
+[2026-12-27] REVISED LOCALLY. Restored the shared “Why choose Nubo?” introduction in [A08](src/content/blog/best-free-baby-tracker-apps.mdx). Replaced Sofi with Baby Tracker by NIGHP in this guide, added each app’s strongest use case and switched the family routines and funding row to plan names. Used plan names in the related sharing, sleep, voice, privacy and free Nubo guides. Checked NIGHP’s [iPhone](https://www.nighp.com/babytracker/babytracker_faq.html) and [Android](https://nighp.com/babytracker/babytracker_faq_android.html) sync instructions.
+
+[2026-12-27] REVISED LOCALLY. The [free tracker guide](src/content/blog/best-free-baby-tracker-apps.mdx) now leads with ongoing two-parent logging and explains the six-app selection before the shared Nubo introduction. Paired free features with plan limits, clarified shared storage and added a sample two-phone handoff for readers to try. Rechecked [Miara sleep estimates](https://getmiara.com/baby-sleep-predictions), [assistant access](https://getmiara.com/assistants), [Huckleberry sleep plans](https://huckleberrycare.com/pricing), [Robin Baby](https://www.robinbaby.com/free-baby-tracker/), [Pebbi](https://pebbi.co/pricing) and [Baby Tracker by NIGHP](https://play.google.com/store/apps/details?id=com.nighp.babytracker_android). Added all six apps to Article metadata and a dedicated social preview. No hands-on performance tests.
+
+[2026-12-27] REVISED LOCALLY. Clarified in A08 that each caregiver who wants to ask about the log connects their own [AI assistant](https://getmiara.com/assistants). [Sharing the Miara log](https://getmiara.com/shared-baby-tracker) works without an assistant.
+
+[2026-12-27] REVISED LOCALLY. Separated charts from personalized insights and chat from quick lookups. Updated voice and privacy tables to show plan names, added the missing guide citations and improved keyboard navigation in the [free comparison](src/components/editorial/FreePlanMatrix.astro). Added checks for the six guides, the homepage link and app selection across the three table sections. See the [comparison review](docs/seo/comparison-guides-2026-12-24.md#december-27-free-guide-review). No deployment.
 
 ---
 

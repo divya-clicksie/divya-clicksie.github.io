@@ -1,6 +1,5 @@
 ---
 import ArticleTable from './ArticleTable.astro';
-import GuideSymbol from './GuideSymbol.astro';
 import ComparisonLink from '../ComparisonLink.astro';
 import type { Source } from '../../data/competitorFacts';
 import { guideTables, type GuideTopic } from '../../data/comparisonGuides';
@@ -11,17 +10,12 @@ const { question, rows } = guideTables[topic];
 const dates = [...new Set(rows.flatMap(row => row.facts.map(fact => fact.checked)))].sort();
 const labels: Partial<Record<Source, string>> = {
   miaraSupport: 'Invite codes', sofiSharing: 'Family sharing', pebbiAccess: 'Access settings',
-  hshare: 'Account sharing',
+  hshare: 'Account sharing', robinSupport: 'Caregiver access',
 };
 const date = (iso: string) => new Date(iso).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 ---
 {topic === 'voice' ? (
   <table class="voice" aria-label={question}>
-    <caption>
-      <span><GuideSymbol symbol="free" /> Free</span>
-      <span><GuideSymbol symbol="paid" /> Paid</span>
-      <span><GuideSymbol symbol="missing" /> Not listed</span>
-    </caption>
     <thead>
       <tr>
         <th scope="col">App</th>
@@ -34,21 +28,15 @@ const date = (iso: string) => new Date(iso).toLocaleDateString('en-US', { dateSt
       {rows.map(({ app, facts }) => (
         <tr class:list={[{ pick: app === 'Nubo' }]}>
           <th scope="row"><ComparisonLink source={facts[0].source}>{app}</ComparisonLink></th>
-          {facts.map(({ text }, index) => (
+          {facts.map(({ text, source }) => (
             <td>
-              <GuideSymbol symbol={text === 'Paid' ? 'paid' : text === 'Not listed' ? 'missing' : 'free'} label={text} />
-              {app === 'Miara' && index === 0 && <sup aria-hidden="true">*</sup>}
-              {text === 'Beta' && <sup aria-hidden="true">**</sup>}
+              {text === 'Planned' ? <ComparisonLink source={source}>{text}</ComparisonLink> : text}
             </td>
           ))}
         </tr>
       ))}
     </tbody>
   </table>
-  <div class="voice-notes">
-    <p>* You can connect your <ComparisonLink source="miaraAssistants">Gemini, Claude or ChatGPT account</ComparisonLink> to Miara.</p>
-    <p>** <ComparisonLink source="nuboSiri">Nubo’s Siri logging</ComparisonLink> is in beta.</p>
-  </div>
 ) : (
   <ArticleTable aria-label={question}>
     <thead><tr><th scope="col">App</th><th scope="col">{question}</th></tr></thead>
@@ -78,28 +66,21 @@ const date = (iso: string) => new Date(iso).toLocaleDateString('en-US', { dateSt
     font-size: clamp(.9375rem, 2vw, 1rem);
     line-height: 1.35;
     text-align: left;
-    text-wrap: balance;
+    table-layout: fixed;
+    text-wrap: wrap;
   }
   .voice :is(th, td) {
-    padding: .75rem clamp(.375rem, 1.6vw, 1rem);
+    padding: .625rem .2rem;
+    text-align: center;
     border-bottom: 1px solid var(--color-border);
   }
   .voice thead { background: var(--color-brand-dark); color: white; }
   .voice .pick { background: var(--color-brand-light); color: var(--color-brand-dark); font-weight: 700; }
-  .voice { table-layout: fixed; text-wrap: wrap; margin-bottom: .625rem; }
-  .voice sup { position: absolute; font-size: .75rem; line-height: 0; margin: .375rem 0 0 .125rem; }
-  .voice-notes { font-size: .9375rem; line-height: 1.45; margin-bottom: 1.25rem; }
-  .voice-notes p + p { margin-top: .25rem; }
-  .voice caption { text-align: left; padding-bottom: .625rem; font-size: .875rem; }
-  .voice caption span { display: inline-flex; align-items: center; gap: .3em; margin-right: .75em; }
-  .voice :is(th, td) { padding: .625rem .25rem; text-align: center; }
-  .voice th:first-child { width: 35%; text-align: left; padding-left: .625rem; }
-  .voice thead th:nth-child(2) { width: 25%; }
+  .voice th:first-child { width: 34%; text-align: left; padding-left: .25rem; }
+  .voice thead th:nth-child(2), .voice thead th:nth-child(3) { width: 24%; }
   @media (max-width: 26rem) {
     .voice { font-size: .875rem; }
-    .voice th:first-child { padding-left: .25rem; }
-    .voice caption { font-size: .8125rem; }
-    .voice caption span { gap: .2em; margin-right: .4em; }
+    .voice td { font-size: .8125rem; }
   }
   @media print {
     .voice thead { color: inherit; }

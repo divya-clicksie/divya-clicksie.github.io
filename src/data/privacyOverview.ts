@@ -90,7 +90,7 @@ export const privacyOverview: Record<PrivacyFeature, PrivacyRow> = {
   sitter: {
     label: 'Limit how far back a sitter can look',
     plans: plans('caregiverHistory', 'unlisted', 'paid', 'free', 'unknown'),
-    note: 'In Nubo, a sitter can see the last 24 hours or just new entries. Vaava Plus lets you pick a start date. Pebbi’s Log only role shows recent updates and the sitter’s own entries.',
+    note: 'In Nubo, a sitter can see the last 24 hours or just new entries. Vaava Plus lets you choose how far back a sitter can see. Pebbi’s Log only role shows recent updates and the sitter’s own entries.',
   },
   expiry: {
     label: 'Set a time for a sitter’s access to end',
@@ -144,7 +144,7 @@ export const privacyOverview: Record<PrivacyFeature, PrivacyRow> = {
   assistants: {
     label: 'Connect Siri, Alexa or another assistant',
     plans: plans('alexa', 'paid', 'unlisted', 'unlisted', 'free'),
-    note: 'Nubo Plus connects to Alexa. Huckleberry offers Siri with paid plans. Miara supports optional assistant connections with access based on your role.',
+    note: 'Nubo Plus connects to Alexa. Huckleberry Plus includes Siri. Miara supports optional assistant connections with access based on your role.',
   },
   ads: {
     label: 'Use the app without ads',

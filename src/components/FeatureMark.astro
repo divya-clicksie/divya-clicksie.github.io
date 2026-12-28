@@ -1,19 +1,14 @@
 ---
 import type { statuses } from '../data/featureMatrix';
-import GuideSymbol from './editorial/GuideSymbol.astro';
 
 interface Props {
   status: keyof typeof statuses;
   editorial?: boolean;
 }
 const { status, editorial = false } = Astro.props;
-const useGlyph = editorial && (status === 'paid' || status === 'unavailable' || status === 'unlisted');
+const symbol = editorial && status === 'unlisted' ? 'unavailable' : status;
 ---
-{useGlyph ? (
-  <span class="mark"><GuideSymbol symbol={status === 'paid' ? 'paid' : 'missing'} /></span>
-) : (
-  <span class:list={['mark', status]} aria-hidden="true"></span>
-)}
+<span class:list={['mark', symbol]} aria-hidden="true"></span>
 
 <style>
   .mark {

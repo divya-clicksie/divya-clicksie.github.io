@@ -13,7 +13,6 @@ tags: ["best private baby tracker app", "Huckleberry vs Nubo", "baby tracker pri
 
 import PrivacyMatrix from '../../components/editorial/PrivacyMatrix.astro';
 import Source from '../../components/ComparisonLink.astro';
-import { guideOffers } from '../../data/comparisonGuides';
 import { hasNursingControls, nursingQualifier, photoRetention, onDevice, pumpingQualifier } from '../../data/productFacts';
 
 **Can my partner see the last bottle without sharing my password?** In Nubo, yes. Your partner signs in separately and sees the bottle after sync. Nubo keeps no permanent copy of your routine logs on its servers.
@@ -50,9 +49,9 @@ We make Nubo at Clicksie. To find the best private baby tracker app for two care
 
 {hasNursingControls && <p><strong>For nursing</strong>, Nubo lets the profile owner <a href="/caregivers/#nursing">hide time per side</a>{onDevice(nursingQualifier)} from a particular caregiver for sessions logged by others. They still see the total. This changes what the app shows. The full record can still sync.</p>}
 
-**For a sitter**, imagine you want them to see the 6 a.m. bottle but skip last week’s notes. Nubo lets you share the previous 24 hours or only new entries. When [temporary access](/caregivers/#temporary-caregiver-access) ends, Nubo clears the shared log from the sitter’s app. Your family keeps the entries. Two parents and a sitter can use it for $0. With <Source source="vaavaSitter">Vaava Plus</Source>, you can pick a start date and an end time. We couldn’t verify either control in Huckleberry.
+**For a sitter**, imagine you want them to see the 6 a.m. bottle but skip last week’s notes. Nubo lets you share the previous 24 hours or only new entries. When [temporary access](/caregivers/#temporary-caregiver-access) ends, Nubo clears the shared log from the sitter’s app. Your family keeps the entries. Two parents and a sitter can use it for free. With <Source source="vaavaSitter">Vaava Plus</Source>, choose how far back the sitter can see and when access ends. We couldn’t verify either control in Huckleberry.
 
-**For a larger family**, Nubo and <Source source="miaraSharing">Miara</Source> let you invite unlimited caregivers for free. <Source source="vaavaFamily">Vaava Plus</Source> covers you and up to nine family members. <Source source="pebbiPlans">Pebbi includes two caregivers free</Source>. Premium covers up to ten, with a US annual option of {guideOffers.pebbi.yearly} per household.
+**For a larger family**, Nubo and <Source source="miaraSharing">Miara</Source> let you invite unlimited caregivers for free. <Source source="vaavaFamily">Vaava Plus</Source> covers you and up to nine family members. <Source source="pebbiPlans">Pebbi includes two caregivers free</Source>. Pebbi Premium covers up to ten caregivers per household.
 
 **For a grandparent who only wants to follow along**, <Source source="miaraSharing">Miara’s free Viewer role</Source> keeps them from accidentally changing an entry. Questions the parents save for the pediatrician stay out of the Caregiver and Viewer roles. We couldn’t confirm a way to set an automatic end time for a Miara Viewer.
 

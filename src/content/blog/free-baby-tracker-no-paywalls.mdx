@@ -6,22 +6,22 @@ dateModified: "2026-12-27"
 author: "Nubo Team"
 category: "tracking"
 primaryKeyword: "baby tracker without a subscription"
-excerpt: "When the Plus Preview ends, your family can still add feeds, look back at sleep and share a timeline. You can also export your logs as a CSV file for free."
+excerpt: "The Plus Preview ends without a charge. Your family can keep adding feeds, checking yesterday’s logs and sharing one timeline for free."
 tags: ["free baby tracker", "caregiver sync", "Nubo Plus Preview", "CSV export"]
 ---
 
 import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
-import { forecastMinimumAge, forecastAgeNote, onDevice, hasForecasts, forecastsQualifier, hasImprints, imprintsQualifier, hasPlusSharing, pumpingQualifier } from '../../data/productFacts';
+import { forecastOffer, forecastAgeNote, onDevice, hasForecasts, forecastsQualifier, hasImprints, imprintsQualifier, hasPlusSharing, pumpingQualifier } from '../../data/productFacts';
 
-You’ve just learned how to add a bottle in the dark. Do you have to pay to keep doing that next week? If you need a **baby tracker without a subscription**, Nubo Baby Tracker lets you keep logging feeds, sleep and diapers for free. You can still read your history and share it with unlimited caregivers on iPhone and Android.
+**“Can I still add a bottle tonight if the Plus Preview ended this morning?”** Yes. You can log a new feed, check yesterday’s bottles and share the log with unlimited caregivers for free on iPhone and Android.
 
-You don’t need to buy a Nubo Remote to use the app. If you’re deciding between trackers, [compare six free baby tracker apps for two phones](/blog/tracking/best-free-baby-tracker-apps/).
+If you need a **baby tracker without a subscription**, you can use Nubo with just your phone. The Nubo Remote is optional. [Compare free baby trackers for two phones](/blog/tracking/best-free-baby-tracker-apps/).
 
 ## What happens when the Plus Preview ends?
 
-Eligible families can try Nubo Plus for 14 days. The Preview can start when you create a profile for a baby who’s already here or confirm their arrival. An existing subscription or paired Remote can affect eligibility. Earlier previews may show a shorter period.
+**The Preview ends without a charge.** There’s no subscription to cancel unless you bought one separately. If you did, [manage its renewal in your app store](/faq/#billing).
 
-**The Preview ends without a charge.** It doesn’t turn into a subscription. You can keep using the free features below. If you bought a subscription separately, manage its renewal in the store where you bought it.
+Eligible families can try Nubo Plus once for 14 days. The Preview can start when you create a profile for a baby who’s already here or confirm their arrival. An existing subscription or paired Remote can affect eligibility. Earlier previews may show a shorter period.
 
 ## What your family can still do
 
@@ -36,17 +36,19 @@ Eligible families can try Nubo Plus for 14 days. The Preview can start when you 
 | Check your backup | Automatic backups are always on. [Check the last successful backup](/faq/#backup-status) in Settings → Backup & Restore. |
 | Make a spreadsheet | Export your baby’s logs as a CSV file. |
 
-Imagine you log a bottle in the middle of the night. Your partner can check the amount in the morning without subscribing or asking you to repeat it.
-
-<FeatureDemo art="share-shift" title="After the Plus Preview" caption="In this example, the 2:14 a.m. bottle is still there for your partner in the morning. Both people can check it in the free app." />
+<FeatureDemo art="share-shift" title="After the Plus Preview" caption="After your phones sync, your partner can check the 2:14 a.m. bottle in the free app without waking you to ask how much your baby drank." />
 
 You can also [track your own pumping sessions](/exclusive-pumping/) free{onDevice(pumpingQualifier)} when signed in. Those records are private to you. Log the amount your baby actually drank separately if you want the bottle on the shared timeline.
 
-{hasForecasts && <p>Free <a href="/blog/product/why-nubo-does-not-predict-your-baby/">Sleep Forecasts</a>{onDevice(forecastsQualifier)} offer personalized nap and bedtime predictions for babies {forecastMinimumAge}, based on your baby’s age and recent sleep patterns. {forecastAgeNote} You can look back at newborn sleep from the first log.</p>}
+{hasForecasts && <p><a href="/blog/product/why-nubo-does-not-predict-your-baby/">Nubo Sleep Forecasts</a>{onDevice(forecastsQualifier)} use your baby’s age and recent sleep patterns. {forecastOffer} {forecastAgeNote} You can look back at newborn sleep from the first log.</p>}
 
 ## When Plus makes a difference
 
-Suppose you want your partner to see the feed time on their iPhone Lock Screen. [Live Activities](/blog/caregiver/baby-care-at-a-glance-shared-live-activity/) need Plus, even though checking the same bottle in the app is free. Auto Reminders, Alexa and all-week access to available Nubo Noticed observations also need Plus.
+- **After a bottle.** A reminder you set for 3 p.m. is free. If you want the countdown to restart each time you log a bottle, you’ll need Auto Reminders in Plus.
+- **At daycare pickup.** Catch up by voice in English for free, even offline. [Photo logging in Nubo Plus](/app/#photo-logging) uses cloud AI to turn a screenshot of the daily report into entries you can review before saving.
+- **During a handoff.** Checking the last bottle in the app is free. Showing it on an iPhone Lock Screen with [Live Activities](/blog/caregiver/baby-care-at-a-glance-shared-live-activity/) needs Plus.
+
+Alexa logging and all-week access to available Nubo Noticed observations also need [Nubo Plus](/pricing/#plus).
 
 {hasPlusSharing && <p>One verified, account-linked subscription can cover approved caregivers of the same baby, including across iPhone and Android. The purchaser manages billing. Existing subscriptions keep renewing unless canceled separately. <a href="/caregivers/#plus">Check how shared Plus works</a> before buying a second subscription.</p>}
 

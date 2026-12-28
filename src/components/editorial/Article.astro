@@ -11,7 +11,7 @@ import StoryPicture from './StoryPicture.astro';
 import StoreLinks from '../StoreLinks.astro';
 import { chatGPTComparisonURL, comparisonChoices } from '../../data/comparisonChoices';
 import { links } from '../../data/destinations';
-import { guideCitations, guidePaths, type GuideTopic } from '../../data/comparisonGuides';
+import { freeApps, guideCitations, guidePaths, type GuideTopic } from '../../data/comparisonGuides';
 import { articleCover, articlePreview, type Guide, type Post } from '../../data/editorial';
 
 interface Props {
@@ -58,7 +58,13 @@ const jsonLd = {
       { '@type': 'MobileApplication', name: comparison.name },
     ],
   }),
-  ...((topic || comparesMethods) && { mentions: appIdentity }),
+  ...((topic || comparesMethods) && {
+    mentions: topic === 'free'
+      ? freeApps.map(({ name, source }) => source === 'nuboFree'
+          ? { ...appIdentity, alternateName: name }
+          : { '@type': 'MobileApplication', name })
+      : appIdentity,
+  }),
   ...(topic && {
     abstract: data.excerpt,
     citation: guideCitations(topic).map(href => new URL(href, Astro.site).href),
@@ -117,7 +123,8 @@ const jsonLd = {
             </nav>
           </details>
         )}
-        {isComparison && <WhyNubo />}
+        {/* The free guide places this block after its selection criteria. */}
+        {isComparison && topic !== 'free' && <WhyNubo />}
         <div class="prose"><slot /></div>
         {comparesMethods && <WhyNubo />}
         {comparison && (

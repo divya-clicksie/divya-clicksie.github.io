@@ -84,9 +84,9 @@ export const groups: Group[] = [
       row('Natural-language voice logging', 'voice', 'paid', 'unavailable', 'listed', { aliases: 'AI voice logging voice to log speech' }),
       row('Apple Watch logging', 'watch', 'paid', 'paid', 'paid', { anchor: 'watch', aliases: 'smartwatch watchOS wrist tracker' }),
       row('Personalized sleep predictions for naps and bedtime (Sleep Forecasts)', 'forecasts', 'paid', 'unlisted', 'paid', { anchor: 'timing', aliases: 'next sleep nap estimates bedtime estimates nap predictor bedtime predictor wind down SweetSpot forecast' }),
-      row('Home Screen widgets', 'widgets', 'paid', 'paid', 'free'),
+      row('Home Screen widgets', 'widgets', 'paid', 'paid', 'listed'),
       row('Ad-free logging', 'logging', 'free', 'paid', 'paid'),
-      row('Offline logging', 'offline', 'free', 'unavailable', 'free'),
+      row('Offline logging', 'offline', 'free', 'unavailable', 'unknown'),
     ],
   },
   {

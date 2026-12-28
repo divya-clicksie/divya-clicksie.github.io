@@ -11,6 +11,7 @@ import FamilyPhotoDetails from '../components/FamilyPhotoDetails.astro';
 import VoiceLoggingDemo from '../components/VoiceLoggingDemo.astro';
 import { lineup } from '../data/homeLineup';
 import { homeStories } from '../data/homeStories';
+import { guidePaths } from '../data/comparisonGuides';
 import OptionalImprints from '../components/imprints/OptionalImprints.astro';
 import EditorialPicture from '../components/EditorialPicture.astro';
 import { appSchema } from '../data/appSchema';
@@ -160,6 +161,7 @@ const portraits = [
             <a class="text-link" href="/privacy/">Explore privacy <span aria-hidden="true">→</span></a>
           </li>
         </ul>
+        <a class="text-link compare-free" href={guidePaths.free}>Compare free baby trackers <span aria-hidden="true">→</span></a>
       </div>
     </section>
 
@@ -313,6 +315,7 @@ const portraits = [
   }
   .promise li:nth-child(2) svg { stroke: #963954; }
   .promise a { width: fit-content; min-height: 44px; padding-block: .6rem; font-size: 1rem; }
+  .promise .compare-free { display: inline-block; margin-top: 1rem; font-size: 1.125rem; }
   @media (min-width: 52rem) {
     .promise ul { grid-template-columns: repeat(3, 1fr); text-align: center; text-wrap: balance; }
     .promise li { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; justify-items: center; padding: 0 1.25rem; border: none; }

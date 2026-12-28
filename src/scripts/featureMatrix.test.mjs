@@ -6,12 +6,12 @@ import { build } from 'esbuild';
 
 const { outputFiles } = await build({
   stdin: {
-    contents: "export { apps, groups, statuses, planLabel } from '../data/featureMatrix'; export { directory } from '../data/featureDirectory'; export { freeApps, freeFeatures } from '../data/comparisonGuides';",
+    contents: "export { apps, groups, statuses, planLabel } from '../data/featureMatrix'; export { directory } from '../data/featureDirectory'; export { freeApps, freeFeatures, guideTables } from '../data/comparisonGuides'; export { showPlanComparison } from './freePlanMatrix';",
     resolveDir: fileURLToPath(new URL('.', import.meta.url)),
   },
   bundle: true, write: false, format: 'esm',
 });
-const { apps, groups, statuses, planLabel, directory, freeApps, freeFeatures } = await import(
+const { apps, groups, statuses, planLabel, directory, freeApps, freeFeatures, guideTables, showPlanComparison } = await import(
   'data:text/javascript;base64,' + Buffer.from(outputFiles[0].contents).toString('base64')
 );
 
@@ -46,47 +46,86 @@ test('Ask Nubo is a free beta for log questions, separate from parenting advice'
   assert.equal(rows.find(row => row.label === 'Freeform AI parenting advice').plans.nubo, 'unavailable');
 });
 
-test('free guide keeps the two apps without paid tiers together after Nubo and Huckleberry', () => {
-  assert.deepEqual(freeApps.map(app => app.name), ['Nubo', 'Huckleberry', 'Miara', 'Sofi', 'Robin Baby', 'Pebbi']);
+test('free guide includes Baby Tracker by NIGHP alongside five alternatives', () => {
+  assert.deepEqual(freeApps.map(app => app.name), ['Nubo', 'Huckleberry', 'Miara', 'Baby Tracker by NIGHP', 'Robin Baby', 'Pebbi']);
+});
+
+test('the picker filters and restores all three tables together', () => {
+  const names = freeApps.map(app => app.name);
+  const classes = () => ({
+    toggle(key, enabled) { this[key] = enabled; },
+  });
+  const sections = Array.from({ length: 3 }, () => names.map(app => ({ dataset: { app }, classList: classes() })));
+  const tables = { classList: classes(), querySelectorAll: () => sections.flat() };
+  for (const choice of ['', ...names.slice(1), '']) {
+    showPlanComparison(tables, choice);
+    assert.equal(tables.classList.pair, Boolean(choice));
+    for (const section of sections) {
+      const shown = section.filter(cell => !cell.classList.omitted).map(cell => cell.dataset.app);
+      assert.deepEqual(shown, choice ? ['Nubo', choice] : names);
+    }
+  }
 });
 
 test('free guide leads with logging, then sharing, privacy, insights and device support', () => {
   assert.deepEqual(Object.keys(freeFeatures), [
-    'daily', 'voice', 'sharing', 'temporary', 'storage', 'naps', 'insights', 'chat', 'widgetsWatch',
+    'daily', 'three', 'four', 'voice', 'milk', 'sharing', 'temporary', 'offline', 'photo', 'naps', 'reminders',
+    'ads', 'history', 'charts', 'insights', 'chat', 'storage', 'csv', 'imports', 'widgets', 'watch', 'funding',
   ]);
 });
 
+test('family routines show plan names and distinguish sync groups from separate sign-ins', () => {
+  assert.doesNotMatch(JSON.stringify(freeApps), /\$\d/);
+  const routines = ['daily', 'three', 'four', 'voice', 'milk'];
+  const plans = Object.fromEntries(freeApps.map(({ name, features }) => [name, routines.map(key => features[key])]));
+  assert.deepEqual(plans, {
+    Nubo: ['Free', 'Free', 'Free', 'Free\nEnglish, offline', 'No inventory'],
+    Huckleberry: ['Free', 'Limit unclear', 'Limit unclear', 'Plus', 'Not verified'],
+    Miara: ['Free', 'Free', 'Free', 'Free\nBasic commands', 'No inventory'],
+    'Baby Tracker by NIGHP': ['Free with ads', 'Free\nSync group', 'Free\nSync group', 'Paid Siri Shortcuts\nQuick Log plan unclear', 'Not verified'],
+    'Robin Baby': ['Free', 'Free', 'Premium', 'Premium', 'Free'],
+    Pebbi: ['Free', 'Premium', 'Premium', 'Not verified', 'Not verified'],
+  });
+});
+
 test('widgets and Apple Watch distinguish free, paid and planned access', () => {
-  assert.deepEqual(Object.fromEntries(freeApps.map(({ name, features }) => [name, features.widgetsWatch])), {
-    Nubo: 'Free', Huckleberry: 'Paid', Miara: 'Free',
-    'Robin Baby': 'Paid', Pebbi: 'Planned', Sofi: 'Free on iOS',
+  assert.deepEqual(Object.fromEntries(freeApps.map(({ name, features }) => [name, [features.widgets, features.watch]])), {
+    Nubo: ['Free', 'Free'], Huckleberry: ['Plus', 'Plus'], Miara: ['Free', 'Free'],
+    'Robin Baby': ['Premium', 'Premium'], Pebbi: ['Planned', 'Planned'], 'Baby Tracker by NIGHP': ['iOS\nPlan unclear', 'Paid upgrade'],
   });
 });
 
 test('free guide distinguishes shared logins from caregiver headcounts', () => {
-  assert.equal(freeFeatures.sharing, 'Unlimited caregivers');
+  assert.equal(freeFeatures.sharing, 'People sharing for free');
   assert.deepEqual(Object.fromEntries(freeApps.map(({ name, features }) => [name, features.sharing])), {
-    Nubo: 'Free', Huckleberry: 'One shared login', Miara: 'Free',
-    'Robin Baby': '3 people total', Pebbi: '2 people total', Sofi: 'Free',
+    Nubo: 'Unlimited', Huckleberry: 'One shared login', Miara: 'Unlimited',
+    'Robin Baby': '3 people total', Pebbi: '2 people total', 'Baby Tracker by NIGHP': '4 devices tested',
   });
 });
 
 test('temporary caregiver access distinguishes invite expiry', () => {
-  assert.equal(freeFeatures.temporary, 'Temporary caregiver access');
+  assert.equal(freeFeatures.temporary, 'Timed sitter access');
   assert.deepEqual(Object.fromEntries(freeApps.map(({ name, features }) => [name, features.temporary])), {
-    Nubo: 'Free\nSet end time', Huckleberry: 'No', Miara: 'Auto-expiry\nunverified',
-    'Robin Baby': 'No', Pebbi: 'Free for two\nSet end date', Sofi: 'No',
+    Nubo: 'Free\nSet end time', Huckleberry: 'Shared login', Miara: 'Not verified',
+    'Robin Baby': 'Manual removal', Pebbi: 'Free for two\nSet end date', 'Baby Tracker by NIGHP': 'Not verified',
   });
 });
 
 test('free guide compares shared records independently of offline logging', () => {
-  assert.equal(freeFeatures.storage, 'Data storage');
+  assert.equal(freeFeatures.storage, 'Shared log storage');
   const byApp = Object.fromEntries(freeApps.map(({ name, features }) => [name, features]));
   assert.equal(byApp.Nubo.storage, 'Caregivers’ phones');
-  for (const app of ['Huckleberry', 'Miara', 'Robin Baby', 'Pebbi', 'Sofi']) {
+  for (const app of ['Huckleberry', 'Miara', 'Robin Baby', 'Pebbi', 'Baby Tracker by NIGHP']) {
     assert.equal(byApp[app].storage, 'Servers', app);
   }
-  assert.equal('offline' in freeFeatures, false);
+  assert.equal(byApp.Huckleberry.offline, 'Free');
+  assert.equal(byApp.Huckleberry.voice, 'Plus');
+  assert.equal(byApp.Nubo.offline, 'Free');
+  assert.equal(byApp.Nubo.csv, 'Free');
+  assert.equal(byApp.Huckleberry.csv, 'Plan unclear');
+  assert.equal(byApp['Robin Baby'].history, 'Full log');
+  assert.equal(byApp['Robin Baby'].milk, 'Free');
+  assert.equal(byApp.Nubo.milk, 'No inventory');
 });
 
 test('free guide distinguishes AI voice logging and chat from optional insights', () => {
@@ -94,33 +133,53 @@ test('free guide distinguishes AI voice logging and chat from optional insights'
   for (const { features } of freeApps) {
     assert.deepEqual(Object.keys(features).sort(), Object.keys(freeFeatures).sort());
   }
+  assert.equal(app('Nubo').features.photo, 'Plus');
+  assert.equal(app('Nubo').features.reminders, 'Plus');
+  assert.equal(app('Robin Baby').features.photo, 'Premium');
+  assert.equal(app('Huckleberry').features.photo, 'Plus');
   assert.equal(app('Nubo').features.chat, 'Ask Nubo (beta)\nFree on device');
-  assert.equal(app('Miara').features.chat, 'Bring your own AI');
-  assert.equal(freeFeatures.voice, 'AI voice logging');
-  assert.equal(app('Nubo').features.voice, 'Free\nOn device');
-  assert.equal(app('Miara').features.voice, 'Bring your own AI');
+  assert.equal(app('Miara').features.chat, 'Each caregiver connects their own AI');
+  assert.equal(freeFeatures.voice, 'Two parents log by voice');
+  assert.equal(app('Nubo').features.voice, 'Free\nEnglish, offline');
+  assert.equal(app('Miara').features.voice, 'Free\nBasic commands');
   assert.equal(app('Miara').features.insights, 'Free\nCloud AI');
-  assert.equal(app('Nubo').features.insights, 'Free\nOn device');
-  assert.equal(app('Robin Baby').features.insights, 'Free\nLast 14 days');
-  assert.equal(app('Pebbi').features.insights, 'Free\nBasic');
-  assert.equal(app('Sofi').features.insights, 'Free\nSleep trends');
+  assert.equal(freeFeatures.chat, 'AI chat about logs');
+  assert.equal(freeFeatures.imports, 'Example CSV imports');
+  assert.equal(freeFeatures.insights, 'Personalized insights');
+  for (const { features } of freeApps) assert.match(features.charts, /^Free/);
+  assert.equal(app('Nubo').features.insights, 'Free Mondays\nPlus all week');
+  assert.equal(app('Huckleberry').features.insights, 'Plus');
+  assert.equal(app('Robin Baby').features.charts, 'Free\nLast 14 days');
+  assert.equal(app('Pebbi').features.insights, 'Free\nOn device');
+  assert.equal(app('Baby Tracker by NIGHP').features.insights, 'Not verified');
   for (const name of ['Huckleberry', 'Robin Baby']) {
     assert.match(app(name).features.chat, /Premium/);
-    assert.ok(app(name).annual.some(({ plan }) => plan === 'Premium'));
+    assert.match(app(name).features.funding, /Premium/);
   }
 });
 
-test('free guide covers subscriptions, hardware and self-funded apps', () => {
-  const byApp = Object.fromEntries(freeApps.map(app => [app.name, app]));
-  assert.match(byApp.Nubo.fundingNote, /Remote\s+.* once/);
-  for (const name of ['Nubo', 'Huckleberry', 'Robin Baby', 'Pebbi']) {
-    assert.ok(byApp[name].annual.length, name);
-  }
-  for (const name of ['Miara', 'Sofi']) {
-    assert.equal(byApp[name].annual.length, 0);
-    assert.match(byApp[name].fundingNote, /Self-funded/);
-  }
-  assert.match(byApp.Miara.fundingNote, /No paid plan announced/);
+test('NIGHP distinguishes listed widgets from unverified offline logging in both tables', () => {
+  const nighp = freeApps.find(({ name }) => name === 'Baby Tracker by NIGHP').features;
+  assert.equal(nighp.offline, 'Not verified');
+  assert.equal(rows.find(row => row.label === 'Offline logging').plans.nighp, 'unknown');
+  assert.equal(rows.find(row => row.label === 'Home Screen widgets').plans.nighp, 'listed');
+});
+
+test('voice guide gives the entry plan for in-app logging, Siri and Alexa', () => {
+  assert.deepEqual(guideTables.voice.rows.map(row => [row.app, ...row.facts.map(fact => fact.text)]), [
+    ['Nubo', 'Free', 'Planned', 'Plus'],
+    ['Miara', 'Free', 'Free', 'Not listed'],
+    ['Robin Baby', 'Premium', 'Premium', 'Not listed'],
+    ['Huckleberry', 'Plus', 'Plus', 'Not listed'],
+  ]);
+});
+
+test('free guide distinguishes ad-supported tracking, optional upgrades and self-funding', () => {
+  const byApp = Object.fromEntries(freeApps.map(({ name, features }) => [name, features]));
+  assert.match(byApp.Nubo.funding, /Plus.*Remote/);
+  assert.equal(byApp.Miara.funding, 'Self-funded');
+  assert.equal(byApp['Baby Tracker by NIGHP'].ads, 'Yes on Free');
+  assert.equal(byApp['Baby Tracker by NIGHP'].funding, 'Ads, Plus and Group Plus');
 });
 
 test('new comparison rows show the same Nubo plan as the feature directory', () => {
