@@ -1,4 +1,7 @@
-<section id="blank-handoff" class="sheet" data-blank-handoff aria-label="Blank handoff sheet">
+---
+import PrintBrand from '../PrintBrand.astro';
+---
+<section id="blank-handoff" class="sheet print-sheet" data-blank-handoff aria-label="Blank handoff sheet">
   <h3>Today’s handoff</h3>
   <button type="button" class="text-link" hidden>Print the blank sheet</button>
   <div class="fields"><span>Day</span><span>Caregiver</span></div>
@@ -11,7 +14,8 @@
       {Array.from({ length: 12 }, () => <tr><td></td><td></td><td></td></tr>)}
     </tbody>
   </table>
-  <div class="fields"><span>For the next shift</span></div>
+  <div class="fields shift"><span>For the next shift</span></div>
+  <PrintBrand path="/tools/" />
 </section>
 
 <script>
@@ -51,10 +55,10 @@
   }
   @media print {
     button { display: none; }
-    .sheet { break-inside: avoid; break-before: page; break-after: page; color: black; }
+    .sheet { margin-block: 0; break-inside: avoid; break-before: page; break-after: page; color: black; }
     th, td { border-color: #555; }
     td { height: .45in; }
-    .fields:last-child span { padding-bottom: .7in; }
+    .shift span { padding-bottom: .7in; }
     :global(html[data-print-sheet] body *:not(:has([data-blank-handoff]), [data-blank-handoff], [data-blank-handoff] *)) {
       display: none !important;
     }

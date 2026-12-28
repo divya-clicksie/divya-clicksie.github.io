@@ -1,10 +1,26 @@
 // Represent local calendar labels at UTC midnight so daylight saving never changes a day's length.
-const day = 86_400_000;
+export const day = 86_400_000;
 
-function parseDate(label: string) {
+export function parseDate(label: string) {
   if (!/^\d{4}-\d\d-\d\d$/.test(label) || label.startsWith('0000')) return;
   const date = new Date(label + 'T00:00:00Z');
   if (Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === label) return date;
+}
+
+export function today() {
+  const d = new Date();
+  return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+}
+
+export function addDays(label: string, days: number) {
+  const date = parseDate(label);
+  if (!date || !Number.isInteger(days)) return;
+  date.setUTCDate(date.getUTCDate() + days);
+  if (date.getUTCFullYear() >= 1 && date.getUTCFullYear() <= 9999) return date.toISOString().slice(0, 10);
+}
+
+export function formatDate(label: string) {
+  return new Date(label).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 }
 
 export function calendarAge(birth: string, asOf: string) {

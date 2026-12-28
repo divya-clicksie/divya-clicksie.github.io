@@ -38,7 +38,7 @@ export const automaticBackups = 'Automatic backups are always on.';
 export const backupStatus = 'Open Settings → Backup & Restore and look under Last Backup for the time of your most recent successful backup.';
 export const backupLimit = 'If the only copy was on a lost phone, signing in can’t bring those entries back.';
 export const caregiverRejoin = 'Invited caregivers can rejoin on the new phone with a fresh invitation. The primary caregiver can deregister the old phone.';
-export const caregiverDelivery = 'Nubo’s caregiver sync works much like message delivery in private messaging apps. Your phone encrypts each shared entry before sending it. Your caregiver’s phone can receive it later, when it comes online.';
+export const caregiverDelivery = 'Your phone encrypts each shared entry before sending it. Your caregiver’s phone can receive it later, when it comes online.';
 export const caregiverRecovery = 'If your baby’s shared log falls out of sync on two caregivers’ phones for any reason, Nubo can automatically detect and resolve differences over the internet. Neither caregiver needs to step in. Encryption protects your baby’s privacy, and this self-healing process helps keep caregiver sync reliable.';
 
 // Keep one independent platform decision for artwork and Plus export options.
@@ -103,7 +103,7 @@ export const productFacts = {
     '', 'Caregiver access confirmed by the product owner and the sharing settings', released),
   handoff: feature('Caregiver handoff', 'When you take over, check Quick Actions for the latest feed, nap and diaper change. Read Caregiver Messages for important updates.', 'Mixed',
     'Live Activities require a compatible iPhone. Sending messages requires Plus for the profile owner.', 'Quick Actions, Live Activities and Caregiver Messages', released),
-  pumping: feature('Private pumping', 'Track pumping sessions and milk collection separate from the shared baby timeline. These records stay private and are not shared with anyone.', 'Free',
+  pumping: feature('Private pumping', 'Your pumping sessions and the amount of milk you collect stay private. Caregivers see the bottles you log on your baby’s shared timeline.', 'Free',
     '', 'Pumping access policy and iPhone release notes',
     { ios: 'listed', android: 'release' }),
   nursing: feature('Nursing details', 'Choose which caregivers see time on each side for nursing logged by others.', 'Free',
@@ -271,3 +271,6 @@ export const intelligenceFeatures = [
 ];
 export const hasHuckleberryImport = available('huckleberryImport');
 export const huckleberryQualifier = qualifierFor('huckleberryImport');
+export const freeImportAnswer = hasHuckleberryImport && !huckleberryQualifier
+  ? 'Yes, you can import supported CSV records from Huckleberry, Nara Baby and Nubo for free on iPhone and Android.'
+  : `Yes, you can import supported CSV records from Nara Baby and Nubo for free on iPhone and Android.${hasHuckleberryImport ? ` Huckleberry import is free ${huckleberryQualifier}.` : ''}`;

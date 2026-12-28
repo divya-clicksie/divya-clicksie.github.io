@@ -4,7 +4,7 @@ For [www.nubotracker.com](https://www.nubotracker.com/). Reviewed December 19, 2
 
 ## What a reader needs first
 
-A parent who has just finished a feed might only need to tell the next person how much the baby drank. Answer that question in plain language before introducing an app. A short example, an honest qualification and a next step are usually enough.
+**Answer the question in the first sentence.** This applies to page titles, section headings, FAQs, article excerpts, comparisons, feature descriptions, demos and tools. State any condition that changes the answer immediately. Follow with the reason, then a short example only when it makes the answer clearer. This takes precedence over opening hooks in archived briefs.
 
 Nubo Baby Tracker is free on iPhone and Android. Start with the app. Show the optional Nubo Remote when a physical button helps, and Alexa when a linked speaker makes sense. Keep a pen and paper in the comparison if they would do the job. A family does not have to buy hardware, pay for Plus or start a trial to log everyday care.
 
@@ -14,7 +14,11 @@ The source of truth for current access, platform wording and release state is [p
 
 Nubo’s design philosophy is to give tired parents a second memory. Before publishing, ask **what can the parent now stop doing, remembering or worrying about?** Use the answer to decide which details belong in the opening, which can wait and which to remove.
 
-- In product explainers, answer the headline question directly. Define the technology, explain the problem and show how Nubo handles it. Skip anecdotal openings that change the subject.
+- Read the heading and first sentence on their own. Could the parent stop there? If the excerpt appears under the title, test that first. Repeat the check on each section, including those that contain tables, screenshots or demos.
+- For a yes or no question, give the decision and the relevant limit. For “what” or “how much,” name the feature, amount or cost. For “how,” give the first useful action. For “why,” give the reason. If the answer depends on something, say what changes it. Keep essential safety guidance with the answer.
+- Give separate answers to separate questions. Skip opening scenes, analogies, generic reassurance and follow-up questions that delay the answer. Remove details that belong to another topic.
+- **What goes in the bottle log?** Record the time and how much the baby drank. If you offered 4 oz and 1 oz remains, record 3 oz.
+- **Is voice logging free?** Yes. In-app voice logging is free in English, even offline. Alexa requires Nubo Plus.
 - Read the heading and first answer together. A parent asking when the baby last ate needs the last logged feed and how long ago it happened. Explain why a bottle at 11:50 p.m. is still visible at 12:07 a.m. before introducing daily totals.
 - Check what the record supports. “No feeds logged since midnight” leaves room for an entry someone may add later. A suggested bottle amount is editable during logging. Parents choose the timing of reminders.
 - Check the handoff. Can a reader tell what the next caregiver sees after sync, what stays private and what a copied or printed note includes?
@@ -27,8 +31,8 @@ Nubo’s design philosophy is to give tired parents a second memory. Before publ
 | Can I start now? | Free daily logging without a Nubo Remote. One phone can start without signing in. Use a specific example such as a 3 oz bottle, a nap or a diaper. |
 | How do I catch up? | Quick Log, manual entry or English in-app voice with review before saving. Voice processing runs on the phone. Saved entries can include a transcript that syncs or backs up. With Nubo Plus and a linked account, Alexa transcribes speech and sends the text to Nubo. Nubo’s servers interpret the request and send a reply for Alexa to read aloud or display. |
 | Can someone else see the last feed? | Unlimited caregiver sync is free. Use separate sign-ins, approval and a shared baby profile. Entries can be logged offline. The phones need to connect and sync before another person sees an update. |
-| What stays private? | Keep the signed-in parent’s free pumping record distinct from a bottle the baby drank. Use the platform qualifier. Explain exactly which records can sync or appear in a view. Avoid guarantees that nothing leaves a phone. |
-| Can I log a screenshot from my daycare app? | Photo logging in Nubo Plus uses cloud AI on iPhone and Android. Lead with copying a screenshot of the daily report and tapping Clipboard in Nubo. Use Photos for a saved screenshot and Camera for a paper sheet. Parents check and select drafts before saving. Use the current in-app disclosure in [productFacts.ts](src/data/productFacts.ts) for retention and training. Free English voice logging processes speech on the phone, even offline. |
+| What stays private? | Keep private pumping separate from the shared bottle log. In feature lists and summaries, say “Private pumping” or “Free private pumping”. Explain sign-in only where it affects setup, access or imports. Use the platform qualifier. Explain exactly which records can sync or appear in a view. Avoid guarantees that nothing leaves a phone. |
+| Can I log a screenshot from my daycare app? | Photo logging in Nubo Plus uses cloud AI on iPhone and Android. After stating the Plus requirement, explain how to copy a screenshot of the daily report and tap Clipboard in Nubo. Use Photos for a saved screenshot and Camera for a paper sheet. Parents check and select drafts before saving. Use the current in-app disclosure in [productFacts.ts](src/data/productFacts.ts) for retention and training. Free English voice logging processes speech on the phone, even offline. |
 | What does Private intelligence mean? | Use Private intelligence for the brand promise and Nubo Intelligence for the feature name. Show how the phone processes speech or compares logs. Explain what can sync after saving and who processes Alexa requests. Use cloud-connected intelligence only for specific features with documented cloud processing. |
 | What changes with Plus? | Make the free and paid boundaries explicit where the decision depends on them. Reminders and CSV export are free. Auto Reminders, Midnight Ember and iPhone Live Activities require Plus. Receiving a message and sending one have different access rules. Check owner permissions for Care Vault. |
 | Is there a trial? | Check the eligibility rules for the app Preview. A one-time 14-day Preview for an eligible born profile or confirmed arrival ends without starting a charge. A subscription is a separate purchase managed in the buyer’s store. |
@@ -50,7 +54,7 @@ Use the server-rendered availability and platform helpers in the article, its na
 ## Writing and publishing workflow
 
 1. Read the repository instructions and this current guidance. Start with a requested topic or the next active pending task in phase order. Read related MDX first. Update an existing destination when it already answers the question.
-2. Identify the decision and the evidence. Use a warm, concrete opening. Acknowledge fatigue without predicting what every parent feels. Avoid fear, guilt, invented first-person stories, blanket rankings and speed claims. Use sentence-case headings. No em dashes.
+2. Identify the decision and the evidence. Give the answer and its essential limits before any example. Show warmth through plain language and useful detail. Avoid fear, guilt, invented first-person stories, blanket rankings and speed claims. Use sentence-case headings. No em dashes.
 3. Put the search question or natural primary keyword in the first 80 to 100 words. Keep the title concise and write a useful, unique description and excerpt. Name the task, the person involved and any material access restriction.
 4. Keep examples specific. A light mention may be a single way to keep a note. A medium treatment can compare recording methods for one handoff. Reserve a full paper, app and button comparison for a reader choosing among them. Never impose a number of ways to log. For sensitive health topics, keep product coverage brief and secondary to care.
 5. Use the original size tiers when planning a new reference article. A focused correction, short setup task or new comparison can be shorter. Aim for about 450 to 700 words of core copy on app comparisons. Cut repetition before adding another paragraph.
@@ -72,7 +76,7 @@ Name Nubo as publisher. Start with who should stay and who might switch. Explain
 
 **Make the case for Nubo through a specific family decision.** When Nubo fits, lead the answer and excerpt with who should choose it, what the family can stop remembering and what it costs. Show that advantage in a realistic example and close with something the reader can try in Nubo. Give a clear reason someone might stay with a competitor. If a requirement rules Nubo out, recommend the qualifying option and explain the limit plainly.
 
-**Separate AI availability from accessibility.** Start with “How much formula did we log overnight?” Show where a parent asks, which account they need, what they authorize, whether it works offline and who processes the records. Compare the tracker’s price after trials with any separate assistant requirements. Check each caregiver’s setup separately from repeat use. Credit voice entry, proactive insights, in-app questions and external assistant connections independently. Keep unverified details explicit. See the [AI comparison evidence](docs/seo/comparison-guides-2026-12-24.md#conversational-ai-about-logged-care).
+**Separate AI availability from accessibility.** Name which apps can answer questions about logged care and what access costs. Then use “How much formula did we log overnight?” to show where a parent asks, which account they need, what they authorize, whether it works offline and who processes the records. Compare the tracker’s price after trials with any separate assistant requirements. Check each caregiver’s setup separately from repeat use. Credit voice entry, proactive insights, in-app questions and external assistant connections independently. Keep unverified details explicit. See the [AI comparison evidence](docs/seo/comparison-guides-2026-12-24.md#conversational-ai-about-logged-care).
 
 ### Files and shared presentation
 
@@ -90,7 +94,7 @@ Blog and guide layouts provide article metadata and store links. Keep the public
 | Compare ongoing free plans | `/blog/tracking/best-free-baby-tracker-apps/` | `/blog/caregiver/best-shared-baby-tracker-apps/`, `/app/#switch` |
 | Compare free sleep predictions | `/blog/sleep/best-free-baby-sleep-tracker-apps/` | `/app/#sleep-forecasts` and the Huckleberry switching guide |
 | Choose a voice workflow | `/blog/tracking/baby-tracker-apps-with-voice-logging/` | `/app/#batch-voice-logging`, `/alexa/` |
-| Check free access | `/blog/tracking/free-baby-tracker-no-paywalls/` | `/pricing/#free`, `/pricing/#plus` |
+| Check free access | `/free-baby-tracker/` | `/pricing/#free`, `/pricing/#plus` |
 | Share a shift | `/blog/caregiver/how-to-share-baby-tracking-with-nanny/` | `/caregivers/#invite`, `/privacy/` |
 | Catch up after a night shift | `/blog/caregiver/care-recap-caregiver-handoff/` | `/app/#caregiver-handoff`, `/app/#handoff` |
 | Follow a baby’s cues | `/blog/caregiver/responsive-caregiving/` | `/app/#observations`, `/caregivers/` |
@@ -1737,6 +1741,8 @@ These are natural minis (500-700 words). Interleave between full posts for publi
 [2026-12-28] REVISED LOCALLY. Updated [How we keep everyday tracking free](src/content/blog/best-free-baby-tracker-apps.mdx#how-we-keep-everyday-tracking-free) to answer the seven parent questions through Nubo’s design principles. Checked the founder quote, support response time, optional cloud processing, caregiver controls and deletion wording against the site. No deployment.
 
 [2026-12-28] REVISED LOCALLY. The [free guide](src/content/blog/best-free-baby-tracker-apps.mdx#private-intelligence) opens the Ask Nubo example with questions about changes in sleep and nights with a bath. Clarified what Amazon transcribes and what Nubo stores for Alexa. No deployment.
+
+[2026-12-28] REVISED LOCALLY. Made the first sentence answer the heading across the [free app page](src/pages/free-baby-tracker.astro), blog category examples, selected product and FAQ answers, and the guides to [shared apps](src/content/blog/best-shared-baby-tracker-apps.mdx) and [choosing a tracker for a caregiver](src/content/blog/best-baby-tracker-for-nanny-grandparents.mdx). Updated the editorial review instructions. No deployment.
 
 ---
 

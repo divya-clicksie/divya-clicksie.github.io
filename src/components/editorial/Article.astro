@@ -38,8 +38,6 @@ const comparison = comparisonChoices.find(choice => choice.article === Astro.url
 const topic = (Object.keys(guidePaths) as GuideTopic[]).find(key => guidePaths[key] === Astro.url.pathname);
 const isComparison = Boolean(comparison || topic);
 const comparesMethods = slug === 'physical-baby-tracker-vs-app' || slug === 'best-baby-tracker-for-nanny-grandparents';
-const installTagline = slug === 'free-baby-tracker-no-paywalls' ? 'primary'
-  : slug === 'nubo-intelligence' ? 'intelligence' : undefined;
 const contents = comparison
   ? [{ slug: 'comparison-table', text: 'Compare features' }, ...chapters]
   : chapters.length >= 4 && next ? chapters : [];
@@ -139,7 +137,7 @@ const jsonLd = {
           </nav>
         )}
         {!comparison && <aside class="install" aria-labelledby="get-the-app">
-          <h2 id="get-the-app">{installTagline ? <Tagline variant={installTagline} /> : 'Try Nubo Baby Tracker'}</h2>
+          <h2 id="get-the-app">{slug === 'nubo-intelligence' ? <Tagline variant="intelligence" /> : 'Try Nubo Baby Tracker'}</h2>
           <p>Free on iPhone and Android. Nubo Remote is optional.</p>
           <StoreLinks placement="article" />
           {next && <a class="text-link" href={next.link}>{next.action} <span aria-hidden="true">→</span></a>}
@@ -147,7 +145,7 @@ const jsonLd = {
       </div>
     </article>
   </main>
-  <Footer showStores={false} showTagline={!isComparison && !comparesMethods && installTagline !== 'primary'} />
+  <Footer showStores={false} showTagline={!isComparison && !comparesMethods} />
 </BaseLayout>
 
 <style>

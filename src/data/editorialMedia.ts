@@ -25,6 +25,12 @@ function picture(name: string, alt: string, focus: string, wideFocus = focus, he
 }
 
 export const editorialMedia = {
+  'food-face': {
+    src: '/images/feed/food-face-940.webp',
+    srcset: [400, 720, 940].map(width => `/images/feed/food-face-${width}.webp ${width}w`).join(', '),
+    width: 940, height: 1671, focus: '50% 12%', wideFocus: '50% 12%',
+    alt: 'A baby in a high chair looks surprised at a first taste.',
+  },
   'expect-grin': picture('expect-grin', 'A wide-awake baby with dark curls grins against a bright orange backdrop.', '50% 0%'),
   'handoff': picture('handoff', 'A grandmother holds a smiling baby cheek to cheek.', '50% 51%', '50% 8%'),
   'tap-thumb': picture('tap-thumb', 'A baby in a yellow sweater holds on to a parent’s thumb.', '50% 40%', '50% 44%', 940, insetWidths),
@@ -47,6 +53,7 @@ export const editorialMedia = {
   'bag': picture('bag', 'A mustard-colored bag holds a bottle, a diaper and a stuffed rabbit.', '50% 33%'),
   'pump-sides': picture('pump-sides', 'Two bottles hold different amounts of milk with a small lock between them.', '50% 59%'),
   'voice-review': picture('voice-review', 'A baby looks at a nearly empty bottle held by a caregiver.', '50% 40%'),
+  'free-surprise': picture('free-surprise', 'A curly-haired baby looks up with wide eyes and an open-mouthed grin.', '50% 43%'),
   'laugh-grandma': picture('laugh-grandma', 'A laughing grandmother cuddles a baby in a red sweater.', '50% 32%', '50% 32%', 627),
   'sleep-signal': picture('sleep-signal', 'A baby in a blue sweater rubs one eye.', '50% 50%'),
   'sounds': picture('shushing-moon', 'A golden felt moon gently shushes a sleepy star.', '50% 50%'),

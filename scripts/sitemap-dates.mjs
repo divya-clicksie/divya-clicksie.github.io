@@ -4,34 +4,38 @@ import matter from 'gray-matter';
 // Record substantive edits to static pages here. CI uses a shallow checkout,
 // so neither Git history nor file timestamps reliably describe these pages.
 const dates = new Map(Object.entries({
-  '/': '2026-12-27',
+  '/': '2026-12-28',
   '/about/': '2026-12-27',
   '/alexa/': '2026-12-20',
   '/app/': '2026-12-27',
-  '/caregivers/': '2026-12-27',
+  '/caregivers/': '2026-12-28',
   '/compare/': '2026-12-28',
   '/compare/talli/': '2026-12-27',
   '/contact/': '2026-12-24',
   '/device/': '2026-12-20',
-  '/exclusive-pumping/': '2026-12-20',
-  '/faq/': '2026-12-27',
+  '/exclusive-pumping/': '2026-12-28',
+  '/faq/': '2026-12-28',
+  '/free-baby-tracker/': '2026-12-28',
   '/gift/': '2026-12-20',
-  '/imprints/': '2026-12-20',
-  '/pricing/': '2026-12-27',
+  '/imprints/': '2026-12-28',
+  '/pricing/': '2026-12-28',
   '/press/': '2026-12-27',
-  '/privacy/': '2026-12-27',
+  '/privacy/': '2026-12-28',
   '/privacy-policy/': '2026-12-24',
-  '/resources/': '2026-12-24',
+  '/resources/': '2026-12-28',
   '/terms-of-use/': '2026-12-20',
-  '/tools/': '2026-12-24',
-  '/tools/baby-age-calculator/': '2026-12-24',
-  '/tools/baby-log-totalizer/': '2026-12-24',
-  '/tools/caregiver-handoff-builder/': '2026-12-24',
-  '/tools/methodology/': '2026-12-24',
+  '/tools/': '2026-12-28',
+  '/tools/allergen-introduction-record/': '2026-12-28',
+  '/tools/baby-age-calculator/': '2026-12-28',
+  '/tools/baby-log-totalizer/': '2026-12-28',
+  '/tools/caregiver-handoff-builder/': '2026-12-28',
+  '/tools/corrected-age-calculator/': '2026-12-28',
+  '/tools/due-date-calculator/': '2026-12-28',
+  '/tools/methodology/': '2026-12-28',
 }));
 
 // A listing can change when its own copy changes or when a member changes.
-const categoryRevision = '2026-12-20';
+const categoryRevision = '2026-12-28';
 for (const collection of ['blog', 'guides']) {
   const folder = new URL(`../src/content/${collection}/`, import.meta.url);
   for (const file of readdirSync(folder).filter(name => name.endsWith('.mdx'))) {

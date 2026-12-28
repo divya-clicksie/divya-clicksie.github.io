@@ -7,7 +7,7 @@ export const appName = (app: App) => app === 'nubo' ? 'Nubo' : comparisons[app].
 export const reviewed = checked;
 export const comparisonHeading = 'Best baby tracker apps for 2027';
 export const recommendation = 'In Nubo, each caregiver can sign in separately and share the log for free. If you want a sleep plan tailored by experts, Huckleberry Premium includes one.';
-export const privacyDefinitions = '“Private logs” means you can keep entries on one phone without cloud sync. In Nubo, private pumping requires sign-in. Private nursing lets the profile owner hide time per side from selected caregivers for sessions logged by others. Total time stays visible.';
+export const privacyDefinitions = '“Private logs” means you can keep entries on one phone without cloud sync. In Nubo, pumping sessions stay out of the shared baby timeline. Private nursing lets the profile owner hide time per side from selected caregivers for sessions logged by others. Total time stays visible.';
 
 export const paidPlans = {
   nubo: { name: 'Plus', monthly: offers.nubo.monthly, yearly: offers.nubo.yearly, lifetime: `${offers.nubo.remote} (with Remote)` },
@@ -148,7 +148,7 @@ export const groups: Group[] = [
   {
     id: 'privacy', title: 'Privacy',
     features: [
-      row('Private pumping', 'pumping', 'unlisted', 'unavailable', 'unknown', { aliases: 'with sign in separate pumping records' }),
+      row('Private pumping', 'pumping', 'unlisted', 'unavailable', 'unknown', { aliases: 'separate pumping records' }),
       row('Per-caregiver nursing privacy controls', 'nursing', 'unlisted', 'unknown', 'unknown', { aliases: 'private nursing hide nursing time per side by caregiver' }),
       row('Account-free logging', 'logging', 'unavailable', 'unavailable', 'free', { aliases: 'logging without an account no sign in' }),
       row('Private logs on your phone', 'logging', 'unavailable', 'unlisted', 'free', { aliases: 'local only on device without cloud sync' }),

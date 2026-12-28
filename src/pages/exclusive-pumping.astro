@@ -12,7 +12,7 @@ import { onDevice, hasImprints, imprintsQualifier, hasNursingControls, nursingQu
 const platforms = pumpingQualifier || 'on iPhone or Android';
 const preview = articlePreview('exclusive-pumping-tracker');
 const title = 'Exclusive Pumping Tracker and Shared Bottle Log | Nubo';
-const description = `Track your pumping sessions privately for free ${platforms} after sign-in. Caregivers can log bottles in a separate baby timeline on iPhone or Android.`;
+const description = `Track pumping sessions privately for free ${platforms}. Caregivers can log how much your baby drank without seeing your pumping history.`;
 const jsonLd = {
   '@type': 'WebPage', name: title, description, url: 'https://www.nubotracker.com/exclusive-pumping/',
   about: { '@id': 'https://www.nubotracker.com/app/#app' },
@@ -31,8 +31,8 @@ const screenSizes = '(min-width: 64rem) 448px, (min-width: 48rem) 42vw, (min-wid
         <div class="opening">
           <p class="kicker">Exclusive pumping with Nubo</p>
           <h1>You pumped 4&nbsp;oz. <span>Baby drank 3&nbsp;oz.</span></h1>
-          <p class="lead">Sign in {platforms} to track pumping privately for free. Log the bottle of pumped milk separately. Your partner can see the bottle from their own account. Your pump session stays private.</p>
-          <p class="note">Bottle tracking is free on iPhone and Android. <span>Nubo Remote is optional.</span></p>
+          <p class="lead">Keep the 4&nbsp;oz in your private pumping log. Record the 3&nbsp;oz bottle on your baby’s shared timeline so your partner can see how much your baby drank.</p>
+          <p class="note">Pumping and bottle tracking are free {platforms}. <span>Nubo Remote is optional.</span></p>
           <StoreLinks placement="hero" />
         </div>
       </div>
@@ -65,17 +65,17 @@ const screenSizes = '(min-width: 64rem) 448px, (min-width: 48rem) 42vw, (min-wid
         <h2>What stays private?</h2>
         <div>
           <h3>Is private pumping free?</h3>
-          <p>Yes. Sign in {platforms} to track pumping for free. Your sessions stay out of the shared baby timeline.</p>
+          <p>Yes, private pumping is free. Sign in to your own account to record a session.</p>
 
           <h3>Does Plus change who sees my output?</h3>
           <p>No. A caregiver’s access to Nubo Plus doesn’t give them access to your pumping history. Your private pump log can back up to your own cloud account separately from caregiver sync.</p>
           {hasNursingControls && <p>For nursing, the profile owner can <a href={links.nursing}>choose who sees the time on each side{onDevice(nursingQualifier)}</a> for sessions others logged. The total stays visible.</p>}
 
           <h3>What if I use my voice or add a note?</h3>
-          <p>Nubo processes English speech on your phone, even offline. Check the entry before you save. <a href="/privacy/#sharing">Notes and saved transcripts</a> can sync with a shared feed, so leave private details out of the bottle log.</p>
+          <p>Caregivers can see <a href="/privacy/#sharing">notes and saved voice transcripts</a> attached to a shared feed. Nubo processes English speech on your phone, even offline. Check the entry for private details before saving.</p>
 
           <h3>What if I share a file?</h3>
-          <p>Check the contents before sending. {hasImprints && <>In <a href="/privacy/#imprints">Nubo Imprints{onDevice(imprintsQualifier)}</a>, a Milk Bar print can include your total pumping time. </>}A picture or file you send separately can reach people outside your baby’s timeline.</p>
+          <p>Anyone you send a file to can keep a copy, even without access to your baby’s timeline. {hasImprints && <>In <a href="/privacy/#imprints">Nubo Imprints{onDevice(imprintsQualifier)}</a>, a Milk Bar print can include your total pumping time. </>}Check the contents before sending.</p>
 
           <h3>Can I see how much milk is in the freezer?</h3>
           <p>Nubo doesn’t calculate a running stash. The extra ounce in this example might be in the fridge, stored in the freezer or left in the bottle.</p>

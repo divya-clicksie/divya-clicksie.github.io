@@ -22,7 +22,7 @@ export const privacyOverview: Record<PrivacyFeature, PrivacyRow> = {
   account: {
     label: 'Track without signing up',
     plans: plans('logging', 'unavailable', 'free', 'free', 'unknown'),
-    note: 'Nubo requires a sign-in for sharing and private pumping. Vaava and Pebbi let you share without an email address or password.',
+    note: 'Nubo requires a sign-in for sharing. Vaava and Pebbi let you share without an email address or password.',
   },
   offline: {
     label: 'Log feeds and naps without internet',
@@ -109,7 +109,7 @@ export const privacyOverview: Record<PrivacyFeature, PrivacyRow> = {
   pumping: {
     label: 'Keep pumping sessions private',
     plans: plans('pumping', 'unlisted', 'unknown', 'free', 'unknown'),
-    note: 'Nubo keeps pumping in the signed-in parent’s account. Huckleberry uses one shared login and lists no private pumping option. Pebbi hides pumping from Log only users and lets you choose for View only. Full access includes pumping.',
+    note: 'Nubo keeps pumping sessions separate from the shared baby log. Huckleberry uses one shared login and lists no private pumping option. Pebbi hides pumping from Log only users and lets you choose for View only. Full access includes pumping.',
   },
   nursing: {
     label: 'Hide nursing time on each side',

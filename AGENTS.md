@@ -137,8 +137,10 @@ Blog quality gates:
 
 Nubo is designed to be a second memory for tired parents. Review every new page, article, feature description, demo and tool with one question in mind. **What can the parent now stop doing, remembering or worrying about?**
 
-- Start with a real question a parent would ask a caregiver. Use plain language in headings, search terms, metadata and visible answers. Keep essential answers in static HTML.
-- Show the answer first. Put times, amounts and units together. Make recent history easy to reach across midnight, then offer longer comparisons to readers who need them.
+- Identify the real question behind each page or section. Use plain language in headings, search terms, metadata and visible answers. Keep essential answers in static HTML.
+- Read each title, heading or FAQ question with only the first sentence below it. A parent who stops there should know the answer, including any condition that changes it. Apply the same test to excerpts, feature descriptions, demos and tools. Split unrelated questions.
+- Give the answer first, explain why, then add an example only if it clarifies that answer. Cut scene-setting, rhetorical follow-ups and unrelated feature pitches. A bare yes or no needs the relevant fact alongside it.
+- Put times, amounts and units together. Make recent history easy to reach across midnight, then offer longer comparisons to readers who need them.
 - Distinguish a recorded event, a calculation, an estimate and a reminder the parent chose. A missing entry tells us nothing about whether care happened.
 - Explain what stays private and what another person can see when someone chooses to share. Distinguish saving locally, backing up, sharing after sync and making a separate copy.
 - Try the task on a narrow screen and with a keyboard. Check that a parent can get an answer, correct a mistake and return to their place without reentering details.
@@ -151,7 +153,7 @@ See the [editorial examples](content_strategy.md#reviewing-a-parents-question) a
 - Use the due-date caveat for babies born early (`forecastAgeNote`) only in the “Who can use Sleep Forecasts?” section of the [Sleep Forecasts article](src/content/blog/why-nubo-does-not-predict-your-baby.mdx). Omit it everywhere else, including shared copy, comparison tables, excerpts, metadata, feeds and generated summaries.
 - Do not use em dashes in copy, alt text, titles, metadata, or new documentation. Use commas, periods, colons, semicolons, or parentheses.
 - Keep the voice warm, direct, practical, and non-judgmental.
-- Validate parent exhaustion first, then offer practical help.
+- Respect a tired parent’s time. Offer practical help immediately. Acknowledge fatigue afterward when it helps.
 - Avoid generic AI-sounding copy.
 - Do not use scare tactics, guilt, fake urgency, or exaggerated claims.
 - Do not present the marketing site as the checkout destination.

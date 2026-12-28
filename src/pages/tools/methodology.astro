@@ -4,14 +4,14 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { tools } from '../../data/tools';
 
-const title = 'How Nubo calculates baby age and daily log totals';
-const description = 'See how the baby age calculator handles leap years, how the log splits sleep at midnight and what a caregiver can see in a saved or printed handoff sheet.';
+const title = 'Baby care calculators and logs, methods and sources | Nubo';
+const description = 'See how Nubo calculates due dates, corrected age and daily totals, counts foods in the allergen journal and handles saved entries and printouts.';
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const jsonLd = {
   '@type': 'WebPage', '@id': url, name: title, description, url,
   publisher: { '@id': new URL('/#organization', Astro.site).href },
   isPartOf: { '@id': new URL('/tools/', Astro.site).href },
-  lastReviewed: '2026-12-22',
+  lastReviewed: '2026-12-28',
   about: tools.map(tool => ({ '@id': new URL(tool.href + '#tool', Astro.site).href })),
 };
 ---
@@ -22,11 +22,18 @@ const jsonLd = {
     <h1>How Nubo’s free baby care tools work</h1>
     <p>The tools use the dates, times and amounts you enter. Calculations run in this browser. Entries don’t go to Nubo or transfer to the app.</p>
     <nav aria-label="Tool methods">
+      <a href="#due-date">Due dates</a>
       <a href="#calendar-age">Age in weeks and months</a>
+      <a href="#corrected-age">Corrected age</a>
+      <a href="#allergen-record">Allergen journal</a>
       <a href="#daily-totals">Daily totals</a>
       <a href="#handoff">Handoff notes</a>
       <a href="#storage">Saved entries</a>
     </nav>
+    <h2 id="due-date">How far along am I on a particular date?</h2>
+    <p>The <a href="/tools/due-date-calculator/">due date calculator</a> adds 280 calendar days to the first day of your last period. This estimate assumes a regular 28-day cycle. If you already have an estimate from your doctor or midwife, enter it directly. That date marks 40 weeks.</p>
+    <p>The calculator counts completed weeks and extra days on the date you choose, from week zero through 42 weeks exactly. It uses 14 weeks for the start of the second trimester and 28 for the third. Your baby may arrive before or after the estimate.</p>
+    <p>Sources include <a href="https://health.clevelandclinic.org/first-prenatal-visit">Cleveland Clinic’s explanation of pregnancy dating</a>, the <a href="https://www.nhs.uk/pregnancy/finding-out/due-date-calculator/">NHS due date guide</a> and the <a href="https://www.cms.gov/sites/default/files/2020-05/189244_ICD10ClinicalConceptsOBGYN1.pdf#page=8">CMS trimester definitions (PDF, page 8)</a>.</p>
     <h2 id="calendar-age">How does the baby age calculator count days?</h2>
     <p>The <a href="/tools/baby-age-calculator/">baby age calculator</a> counts calendar days since birth. The birth date is day zero. Each change of date adds one day, even when the clocks change. If you leave the second date blank, the calculator uses today’s date on your device.</p>
     <p>A week is seven days. Months follow the calendar. For a baby born on January 31, the first month ends on the last day of February. Here’s how the same number of weeks can give two different ages in months.</p>
@@ -39,6 +46,13 @@ const jsonLd = {
       </tbody>
     </table>
     <p>In 2024, the one-month mark falls on February 29. In both years, the two-month mark falls on March 31.</p>
+    <h2 id="corrected-age">How old is my baby if I count from the due date?</h2>
+    <p>The <a href="/tools/corrected-age-calculator/">preemie corrected age calculator</a> counts chronological age from birth and corrected age from the original due date. Before that date it shows the time remaining. If you know the pregnancy length at birth instead, the calculator adds the time left to 40 weeks to the birth date.</p>
+    <p>For a baby born at 28 weeks, 14 weeks since birth adds up to 42 weeks of postmenstrual age. The due date was two weeks ago, so the corrected age is two weeks. Ask your care team which age to use at an appointment.</p>
+    <p>See the <a href="https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx">American Academy of Pediatrics example of corrected age</a> and the <a href="https://www.ncbi.nlm.nih.gov/books/NBK11382/">Institute of Medicine definitions of infant age</a>.</p>
+    <h2 id="allergen-record">How does the journal count first foods?</h2>
+    <p>The <a href="/tools/allergen-introduction-record/">baby allergen introduction tracker</a> groups entries using the <a href="https://www.fda.gov/food/food-allergies/faster-act-sesame-ninth-major-food-allergen">nine major U.S. food allergens</a>. If you log cow’s milk yogurt on Monday and cheese on Tuesday, that’s two entries in one group. A date you plan for later doesn’t count as an introduction.</p>
+    <p>A reaction label records what you selected. The journal can’t tell you whether a food is safe for your baby. Discuss reactions with your baby’s clinician. The journal only saves in this browser if you opt in. Copies and printouts leave out specific foods, reaction labels and notes unless you choose to include them.</p>
     <h2 id="daily-totals">How does the daily baby log add up a day?</h2>
     <p>The <a href="/tools/baby-log-totalizer/">daily baby log</a> groups entries by calendar date. It splits sleep at midnight and uses the clock times you enter, including when the clocks change. Overlapping minutes count once.</p>
     <p>For example, you record a nap from 9:14 to 9:55 am. Your partner records 9:30 to 10:00 am in the same log. The total is 46 minutes, from the earliest start to the last wake. The 25 minutes you both recorded count only once.</p>
@@ -51,7 +65,7 @@ const jsonLd = {
     <p>Open the tool where you entered the information. <strong>Clear saved values</strong> deletes the saved copy and leaves your work on screen. <strong>Start fresh</strong> also clears the form. In the daily log, both buttons delete saved entries for every date. Neither removes copies from your clipboard, files or messages.</p>
     <p>Anyone using the same browser profile may see saved dates, times and daily log entries. The handoff sheet saves written notes and contacts only if you opt in. Private browsing or clearing site data can erase your work.</p>
     <p>Our <a href="/privacy-policy/#analytics">website analytics</a> count actions such as printing without including the contents of a sheet. For questions about your baby’s feeding, sleep or development, bring your observations to your care team.</p>
-    <p>Reviewed by the Nubo team on <time datetime="2026-12-22">December 22, 2026</time>.</p>
+    <p>Reviewed by the Nubo team on <time datetime="2026-12-28">December 28, 2026</time>.</p>
   </main>
   <Footer />
 </BaseLayout>

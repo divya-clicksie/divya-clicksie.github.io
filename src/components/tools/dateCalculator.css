@@ -1,0 +1,43 @@
+.date-calculator {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: start;
+}
+.date-calculator .answer {
+  background: var(--color-canvas);
+  text-align: center;
+  padding-bottom: 1.75rem;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+.date-calculator .picture { height: clamp(9rem, 17vw, 14rem); position: relative; }
+.date-calculator .picture img { position: absolute; inset: 0; }
+.date-calculator [data-art="privacy-yours"] img { object-position: 50% 25%; }
+.date-calculator [data-art="growth-door"] img { object-position: 50% 45%; }
+.date-calculator [data-art="expect-month"] img { object-position: 50% 40%; }
+.date-calculator #answer { padding: 1.5rem 1rem 0; text-wrap: balance; }
+.date-calculator #answer h2 { color: var(--color-brand-dark); margin-block: .5rem; font-size: clamp(1.6rem, 3vw, 2.25rem); }
+.date-calculator label:not([hidden]) { display: block; font-weight: 650; margin-bottom: 1rem; }
+.date-calculator :where(label span, .note, #feedback) { font-size: 1rem; font-weight: 400; color: var(--color-text-secondary); }
+.date-calculator form { min-width: 0; }
+.date-calculator :where(input:not([type=radio], [type=checkbox]), select) {
+  display: block; width: 100%; min-width: 0; min-height: 3.25rem; margin-top: .375rem; padding: .75rem;
+  border: 1px solid var(--color-brand); border-radius: .5rem; background: white; color: inherit;
+}
+.date-calculator .note { margin-block: 1rem; }
+.date-calculator #error { color: var(--color-formula-ink); }
+.date-calculator .controls:not([hidden]) { display: flex; flex-wrap: wrap; gap: .375rem 1.5rem; }
+.date-calculator .answer .controls { justify-content: center; }
+.date-calculator button.text-link { background: transparent; border: 0; font-size: 1rem; min-height: 44px; }
+.date-calculator .method { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; min-width: 0; border: none; margin-bottom: .75rem; }
+.date-calculator .method legend { font-weight: 650; }
+.date-calculator .method label { display: flex; align-items: center; gap: .5rem; min-height: 44px; margin: 0; font-weight: 500; cursor: pointer; }
+.date-calculator .method input[type="radio"] { width: 1.25rem; height: 1.25rem; accent-color: var(--color-brand); }
+@container page (min-width: 48rem) {
+  .date-calculator { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media print {
+  .date-calculator { display: block; }
+  .date-calculator :is(form, .picture, #output, #feedback, noscript) { display: none !important; }
+  .date-calculator .answer { padding: 0; background: white; }
+}

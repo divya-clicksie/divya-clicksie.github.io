@@ -227,7 +227,7 @@ export const rows: Row[] = [
     id: 'privacy', label: 'Who sees pumping and nursing?',
     values: {
       nubo: cell(productFacts.pumping.access, pumpingQualifier || nursing ? 'Varies' : 'Both', 'nuboPrivacy',
-        `Free private pumping with sign-in ${pump}.`, hasNursingControls
+        `Free private pumping ${pump}.`, hasNursingControls
           ? `Profile owners can hide time per side for sessions others log${nursing}. Total time stays visible.`
           : 'Caregivers can see nursing sessions and separately logged bottles.'),
       huckleberry: cell('Free', 'Both', 'hshare',
@@ -315,7 +315,7 @@ export function pairRows(pair: Rival): PairRow[] {
       cell('Paid', 'Both', 'nfaq', 'Paid', 'One family plan')),
     question('privacy', 'Log pumping',
       cell(productFacts.pumping.access, pumpingQualifier ? 'Varies' : 'Both', 'nuboPrivacy',
-        'Free', `Private with sign-in${onDevice(pumpingQualifier)}`),
+        'Free', `Private${onDevice(pumpingQualifier)}`),
       cell('Paid', 'Both', 'nfaq', 'Paid', 'Caregivers can see it')),
     question('voice', 'Voice logging', voice,
       cell('Paid', 'iOS', 'nfaq', 'Paid', 'Siri on iPhone, online')),

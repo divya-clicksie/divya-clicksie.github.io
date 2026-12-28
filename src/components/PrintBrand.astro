@@ -1,0 +1,34 @@
+---
+interface Props { path?: string }
+const { path } = Astro.props;
+---
+<div class="print-brand">
+  <img src="/images/nubo-horizontal.svg" width="108" height="25" alt="Nubo" />
+  {path && <span>www.nubotracker.com{path}</span>}
+</div>
+<style>
+  .print-brand { display: none; }
+  @media print {
+    @page { margin: 13mm; }
+    /* On short sheets, keep the mark at the foot of the printable area.
+       Long reports flow naturally and carry the mark only once, at the end. */
+    :global(.print-sheet) {
+      display: flex;
+      flex-direction: column;
+      min-height: 98vh;
+    }
+    .print-brand {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4mm;
+      padding-top: 5mm;
+      font-size: 9pt;
+      color: #1f4f46;
+      break-before: avoid;
+      break-inside: avoid;
+    }
+    .print-brand img { display: block; width: 29mm; height: auto; }
+  }
+</style>

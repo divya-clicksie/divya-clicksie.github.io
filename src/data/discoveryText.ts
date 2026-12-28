@@ -76,6 +76,7 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
       '## Pricing, sharing and renewal',
       '',
       entry('Caregiver sharing', '/caregivers/'),
+      entry('Is Nubo Baby Tracker free?', links.free, 'Keep logging by tap or voice in English, sharing with unlimited caregivers and exporting your history without a subscription or a Remote.'),
       entry('Free and Nubo Plus', '/pricing/', 'Check your store for current prices and renewal terms.'),
       entry('US App Store prices', '/pricing/#store-price', `The US App Store lists Monthly Premium at ${prices.ios.monthly} ${prices.ios.currency} per month and Yearly Premium at ${prices.ios.yearly} ${prices.ios.currency} per year for Nubo Plus. Google Play and regional offers can differ.`),
       entry('Family cost', '/pricing/#family', 'Two parents and a sitter can share the same baby’s timeline across iPhone and Android for $0 per year.'),
@@ -155,7 +156,7 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
         ...(full ? tool.questions.map(({ id, question, answer }) =>
           '  ' + entry(question, tool.href + '#' + id, answer)) : []),
       ]),
-      entry('How Nubo calculates age and daily totals', '/tools/methodology/', 'Calendar dates, overlapping sleep, handoff copies and browser storage.'),
+      entry('How Nubo’s free baby care tools work', '/tools/methodology/', 'Due dates, corrected age, food records, daily totals, handoff copies and browser storage.'),
       entry('Gift ideas', '/gift/'),
       entry('Nubo blog', '/blog/'),
       entry('Newborn guides', '/guides/'),

@@ -1,0 +1,21 @@
+---
+import { links } from '../../../data/destinations';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="refresh" content={`0; url=${links.free}`} />
+    <meta name="robots" content="noindex,follow" />
+    <link rel="canonical" href={new URL(links.free, Astro.site)} />
+    <title>Redirecting to the free Nubo Baby Tracker app</title>
+    <script is:inline define:vars={{ destination: links.free }}>
+      // Meta refresh alone drops saved section links.
+      if (location.hash || location.search) location.replace(destination + location.search + location.hash);
+    </script>
+  </head>
+  <body>
+    <p>See <a href={links.free}>what stays free in Nubo Baby Tracker</a>.</p>
+  </body>
+</html>

@@ -39,7 +39,7 @@ export const links = {
   sharing: '/app/#share',
   migration: '/app/#switch',
   releases: '/app/#releases',
-  free: '/pricing/#free',
+  free: '/free-baby-tracker/',
   plus: '/pricing/#plus',
   remote: '/pricing/#remote',
   afterPlus: '/faq/#billing',

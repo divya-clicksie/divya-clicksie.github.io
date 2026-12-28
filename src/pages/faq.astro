@@ -7,7 +7,7 @@ import StoreLinks from '../components/StoreLinks.astro';
 import { amazonURL, links } from '../data/destinations';
 import {
   automaticBackups, backupLimit, backupStatus, caregiverDelivery, caregiverRecovery, caregiverRejoin, onDevice, hasForecasts, forecastsQualifier, forecastUpdate, hasNursingControls, nursingQualifier, hasPlusSharing,
-  pumpingQualifier, privateIntelligence, productFacts, hasImprints, imprintsQualifier, hasHuckleberryImport, huckleberryQualifier,
+  pumpingQualifier, privateIntelligence, productFacts, hasImprints, imprintsQualifier, freeImportAnswer,
 } from '../data/productFacts';
 
 const title = 'Nubo Baby Tracker FAQ | App, Sharing, Plus and Remote Help';
@@ -27,6 +27,7 @@ const groups: FAQGroup[] = [
     questions: [
       {
         q: 'Is Nubo Baby Tracker free?',
+        guide: ['Explore everything included for free', links.free],
         a: 'Yes. Track feeds, sleep, diapers, medicine, growth and notes for free on iPhone and Android. Quick Log, English voice logging, personal encrypted backups, CSV export and unlimited caregivers are included. Nubo Plus and Nubo Remote are optional.',
       },
       {
@@ -45,7 +46,7 @@ const groups: FAQGroup[] = [
       },
       {
         q: 'Can I move logs from another tracker?',
-        a: `Import supported Nara Baby and Nubo CSV records free on iPhone and Android.${hasHuckleberryImport ? ` Huckleberry CSV import is free ${huckleberryQualifier || 'on iPhone and Android'}.` : ''} Check the baby, time zone, notes and duplicates first. Private pumping records require sign-in${onDevice(pumpingQualifier)}. Direct import from Baby Tracker by Nighp hasn’t been verified. CSV export from Nubo is also free.`,
+        a: `${freeImportAnswer} Check the baby, time zone, notes and duplicates first. Direct import from Baby Tracker by Nighp hasn’t been verified. CSV export from Nubo is also free.`,
       },
     ],
     related: [['App compatibility', links.releases], ['Switching to Nubo', links.migration], ['Huckleberry vs Nubo', links.huckleberry]],
@@ -110,7 +111,7 @@ const groups: FAQGroup[] = [
       },
       {
         q: 'Can Nubo answer medical questions?',
-        a: 'Nubo is for recording and reviewing daily routines. It isn’t a medical device or a source of medical advice. Take questions about your baby’s health to a qualified healthcare professional.',
+        a: 'No. Nubo helps you record and review daily routines. It isn’t a medical device or a source of medical advice. Take questions about your baby’s health to a qualified healthcare professional.',
       },
     ],
     related: [['Tap example', links.quickLog], ['Voice example', links.voice], ['What stays on your phone', '/privacy/#private-intelligence'], ['Sleep tracking', links.sleep], [hasForecasts ? 'How Sleep Forecasts work' : 'Reading sleep history', links.sleepGuide], ['How to log a vaccine', '/blog/product/vaccine-tracker-immunization-record/#how-to-add-a-vaccine-to-nubo'], ['Alexa setup', '/alexa/']],
@@ -136,11 +137,11 @@ const groups: FAQGroup[] = [
       },
       {
         q: 'How does Temporary Caregiver Access work?',
-        a: `It’s free on iPhone and Android. As the profile owner, choose Temporary, set a duration and decide whether to share recent logs before showing the QR code. ${productFacts.temporaryCaregiverAccess.caveat}`,
+        a: `The profile owner sets when access ends and whether to share the last 24 hours of logs. Choose Temporary and set these options before showing the QR code. This is free on iPhone and Android. ${productFacts.temporaryCaregiverAccess.caveat}`,
       },
       {
         q: 'Does Nubo have a log-only caregiver role?',
-        a: 'For logging with limited history, choose Temporary Caregiver Access. Your sitter can add and see new shared entries during their shift. You can include logs from the last 24 hours or share no earlier entries. Choose Ongoing for the full shared history.',
+        a: 'No. Even with Temporary Caregiver Access, a sitter can see new shared entries as well as add them. You can include logs from the last 24 hours or share no earlier entries. Choose Ongoing for the full shared history.',
       },
       {
         q: 'What can my sitter see?',
@@ -148,7 +149,7 @@ const groups: FAQGroup[] = [
       },
       {
         q: 'Can someone else log a bottle without seeing my pumping history?',
-        a: `Yes. Sign in${onDevice(pumpingQualifier)} to track pumping privately for free. Your partner can use their own account to log a 3 oz bottle of pumped milk. Caregivers see the bottle. Your 4 oz pump session stays private, even if a caregiver has Plus.`,
+        a: `Yes, your partner can log a bottle from their own account without seeing your pumping history. Caregivers see the 3 oz bottle on the shared timeline. Your 4 oz pump session${onDevice(pumpingQualifier)} stays private, even if a caregiver has Plus.`,
       },
       {
         q: 'How do I stop sharing with someone?',
@@ -156,7 +157,7 @@ const groups: FAQGroup[] = [
       },
       {
         q: 'Do Messages and Care Vault have the same rules?',
-        a: 'You can receive Messages for free. Sending requires Plus for the profile owner. Messages go to all caregivers and stay visible for seven days. A signed-in owner needs Plus to edit and share Care Vault. Permitted caregivers get read-only access to the shared details.',
+        a: 'No. All caregivers can read Messages for seven days. Only caregivers with permission can view shared Care Vault details in the app, and their access is read-only. Receiving messages is free. The profile owner needs Plus to send messages or edit and share Care Vault, and must sign in to use Care Vault.',
       },
     ],
     related: [['Caregiver setup', '/caregivers/#invite'], ['Temporary access', '/caregivers/#temporary-caregiver-access'], ['Sharing a log with a nanny', '/blog/caregiver/how-to-share-baby-tracking-with-nanny/'], ['Private pumping', '/exclusive-pumping/'], ['Privacy overview', '/privacy/']],
@@ -196,7 +197,7 @@ const groups: FAQGroup[] = [
         id: 'backup-status',
         q: 'How do I know if my latest logs are backed up?',
         a: [
-          `${automaticBackups} ${backupStatus}`,
+          `${backupStatus} ${automaticBackups}`,
           'If you’ve logged a feed since then or don’t see a successful backup, check your iCloud or Google Drive connection. Start a manual backup from that screen and wait for confirmation.',
         ],
       },
@@ -250,7 +251,7 @@ const groups: FAQGroup[] = [
       },
       {
         q: `What can a picture from Imprints${onDevice(imprintsQualifier)} reveal?`,
-        a: 'You choose who receives the file. Look for names, dates and routine totals first. For example, the Milk Bar design can show your total pumping time. Recipients may keep copies.',
+        a: 'A picture can show names, dates and routine totals. The Milk Bar design can include your total pumping time. Check the image before sending it. Recipients may keep copies.',
       },
     ],
     related: [[`Explore Nubo Imprints${onDevice(imprintsQualifier)}`, '/imprints/'], ['Sharing a picture', '/privacy/#imprints']],

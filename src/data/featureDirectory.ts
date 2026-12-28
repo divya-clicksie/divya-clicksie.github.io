@@ -75,7 +75,7 @@ const topics: Topic[] = [
       {
         key: 'pumping', id: 'pumping-tracking', title: 'Breast pumping tracker and timer',
         aliases: 'breast milk breastmilk pump expression milk output left right side duration volume',
-        description: 'Sign in to track pumping duration and milk volume for each side. Your pumping sessions stay private in your account. Log pumped milk bottles separately on your baby’s timeline so caregivers can see how much your baby drank.',
+        description: 'Time each pumping session and record how much milk you collected on each side. Log bottles separately on your baby’s timeline so caregivers can see how much your baby drank.',
         link: ['See what caregivers can view', '#private-pumping'],
       },
       {
@@ -108,7 +108,7 @@ const topics: Topic[] = [
       {
         key: 'offline', id: 'offline-logging', title: 'Offline logging without an account',
         aliases: 'no wifi internet connection airplane local account free no login sign in anonymous',
-        description: 'Quick Log, English voice logging and the nursing and sleep timers work offline without an account. Sign in for caregiver sharing or private pumping. Shared entries sync when the phones reconnect.',
+        description: 'Quick Log, English voice logging and the nursing and sleep timers work offline without an account. Sign in to share with caregivers. Shared entries sync when the phones reconnect.',
         link: ['Check your backup after reconnecting', '/faq/#backup-status'],
       },
       {
@@ -302,7 +302,6 @@ const topics: Topic[] = [
     entries: [
       {
         key: 'pumping', id: 'private-pumping', title: 'Private pumping records', aliases: 'breast milk breastmilk pump pumping privacy separate personal record',
-        description: `${productFacts.pumping.benefit} ${productFacts.pumping.caveat} `,
         link: ['How private pumping works', '/exclusive-pumping/'],
       },
       {
@@ -480,7 +479,7 @@ const topics: Topic[] = [
     id: 'switch', title: 'Imports, exports and backups', thumbnail: '/images/feed/backup-return-400.webp',
     entries: [
       {
-        key: 'naraImport', id: 'nara-import', aliases: 'switch switching migrate migration transfer history data import', description: 'Preview dates, new entries and duplicates before saving. Sign in to include private pumping records.',
+        key: 'naraImport', id: 'nara-import', aliases: 'switch switching migrate migration transfer history data import', description: 'Preview dates, new entries and duplicates before saving.',
         link: ['How to import from Nara Baby', `${links.nara}#import-from-nara-baby`],
       },
       {

@@ -15,6 +15,7 @@ from xml.etree import ElementTree
 ORIGIN = "https://www.nubotracker.com"
 TEMPORARY_CHAT_URL = "https://chatgpt.com/?temporary-chat=true"
 REDIRECTS = {
+    "/blog/tracking/free-baby-tracker-no-paywalls/": "/free-baby-tracker/",
     "/support/": "/contact/",
     "/how-it-works/": "/",
     "/feed/": "/feed.xml",
@@ -29,7 +30,7 @@ COMPARISON_ARTICLES = {
 FOCUSED_GUIDES = {
     "/blog/privacy/best-private-baby-tracker-apps/": ["/blog/privacy/nubo-privacy-architecture/"],
     "/blog/tracking/best-free-baby-tracker-apps/": [
-        "/", "/app/", "/pricing/", "/resources/", "/blog/tracking/free-baby-tracker-no-paywalls/",
+        "/", "/app/", "/pricing/", "/resources/", "/free-baby-tracker/",
     ],
     "/blog/caregiver/best-shared-baby-tracker-apps/": ["/blog/caregiver/best-baby-tracker-for-nanny-grandparents/"],
     "/blog/sleep/best-free-baby-sleep-tracker-apps/": ["/blog/product/why-nubo-does-not-predict-your-baby/"],
@@ -255,12 +256,23 @@ def check(root, imprints, indexnow_manifest=None):
             if url.fragment and dest in pages:
                 expect(unquote(url.fragment) in pages[dest].ids, page_path, f"missing {href}")
 
+    for source in ("/", "/pricing/", "/faq/"):
+        expect(source in pages and "/free-baby-tracker/" in pages[source].main_links,
+               source, "missing free app link in main content")
+
     # Confirm that the public pages lead to usable tools and precise switching steps.
     tools = {
+        "/tools/due-date-calculator/": "/blog/gifts/best-baby-shower-gifts-for-new-parents/",
+        "/tools/corrected-age-calculator/": "/blog/product/fenton-preemie-growth-charts/",
+        "/tools/allergen-introduction-record/": "/blog/feeding/baby-allergen-introduction-tracker/",
         "/tools/baby-age-calculator/": "/blog/product/what-to-expect-age-specific-guidance/",
         "/tools/baby-log-totalizer/": "/guides/track-feeding-sleep-diapers-first-12-weeks/",
         "/tools/caregiver-handoff-builder/": "/blog/caregiver/grandma-baby-handoff-checklist/",
     }
+    for route in [*tools, "/caregivers/", "/blog/caregiver/returning-to-work-baby-caregiver-handoff/"]:
+        if route in pages:
+            expect(("/images/nubo-horizontal.svg", "Nubo") in pages[route].main_images,
+                   route, "missing print logo and wordmark")
     tool_apps = {}
     tool_answers = {}
     for route, article in tools.items():
@@ -380,7 +392,7 @@ def check(root, imprints, indexnow_manifest=None):
     expect(sellers == ["placeholder.example.com, placeholder, DIRECT, placeholder"],
            "/app-ads.txt", "expected no authorized sellers")
 
-    for route in [*FOCUSED_GUIDES, "/blog/tracking/free-baby-tracker-no-paywalls/"]:
+    for route in [*FOCUSED_GUIDES, "/free-baby-tracker/"]:
         if route in pages:
             page = pages[route]
             copy = " ".join(page.main_text + [page.title, page.meta["description"], json.dumps(page.graph)])

@@ -1,4 +1,7 @@
 import type { EditorialArt } from './editorialMedia';
+import { allergenRecord } from './allergenRecord';
+import { correctedAge } from './correctedAge';
+import { dueDate } from './dueDate';
 
 export interface Tool {
   title: string;
@@ -103,4 +106,4 @@ export const babyAge: Tool = {
   ],
 };
 
-export const tools = [handoff, dailyLog, babyAge];
+export const tools = [handoff, dailyLog, allergenRecord, dueDate, babyAge, correctedAge];

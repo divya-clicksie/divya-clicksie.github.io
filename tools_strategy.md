@@ -167,13 +167,13 @@ These first tools establish the program's philosophy. Build only after the share
 
 | ID | Tool | Route | Level | Status | Related Nubo content | Definition of done |
 |---|---|---|---|---|---|---|
-| TOOL-001 | Estimated due date calculator | `/tools/due-date-calculator/` | A | `[ ] PENDING` | Pregnancy acquisition, App page | Calculates estimated due date, pregnancy week, and trimester from visible inputs. Labels result as an estimate. |
+| TOOL-001 | Estimated due date calculator | `/tools/due-date-calculator/` | A | `[x] DONE` | Pregnancy acquisition, App page | Calculates estimated due date, pregnancy week, and trimester from visible inputs. Labels result as an estimate. |
 | TOOL-002 | Baby age calculator | `/tools/baby-age-calculator/` | A | `[x] DONE` | What To Expect, first 12 weeks guide | Shows chronological age in days, weeks, months, and years. |
-| TOOL-003 | Preemie corrected-age calculator | `/tools/corrected-age-calculator/` | B | `[ ] PENDING` | Fenton preemie growth charts | Shows corrected age and PMA, explains the inputs, and links to the Fenton article. |
+| TOOL-003 | Preemie corrected-age calculator | `/tools/corrected-age-calculator/` | B | `[x] DONE` | Fenton preemie growth charts | Shows corrected age and PMA, explains the inputs, and links to the Fenton article. |
 | TOOL-004 | Sleep ranges by age | `/tools/baby-sleep-ranges-by-age/` | B | `[ ] PENDING` | Newborn sleep hours | Age selector returns broad sourced total-sleep ranges and observation prompts. No next-sleep output. |
 | TOOL-005 | Wake windows by age reference | `/tools/wake-windows-by-age/` | B | `[ ] PENDING` | Newborn wake windows | Age selector returns a broad reference range and sleepy cues. No last-wake-time input, countdown, or nap prediction. |
 | TOOL-006 | Feeding patterns by age | `/tools/baby-feeding-patterns-by-age/` | B | `[ ] PENDING` | Newborn feeding schedule, cluster feeding | Shows broad age and feeding-method reference information. No volume prescription or next-feed time. |
-| TOOL-007 | Allergen introduction record | `/tools/allergen-introduction-record/` | C | `[ ] PENDING` | Allergen introduction tracker | Records parent-entered introductions and reactions, with a parent-configured calendar. Does not assess risk or tell a parent when to introduce an allergen. |
+| TOOL-007 | Allergen introduction record | `/tools/allergen-introduction-record/` | C | `[x] DONE` | Allergen introduction tracker | Records parent-entered introductions and reactions, with a parent-configured calendar. Does not assess risk or tell a parent when to introduce an allergen. |
 | TOOL-008 | Return-to-work pumping planner | `/tools/return-to-work-pumping-planner/` | B | `[ ] PENDING` | Exclusive pumping cluster, return-to-work handoff | Creates an editable workday planning worksheet from parent-entered constraints. Does not predict supply or intake. |
 
 ### Phase 2: track, organize, and coordinate
@@ -308,6 +308,14 @@ Success is not maximum tool engagement. A successful tool gives a parent a bound
 [2026-12-20] TOOL-009 · Implemented locally. Printable daily record and editable totals with separate units, pumping, sleep at midnight and overlapping minutes. See [implementation and checks](docs/customer-acquisition/IMPLEMENTATION.md#tool-verification).
 
 [2026-12-20] TOOL-013 · Implemented locally. Printable and copyable handoff with optional contact storage and a blank link for the next family. See [implementation and checks](docs/customer-acquisition/IMPLEMENTATION.md#tool-verification).
+
+[2026-12-28] TOOL-001 · Implemented locally. The [due date calculator](src/pages/tools/due-date-calculator.astro) uses [Cleveland Clinic’s 280-day estimate](https://health.clevelandclinic.org/first-prenatal-visit) for a regular 28-day cycle or a due date supplied by the care team. The week display stops at 42 weeks using the [NHS range](https://www.nhs.uk/pregnancy/finding-out/due-date-calculator/). Trimester boundaries follow [CMS, page 8](https://www.cms.gov/sites/default/files/2020-05/189244_ICD10ClinicalConceptsOBGYN1.pdf#page=8). A January 1, 2026 period gives October 8, with trimester changes on April 9 and July 16. [Date and boundary tests](src/components/tools/dueDate.test.mjs).
+
+[2026-12-28] TOOL-003 · Implemented locally. The [preemie calculator](src/pages/tools/corrected-age-calculator.astro) uses the [AAP corrected age calculation](https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx) and [Institute of Medicine age definitions](https://www.ncbi.nlm.nih.gov/books/NBK11382/). It accepts 20 weeks through 36 weeks and 6 days at birth, with the upper boundary based on the [WHO definition of preterm birth](https://www.who.int/news-room/fact-sheets/detail/preterm-birth). At 14 weeks since birth, a baby born at 28 weeks has a corrected age of 2 weeks and a postmenstrual age of 42 weeks. [Tests for both input methods and dates before and after the due date](src/components/tools/correctedAge.test.mjs).
+
+[2026-12-28] TOOL-007 · Implemented locally. The [allergen journal](src/pages/tools/allergen-introduction-record.astro) follows the iOS journal, the [FDA’s nine U.S. labeling categories](https://www.fda.gov/food/food-allergies/faster-act-sesame-ninth-major-food-allergen) and [AAP emergency guidance](https://www.healthychildren.org/English/health-issues/injuries-emergencies/pages/anaphylaxis.aspx). Two entries for yogurt and cheese count as two exposures in one group. Planning a date leaves those counts unchanged. Browser saving and including sensitive details in copies are separate choices. [Tests for history, grouping, validation and privacy](src/components/tools/allergenJournal.test.mjs).
+
+[2026-12-28] Shared checks · Verified the calculators and journal in Chromium and WebKit, including keyboard entry, 320 px layouts, blocked storage, restoring and clearing. Checked Letter and A4 printouts for the six tools, the caregiver checklist and the return-to-work article’s blank sheet. The [print footer](src/components/PrintBrand.astro) uses Nubo’s horizontal logo and wordmark. A multi-page journal carries it once after the final entry.
 
 ---
 

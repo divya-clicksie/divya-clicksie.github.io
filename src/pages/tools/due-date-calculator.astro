@@ -1,0 +1,112 @@
+---
+import ToolPage from '../../components/tools/ToolPage.astro';
+import DateCalculator from '../../components/tools/DateCalculator.astro';
+import { dueDate } from '../../data/dueDate';
+---
+<ToolPage
+  tool={dueDate}
+  title="Free pregnancy due date calculator by last period | Nubo"
+  description="When is my baby due? Estimate your due date from your last period, or enter a known due date to see your pregnancy week and trimester at your next visit."
+  ogImageAlt="Free pregnancy due date calculator for weeks and trimesters."
+  reviewed="2026-12-28"
+  relatedHeading="Planning for the first few weeks at home?"
+>
+  <DateCalculator tool={dueDate} submit="Estimate due date" instructions="#estimate-by-hand">
+    <fieldset class="method">
+      <legend>Which date do you know?</legend>
+      <label><input type="radio" name="method" value="period" checked /> Last period</label>
+      <label><input type="radio" name="method" value="due" /> Due date</label>
+    </fieldset>
+    <div id="period-field">
+      <label>First day of your last period<input type="date" id="period" required aria-describedby="assumption error" /></label>
+      <p id="assumption" class="note">Assumes a regular 28-day cycle.</p>
+    </div>
+    <div id="due-field" hidden>
+      <label>Due date from your care team<input type="date" id="due" max="9999-12-31" required disabled aria-describedby="error" /></label>
+    </div>
+    <label>Check weeks on <span>(blank for today)</span><input type="date" id="as-of" max="9999-12-31" aria-describedby="error" /></label>
+    <Fragment slot="example">
+      <p id="basis">Example · Estimated due date</p>
+      <h2 id="result">October 8, 2026</h2>
+      <p id="stage">14 weeks and 1 day on April 10, 2026</p>
+      <p id="trimester">Second trimester</p>
+    </Fragment>
+  </DateCalculator>
+  <Fragment slot="related">
+    <p>If family members ask how they can help, give them a job they can plan for now. A freezer meal or a dog walk can make a busy evening easier. See <a class="text-link" href="/blog/gifts/best-baby-shower-gifts-for-new-parents/">practical baby shower gifts</a> for more ideas.</p>
+    <p>After your baby arrives, use their birth date to <a class="text-link" href="/tools/baby-age-calculator/">count weeks since birth</a>. If you’re taking turns overnight, see how to <a class="text-link" href="/guides/track-feeding-sleep-diapers-first-12-weeks/">share a simple newborn log</a> on paper or in Nubo.</p>
+    <p class="note">For more on the 280-day estimate, see Cleveland Clinic’s <a class="text-link" href="https://health.clevelandclinic.org/first-prenatal-visit" target="_blank" rel="noopener noreferrer">guide to your first prenatal visit</a> (December 20, 2022).</p>
+  </Fragment>
+</ToolPage>
+
+<script>
+  import { setupDateCalculator } from '../../components/tools/dateCalculator';
+  import { addDays, formatDate, today } from '../../components/tools/calendarAge';
+  import { estimateDueDate } from '../../components/tools/dueDate';
+
+  const form = document.querySelector<HTMLFormElement>('.date-calculator form')!;
+  const period = form.querySelector<HTMLInputElement>('#period')!;
+  const due = form.querySelector<HTMLInputElement>('#due')!;
+  const asOf = form.querySelector<HTMLInputElement>('#as-of')!;
+  const known = form.querySelector<HTMLInputElement>('[value="due"]')!;
+  const submit = form.querySelector<HTMLButtonElement>('[type="submit"]')!;
+
+  function updateMethod() {
+    period.disabled = document.getElementById('period-field')!.hidden = known.checked;
+    due.disabled = document.getElementById('due-field')!.hidden = !known.checked;
+    period.max = today();
+    submit.textContent = known.checked ? 'Calculate weeks' : 'Estimate due date';
+  }
+  updateMethod();
+  form.querySelector('fieldset')!.addEventListener('change', updateMethod);
+  period.addEventListener('focus', () => { period.max = today(); });
+
+  function calculate() {
+    const method = known.checked ? 'due' : 'period';
+    const date = known.checked ? due.value : period.value;
+    const current = today();
+    const on = asOf.value || current;
+    const result = estimateDueDate(method, date, on, current);
+    if (!result) {
+      document.getElementById('error')!.textContent = 'Check the dates and enter a four-digit year.';
+      return;
+    }
+
+    document.getElementById('basis')!.textContent = known.checked ? 'Due date you entered' : 'Estimated due date';
+    document.getElementById('result')!.textContent = formatDate(result.due);
+    const stage = document.getElementById('stage')!;
+    const trimester = document.getElementById('trimester')!;
+    if (result.stage) {
+      const { weeks, days, trimester: name } = result.stage;
+      const count = (n: number, unit: string) => n + ' ' + unit + (n === 1 ? '' : 's');
+      stage.textContent = count(weeks, 'week') + ' and ' + count(days, 'day') + ' on ' + formatDate(on);
+      trimester.textContent = name[0].toUpperCase() + name.slice(1) + ' trimester';
+    } else {
+      const first = addDays(result.due, -280) ?? '0001-01-01';
+      const last = addDays(result.due, 14) ?? '9999-12-31';
+      stage.textContent = 'To see weeks and trimester, choose a date from ' + formatDate(first) + ' to ' + formatDate(last) + '.';
+      trimester.textContent = '';
+    }
+    return { method, date, asOf: asOf.value };
+  }
+
+  function restore({ method, date, asOf: savedAsOf }: Record<string, unknown>) {
+    if ((method !== 'period' && method !== 'due') || typeof date !== 'string' || typeof savedAsOf !== 'string') return false;
+    const current = today();
+    if (!estimateDueDate(method, date, savedAsOf || current, current)) return false;
+    known.checked = method === 'due';
+    updateMethod();
+    (known.checked ? due : period).value = date;
+    asOf.value = savedAsOf;
+    return true;
+  }
+
+  setupDateCalculator({
+    slug: 'due-date-calculator', calculate, restore, reset: updateMethod,
+    focus: () => (known.checked ? due : period).focus(), copied: 'Result copied.',
+  });
+</script>
+
+<style>
+  #assumption { margin-top: -.625rem; }
+</style>

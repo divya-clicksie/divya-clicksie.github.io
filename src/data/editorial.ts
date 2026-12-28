@@ -1,6 +1,6 @@
 import type { CollectionEntry } from 'astro:content';
 import type { EditorialArt } from './editorialMedia';
-import { forecastMinimumAge, forecastsQualifier, hasForecasts, onDevice, pumpingQualifier } from './productFacts';
+import { forecastMinimumAge, forecastsQualifier, hasForecasts, onDevice } from './productFacts';
 
 export type Post = CollectionEntry<'blog'>;
 export type Guide = CollectionEntry<'guides'>;
@@ -24,8 +24,8 @@ export const topics: Record<Category, Topic> = {
     label: 'Sleep',
     heading: 'Baby sleep, naps and time awake',
     intro: 'Count sleep across midnight, look back at wake times and plan a handoff after a short nap.',
-    question: 'How long was that stretch of sleep?',
-    example: 'If your baby slept from 11:40 p.m. to 1:10 a.m., that’s 20 minutes before midnight and 70 after. When you trade shifts, “slept an hour and a half, up at 1:10” gives your partner both pieces of the story.',
+    question: 'How long did my baby sleep from 11:40 p.m. to 1:10 a.m.?',
+    example: 'Your baby slept 1 hour and 30 minutes. That’s 20 minutes before midnight and 70 after.',
     shortcuts: [
       ['Add up a day’s naps', '/tools/baby-log-totalizer/'],
       ['Make sense of a sudden change at bedtime', '/blog/sleep/baby-sleep-regressions-every-age/'],
@@ -39,7 +39,7 @@ export const topics: Record<Category, Topic> = {
     heading: 'Baby feeding, from milk to first foods',
     intro: 'Keep track of nursing, bottles and first foods. See how a shared bottle log fits alongside your own pumping record.',
     question: 'What goes in the bottle log?',
-    example: 'Say you made a 4 oz bottle at 6 and there’s an ounce left. A note that says “drank 3 oz at 6” saves the next person from guessing what the number on the bottle meant. If you’re unsure how much was left, mark the amount as an estimate.',
+    example: 'Record the time and how much your baby drank. If you offered 4 oz at 6 p.m. and 1 oz was left, write “drank 3 oz at 6 p.m.” Mark the amount as an estimate if you’re unsure.',
     shortcuts: [
       ['Check what to ask about milk intake', '/blog/feeding/is-my-newborn-eating-enough/'],
       ['Bring a day of notes to the first checkup', '/blog/tracking/what-to-bring-newborn-pediatrician-visit/'],
@@ -52,8 +52,8 @@ export const topics: Record<Category, Topic> = {
     label: 'Caregivers',
     heading: 'Baby care handoffs for parents and caregivers',
     intro: 'Plan a shift with a partner, grandparent or nanny. Find checklists for the first day and simple ways to keep each other up to date.',
-    question: 'What would help at the door?',
-    example: 'Try a handoff you can say while finding your keys. “She finished a bottle at 8, woke up at 9:15 and had a wet diaper just now. The spare pajamas are in the blue bag.” Ask what else your caregiver wants to know before you go.',
+    question: 'What should I tell the next caregiver?',
+    example: 'Share the last feed, wake time and diaper change, plus anything the next caregiver needs to find. “She finished a bottle at 8, woke up at 9:15 and had a wet diaper just now. Spare pajamas are in the blue bag.”',
     shortcuts: [
       ['Set up a shared log with your nanny', '/blog/caregiver/how-to-share-baby-tracking-with-nanny/'],
       ['Write or print today’s handoff', '/tools/caregiver-handoff-builder/'],
@@ -67,7 +67,7 @@ export const topics: Record<Category, Topic> = {
     heading: 'Baby tracking apps and daily logs',
     intro: 'Choose what to log, catch up on a missed entry, compare baby trackers or gather notes for a checkup.',
     question: 'What’s worth writing down?',
-    example: 'Start with a question you asked twice yesterday. If it was “Which side did we finish on?”, try keeping just the time and side for a few feeds. When two people take turns, see whether each of you can find the last entry without asking the other.',
+    example: 'Write down the details you or the next caregiver will need, such as the last feed time and which side you finished nursing on. If that answers your usual questions, you can stop there.',
     shortcuts: [
       ['Try a printable baby log', '/tools/baby-log-totalizer/'],
       ['Compare Huckleberry and Nubo for a shared log', '/blog/tracking/free-huckleberry-alternative/'],
@@ -78,10 +78,10 @@ export const topics: Record<Category, Topic> = {
   },
   privacy: {
     label: 'Privacy',
-    heading: 'Who can see your baby’s log?',
-    intro: 'Follow an entry from your phone to a caregiver’s screen. Check what changes when you back up your logs, share a profile or save a file.',
+    heading: 'Baby tracking and privacy',
+    intro: 'You choose which caregivers can see your baby’s log. Learn how sharing, personal backups and exported files differ.',
     question: 'What can a photo of a log reveal?',
-    example: 'Before texting a screenshot of the last bottle, check the name at the top and any notes below it. If your sitter only needs the time and amount, a short message may be enough. A copy saved on another phone can stay there after sharing ends.',
+    example: 'A screenshot can show your baby’s name and private notes alongside a feed. If your sitter only needs the time and amount, a short message may be enough. A saved copy can remain on their phone after access ends.',
     shortcuts: [
       ['Why Nubo keeps your history on your phones', '/blog/privacy/nubo-privacy-architecture/'],
       ['Set an end time for a sitter’s access', '/caregivers/#temporary-caregiver-access'],
@@ -94,8 +94,8 @@ export const topics: Record<Category, Topic> = {
     label: 'Using Nubo',
     heading: 'Using Nubo Baby Tracker and the Remote',
     intro: 'Try a shortcut, read a chart or see how the optional Nubo Remote gets a button press onto your phone.',
-    question: 'Where did the feed get logged?',
-    example: 'If Grandma taps the Remote while you’re at work, a paired phone nearby picks up the entry over Bluetooth. Your phones then need an internet connection to share it. Before entering the same bottle again, ask which phone was at home.',
+    question: 'Where does a feed go when I press the Remote?',
+    example: 'The Remote saves the button press and sends it to a nearby paired phone over Bluetooth. Other caregivers see the feed after the phones connect to the internet and sync.',
     shortcuts: [
       ['Check how the Remote syncs', '/blog/product/nubo-bluetooth-sync/'],
       ['Check your iPhone Lock Screen with Nubo Plus', '/blog/caregiver/baby-care-at-a-glance-shared-live-activity/'],
@@ -109,7 +109,7 @@ export const topics: Record<Category, Topic> = {
     heading: 'Baby shower gifts for the newborn weeks',
     intro: 'Choose a gift that fits the family’s routine, from a freezer meal to a button for recording a late-night feed.',
     question: 'What if the parents already have the gear?',
-    example: 'Offer something they can accept with a one-word reply. “I can leave dinner at the door on Tuesday or Thursday. Which is better?” Ask about food preferences first and use a container they can keep. If they’d like company, offer to fold laundry while they feed the baby.',
+    example: 'Offer a meal or help with laundry. Give the parents an easy choice, like “Would you like dinner on Tuesday or Thursday?” Ask about food preferences and use a container they can keep.',
     shortcuts: [
       ['Plan a morning helping with the baby', '/blog/caregiver/grandma-baby-handoff-checklist/'],
       ['Compare a paper log, an app and a physical button', '/blog/tracking/physical-baby-tracker-vs-app/'],
@@ -123,15 +123,6 @@ export const topics: Record<Category, Topic> = {
 // The article keeps its original address. Its public preview, lists and schema
 // should describe the same app capabilities as the rendered article.
 export function postData(post: Post): Post['data'] {
-  if (post.slug === 'pumping-tracker-private-data') {
-    const platform = pumpingQualifier || 'on iPhone and Android';
-    const access = `Sign in to Nubo ${platform} for free private pumping.`;
-    return {
-      ...post.data,
-      description: `${access} ${post.data.description}`,
-      excerpt: `${post.data.excerpt || post.data.description} ${access}`,
-    };
-  }
   if (hasForecasts && post.slug === 'free-huckleberry-alternative') {
     return {
       ...post.data,
@@ -176,7 +167,6 @@ const portraits: Partial<Record<string, EditorialArt>> = {
   'eat-play-sleep-routine-newborns': 'tummy',
   'exclusive-pumping-return-to-work': 'bag',
   'exclusive-pumping-tracker': 'pump-sides',
-  'free-baby-tracker-no-paywalls': 'voice-review',
   'grandma-baby-handoff-checklist': 'laugh-grandma',
   'how-to-share-baby-tracking-with-nanny': 'sleep-signal',
   'how-to-track-breastfeeding-without-phone': 'watch',
@@ -307,7 +297,6 @@ const articleCards: Record<string, string | undefined> = {
   'exclusive-pumping-return-to-work': 'Pumping on your first day back at work. Workday checklist for pump parts, storage labels and the bottle log.',
   'exclusive-pumping-tracker': 'What to log when you’re exclusively pumping. A fictional pump log shows 4 oz over 20 minutes.',
   'fenton-preemie-growth-charts': 'Reading a Fenton chart for a baby born early. An example adds 14 weeks since birth to 28 weeks at birth.',
-  'free-baby-tracker-no-paywalls': 'What stays free in Nubo? A sample 3 oz bottle appears in Quick Actions and the timeline.',
   'free-huckleberry-alternative': 'Huckleberry vs Nubo. Nubo on iPhone detects a Huckleberry export before importing.',
   'free-nara-baby-alternative': 'Nara Baby vs Nubo. A Nara Baby import preview in Nubo shows four new example logs.',
   'free-nighp-baby-tracker-alternative': 'Baby Tracker by Nighp vs Nubo. A sample bottle logged in Nubo on Android shows 3 oz at 2:14 AM.',

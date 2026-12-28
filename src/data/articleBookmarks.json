@@ -347,7 +347,8 @@
     "what-if-youd-rather-keep-the-room-quiet": ["2-the-smart-timestamp-shortcut", "3-the-pen-and-paper-bridge"],
     "when-you-missed-a-nap": ["why-this-matters-for-the-data-you-actually-use"]
   },
-  "free-baby-tracker-no-paywalls": {
+  "free-baby-tracker": {
+    "what-can-i-keep": [],
     "what-happens-when-the-plus-preview-ends": ["ask-what-happens-after-the-introduction-ends"],
     "what-your-family-can-still-do": ["check-the-tasks-your-household-repeats", "sharing-matters-more-than-a-long-feature-list"],
     "when-plus-makes-a-difference": ["know-what-is-optional-and-what-is-essential"],

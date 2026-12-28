@@ -27,7 +27,7 @@ export const comparisonRows = [
   row('temporaryCaregiverAccess'),
   row('offline', 'Log offline and sync when connected'),
   row('backup'),
-  row('pumping', 'Private pumping with sign-in'),
+  row('pumping'),
   row('nursing', 'Nursing details by caregiver', 'Owner sets access', 'Owner sets access'),
   row('watch', 'Apple Watch logging'),
   row('widgets'),

@@ -6,8 +6,8 @@ import EditorialPicture from '../../components/EditorialPicture.astro';
 import { collectionSchema } from '../../data/editorial';
 import { tools } from '../../data/tools';
 
-const title = 'Free baby care tools, printable logs & age calculator | Nubo';
-const description = 'Print a daily baby log, write a handoff note for a babysitter or calculate your baby’s age in weeks and months. Free in your browser, with no account or app.';
+const title = 'Free baby care tools, printable logs & calculators | Nubo';
+const description = 'Calculate a due date, baby age or corrected age. Record food introductions, print a daily baby log or prepare a caregiver handoff. Free, with no account.';
 const collection = collectionSchema('/tools/', title, description, tools);
 const jsonLd = {
   ...collection,
@@ -27,7 +27,7 @@ const jsonLd = {
     <header class="container">
       <a href="/resources/" class="text-link">← Resources</a>
       <h1>Free baby care tools</h1>
-      <p>Use a printable baby log, caregiver handoff sheet or age calculator right in your browser. No account or app needed.</p>
+      <p>Make a handoff sheet, log a day of care or keep a food journal. You can also check a due date or your baby’s age. Everything works in your browser without an account.</p>
     </header>
     <nav class="container" aria-label="Choose a free baby care tool">
       {tools.map(({ href, title, art, detail }, index) => (
@@ -49,7 +49,7 @@ const jsonLd = {
         <div>
           <h2>Can my partner see my entries?</h2>
           <p>Anyone using this browser profile may see saved entries. The tools don’t sync to another phone or the Nubo app. For updates across phones, <a class="text-link" href="/caregivers/">share a timeline in the free app</a>.</p>
-          <p><a class="text-link" href="/tools/methodology/">How the tools calculate totals and save entries</a></p>
+          <p><a class="text-link" href="/tools/methodology/">How the tools calculate dates, count entries and save your work</a></p>
         </div>
       </div>
     </section>

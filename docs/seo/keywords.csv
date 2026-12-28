@@ -250,13 +250,13 @@ Wave,Theme,Cluster,Intent,Role,Query,Evidence,Suggestion seed,GSC impressions,GS
 1,App,Pricing,Choose,Related,nubo remote subscription,Hypothesis,,,,,/pricing/,,Live URL,"Show the free core, Preview, Plus and Remote conditions using current storefront evidence."
 1,App,Pricing,Choose,Related,nubo plus family sharing,Hypothesis,,,,,/pricing/,,Live URL,"Show the free core, Preview, Plus and Remote conditions using current storefront evidence."
 1,App,Pricing,Choose,Related,nubo plus preview,Hypothesis,,,,,/pricing/,,Live URL,"Show the free core, Preview, Plus and Remote conditions using current storefront evidence."
-1,App,No subscription,Compare,Lead,free baby tracker app no subscription,Suggest,free baby tracker,,,,/blog/tracking/free-baby-tracker-no-paywalls/,,Live URL,Show what works after Preview ends and link to current plan details.
-1,App,No subscription,Compare,Related,baby tracking app no subscription,Suggest,baby tracker no,,,,/blog/tracking/free-baby-tracker-no-paywalls/,,Live URL,Show what works after Preview ends and link to current plan details.
-1,App,No subscription,Compare,Related,baby tracker app free no subscription,Suggest,baby tracker no,,,,/blog/tracking/free-baby-tracker-no-paywalls/,,Live URL,Show what works after Preview ends and link to current plan details.
-1,App,No subscription,Compare,Related,baby tracker without subscription,Hypothesis,,,,,/blog/tracking/free-baby-tracker-no-paywalls/,,Live URL,Show what works after Preview ends and link to current plan details.
-1,App,No subscription,Compare,Related,baby tracker with free caregiver sync,Hypothesis,,,,,/blog/tracking/free-baby-tracker-no-paywalls/,,Live URL,Show what works after Preview ends and link to current plan details.
-1,App,No subscription,Compare,Related,baby tracker no paywall,Hypothesis,,,,,/blog/tracking/free-baby-tracker-no-paywalls/,,Live URL,Show what works after Preview ends and link to current plan details.
-1,App,No subscription,Compare,Related,free baby tracker without trial,Hypothesis,,,,,/blog/tracking/free-baby-tracker-no-paywalls/,,Live URL,Show what works after Preview ends and link to current plan details.
+1,App,No subscription,Compare,Lead,free baby tracker app no subscription,Suggest,free baby tracker,,,,/free-baby-tracker/,,Live URL,Show what works after Preview ends and link to current plan details.
+1,App,No subscription,Compare,Related,baby tracking app no subscription,Suggest,baby tracker no,,,,/free-baby-tracker/,,Live URL,Show what works after Preview ends and link to current plan details.
+1,App,No subscription,Compare,Related,baby tracker app free no subscription,Suggest,baby tracker no,,,,/free-baby-tracker/,,Live URL,Show what works after Preview ends and link to current plan details.
+1,App,No subscription,Compare,Related,baby tracker without subscription,Hypothesis,,,,,/free-baby-tracker/,,Live URL,Show what works after Preview ends and link to current plan details.
+1,App,No subscription,Compare,Related,baby tracker with free caregiver sync,Hypothesis,,,,,/free-baby-tracker/,,Live URL,Show what works after Preview ends and link to current plan details.
+1,App,No subscription,Compare,Related,baby tracker no paywall,Hypothesis,,,,,/free-baby-tracker/,,Live URL,Show what works after Preview ends and link to current plan details.
+1,App,No subscription,Compare,Related,free baby tracker without trial,Hypothesis,,,,,/free-baby-tracker/,,Live URL,Show what works after Preview ends and link to current plan details.
 1,Sharing,Sync help,Setup,Lead,baby tracker not syncing,Suggest,baby tracker without,,,,/faq/,sharing,Live URL,"Identify Nubo first. Check profile, approval, connection and separate Bluetooth sync before re-entry."
 1,Sharing,Sync help,Setup,Related,baby tracker app not syncing,Suggest,baby tracker sync,,,,/faq/,sharing,Live URL,"Identify Nubo first. Check profile, approval, connection and separate Bluetooth sync before re-entry."
 1,Sharing,Sync help,Setup,Related,baby tracker app not syncing between devices,Suggest,baby tracker app sync,,,,/faq/,sharing,Live URL,"Identify Nubo first. Check profile, approval, connection and separate Bluetooth sync before re-entry."

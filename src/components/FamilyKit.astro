@@ -1,4 +1,5 @@
 ---
+import PrintBrand from './PrintBrand.astro';
 const setup = 'https://www.nubotracker.com/caregivers/#invite';
 ---
 <section id="professionals" aria-labelledby="kit-title">
@@ -21,7 +22,7 @@ const setup = 'https://www.nubotracker.com/caregivers/#invite';
         <li>Once your phones sync, check that you can both see the latest feed. Agree on an end date and have the parent <a href="/privacy/#sharing">remove access</a> when care ends.</li>
       </ol>
       <div class="share">
-        <img src="/images/caregiver-setup.svg" alt="QR code for the public caregiver setup guide" width="112" height="112" loading="lazy" />
+        <img src="/images/caregiver-setup.svg" alt="QR code for the public caregiver setup guide" width="112" height="112" />
         <div>
           <strong>Share the setup guide</strong>
           <p class="note">Scan for instructions. The family still needs to invite you in the app.</p>
@@ -35,6 +36,7 @@ const setup = 'https://www.nubotracker.com/caregivers/#invite';
       </div>
     </div>
   </div>
+  <PrintBrand />
 </section>
 <script>
   const kit = document.getElementById('professionals')!;
@@ -53,10 +55,10 @@ const setup = 'https://www.nubotracker.com/caregivers/#invite';
     }
   };
   print.onclick = () => {
-    kit.classList.add('printing');
+    kit.classList.add('print-sheet');
     window.print();
   };
-  window.addEventListener('afterprint', () => kit.classList.remove('printing'));
+  window.addEventListener('afterprint', () => kit.classList.remove('print-sheet'));
 </script>
 <style>
   section { background: var(--color-bg-soft); }
@@ -79,7 +81,7 @@ const setup = 'https://www.nubotracker.com/caregivers/#invite';
     .kit { grid-template-columns: 1fr 1.2fr; gap: 5vw; }
   }
   @media print {
-    :global(main:has(#professionals.printing) > :not(#professionals)) { display: none !important; }
+    :global(main:has(#professionals.print-sheet) > :not(#professionals)) { display: none !important; }
     section { background: white; }
     .kit { padding-block: 0; }
     .sheets, .sheets + p, .actions { display: none; }

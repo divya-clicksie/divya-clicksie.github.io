@@ -143,7 +143,7 @@ const portraits = [
               <path d="M11 3v5m10-5v5M10 15l2 2 3-4m3 2h4M10 23l2 2 3-4m3 2h4" />
             </svg>
             <p>Log feeds, naps and diapers with unlimited caregivers for free.</p>
-            <a class="text-link" href="/app/?plan=free">Explore free features <span aria-hidden="true">→</span></a>
+            <a class="text-link" href={links.free}>What’s free in Nubo? <span aria-hidden="true">→</span></a>
           </li>
           <li>
             <svg aria-hidden="true" viewBox="0 0 32 32">
@@ -209,7 +209,7 @@ const portraits = [
     <section class="container spread privacy" id="privacy">
       <div>
         <h2>Can my partner see how much I pumped?</h2>
-        <p>Your pumping sessions stay private when you each use your own account. Sign in{onDevice(pumpingQualifier)} to track pumping for free.</p>
+        <p>Your pumping sessions{onDevice(pumpingQualifier)} stay private when you each use your own account.</p>
         <p>If you pump <strong>4&nbsp;oz</strong> and your baby drinks <strong>3&nbsp;oz</strong>, log the bottle separately. Your partner sees the 3&nbsp;oz bottle.</p>
         <a href="/privacy/" class="text-link">Check what caregivers can see <span aria-hidden="true">→</span></a>
       </div>

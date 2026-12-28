@@ -10,7 +10,7 @@ export const facts = [
   { label: 'Press kit updated', value: '2026-12-27', href: '/app/#releases', link: 'Phone requirements' },
   { label: 'Company', value: 'Clicksie LLC', href: '/about/', link: 'Founder story' },
   { label: 'Free app', value: 'Feeds, sleep, diapers, growth, notes, English voice logging, scheduled reminders, unlimited caregiver sharing and CSV export. Start offline without an account. Sign in to share.', href: '/app/', link: 'App features' },
-  { label: 'Free private pumping', value: 'Sign in to track pumping sessions and milk output privately. Caregivers see bottles you log for your baby. Your pumping records stay private.', href: '/exclusive-pumping/', link: 'Pumping privacy' },
+  { label: 'Free private pumping', value: 'Caregivers see the bottles you log for your baby. Your pumping sessions and milk output stay private.', href: '/exclusive-pumping/', link: 'Pumping privacy' },
   ...(hasForecasts ? [{ label: 'Free Sleep Forecasts', value: `${productFacts.forecasts.benefit} ${productFacts.forecasts.caveat}`, href: '/app/#sleep-forecasts', link: 'Forecast eligibility' }] : []),
   { label: 'Availability', value: `iPhone (${phoneRequirements.ios}) and Android (${phoneRequirements.android}).`, href: '/app/#releases', link: 'Phone requirements' },
   { label: 'Store IDs', value: 'Apple App Store ID 1667461158. Android package com.clicksie.nuboapp.', href: '/app/#app-downloads', link: 'Official downloads' },

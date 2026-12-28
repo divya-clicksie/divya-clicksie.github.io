@@ -79,7 +79,6 @@ const fields = [{ id: 'date', label: 'Handoff date' }, ...events, ...notes];
             </div>
           ))}
         </dl>
-        <p class="print-only">Nubo Baby Tracker · www.nubotracker.com/tools/</p>
       </div>
       <div class="controls" id="actions" hidden>
         <p id="review">Your entries will appear here. You can print the empty sheet now.</p>
@@ -324,7 +323,6 @@ const fields = [{ id: 'date', label: 'Handoff date' }, ...events, ...notes];
   dd { color: var(--color-text); white-space: pre-wrap; overflow-wrap: anywhere; }
   dl div { padding: .625rem 0; border-bottom: 1px solid #d3cbbd; }
   dl:not(.filled) div { min-height: 3.625rem; }
-  .print-only { display: none; }
   .buttons { margin-top: 1rem; gap: .75rem; }
   .buttons > button { flex: 1 1 auto; padding: .75rem; }
   .buttons > button:disabled { background: var(--color-bg-soft); color: var(--color-text-secondary); cursor: default; }
@@ -340,10 +338,8 @@ const fields = [{ id: 'date', label: 'Handoff date' }, ...events, ...notes];
     .output { position: sticky; top: 1rem; }
   }
   @media print {
-    @page { margin: 15mm; }
     #editor, .controls, :is(.printing-blank, .needs-date) dd, .filled:not(.printing-blank, .needs-date) div:has(dd:empty) { display: none; }
     .workspace, .paper { display: block; padding: 0; background: white; color: black; }
-    .print-only { display: block; margin-top: 6mm; font-size: 10pt; }
     h2 { font-size: 20pt; }
     dl div { break-inside: avoid; padding-block: 3mm; border-color: #889498; font-size: 12pt; }
     dl:not(.filled) div, dl:is(.printing-blank, .needs-date) div { min-height: 28mm; }

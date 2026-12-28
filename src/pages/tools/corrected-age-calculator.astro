@@ -1,0 +1,128 @@
+---
+import ToolPage from '../../components/tools/ToolPage.astro';
+import DateCalculator from '../../components/tools/DateCalculator.astro';
+import { correctedAge } from '../../data/correctedAge';
+---
+
+<ToolPage
+  tool={correctedAge}
+  title="Corrected age calculator for premature babies | Nubo"
+  description="How old is my preemie today? Calculate corrected age, chronological age and postmenstrual age in weeks and days using a due date or gestational age at birth."
+  ogImageAlt="Preemie corrected age calculator for weeks and days."
+  reviewed="2026-12-28"
+  relatedHeading="Which age goes on the growth chart?"
+>
+  <DateCalculator tool={correctedAge} submit="Calculate corrected age" instructions="#calculate-corrected-age">
+    <label>Baby’s birth date<input type="date" id="birth" required aria-describedby="error" /></label>
+    <fieldset class="method">
+      <legend>Which detail do you have?</legend>
+      <label><input type="radio" name="method" value="due" checked /> Due date</label>
+      <label><input type="radio" name="method" value="weeks" /> Weeks at birth</label>
+    </fieldset>
+    <label id="by-date">Original due date<input type="date" id="due" required max="9999-12-31" aria-describedby="error" /></label>
+    <div id="by-weeks" hidden>
+      <label>Weeks of pregnancy<input type="number" id="weeks" min="20" max="36" inputmode="numeric" required disabled aria-describedby="error" /></label>
+      <label>Extra days<input type="number" id="days" min="0" max="6" inputmode="numeric" value="0" required disabled aria-describedby="error" /></label>
+    </div>
+    <label>Age on <span>(leave blank for today)</span><input type="date" id="as-of" max="9999-12-31" aria-describedby="error" /></label>
+    <Fragment slot="example">
+      <p id="when">Example · Corrected age on April 14, 2026</p>
+      <h2 id="corrected">2 weeks</h2>
+      <p id="chronological">14 weeks since birth</p>
+      <p id="pma">42 weeks postmenstrual age (PMA)</p>
+      <p id="basis">Born at 28 weeks · Due March 31, 2026</p>
+    </Fragment>
+  </DateCalculator>
+  <Fragment slot="related">
+    <p>Enter the measurement date under <strong>Age on</strong>. If your clinic uses a <a class="text-link" href="/blog/product/fenton-preemie-growth-charts/">Fenton growth chart</a>, compare the weeks on the chart with the postmenstrual age here.</p>
+    <p>This calculator covers births from 20 weeks through 36 weeks and 6 days of pregnancy. Ask your baby’s care team which age to use and what the measurements mean for your baby.</p>
+    <p>For time since birth in calendar months, use the <a class="text-link" href="/tools/baby-age-calculator/">baby age calculator</a>. In the <a class="text-link" href="/app/">Nubo app</a>, you can keep a record of weight, length and head circumference between visits.</p>
+    <p class="note">The calculation follows the American Academy of Pediatrics’ <a class="text-link" href="https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx" target="_blank" rel="noopener noreferrer">guide to corrected age</a>, updated December 10, 2018.</p>
+  </Fragment>
+</ToolPage>
+
+<script>
+  import { setupDateCalculator } from '../../components/tools/dateCalculator';
+  import { formatDate, today } from '../../components/tools/calendarAge';
+  import { correctedAges, duration } from '../../components/tools/correctedAge';
+
+  const form = document.querySelector<HTMLFormElement>('.date-calculator form')!;
+  const input = (selector: string) => form.querySelector<HTMLInputElement>(selector)!;
+  const birth = input('#birth');
+  const due = input('#due');
+  const weeks = input('#weeks');
+  const days = input('#days');
+  const asOf = input('#as-of');
+  const byWeeks = input('[value="weeks"]');
+  birth.max = today();
+
+  function setMethod() {
+    const useWeeks = byWeeks.checked;
+    document.getElementById('by-date')!.hidden = useWeeks;
+    document.getElementById('by-weeks')!.hidden = !useWeeks;
+    due.disabled = useWeeks;
+    weeks.disabled = days.disabled = !useWeeks;
+  }
+  form.querySelector('.method')!.addEventListener('change', setMethod);
+  form.addEventListener('input', () => {
+    birth.max = today();
+    form.querySelector('[aria-invalid]')?.removeAttribute('aria-invalid');
+  });
+
+  function calculate(): Record<string, string> | undefined {
+    const base = { birth: birth.value, asOf: asOf.value };
+    const ages = correctedAges(byWeeks.checked
+      ? { ...base, weeks: weeks.valueAsNumber, days: days.valueAsNumber }
+      : { ...base, due: due.value }, today());
+    if (ages.error !== undefined) {
+      document.getElementById('error')!.textContent = ages.error;
+      const field = input('#' + ages.field);
+      field.setAttribute('aria-invalid', 'true');
+      field.focus();
+      return;
+    }
+    document.getElementById('when')!.textContent = 'Corrected age on ' + formatDate(ages.asOf);
+    document.getElementById('corrected')!.textContent = ages.corrected < 0
+      ? duration(-ages.corrected) + ' before the due date' : duration(ages.corrected);
+    document.getElementById('chronological')!.textContent = duration(ages.chronological) + ' since birth';
+    document.getElementById('pma')!.textContent = duration(ages.pma) + ' postmenstrual age (PMA)';
+    document.getElementById('basis')!.textContent = 'Born at ' + duration(ages.gestation) + ' · Due ' + formatDate(ages.due);
+    return byWeeks.checked
+      ? { ...base, weeks: String(weeks.valueAsNumber), days: String(days.valueAsNumber) }
+      : { ...base, due: due.value };
+  }
+
+  function restore(saved: Record<string, unknown>) {
+    const { birth: date, asOf: reference, due: original, weeks: w, days: d } = saved;
+    if (typeof date !== 'string' || typeof reference !== 'string') return false;
+    const base = { birth: date, asOf: reference };
+    if (typeof original === 'string') {
+      if (correctedAges({ ...base, due: original }, today()).error) return false;
+      due.value = original;
+    } else {
+      if (typeof w !== 'string' || typeof d !== 'string' || !/^\d+$/.test(w) || !/^\d+$/.test(d)) return false;
+      if (correctedAges({ ...base, weeks: Number(w), days: Number(d) }, today()).error) return false;
+      byWeeks.checked = true;
+      weeks.value = w;
+      days.value = d;
+    }
+    birth.value = date;
+    asOf.value = reference;
+    setMethod();
+    return true;
+  }
+
+  setupDateCalculator({
+    slug: 'corrected-age-calculator', calculate, restore, copied: 'Ages copied.',
+    reset() {
+      form.querySelector('[aria-invalid]')?.removeAttribute('aria-invalid');
+      setMethod();
+    },
+    focus: () => birth.focus(),
+  });
+</script>
+
+<style>
+  #by-weeks:not([hidden]) { display: grid; grid-template-columns: 1.4fr 1fr; gap: .75rem; align-items: end; }
+  #basis { margin-block: .75rem; font-size: 1rem; color: var(--color-text-secondary); }
+</style>
