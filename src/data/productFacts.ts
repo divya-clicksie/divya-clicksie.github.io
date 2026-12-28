@@ -22,6 +22,7 @@ const iphone: Verification = { ios: 'listed', android: 'unsupported' };
 export const forecastMinimumAge = '3 months and older';
 export const forecastOffer = `Free nap and bedtime predictions for babies ${forecastMinimumAge}.`;
 export const forecastAgeNote = 'For babies born early, forecasts start three months after the due date.';
+export const forecastAccuracy = 'For children whose parents agreed to let us review their sleep logs, 80.4% of sleeps started within 20 minutes of the time Nubo predicted. The more closely your logs match when your baby fell asleep and woke up, the more accurate Nubo’s forecasts can be.';
 export const forecastUpdate = 'If your baby falls asleep early or takes an extra nap, log it as usual. Nubo removes the old forecast or uses the new sleep entry to estimate the next nap or bedtime.';
 export const productFactsReviewed = '2026-12-23';
 export const privateIntelligence = 'Private intelligence';
@@ -123,7 +124,7 @@ export const productFacts = {
   alexa: feature('Alexa', 'Alexa transcribes what you say and sends the text to Nubo. Nubo’s servers interpret your request and log the event or answer your question. Alexa reads Nubo’s reply aloud or displays it on screen.', 'Plus',
     'You need a linked Nubo account and an internet connection.', 'Skill setup and Plus feature checks', released),
   forecasts: feature('Sleep Forecasts', 'Each Sleep Forecast shows a suggested wind-down time alongside the estimated sleep time. Nubo uses your baby’s age and recent sleep patterns to estimate both.', 'Free',
-    `${forecastOffer} ${forecastAgeNote}`, 'Sleep Forecasts eligibility',
+    forecastOffer, 'Sleep Forecasts eligibility',
     released),
   sleepHistory: feature('Sleep history', 'Look back at naps and time awake between logged sleeps.', 'Free',
     'Gaps reflect logged sleep sessions.', 'US store release notes', both),

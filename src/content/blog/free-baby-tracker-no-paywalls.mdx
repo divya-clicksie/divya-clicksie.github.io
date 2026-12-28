@@ -11,7 +11,7 @@ tags: ["free baby tracker", "caregiver sync", "Nubo Plus Preview", "CSV export"]
 ---
 
 import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
-import { forecastOffer, forecastAgeNote, onDevice, hasForecasts, forecastsQualifier, hasImprints, imprintsQualifier, hasPlusSharing, pumpingQualifier } from '../../data/productFacts';
+import { forecastOffer, onDevice, hasForecasts, forecastsQualifier, hasImprints, imprintsQualifier, hasPlusSharing, pumpingQualifier } from '../../data/productFacts';
 
 **“Can I still add a bottle tonight if the Plus Preview ended this morning?”** Yes. You can log a new feed, check yesterday’s bottles and share the log with unlimited caregivers for free on iPhone and Android.
 
@@ -40,7 +40,7 @@ Eligible families can try Nubo Plus once for 14 days. The Preview can start when
 
 You can also [track your own pumping sessions](/exclusive-pumping/) free{onDevice(pumpingQualifier)} when signed in. Those records are private to you. Log the amount your baby actually drank separately if you want the bottle on the shared timeline.
 
-{hasForecasts && <p><a href="/blog/product/why-nubo-does-not-predict-your-baby/">Nubo Sleep Forecasts</a>{onDevice(forecastsQualifier)} use your baby’s age and recent sleep patterns. {forecastOffer} {forecastAgeNote} You can look back at newborn sleep from the first log.</p>}
+{hasForecasts && <p><a href="/blog/product/why-nubo-does-not-predict-your-baby/">Nubo Sleep Forecasts</a>{onDevice(forecastsQualifier)} use your baby’s age and recent sleep patterns. {forecastOffer} You can look back at newborn sleep from the first log.</p>}
 
 ## When Plus makes a difference
 

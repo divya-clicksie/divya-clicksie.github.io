@@ -12,7 +12,7 @@ tags: ["Nubo Intelligence", "Nubo Noticed", "voice logging", "feeding patterns"]
 
 import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
 import Example from '../../components/editorial/Example.astro';
-import { forecastMinimumAge, forecastAgeNote, hasForecasts, forecastsQualifier, hasMondayNoticed, onDevice } from '../../data/productFacts';
+import { forecastMinimumAge, hasForecasts, forecastsQualifier, hasMondayNoticed, onDevice } from '../../data/productFacts';
 
 After a broken night, you open Nubo to check when your baby last ate. Beside the last feed in Quick Actions, you see that your family logged more milk by bottle per day this week. What changed?
 
@@ -46,7 +46,7 @@ Later that morning, Ella wakes at 9:55. Grandma stops the Sleep timer in Quick A
   <>
     <p>Nubo uses Ella’s age and recent sleep history to suggest when to wind down. Grandma checks the estimate before heading out.</p>
     <Example image="sleep-window">In Ella’s example, wind-down is around 11:45 a.m. That leaves about an hour and 50 minutes for the outing.</Example>
-    <p>Free <a href="/blog/product/why-nubo-does-not-predict-your-baby/">Sleep Forecasts</a>{onDevice(forecastsQualifier)} offer personalized nap and bedtime predictions for babies {forecastMinimumAge}. {forecastAgeNote}</p>
+    <p>Free <a href="/blog/product/why-nubo-does-not-predict-your-baby/">Sleep Forecasts</a>{onDevice(forecastsQualifier)} offer personalized nap and bedtime predictions for babies {forecastMinimumAge}.</p>
   </>
 ) : <p>Grandma can check <a href="/blog/product/why-nubo-does-not-predict-your-baby/">Ella’s sleep history</a> to see how long she stayed awake between naps on similar mornings.</p>}
 

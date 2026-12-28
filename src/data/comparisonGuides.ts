@@ -1,6 +1,6 @@
 import { privacyApps } from './privacyComparison';
 import { comparisons, country, sources, type Source } from './competitorFacts';
-import { available, forecastAgeNote, forecastMinimumAge, forecastOffer, forecastsQualifier, hasForecasts, onDevice, productFacts } from './productFacts';
+import { available, forecastOffer, forecastsQualifier, hasForecasts, onDevice, productFacts } from './productFacts';
 
 // These task-specific shortlists are independent of the hub's Rival matrix.
 // Store identities and unresolved questions are in docs/seo/comparison-guides-2026-12-24.md.
@@ -44,16 +44,14 @@ export const freeFeatures = {
   milk: 'Track freezer bags',
   sharing: 'People sharing for free',
   temporary: 'Timed sitter access',
-  offline: 'Log by hand offline',
   photo: 'Scan a paper log',
   naps: 'Nap predictions',
   reminders: 'Reminder from last feed',
   ads: 'Ads in the app',
-  history: 'Saved history',
   charts: 'Charts and statistics',
   insights: 'Personalized insights',
-  chat: 'AI chat about logs',
-  storage: 'Shared log storage',
+  chat: 'Conversational AI',
+  storage: 'Data storage',
   csv: 'CSV export',
   imports: 'Example CSV imports',
   widgets: 'Home Screen widgets',
@@ -73,16 +71,16 @@ export const freeApps: FreeApp[] = [
     name: 'Nubo', source: 'nuboFree',
     features: {
       daily: productFacts.logging.access, three: 'Free', four: 'Free', sharing: 'Unlimited', temporary: 'Free\nSet end time',
-      offline: productFacts.offline.access, voice: 'Free\nEnglish, offline', photo: productFacts.photoLogging.access,
-      naps: hasForecasts ? `Free\n${forecastMinimumAge}${onDevice(forecastsQualifier)}` : 'Not listed',
+      voice: 'Free\nEnglish, offline', photo: productFacts.photoLogging.access,
+      naps: hasForecasts ? productFacts.forecasts.access : 'Not listed',
       reminders: productFacts.autoReminders.access, milk: 'No inventory', ads: 'None',
-      history: 'Full log', charts: productFacts.charts.access, insights: 'Free Mondays\nPlus all week', chat: `${productFacts.askNubo.name} (beta)\nFree on device`,
+      charts: productFacts.charts.access, insights: 'Free (Mondays)\nPlus (anytime)', chat: `${productFacts.askNubo.name} (beta)\nFree on device`,
       storage: 'Caregivers’ phones', csv: productFacts.csvExport.access, imports: 'Nara, Huckleberry, Nubo',
       widgets: productFacts.widgets.access, watch: productFacts.watch.access,
       funding: 'Plus and the optional Remote',
     },
     references: {
-      nuboSharing: 'Sharing', nuboData: 'Privacy', nuboHistory: 'History', nuboBatch: 'Voice',
+      nuboSharing: 'Sharing', nuboData: 'Privacy', nuboBatch: 'Voice',
       nuboPhoto: 'Photo logging', nuboReminders: 'Reminders', nuboPrivacy: 'Milk tracking',
       nuboMonday: 'Insights', nuboAsk: 'Ask Nubo beta', nuboWatch: 'Apple Watch',
       nuboMigration: 'Imports', nuboExport: 'Export',
@@ -91,41 +89,41 @@ export const freeApps: FreeApp[] = [
   {
     name: 'Huckleberry', source: 'hprice',
     features: {
-      daily: 'Free', three: 'Limit unclear', four: 'Limit unclear', sharing: 'One shared login', temporary: 'Shared login',
-      offline: 'Free', voice: 'Plus', photo: 'Plus', naps: 'Plus', reminders: 'Free',
-      milk: 'Not verified', ads: 'No “Contains ads” label on Play', history: 'Logs retained', charts: 'Free', insights: 'Plus',
+      daily: 'Free', three: 'Limit unclear', four: 'Limit unclear', sharing: 'One shared login', temporary: 'None',
+      voice: 'Plus', photo: 'Plus', naps: 'Plus', reminders: 'Free',
+      milk: 'Not verified', ads: 'None', charts: 'Free', insights: 'Plus',
       chat: 'Berry\n(Premium)', storage: 'Servers', csv: 'Plan unclear', imports: 'Nara',
       widgets: 'Plus', watch: 'Plus',
       funding: 'Plus and Premium',
     },
     references: {
-      hshare: 'Sharing', hoffline: 'Offline', hcancel: 'History', hreminders: 'Reminders', hadj: 'Sleep prediction age',
+      hshare: 'Sharing', hreminders: 'Reminders',
       hreports: 'Charts', hai: 'Recent entries', hplay: 'Google Play', hphoto: 'Photos', hberry: 'Berry chat', himport: 'Import', hexport: 'Export', happ: 'US App Store',
     },
   },
   {
     name: 'Miara', source: 'miaraFree',
     features: {
-      daily: 'Free', three: 'Free', four: 'Free', sharing: 'Unlimited', temporary: 'Not verified', offline: 'Free',
+      daily: 'Free', three: 'Free', four: 'Free', sharing: 'Unlimited', temporary: 'Not verified',
       voice: 'Free\nBasic commands', photo: 'Not verified', naps: 'Free', reminders: 'Free\nUsual gap',
-      milk: 'No inventory', ads: 'None', history: 'Full archive', charts: 'Free', insights: 'Free\nCloud AI',
+      milk: 'No inventory', ads: 'None', charts: 'Free', insights: 'Free\nCloud AI',
       chat: 'Each caregiver connects their own AI', storage: 'Servers', csv: 'Free', imports: 'Nara, Huckleberry',
       widgets: 'Free', watch: 'Free',
       funding: 'Self-funded',
     },
     references: {
       miaraPumping: 'Pumping', miaraSiri: 'Siri', miaraVoice: 'Voice', miaraSleep: 'Sleep predictions', miaraAssistants: 'AI connections', miaraPrivacy: 'Privacy',
-      miaraSharing: 'Sharing', miaraSupport: 'Invite codes', miaraFunding: 'Funding', miaraLog: 'History and files',
+      miaraSharing: 'Sharing', miaraSupport: 'Invite codes', miaraFunding: 'Funding',
     },
   },
   {
     name: comparisons.nighp.name, source: 'bplay',
     features: {
       daily: 'Free with ads', three: 'Free\nSync group', four: 'Free\nSync group', sharing: '4 devices tested',
-      temporary: 'Not verified', offline: 'Not verified', voice: 'Paid Siri Shortcuts\nQuick Log plan unclear', photo: 'Not verified',
+      temporary: 'None', voice: 'Paid Siri Shortcuts\nQuick Log plan unclear', photo: 'Not verified',
       naps: 'Plus', reminders: 'Reset unclear', milk: 'Not verified', ads: 'Yes on Free',
-      history: 'Daily log', charts: 'Free', insights: 'Not verified', chat: 'Not verified', storage: 'Servers',
-      csv: 'Not verified', imports: 'Not verified', widgets: 'iOS\nPlan unclear', watch: 'Paid upgrade',
+      charts: 'Free', insights: 'Not verified', chat: 'Not verified', storage: 'Servers',
+      csv: 'Free', imports: 'Not verified', widgets: 'iOS\nPlan unclear', watch: 'Paid upgrade',
       funding: 'Ads, Plus and Group Plus',
     },
     references: {
@@ -135,24 +133,24 @@ export const freeApps: FreeApp[] = [
   {
     name: 'Robin Baby', source: 'robinPlans',
     features: {
-      daily: 'Free', three: 'Free', four: 'Premium', sharing: '3 people total', temporary: 'Manual removal', offline: 'Plan unclear',
+      daily: 'Free', three: 'Free', four: 'Premium', sharing: '3 people total', temporary: 'Manual removal',
       voice: 'Premium', photo: 'Premium', naps: 'Premium', reminders: 'Free', milk: 'Free',
-      ads: 'None', history: 'Full log', charts: 'Free\nLast 14 days', insights: 'Free\nNap changes', chat: 'Ask Robin\n(Premium)',
+      ads: 'None', charts: 'Free\nLast 14 days', insights: 'Free\nNap changes', chat: 'Ask Robin\n(Premium)',
       storage: 'Servers', csv: 'Free', imports: 'Nara, Huckleberry, Baby Tracker',
       widgets: 'Premium', watch: 'Premium',
       funding: 'Premium',
     },
     references: {
       robinFree: 'Free plan and milk storage', robinPrivacy: 'Privacy', robinSupport: 'Access',
-      robinUpdates: 'Offline and reminders', robinHome: 'Earlier accounts',
+      robinUpdates: 'Offline and reminders',
     },
   },
   {
     name: 'Pebbi', source: 'pebbiPlans',
     features: {
       daily: 'Free', three: 'Premium', four: 'Premium', sharing: '2 people total', temporary: 'Free for two\nSet end date',
-      offline: 'Free', voice: 'Not verified', photo: 'Not verified', naps: 'Premium', reminders: 'Free',
-      milk: 'Not verified', ads: 'None', history: 'Full log', charts: 'Free', insights: 'Free\nOn device',
+      voice: 'Not verified', photo: 'Not verified', naps: 'Premium', reminders: 'Free',
+      milk: 'Not verified', ads: 'None', charts: 'Free', insights: 'Free\nOn device',
       chat: 'Not verified', storage: 'Servers', csv: 'Free', imports: 'Nara, Pebbi',
       widgets: 'Planned', watch: 'Planned',
       funding: 'Premium',
@@ -182,7 +180,7 @@ export const guideTables: Record<Exclude<GuideTopic, 'free' | 'privacy'>, { ques
   sleep: {
     question: 'When can I get a free nap prediction?',
     rows: [
-      ...(hasForecasts ? [{ app: `Nubo${onDevice(forecastsQualifier)}`, facts: [finding('nuboForecasts', 'product', `${forecastOffer} ${forecastAgeNote}`)] }] : []),
+      ...(hasForecasts ? [{ app: `Nubo${onDevice(forecastsQualifier)}`, facts: [finding('nuboForecasts', 'product', forecastOffer)] }] : []),
       { app: 'Sofi', facts: [finding('sofiSleep', 'product', 'Free from two months. Set a usual morning start and bedtime, then record naps.', 'We couldn’t verify a minimum number of naps or an age adjustment for early births.')] },
       { app: 'Miara', facts: [finding('miaraSleep', 'product', 'Free with at least three finished days and four examples of that nap in the last ten days. A bedtime window needs four bedtimes.', 'We couldn’t verify a minimum age or adjustment for early births.')] },
     ],
@@ -218,7 +216,7 @@ export const guideTables: Record<Exclude<GuideTopic, 'free' | 'privacy'>, { ques
 // Sources used by the article outside its comparison table.
 const articleSources: Record<Exclude<GuideTopic, 'free' | 'privacy'>, Source[]> = {
   shared: ['hshareTimer'],
-  sleep: ['robinFree', 'robinHome', 'hfree', 'hprice', 'hadj', 'hoffline'],
+  sleep: ['robinPlans', 'hprice'],
   voice: ['miaraAssistants', 'robinFree', 'robinPlans', 'robinSupport', 'robinPrivacy', 'hphoto'],
 };
 

@@ -69,8 +69,8 @@ test('the picker filters and restores all three tables together', () => {
 
 test('free guide leads with logging, then sharing, privacy, insights and device support', () => {
   assert.deepEqual(Object.keys(freeFeatures), [
-    'daily', 'three', 'four', 'voice', 'milk', 'sharing', 'temporary', 'offline', 'photo', 'naps', 'reminders',
-    'ads', 'history', 'charts', 'insights', 'chat', 'storage', 'csv', 'imports', 'widgets', 'watch', 'funding',
+    'daily', 'three', 'four', 'voice', 'milk', 'sharing', 'temporary', 'photo', 'naps', 'reminders',
+    'ads', 'charts', 'insights', 'chat', 'storage', 'csv', 'imports', 'widgets', 'watch', 'funding',
   ]);
 });
 
@@ -106,24 +106,23 @@ test('free guide distinguishes shared logins from caregiver headcounts', () => {
 test('temporary caregiver access distinguishes invite expiry', () => {
   assert.equal(freeFeatures.temporary, 'Timed sitter access');
   assert.deepEqual(Object.fromEntries(freeApps.map(({ name, features }) => [name, features.temporary])), {
-    Nubo: 'Free\nSet end time', Huckleberry: 'Shared login', Miara: 'Not verified',
-    'Robin Baby': 'Manual removal', Pebbi: 'Free for two\nSet end date', 'Baby Tracker by NIGHP': 'Not verified',
+    Nubo: 'Free\nSet end time', Huckleberry: 'None', Miara: 'Not verified',
+    'Robin Baby': 'Manual removal', Pebbi: 'Free for two\nSet end date', 'Baby Tracker by NIGHP': 'None',
   });
 });
 
-test('free guide compares shared records independently of offline logging', () => {
-  assert.equal(freeFeatures.storage, 'Shared log storage');
+test('free guide shows data storage and plan access', () => {
+  assert.equal(freeFeatures.storage, 'Data storage');
   const byApp = Object.fromEntries(freeApps.map(({ name, features }) => [name, features]));
   assert.equal(byApp.Nubo.storage, 'Caregivers’ phones');
   for (const app of ['Huckleberry', 'Miara', 'Robin Baby', 'Pebbi', 'Baby Tracker by NIGHP']) {
     assert.equal(byApp[app].storage, 'Servers', app);
   }
-  assert.equal(byApp.Huckleberry.offline, 'Free');
   assert.equal(byApp.Huckleberry.voice, 'Plus');
-  assert.equal(byApp.Nubo.offline, 'Free');
+  assert.equal(byApp.Nubo.naps, 'Free');
   assert.equal(byApp.Nubo.csv, 'Free');
   assert.equal(byApp.Huckleberry.csv, 'Plan unclear');
-  assert.equal(byApp['Robin Baby'].history, 'Full log');
+  assert.equal(byApp['Baby Tracker by NIGHP'].csv, 'Free');
   assert.equal(byApp['Robin Baby'].milk, 'Free');
   assert.equal(byApp.Nubo.milk, 'No inventory');
 });
@@ -143,11 +142,11 @@ test('free guide distinguishes AI voice logging and chat from optional insights'
   assert.equal(app('Nubo').features.voice, 'Free\nEnglish, offline');
   assert.equal(app('Miara').features.voice, 'Free\nBasic commands');
   assert.equal(app('Miara').features.insights, 'Free\nCloud AI');
-  assert.equal(freeFeatures.chat, 'AI chat about logs');
+  assert.equal(freeFeatures.chat, 'Conversational AI');
   assert.equal(freeFeatures.imports, 'Example CSV imports');
   assert.equal(freeFeatures.insights, 'Personalized insights');
   for (const { features } of freeApps) assert.match(features.charts, /^Free/);
-  assert.equal(app('Nubo').features.insights, 'Free Mondays\nPlus all week');
+  assert.equal(app('Nubo').features.insights, 'Free (Mondays)\nPlus (anytime)');
   assert.equal(app('Huckleberry').features.insights, 'Plus');
   assert.equal(app('Robin Baby').features.charts, 'Free\nLast 14 days');
   assert.equal(app('Pebbi').features.insights, 'Free\nOn device');
@@ -158,9 +157,7 @@ test('free guide distinguishes AI voice logging and chat from optional insights'
   }
 });
 
-test('NIGHP distinguishes listed widgets from unverified offline logging in both tables', () => {
-  const nighp = freeApps.find(({ name }) => name === 'Baby Tracker by NIGHP').features;
-  assert.equal(nighp.offline, 'Not verified');
+test('comparison hub distinguishes NIGHP widgets from unverified offline logging', () => {
   assert.equal(rows.find(row => row.label === 'Offline logging').plans.nighp, 'unknown');
   assert.equal(rows.find(row => row.label === 'Home Screen widgets').plans.nighp, 'listed');
 });
@@ -177,6 +174,7 @@ test('voice guide gives the entry plan for in-app logging, Siri and Alexa', () =
 test('free guide distinguishes ad-supported tracking, optional upgrades and self-funding', () => {
   const byApp = Object.fromEntries(freeApps.map(({ name, features }) => [name, features]));
   assert.match(byApp.Nubo.funding, /Plus.*Remote/);
+  assert.equal(byApp.Huckleberry.ads, 'None');
   assert.equal(byApp.Miara.funding, 'Self-funded');
   assert.equal(byApp['Baby Tracker by NIGHP'].ads, 'Yes on Free');
   assert.equal(byApp['Baby Tracker by NIGHP'].funding, 'Ads, Plus and Group Plus');

@@ -1,6 +1,6 @@
 import type { CollectionEntry } from 'astro:content';
 import type { EditorialArt } from './editorialMedia';
-import { forecastAgeNote, forecastMinimumAge, forecastsQualifier, hasForecasts, onDevice, pumpingQualifier } from './productFacts';
+import { forecastMinimumAge, forecastsQualifier, hasForecasts, onDevice, pumpingQualifier } from './productFacts';
 
 export type Post = CollectionEntry<'blog'>;
 export type Guide = CollectionEntry<'guides'>;
@@ -142,7 +142,7 @@ export function postData(post: Post): Post['data'] {
     return {
       ...post.data,
       description: 'Compare free nap predictions in Nubo, Sofi and Miara. See when forecasts start and when Robin Baby and Huckleberry charge for sleep planning.',
-      excerpt: `Nubo offers free nap and wind-down estimates ${forecastsQualifier || 'on iPhone and Android'} for babies ${forecastMinimumAge}. ${forecastAgeNote}`,
+      excerpt: `Nubo offers free nap and wind-down estimates ${forecastsQualifier || 'on iPhone and Android'} for babies ${forecastMinimumAge}.`,
     };
   }
   if (!hasForecasts || post.slug !== 'why-nubo-does-not-predict-your-baby') return post.data;

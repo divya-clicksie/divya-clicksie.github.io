@@ -14,13 +14,13 @@ tags: ["free baby sleep tracker apps", "nap predictions", "wake windows", "Sweet
 import Example from '../../components/editorial/Example.astro';
 import GuideTable from '../../components/editorial/GuideTable.astro';
 import Source from '../../components/ComparisonLink.astro';
-import { forecastOffer, forecastAgeNote, hasForecasts, forecastsQualifier, onDevice } from '../../data/productFacts';
+import { forecastAccuracy, forecastOffer, hasForecasts, forecastsQualifier, hasHuckleberryImport, huckleberryQualifier, onDevice } from '../../data/productFacts';
 
 “If we go for a walk, when should we be home to start the nap routine?”
 
-{hasForecasts && <p><strong><a href="/app/#sleep-forecasts">Nubo Sleep Forecasts</a>{onDevice(forecastsQualifier)} show when to start winding down.</strong> {forecastOffer} {forecastAgeNote}</p>}
+{hasForecasts && <p><strong><a href="/app/#sleep-forecasts">Nubo Sleep Forecasts</a>{onDevice(forecastsQualifier)} show when to start winding down.</strong> {forecastOffer}</p>}
 
-We make Nubo Baby Tracker at Clicksie. We checked US plans for iPhone and Android to see which free baby sleep tracker apps still predict naps after a trial. We didn’t test prediction accuracy.
+We make Nubo Baby Tracker at Clicksie. We checked US plans for iPhone and Android to see which free baby sleep tracker apps still predict naps after a trial. We didn’t test the apps side by side.
 
 For a two-month-old born at term, we’d choose <Source source="sofiSleep">Sofi</Source>. Its free predictions start at two months, and both parents can see the same estimate.
 
@@ -30,38 +30,27 @@ For a two-month-old born at term, we’d choose <Source source="sofiSleep">Sofi<
 
 ### Does Robin Baby predict naps for free?
 
-**For new families, only during the seven-day trial.** After that, <Source source="robinFree">Robin Baby keeps sleep timers free</Source> and charges for predictions and the full-day schedule. If your family <Source source="robinHome">signed up before August 20, 2026</Source>, you keep free predictions. Check your account before switching.
+**Nap predictions are free during the seven-day trial.** After that, they require <Source source="robinPlans">Robin Baby Premium</Source>.
 
-If you also use the microphone to catch up on missed naps, [compare voice logging after the trial](/blog/tracking/baby-tracker-apps-with-voice-logging/).
-
-## Which free sleep tracker fits a six-month-old?
+## Which free sleep tracker should I choose?
 
 {hasForecasts && <>
   <p>Imagine your six-month-old woke at 9:55 a.m. <a href="/blog/product/why-nubo-does-not-predict-your-baby/">Nubo’s forecast</a>{onDevice(forecastsQualifier)} suggests winding down at <strong>11:45 a.m.</strong> for a nap around <strong>11:55 a.m.</strong> If the walk home takes 15 minutes, you could turn back at 11:30 and be home for the start of the routine.</p>
   <Example image="sleep-window">A fictional Nubo forecast. The earlier time gives you a chance to get home and find the sleep sack.</Example>
 </>}
 
-If you’d like an alert before a wake window ends, try <Source source="sofiSleep">Sofi’s free nap reminders</Source>. Choose <Source source="miaraSleep">Miara</Source> if you prefer a range based on previous naps.
+If you’d like an alert before a wake window ends, try <Source source="sofiSleep">Sofi’s free nap reminders</Source>. Choose <Source source="miaraSleep">Miara</Source> if you prefer a range based on previous naps and have enough example days in the recent history that match the current scenario.
 
-**Why might only the first nap have a prediction?** Imagine four complete days in Miara with four morning naps and just two afternoon naps recorded. That’s six naps altogether, but only the morning nap reaches the four examples Miara needs. A missing entry tells you nothing about whether your baby slept.
+## Is one app more accurate than the others?
 
-Until it has enough examples, <Source source="miaraSleep">Miara labels typical wake windows by age</Source> through 12 months.
+We didn’t find enough comparable data to rank these apps by accuracy.
 
-## What can I tell my partner right now?
-
-Suppose the log says **9:10 to 9:50 a.m.** At 10:20 a.m., you can answer two questions, even with a newborn.
-
-- **How long was the nap?** The recorded start and end give you 40 minutes.
-- **How long has she been up?** It’s been 30 minutes since that recorded wake-up. If someone stopped the timer late, correct the end time first.
-
-A reminder you set to head home is your own plan. A nap prediction is an estimate. Neither changes the recorded wake time.
-
-{hasForecasts && <p>In Nubo, stop the sleep timer on your phone when your baby wakes. You can <a href="/blog/product/why-nubo-does-not-predict-your-baby/#when-a-sleep-forecast-can-appear">pause forecasts for the day</a> on your phone and still record naps.</p>}
+{hasForecasts && <p>{forecastAccuracy}</p>}
 
 ## Should I keep Huckleberry?
 
-If all you want is the last wake-up, keep the <Source source="hfree">free sleep timer</Source>. For a full-day schedule, <Source source="hprice">Huckleberry Plus and Premium</Source> include Schedule Creator and SweetSpot. SweetSpot starts at <Source source="hadj">two calendar months adjusted age</Source>. Offline, it <Source source="hoffline">falls back to default predictions</Source>. Premium adds an expert-designed sleep plan.
+**On Huckleberry’s free plan?** Try [Nubo](/app/) to log naps by voice for free. {hasHuckleberryImport && <>You can <a href="/blog/tracking/free-huckleberry-alternative/#import-from-huckleberry">import your Huckleberry logs</a>{onDevice(huckleberryQualifier)} so you don’t have to start over.</>}
 
-If you only need a nap estimate, try a free option first.
+{hasForecasts && <p><strong>Rely on SweetSpot?</strong> Try <a href="/app/#sleep-forecasts">Nubo Sleep Forecasts</a>{onDevice(forecastsQualifier)} for free. You’ll see when to start winding down and when your baby might fall asleep.</p>}
 
-{hasForecasts && <p>If you mainly want to know when to head home, try <a href="/app/#sleep-forecasts">Nubo’s free forecasts</a>{onDevice(forecastsQualifier)}. Check a familiar nap before <a href="/blog/tracking/free-huckleberry-alternative/#import-from-huckleberry">moving your Huckleberry history</a>.</p>}
+**Use Schedule Creator or need help from sleep experts?** Keep Huckleberry. <Source source="hprice">Plus and Premium</Source> both include Schedule Creator. Premium also includes a personalized sleep plan from Huckleberry’s experts.

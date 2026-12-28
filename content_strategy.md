@@ -41,7 +41,7 @@ Nubo’s design philosophy is to give tired parents a second memory. Before publ
 
 Use the server-rendered availability and platform helpers in the article, its navigation and its examples. Keep titles, descriptions, social previews, tags, schema, links, image captions and listing excerpts consistent with what is visible in a given build. The historical sleep slug is intentional. Its title and summary follow [editorial.ts](src/data/editorial.ts).
 
-- **Sleep Forecasts** offer free personalized nap and bedtime predictions from 3 months of age, based on the child’s age and recent sleep patterns. For babies born early, forecasts start three months after the due date. Follow the [Sleep Forecasts copy rule](AGENTS.md#copy-rules). Keep setup instructions about stopping the timer in the setup guide. Keep the newborn guide focused on sleep history.
+- **Sleep Forecasts** use the child’s age and recent sleep patterns. Follow the [Sleep Forecasts copy rule](AGENTS.md#copy-rules) and use “Free nap and bedtime predictions for babies 3 months and older.” Explain the due-date adjustment for babies born early only in the “Who can use Sleep Forecasts?” section of the [Sleep Forecasts article](src/content/blog/why-nubo-does-not-predict-your-baby.mdx). Omit it from all other pages, comparison tables, excerpts, metadata, feeds and generated summaries. Keep setup instructions about stopping the timer in the setup guide. Keep the newborn guide focused on sleep history.
 - **Nursing details** can be hidden for individual caregivers where supported. Explain what a person sees for nursing logged by others. Total time remains visible. Display settings do not determine whether underlying records sync.
 - **Shared Plus** depends on a verified, account-linked active subscription, caregiver approval for that baby and synchronization. Billing remains with the buyer. Existing subscriptions do not cancel automatically. Avoid treating a Remote window or Preview as transferable.
 - **Nubo Imprints** needs the platform gate for every reference and link. A sample is for viewing. Personal artwork needs qualifying logs and a completed period. The original PNG for the latest eligible period is free. Personalization, custom dates, parent-written designs and PDF export require Plus. Use fictional examples and remind people to review names, dates and totals before sharing.
@@ -1715,6 +1715,8 @@ These are natural minis (500-700 words). Interleave between full posts for publi
 [2026-12-27] REVISED LOCALLY. Clarified in A08 that each caregiver who wants to ask about the log connects their own [AI assistant](https://getmiara.com/assistants). [Sharing the Miara log](https://getmiara.com/shared-baby-tracker) works without an assistant.
 
 [2026-12-27] REVISED LOCALLY. Separated charts from personalized insights and chat from quick lookups. Updated voice and privacy tables to show plan names, added the missing guide citations and improved keyboard navigation in the [free comparison](src/components/editorial/FreePlanMatrix.astro). Added checks for the six guides, the homepage link and app selection across the three table sections. See the [comparison review](docs/seo/comparison-guides-2026-12-24.md#december-27-free-guide-review). No deployment.
+
+[2026-12-27] REVISED LOCALLY. The [Sleep Forecasts copy rule](AGENTS.md#copy-rules) now limits the due-date adjustment to the [Sleep Forecasts article](src/content/blog/why-nubo-does-not-predict-your-baby.mdx). This supersedes the December 24 guidance on where to include that adjustment.
 
 ---
 

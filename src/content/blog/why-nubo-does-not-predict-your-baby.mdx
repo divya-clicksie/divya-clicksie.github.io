@@ -2,7 +2,7 @@
 title: "How to read your baby’s sleep history in Nubo"
 description: "See when the last nap ended, work out time awake between naps and read a day with missing entries in Nubo’s free baby sleep tracker."
 datePublished: "2026-06-14"
-dateModified: "2026-12-26"
+dateModified: "2026-12-27"
 author: "Nubo Team"
 category: "product"
 primaryKeyword: "baby sleep tracker"
@@ -12,7 +12,7 @@ tags: ["baby sleep tracker", "sleep history", "wake windows"]
 
 import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
 import SleepRhythm from '../../components/SleepRhythm.astro';
-import { forecastOffer, forecastAgeNote, onDevice, hasForecasts, forecastsQualifier, hasImprints, imprintsQualifier } from '../../data/productFacts';
+import { forecastAccuracy, forecastOffer, forecastAgeNote, onDevice, hasForecasts, forecastsQualifier, hasImprints, imprintsQualifier } from '../../data/productFacts';
 import Example from '../../components/editorial/Example.astro';
 
 {hasForecasts && (
@@ -20,6 +20,9 @@ import Example from '../../components/editorial/Example.astro';
     <p>After a broken night, it’s easy to lose track of how long your baby’s been awake. In Nubo’s baby sleep tracker, Sleep Forecasts{onDevice(forecastsQualifier)} show two times together. One estimates when your baby might fall asleep. The wind-down prompt suggests when to start getting ready.</p>
     <p>Say your six-month-old woke at 9:55 a.m. Based on your baby’s age and recent sleep patterns, Nubo might show “Sleep likely around 11:55 AM” and “Wind down around 11:45 AM” on the same card.</p>
     <Example image="sleep-window">The earlier time gives you a chance to draw the curtains and find the sleep sack.</Example>
+    <h2 id="how-accurate-are-nubo-sleep-forecasts">How accurate are Nubo Sleep Forecasts?</h2>
+    <p>{forecastAccuracy}</p>
+    <p>If your baby woke at 9:55 a.m. and you stopped the timer at 10:10 a.m., you can edit the nap to end at 9:55 a.m.</p>
     <h2 id="what-if-my-baby-falls-asleep-early">What if my baby falls asleep early?</h2>
     <p>Babies don’t run on a schedule. If your baby falls asleep at 11:30 a.m., log the nap as usual. Nubo clears the old forecast. If you log an extra nap later, Nubo can use that nap and the new wake-up time to estimate the next sleep. You don’t need to adjust anything yourself.</p>
     <p>After the last nap of the day, the forecast may suggest an evening sleep time. You can use it to get the bath, pajamas and bedtime routine ready. Your baby’s recent sleep history and last wake-up help Nubo estimate that time, just as they do for a daytime nap.</p>

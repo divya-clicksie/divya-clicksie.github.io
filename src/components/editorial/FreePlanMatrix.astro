@@ -3,7 +3,6 @@ import GuideMatrix from './GuideMatrix.astro';
 import ComparisonLink from '../ComparisonLink.astro';
 import { freeApps, freeFeatures, reviewed } from '../../data/comparisonGuides';
 import type { Source } from '../../data/competitorFacts';
-import { forecastAgeNote, hasForecasts } from '../../data/productFacts';
 
 const features = Object.keys(freeFeatures) as (keyof typeof freeFeatures)[];
 const daily = features.indexOf('sharing');
@@ -54,7 +53,6 @@ const checked = new Date(reviewed).toLocaleDateString('en-US', { dateStyle: 'lon
   </div>
 </div>
 <div id="plan-notes">
-  {hasForecasts && <p><strong>Nubo Sleep Forecasts.</strong> {forecastAgeNote}</p>}
   <p><a href="/privacy/#sharing">Nubo keeps shared history on caregivers’ phones</a>. Servers hold encrypted updates temporarily for delivery. <a href="/privacy/#backup-status">Personal backups</a> go to iCloud or Google Drive.</p>
   <p><ComparisonLink source="bapp">Quick Log in Baby Tracker by NIGHP</ComparisonLink> uses Siri on iOS 26 with Apple Intelligence.</p>
   <details>

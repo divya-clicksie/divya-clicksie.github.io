@@ -56,7 +56,6 @@ const checkDate = new Date(reviewed).toLocaleDateString('en-US', { dateStyle: 'l
     </table>
   </div>
   {pair && <div class="pair-notes">
-    {decisions.some(row => row.id === 'timing') && <p>For babies born early, Nubo forecasts start three months after the due date.</p>}
     {pair === 'nighp' && <p><ComparisonLink source="bapp">Siri Quick Log</ComparisonLink> needs iOS 26 with Apple Intelligence enabled.</p>}
     <p>US plans and guides for iPhone and Android checked on <time datetime={reviewed}>{checkDate}</time>. We didn’t test transfers between apps.</p>
   </div>}

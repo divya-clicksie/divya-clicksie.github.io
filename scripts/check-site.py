@@ -536,7 +536,16 @@ def check(root, imprints, indexnow_manifest=None):
         age = "3 months and older"
         for route in ("/app/", "/faq/", "/compare/", "/pricing/", "/press/"):
             expect(age in main_text(route), route, "missing forecast starting age")
-        expect(age in forecast and "three months after the due date" in forecast, "/llms.txt", "missing forecast starting age or preterm qualification")
+        expect(age in forecast, "/llms.txt", "missing forecast starting age")
+        sleep_guide = "/blog/product/why-nubo-does-not-predict-your-baby/"
+        due_date_note = "forecasts start three months after the due date"
+        expect(due_date_note in main_text(sleep_guide), sleep_guide, "missing forecast due-date note")
+        for name, file in files.items():
+            if name == sleep_guide.lstrip("/") + "index.html":
+                continue
+            if name.endswith(".html") or name in ("feed.xml", "llms.txt", "llms-full.txt"):
+                expect(due_date_note not in file.read_text(encoding="utf-8"), name,
+                       "forecast due-date note belongs only in the Sleep Forecasts guide")
 
     for anchor in ("voice", "family-sharing", "private-pumping", "csv-export", "watch", "sleep-forecasts"):
         plans, _ = feature_entries.get(anchor, ([], []))
