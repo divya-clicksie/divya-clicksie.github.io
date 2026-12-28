@@ -19,7 +19,7 @@ const entries = directory.flatMap(topic => topic.entries.map(entry => ({
   id: entry.id,
   match: featureMatcher(entry.title, entry.aliases ?? '', topic.title,
     [entry.tagline, entry.intro, ...entry.benefits.flat(),
-      ...(entry.questions ?? []).flatMap(({ question, answer }) => [question, answer])].join(' ')),
+      ...(entry.questions ?? [])].join(' ')),
 })));
 
 function find(query) {

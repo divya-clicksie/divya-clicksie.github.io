@@ -9,7 +9,7 @@ interface Entry {
   description?: string;
   intro?: string;
   tagline?: string;
-  questions?: { question: string; answer?: string }[];
+  questions?: string[];
   // A feature can have different benefits in Free and Plus, or its benefits can have separate entries.
   split?: Partial<Record<'Free' | 'Plus', string>>;
   link?: [string, string];
@@ -541,20 +541,14 @@ export const directory = [
     id: 'upcoming', title: 'Beta & upcoming', thumbnail: '/images/editorial/voice-mic-224.webp',
     entries: [
       ...currentEntries([{
-        key: 'askNubo', id: 'ask-nubo',
+        key: 'askNubo', id: 'ask-nubo', title: 'Meet Ask Nubo',
         tagline: `Your private AI baby assistant · ${productFacts.askNubo.caveat}`,
-        aliases: 'conversational AI baby tracker ask questions chat baby history on-device offline comparisons averages totals',
-        intro: 'Ask about your baby’s sleep, feeds, growth or daily routines in your own words. Nubo compares the entries you’ve logged and does the math for you.',
+        aliases: 'conversational AI baby tracker ask questions chat baby history on-device offline comparisons averages totals formula mixed bottles',
+        description: 'Ask about your baby’s sleep, feeds or growth in your own words and get an answer in a fraction of a second. Every answer is backed by data from your baby’s logs and comes with easy-to-read visuals.',
         questions: [
-          {
-            question: 'Has she slept more so far today than she had by this time yesterday?',
-            answer: 'Yes, 1 hr 12 min more. You logged 6 hr 35 min of sleep so far today and 5 hr 23 min by this time yesterday.',
-          },
-          { question: 'How much formula has she had in the last 24 hours? Count the mixed bottles too.' },
-          { question: 'When she wakes up, how long does it take her to fall back asleep on average?' },
-          { question: 'How long have I nursed on the left side over the past week?' },
-          { question: 'How much has her weight changed since a week ago?' },
-          { question: 'How much time has she spent outside in the last seven days?' },
+          'How is her sleep evolving?',
+          'Does she sleep longer on nights when we give her a bath?',
+          'When she wakes up, how long does it take her to fall back asleep on average?',
         ],
         link: ['How Nubo protects your privacy', '/privacy/#ask-nubo'],
       }]),
