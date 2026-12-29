@@ -1,0 +1,261 @@
+---
+import LiveActivities from '../LiveActivities.astro';
+
+// The clock moves between snapshots of the same afternoon. These are example
+// viewing times, independent of how long an update takes to arrive.
+const steps = [
+  {
+    source: 'Grandma’s phone', event: 'Bottle', image: '/images/night-shift/quick-640.webp',
+    minute: 12, viewed: 16, kind: 'feed', label: 'Ella’s last feed', detail: 'Formula at 4:12 PM',
+    line: 'Grandma logs a bottle. At 4:16, you see Ella ate four minutes ago.',
+  },
+  {
+    source: 'Alexa', event: 'Diaper', image: '/images/remote/echo-480.webp',
+    minute: 28, viewed: 31, kind: 'diaper', label: 'Ella’s last diaper', detail: 'Wet at 4:28 PM',
+    line: 'Grandma logs a wet diaper with Alexa. At 4:31, you see it below the bottle.',
+  },
+  {
+    source: 'Nubo Remote', event: 'Sleep', image: '/images/remote/remote-front-320.webp',
+    minute: 41, viewed: 49, kind: 'sleep', label: 'Ella is sleeping', detail: 'Since 4:41 PM',
+    line: 'Your partner presses Sleep. At 4:49, the nap timer shows eight minutes.',
+  },
+];
+const elapsed = (step: typeof steps[number], viewed: number) =>
+  step.kind === 'sleep' ? `Asleep for ${viewed - step.minute}m` : `${viewed - step.minute}m ago`;
+const activities = steps.map(step => ({ ...step, value: elapsed(step, steps.at(-1)!.viewed) }));
+---
+
+<figure id="demo-live-glance" aria-label="Live Glance example">
+  <div class="stage">
+    <div class="story">
+      <div class="top">
+        <strong>Ella’s afternoon</strong>
+        <button class="play" type="button" hidden>
+          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="currentColor">
+            <path class="start" d="M3 1 15 8 3 15Z" />
+            <path class="pause" d="M2 2h4v12H2zm8 0h4v12h-4z" />
+          </svg>
+          <span>Play</span>
+        </button>
+      </div>
+      <div class="lines" role="status" aria-atomic="true">
+        <p>At 4:49, your locked iPhone shows what Grandma and your partner logged.</p>
+        {steps.map(({ line }) => <p hidden>{line}</p>)}
+      </div>
+      <div class="sources" role="group" aria-label="Choose a care update">
+        {steps.map(({ source, event, image, minute, viewed, kind }, index) => (
+          <button type="button" disabled class={kind} data-viewed={viewed}
+            data-values={steps.slice(0, index + 1).map(step => elapsed(step, viewed)).join('|')}>
+            <img src={image} loading="lazy" alt="" width="60" height="60" />
+            <span><strong>{source}</strong><small>{event} · 4:{minute}</small></span>
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="phone">
+      <svg class="lock" viewBox="0 0 20 24" width="16" height="19" fill="currentColor" aria-hidden="true">
+        <rect x="2" y="10" width="16" height="13" rx="3"/>
+        <path d="M5 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" stroke-width="2.5" fill="none"/>
+      </svg>
+      <LiveActivities {activities} />
+    </div>
+  </div>
+  <figcaption>Live Glance example with Nubo Plus. The clock shows when you check your iPhone. Updates may be delayed.</figcaption>
+</figure>
+
+<script>
+  const demo = document.querySelector<HTMLElement>('#demo-live-glance')!;
+  const play = demo.querySelector<HTMLButtonElement>('.play')!;
+  const sources = demo.querySelectorAll<HTMLButtonElement>('.sources button');
+  const lines = demo.querySelectorAll<HTMLElement>('.lines p');
+  const clock = demo.querySelector('time')!;
+  const cards = demo.querySelectorAll<HTMLElement>('.phone li');
+  let current = -1;
+  let timer: number | undefined;
+
+  function show(index: number) {
+    current = index;
+    const { viewed, values } = sources[index].dataset;
+    const readings = values!.split('|');
+    sources.forEach((source, i) => source.setAttribute('aria-pressed', String(i === index)));
+    lines.forEach((line, i) => { line.hidden = i !== index + 1; });
+    clock.dateTime = `16:${viewed}`;
+    clock.textContent = `4:${viewed}`;
+    cards.forEach((card, i) => {
+      card.hidden = i > index;
+      if (!card.hidden) card.querySelector('b')!.textContent = readings[i];
+      card.classList.toggle('latest', i === index);
+    });
+  }
+
+  function pause() {
+    window.clearTimeout(timer);
+    timer = undefined;
+    play.classList.remove('playing');
+    play.querySelector('span')!.textContent = current === sources.length - 1 ? 'Replay' : 'Resume';
+  }
+
+  function advance() {
+    show((current + 1) % sources.length);
+    if (current === sources.length - 1) return pause();
+    play.classList.add('playing');
+    play.querySelector('span')!.textContent = 'Pause';
+    timer = window.setTimeout(advance, 6500);
+  }
+
+  sources.forEach((source, i) => {
+    source.disabled = false;
+    source.setAttribute('aria-pressed', 'false');
+    source.addEventListener('click', () => { show(i); pause(); });
+  });
+  play.hidden = false;
+  play.addEventListener('click', () => timer === undefined ? advance() : pause());
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && timer !== undefined) pause();
+  });
+</script>
+
+<style>
+  figure {
+    container-type: inline-size;
+    margin-block: 1.5rem 2rem;
+  }
+  .stage {
+    display: grid;
+    align-items: center;
+    background: linear-gradient(155deg, var(--color-canvas), #fae5cf);
+    border-radius: var(--radius-2xl);
+    padding: clamp(.75rem, 4cqw, 1.5rem);
+    line-height: 1.4;
+  }
+  .top, .play:not([hidden]), .sources button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .top strong { font: 700 clamp(1.15rem, 5.6cqw, 1.4rem)/1.15 var(--font-display); letter-spacing: -.03em; }
+  .play {
+    gap: .3rem;
+    border: none;
+    border-radius: 2rem;
+    background: var(--color-brand-dark);
+    color: white;
+    font-size: .875rem;
+    font-weight: 650;
+    padding: .625rem .85rem;
+    min-height: 2.75rem;
+  }
+  .playing .start, .play:not(.playing) .pause { display: none; }
+  .lines {
+    display: grid;
+    margin: .625rem 0 .875rem;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  .lines p { grid-area: 1 / 1; }
+  /* Reserve space for the longest reading so the controls stay put. */
+  .lines p[hidden] { display: block; visibility: hidden; }
+  .sources {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .375rem;
+    margin-bottom: 2rem;
+  }
+  .sources button {
+    --wire: #947f6d;
+    flex-direction: column;
+    justify-content: start;
+    gap: .375rem;
+    position: relative;
+    padding: .5rem .125rem;
+    background: #fffcf7;
+    border-radius: .875rem;
+    border: 2px solid transparent;
+    color: var(--color-ink);
+    font-size: clamp(.8125rem, 3.85cqw, 1rem);
+    line-height: 1.22;
+    text-wrap: balance;
+    box-shadow: 0 2px 6px #6537130f;
+  }
+  .sources button:disabled { opacity: 1; cursor: default; }
+  .sources button:enabled:hover { background: white; border-color: var(--wire); }
+  .sources button[aria-pressed="true"] {
+    --wire: var(--color-brand-dark);
+    border-color: var(--wire);
+    background: white;
+  }
+  .sources img { height: 3rem; width: 3rem; object-fit: contain; filter: drop-shadow(0 2px 2px #46322736); }
+  .sources .feed img { width: auto; border: 2px solid #202226; border-radius: .35rem; }
+  .sources span { flex: 1; display: grid; align-content: space-between; gap: .3rem; }
+  .sources small { color: var(--color-text-secondary); font-size: .9em; }
+  .sources button::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    width: calc(100% + .75rem);
+    height: 1rem;
+    border: solid var(--wire);
+    border-width: 0 0 2px 2px;
+    border-radius: 0 0 0 .875rem;
+    left: calc(50% - 1px);
+    pointer-events: none;
+  }
+  .sources .sleep::after { transform: scaleX(-1); left: auto; right: calc(50% - 1px); }
+  .sources .diaper::after { height: 2rem; width: 0; border-radius: 0; }
+  .phone {
+    justify-self: center;
+    width: min(100%, 13.5rem);
+    height: 24.5rem;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #0d0c10;
+    padding: 2.25rem .625rem 1.375rem;
+    border: .3125rem solid #151417;
+    border-radius: 2.375rem;
+    box-shadow: 0 0 0 2px #736e6c, 0 .75rem 1.25rem #442d1933;
+  }
+  .lock { position: absolute; top: .625rem; left: calc(50% - 8px); color: white; }
+  .phone::after {
+    content: '';
+    position: absolute;
+    bottom: .5rem;
+    left: 32%;
+    width: 36%;
+    height: 3px;
+    background: white;
+    border-radius: 1rem;
+  }
+  .phone :global(.clock) { margin-bottom: 0; }
+  .phone :global(li) { font-size: .8125rem; padding-block: .375rem; }
+  .phone :global(.latest) { outline: 2px solid white; }
+  figcaption { margin-top: .875rem; color: var(--color-text-secondary); font-size: .9375rem; line-height: 1.55; }
+  @container (min-width: 35rem) {
+    .stage { grid-template-columns: 1fr 15.5rem; gap: 2.5rem; }
+    .phone { width: 100%; height: 30.875rem; }
+    .sources { grid-template-columns: 1fr; gap: .75rem; margin-bottom: 0; }
+    .sources button { flex-direction: row; padding: .625rem; text-align: left; gap: .75rem; }
+    .sources img { height: 3.25rem; width: 3.5rem; }
+    .sources .feed img { margin-inline: .9375rem; }
+    .sources button::after {
+      top: calc(50% - 1px);
+      left: 100%;
+      width: 1.25rem;
+      height: calc(100% + 1rem);
+      border-width: 2px 2px 0 0;
+      border-radius: 0 .875rem 0 0;
+    }
+    .sources .sleep::after { transform: scaleY(-1); top: auto; left: 100%; right: auto; bottom: calc(50% - 1px); }
+    .sources .diaper::after { width: 2.5rem; height: 0; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sources button[aria-pressed="true"] img { animation: tap .44s ease; }
+    .phone :global(.latest) { animation: arrive .48s .38s ease-out backwards; }
+  }
+  @keyframes tap { 45% { transform: scale(.88); } }
+  @keyframes arrive { from { opacity: 0; transform: translateY(.75rem); } }
+  @media print {
+    .play:not([hidden]) { display: none; }
+    .stage { print-color-adjust: exact; }
+  }
+</style>

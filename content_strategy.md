@@ -1464,7 +1464,7 @@ These are natural minis (500-700 words). Interleave between full posts for publi
 - **What To Expect: age-specific guidance that comes to you** - Feature spotlight on Nubo's in-app guidance layer. Show why a parent of a 5-day-old needs different reassurance than a parent of a 6-week-old, then use day-5 and week-6 examples to make the narrow relevance window feel concrete. Pillar: Product. Links to: POST-002, POST-007, POST-015, POST-017, POST-027. Images: day-5 guidance card, week-6 guidance card, unlock reminder card. Sources: AAP, WHO, La Leche League. Angle: Nubo as a logging tool plus age-specific guidance companion.
 - **The quick action card: designed for the 4-second interaction** — Deep-dive into the home screen: taps-to-log, live timers, contextual summaries. Pillar: Product. Links to: POST-024. Images: quick action card screenshot with annotation overlays.
 - **How Nubo syncs over Bluetooth: the buttons, the range, and the caregiver hub** — High-level explainer of how button presses queue, sync over BLE, and reach every caregiver's phone. Covers all nine buttons with multi-click behaviors (formula/pumped volume, nursing L/R auto-stop), real-world Bluetooth range (20-40 ft), and why pairing every caregiver's phone creates the fastest opportunistic sync. Pillar: Product. Tier: Medium (~1,000 words). Links to: POST-026, POST-027, best-baby-tracker-for-nanny-grandparents. Images: caregiver-hub.webp.
-- **Baby care at a glance, even when someone else logs it**: DONE 2026-09-20. Caregiver spotlight on last-feed and last-diaper answers from iPhone Live Activities after another caregiver or device event reaches the shared timeline. Filed as `src/content/blog/baby-care-at-a-glance-shared-live-activity.mdx`.
+- **[Live Glance brings baby care to your iPhone Lock Screen](src/content/blog/baby-care-at-a-glance-shared-live-activity.mdx)**. DONE 2026-09-20. Revised locally 2026-12-29 with setup instructions and an interactive caregiver handoff using iPhone Live Activities.
 
 ---
 
@@ -1743,6 +1743,8 @@ These are natural minis (500-700 words). Interleave between full posts for publi
 [2026-12-28] REVISED LOCALLY. The [free guide](src/content/blog/best-free-baby-tracker-apps.mdx#private-intelligence) opens the Ask Nubo example with questions about changes in sleep and nights with a bath. Clarified what Amazon transcribes and what Nubo stores for Alexa. No deployment.
 
 [2026-12-28] REVISED LOCALLY. Made the first sentence answer the heading across the [free app page](src/pages/free-baby-tracker.astro), blog category examples, selected product and FAQ answers, and the guides to [shared apps](src/content/blog/best-shared-baby-tracker-apps.mdx) and [choosing a tracker for a caregiver](src/content/blog/best-baby-tracker-for-nanny-grandparents.mdx). Updated the editorial review instructions. No deployment.
+
+[2026-12-29] REVISED LOCALLY. Updated the existing [iPhone Live Activities article](src/content/blog/baby-care-at-a-glance-shared-live-activity.mdx) to explain Live Glance. Verified setup labels against the iPhone app. Added a sample afternoon with Grandma’s phone, Alexa and Nubo Remote updating one locked iPhone. Checked playback, keyboard controls, reduced motion and the static example without JavaScript. The isolated build and site checks passed. No deployment.
 
 ---
 

@@ -36,6 +36,13 @@ test('photo logging needs Plus on both platforms and is distinct from attaching 
   assert.equal(rows.find(row => row.label === 'Photos in activity logs').plans.nubo, 'unavailable');
 });
 
+test('Live Glance is exclusive to Nubo Plus, separate from general iPhone Live Activities', () => {
+  const glance = rows.find(row => row.label === 'Live Glance');
+  assert.equal(glance.plans.nubo, 'paid');
+  assert.deepEqual(apps.map(app => planLabel(glance, app)), ['Plus', 'Unavailable', 'Unavailable', 'Unavailable']);
+  assert.equal(rows.find(row => row.label === 'iPhone Live Activities').plans.nara, 'paid');
+});
+
 test('Ask Nubo is a free beta for log questions, separate from parenting advice', () => {
   const answers = rows.find(row => row.anchor === 'ask-nubo');
   const offline = rows.find(row => row.anchor === 'offline-ai');

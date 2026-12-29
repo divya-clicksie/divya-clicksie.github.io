@@ -38,12 +38,15 @@ interface Feature {
   anchor?: string;
   aliases?: string;
   nuboBeta?: boolean;
+  nuboPaidPlan?: 'Plus';
   plans: Record<Rival, Status> & { nubo: NuboStatus };
 }
 
 export function planLabel(feature: Feature, app: App) {
   const plan = statuses[feature.plans[app]];
-  return app === 'nubo' && feature.nuboBeta ? `${plan} (beta)` : plan;
+  if (app !== 'nubo') return plan;
+  if (feature.plans.nubo === 'paid' && feature.nuboPaidPlan) return feature.nuboPaidPlan;
+  return feature.nuboBeta ? `${plan} (beta)` : plan;
 }
 
 interface Group {
@@ -71,7 +74,7 @@ export function nuboPlan(key: Capability | NuboStatus): NuboStatus {
 // (e.g. whether logging still works offline) or conflicting sources.
 function row(
   label: string, nubo: Capability | NuboStatus, huckleberry: Status, nara: Status, nighp: Status,
-  options?: Pick<Feature, 'anchor' | 'aliases'>,
+  options?: Pick<Feature, 'anchor' | 'aliases' | 'nuboPaidPlan'>,
 ): Feature {
   return { label, ...options, nuboBeta: nubo === 'askNubo', plans: { nubo: nuboPlan(nubo), huckleberry, nara, nighp } };
 }
@@ -111,6 +114,8 @@ export const groups: Group[] = [
     id: 'shortcuts', title: 'Shortcuts and devices',
     features: [
       row('iPhone Live Activities', 'liveActivities', 'paid', 'paid', 'listed', { aliases: 'lock screen recent care active timers' }),
+      row('Live Glance', 'liveActivities', 'unavailable', 'unavailable', 'unavailable',
+        { anchor: 'live-glance', nuboPaidPlan: 'Plus', aliases: 'iPhone lock screen automatic caregiver updates' }),
       row('Siri commands', available('siri') ? 'siri' : 'planned', 'paid', 'paid', 'paid'),
       row('Wear OS smartwatch logging', 'planned', 'unlisted', 'unlisted', 'unlisted', { aliases: 'Android watch wearable' }),
       row('Official Alexa skill', 'alexa', 'unlisted', 'unlisted', 'unlisted', { aliases: 'voice commands smart speaker' }),
