@@ -1,5 +1,5 @@
 import { links } from './destinations';
-import { aiTrainingPolicy, attributionAliases, caregiverHistoryAliases, forecastOffer, forecastUpdate, hasForecasts, hasMondayNoticed, photoAliases, platformsFor, privateIntelligence, productFacts, type Capability, type Platform } from './productFacts';
+import { aiTrainingPolicy, askNuboPrivacy, attributionAliases, caregiverHistoryAliases, forecastUpdate, photoAliases, platformsFor, privateIntelligence, productFacts, type Capability, type Platform } from './productFacts';
 
 interface Entry {
   key: Capability;
@@ -8,6 +8,7 @@ interface Entry {
   aliases?: string;
   description?: string;
   intro?: string;
+  note?: string;
   tagline?: string;
   questions?: string[];
   // A feature can have different benefits in Free and Plus, or its benefits can have separate entries.
@@ -29,16 +30,15 @@ const topics: Topic[] = [
     entries: [
       {
         key: 'quickLog', id: 'last-feed', title: 'When was the last feed?',
-        aliases: 'bottle overnight recent history midnight eat ate drink drank feeding since elapsed last event next feed prediction timing',
-        description: 'Check Quick Actions to see how long ago the last logged feed was. For a bottle, you can see the time and how much your baby drank. Tap the card details for the last 24 hours, even across midnight. You can also see feeds other caregivers logged.',
+        aliases: 'bottle overnight recent history midnight eat ate drink drank how much amount feeding since elapsed last event timing',
+        description: 'Quick Actions shows how long ago the last recorded feed was. For a bottle, you can see the time and how much your baby drank. Feeds logged by other caregivers appear after sync.',
+        note: 'Tap the card for the last 24 hours. At 12:15\u00a0a.m., you can still see the 11:50\u00a0p.m. bottle without switching to yesterday.',
         link: ['Compare days in Journal', '#journal'],
-        intro: 'Nubo leaves the next feed and diaper change times open so you can follow your baby’s hunger cues and check the diaper itself.',
-        relatedLink: ['How forecasts and reminders differ', links.careTiming],
       },
       {
         key: 'logging', id: 'timeline', title: 'Full logging history on your phone',
         aliases: 'unlimited logging history no time limit old entries past logs baby care timeline daily log event history activity history chronological newborn log baby journal records',
-        description: 'Nubo saves your logs on your phone. You can read them for free all the way back to your first entry, even offline. To check how much your baby drank a month ago, open Journal, choose All logs and pick the date on the calendar.',
+        description: 'You can read your entire log on your phone, even offline. To check how much your baby drank a month ago, open Journal, choose All logs and pick the date on the calendar.',
       },
       {
         key: 'quickLog', id: 'quick-log', title: 'Quick Log: One-tap logging and presets',
@@ -53,13 +53,14 @@ const topics: Topic[] = [
       {
         key: 'voice', id: 'voice', title: 'Natural-language AI voice logging',
         aliases: 'in app speech recognition speech to log voice to text voice catch up dictate hands free offline AI logging',
-        description: 'Say “She had three ounces of formula at 2:14 AM.” Nubo shows the feed type, time and amount almost instantly. Your phone processes your words without waiting for a server, even offline. Speak in English, review or correct the entry, then save it. A saved transcript can sync with caregivers or go into a backup.',
+        description: 'Say what happened in English and Nubo turns your words into a draft entry on your phone, even offline. Try “She had three ounces of formula at 2:14\u00a0a.m.” Review or correct the feed type, time and amount before saving.',
+        note: 'A saved transcript can sync with caregivers or go into a backup.',
         link: ['Log a missed feed or nap', links.voiceGuide],
       },
       {
         key: 'voice', id: 'batch-voice-logging', title: 'Voice catch-up: Batch voice logging',
         aliases: 'multiple events single recording speech natural language AI logging missed retrospective',
-        description: 'Catch up on several missed events in one spoken request. For example, describe a bottle and a diaper change together, then check each proposed entry before saving.',
+        description: 'Catch up on several missed events in one spoken request in English. Describe a bottle and a diaper change together, then check each proposed entry before saving.',
       },
       {
         key: 'logging', id: 'feeding-tracking', title: 'Breastfeeding tracker and nursing timer',
@@ -75,19 +76,20 @@ const topics: Topic[] = [
       {
         key: 'pumping', id: 'pumping-tracking', title: 'Breast pumping tracker and timer',
         aliases: 'breast milk breastmilk pump expression milk output left right side duration volume',
-        description: 'Time each pumping session and record how much milk you collected on each side. Log bottles separately on your baby’s timeline so caregivers can see how much your baby drank.',
+        description: 'Time each pumping session and record how much milk you collected on each side. You can look back at the amounts without keeping a separate pumping diary.',
         link: ['See what caregivers can view', '#private-pumping'],
       },
       {
         key: 'sleepHistory', id: 'sleep-tracking', title: 'Sleep tracking and nap timers',
         aliases: 'interrupted nap interruptions last wake woke up asleep newborn overnight',
-        description: 'Start and stop a sleep timer for naps and nighttime sleep from birth. Check when your baby last woke up and how long they slept. If they wake briefly and settle again, Nubo can keep both stretches together and show the break.',
+        description: 'Time naps and nighttime sleep from birth. When you stop the timer, you can see when your baby woke up and how long they slept.',
         link: ['Explore sleep and naps', '#sleep'],
+        relatedLink: ['See an interrupted nap in Smart Sessions', '#smart-sessions'],
       },
       {
         key: 'logging', id: 'diaper-tracking', title: 'Diaper tracking', aliases: 'poop pee stool nappy nappies last change',
-        description: 'Check the time of the last diaper change in Quick Actions. Log dry, wet, dirty or mixed diapers. Choose mixed when a diaper is both wet and dirty. Record diaper rash separately as a symptom.',
-        link: ['See symptom tracking', '#symptoms'],
+        description: 'Check the time of the last logged diaper change in Quick Actions. Log dry, wet, dirty or mixed diapers. Choose mixed when a diaper is both wet and dirty.',
+        link: ['Record diaper rash as a symptom', '#symptoms'],
       },
       {
         key: 'logging', id: 'daily-activities', title: 'Daily routines and activity tracking',
@@ -124,8 +126,8 @@ const topics: Topic[] = [
       {
         key: 'autoReminders', id: 'auto-reminders', title: 'Auto Reminders: Activity-triggered reminders',
         aliases: 'next feed time feed reminder relative interval last event automatic smart reminder',
-        intro: 'Nubo shows when your baby last ate. You choose the timing of the next feed.',
         description: productFacts.autoReminders.benefit + ' ' + productFacts.autoReminders.caveat,
+        link: ['How forecasts and reminders differ', links.careTiming],
       },
     ],
   },
@@ -135,20 +137,17 @@ const topics: Topic[] = [
       {
         key: 'intelligence', id: 'ai-assisted-tracking', title: privateIntelligence,
         aliases: 'Nubo Intelligence AI logging smart tracking artificial intelligence on device smart insights pattern recognition',
-        intro: 'How much formula did your baby drink in the last 24 hours? Ask Nubo adds up the formula you logged, even in mixed bottles, right on your phone. Your question and the answer stay there too.',
         split: {
-          Free: `Ask Nubo (beta) and English voice logging work offline. You can edit suggested bottle amounts before saving. The app also includes Smart Sessions, automatic titles and tags for observations, and growth projections.${hasForecasts ? ` ${forecastOffer}` : ''}${hasMondayNoticed ? ' Nubo Noticed highlights changes in your baby’s routine on Mondays.' : ''}`,
-          Plus: 'See available Nubo Noticed observations any day of the week.',
+          Free: 'Your phone processes English voice entries and answers questions about your logs, even offline. Once you save an entry, its transcript can sync with caregivers or go into a backup.',
+          Plus: 'Your phone compares your logs locally so you can check Nubo Noticed any day of the week without uploading your baby’s history for analysis.',
         },
         link: ['What stays on your phone?', '/privacy/#private-intelligence'],
       },
       {
-        key: 'photoLogging', id: 'photo-logging', tagline: 'Nubo Plus · Cloud-connected intelligence',
+        key: 'photoLogging', id: 'photo-logging', title: 'Photo logging for daycare reports',
         aliases: photoAliases,
-        intro: 'Does your daycare use an app? Scan a screenshot or read the report aloud. You decide. Free English voice logging works on your phone, even offline.',
-        description: `${productFacts.photoLogging.benefit} ${productFacts.photoLogging.caveat}`,
+        note: productFacts.photoLogging.caveat,
         link: ['How photo logging protects your privacy', '/privacy/#photo-logging'],
-        relatedLink: ['Try private on-device voice logging for free', '#voice'],
       },
       {
         key: 'smartSessions', id: 'smart-sessions', title: 'Smart Sessions: Grouping related logs',
@@ -201,7 +200,7 @@ const topics: Topic[] = [
       {
         key: 'sleepHistory', id: 'wake-windows', title: 'Wake window tracking and sleep history',
         aliases: 'wake windows time awake last wake nap duration sleep tracker history',
-        description: 'See the latest recorded wake-up time and look back at how long your baby was awake between logged sleeps. The wake windows come from your baby’s sleep history.',
+        description: 'See how long your baby was awake between two logged sleeps. Nubo works out the gap from the recorded wake-up time to the start of the next sleep.',
       },
       {
         key: 'forecasts', id: 'sleep-forecasts', title: 'Sleep Forecasts: Personalized nap and bedtime predictions',
@@ -229,7 +228,7 @@ const topics: Topic[] = [
       {
         key: 'sync', id: 'family-sharing', title: 'Family sharing with unlimited caregivers',
         aliases: 'partner sync shared baby log family sync household multiple caregiver grandma grandpa nanny sitter cross platform',
-        description: 'Invite unlimited caregivers on iPhone and Android. Everyone you’ve approved can see and add entries on the same baby’s timeline.',
+        description: 'Invite unlimited caregivers on iPhone and Android to share one baby timeline. Once your partner’s bottle entry syncs, you can check the time and amount without asking them.',
         link: ['Invite a caregiver', '/caregivers/#invite'],
       },
       {
@@ -239,7 +238,7 @@ const topics: Topic[] = [
         link: ['How caregivers join', '/caregivers/#invite'],
       },
       {
-        key: 'caregiverAttribution', id: 'caregiver-log-attribution', aliases: attributionAliases,
+        key: 'caregiverAttribution', id: 'caregiver-log-attribution', title: 'Who last updated a log entry?', aliases: attributionAliases,
         link: ['Who last updated the bottle entry?', '/caregivers/#caregiver-log-attribution'],
       },
       {
@@ -264,28 +263,27 @@ const topics: Topic[] = [
       },
       {
         key: 'handoff', id: 'caregiver-handoff', title: 'Care Recap: Caregiver handoff and recent care summary',
-        aliases: 'grandma grandpa nanny sitter last feed bottle overnight shift catch up latest activity automatic recap what’s new longest sleep stretch wet dirty diapers caregiver messages',
+        aliases: 'grandma grandpa nanny sitter last feed bottle overnight shift catch up latest activity automatic recap what’s new longest sleep stretch wet dirty diapers',
         split: {
-          Free: 'Taking over? See when your baby last ate, how many diapers were changed and how long your baby slept, including their longest stretch. Nubo picks a view based on your last visit. Switch between Overnight, Today and What’s new. Care Recap can open automatically when you return. Read handoff notes in Caregiver Messages.',
+          Free: 'When you take over, check the last logged feed, diaper count, total sleep and longest sleep stretch in one place.',
         },
+        note: 'Care Recap can open automatically when you return. Nubo picks a view based on your last visit. You can switch between Overnight, Today and What’s new.',
         link: ['See how Care Recap works', '/blog/caregiver/care-recap-caregiver-handoff/'],
       },
       {
-        key: 'messages', id: 'handoff', title: 'Caregiver Messages: In-app caregiver messaging',
+        key: 'messages', id: 'handoff', title: 'Caregiver Messages for handoff notes',
         aliases: 'messages handoff shift notes family communication caregiver updates',
-        intro: 'Leave a hand-off note for the next person, like “She’s been falling asleep more easily if we read first.” Messages go to everyone on the baby’s profile.',
         split: {
-          Free: 'Every caregiver can read messages from other caregivers. The messages are auto-deleted after seven days.',
-          Plus: 'Approved caregivers can send messages when the profile owner has Plus.',
+          Free: 'Everyone on the baby’s profile can read shared messages. Nubo deletes them after seven days.',
+          Plus: 'When the profile owner has Plus, approved caregivers can send notes like “She falls asleep more easily if we read first.”',
         },
       },
       {
         key: 'careVault', id: 'care-vault', title: 'Care Vault: Care instructions and emergency contacts',
         aliases: 'care details medical reference sitter instructions care plan information vault shared contacts',
-        intro: 'Save emergency contacts, doctor details, pharmacy details, insurance information and other care instructions for your baby in a secure vault.',
         split: {
-          Free: 'Have access to view the care instructions and emergency contacts shared with you.',
-          Plus: 'Only the profile owner can add or edit details and choose who can view them.',
+          Free: 'Invited caregivers can read the care instructions and emergency contacts the owner shares with them. A signed-out profile owner can also keep these details on their phone.',
+          Plus: 'A signed-in profile owner needs Plus to edit details and choose who can see them. You can give a sitter access to your pediatrician’s number and pharmacy details before you leave.',
         },
         link: ['Plan a caregiver handoff', '/blog/caregiver/grandma-baby-handoff-checklist/'],
       },
@@ -307,7 +305,7 @@ const topics: Topic[] = [
       {
         key: 'nursing', id: 'nursing-privacy', title: 'Nursing privacy',
         aliases: 'private nursing breastfeeding privacy side split nursing details hide per side access control',
-        description: 'The profile owner decides whether a caregiver can see the full details of a nursing session or only the summary with total time. For example, you can only show a sitter the total time, but share the full details to a lactation consultant.',
+        description: 'The profile owner chooses who sees time on each side for nursing sessions others logged. A sitter can see just the total time while a lactation consultant sees the full details.',
         link: ['Choose each caregiver’s view', links.nursing],
       },
       {
@@ -318,8 +316,9 @@ const topics: Topic[] = [
       {
         key: 'logging', id: 'baby-data', title: 'Local data storage',
         aliases: 'private logs privacy local first on device storage account free',
-        description: 'Your phone saves your baby’s logs, even offline. Caregiver sync shares updates. Free personal encrypted backups save a separate copy to your connected iCloud or Google Drive account. Check Last Backup in Settings → Backup & Restore.',
+        description: 'Nubo saves your baby’s logs on your phone, even offline. You can look up a feed without signing in. Saving an entry on your phone alone doesn’t create a backup or send it to anyone.',
         link: ['What can I recover if I lose my phone?', '/faq/#lost-phone'],
+        relatedLink: ['Check your cloud backup', '#cloud-backup'],
       },
       {
         key: 'sync', id: 'encrypted-caregiver-sharing', title: 'Encrypted caregiver sharing',
@@ -352,7 +351,7 @@ const topics: Topic[] = [
       {
         key: 'growth', id: 'who-growth-charts', title: 'WHO growth percentile charts',
         aliases: 'growth percentiles growth curves weight length head charts World Health Organization',
-        description: 'Plot your child’s growth measurements against the age-based percentile reference standards provided by WHO. See your child’s growth trajectory over time.',
+        description: 'See how your child’s measurements line up with the World Health Organization (WHO) percentile curves for their age. You can follow changes from one checkup to the next on the same chart.',
       },
       {
         key: 'growth', id: 'fenton-growth-charts', title: 'Fenton growth charts for premature babies', aliases: 'preemie premature preterm doctor pediatrician growth charts percentiles',
@@ -368,7 +367,7 @@ const topics: Topic[] = [
       {
         key: 'advancedGrowth', id: 'advanced-growth', title: 'Advanced growth metrics and Z-scores',
         aliases: 'weight for length z scores anthropometric growth statistics',
-        description: 'View Z-scores for your child’s age and measurements to clearly visualize their growth relative to standard reference populations.',
+        description: 'A Z-score shows how far a measurement falls above or below the middle line on a growth chart. You can compare scores across checkups. Available scores depend on your child’s age and the measurements you record.',
       },
       {
         key: 'milestones', id: 'milestones', title: 'Developmental milestones and age-based checklists',
@@ -389,7 +388,7 @@ const topics: Topic[] = [
     entries: [
       {
         key: 'charts', id: 'charts-and-averages', title: 'Trend Charts: Daily totals and activity trends', aliases: 'activity charts statistics analytics trends graphs daily totals history quantity',
-        description: 'Review daily totals for feeds, sleep, diaper changes and other logged activities. See how recorded amounts, durations and counts change over time. Choose sleep to compare nap times and wake windows.',
+        description: 'Compare daily totals for feeds, sleep, diaper changes and other logged activities. Choose sleep to see how many hours you recorded each day without adding up individual naps.',
       },
       {
         key: 'smartAverages', id: 'smart-averages', title: 'Smart Averages: Typical ranges for daily recorded amounts',
@@ -400,22 +399,22 @@ const topics: Topic[] = [
       {
         key: 'rhythm', id: 'daily-rhythm', title: 'Daily Rhythm: Single activity timeline',
         aliases: 'activity rhythm 24 hour time of day chart daily pattern graph sleep feeds',
-        split: { Free: 'Chart any activity on its own timelineto quickly spot any variation.  Save or share the report.' },
+        split: { Free: 'Compare the timing of one activity across days. Choose feeds to see when your baby usually has the first bottle of the morning. Save or share the chart.' },
       },
       {
         key: 'rhythm', id: 'combined-daily-rhythm', title: 'Daily Rhythm: Multi-activity timeline',
         aliases: 'overlay multiple activities combined timeline cross category patterns sleep feeds diapers',
-        split: { Plus: 'See sleep, feeds, diaper changes and other activities together on shared timeline to plan your day better. Save or share the combined report.' },
+        split: { Plus: 'See feeds, sleep, diaper changes and other activities on one timeline. Compare the last bottle with bedtime across several nights. Save or share the combined chart.' },
       },
       {
-        key: 'noticed', id: 'noticed-all-week', title: 'Nubo Noticed: Personalized routine insights',
+        key: 'noticed', id: 'noticed-all-week', title: 'Nubo Noticed throughout the week',
         aliases: 'Nubo Noticed automated insights trends pattern change analytics personalized insights',
-        description: 'Whenever Nubo notices changes in your baby’s routines it alerts you with detailed charts and insights.',
+        description: 'Check for changes in your baby’s recorded routine any day of the week. When there are enough logs to compare, Nubo can show how daily bottle totals have changed since last week.',
       },
       {
-        key: 'noticedMonday', id: 'noticed-mondays', title: 'Nubo Noticed: Personalized routine insights on Mondays',
+        key: 'noticedMonday', id: 'noticed-mondays', title: 'Nubo Noticed on Mondays',
         aliases: 'Nubo Noticed automated insights trends weekly comparison pattern change analytics personalized insights',
-        description: 'On Mondays, Nubo Noticed is available for free to all users. Everyone can review recent changes in their baby’s routines.',
+        description: 'On Mondays, review any changes Nubo has found by comparing recent logs with earlier ones. For example, you might see how your baby’s daily sleep totals have changed.',
       },
       {
         key: 'doctor-reports', id: 'doctor-reports', title: 'Doctor reports: Share Journal summaries and timeline charts',
@@ -450,11 +449,17 @@ const topics: Topic[] = [
       },
       {
         key: 'liveActivities', id: 'live-activity-title', title: 'iPhone Lock Screen Live Activities',
-        aliases: 'live activity lock screen lockscreen running timers last feed diaper caregiver updates',
-        description: 'Follow active timers, recent feeds, diaper changes and sleep forecasts on the Lock Screen, including caregiver updates. Enable Live Activities on a compatible iPhone.',
-        link: ['Set up Live Activities', '/blog/caregiver/baby-care-at-a-glance-shared-live-activity/'],
+        aliases: 'live activity lock screen lockscreen running timers last feed diaper sleep forecasts',
+        note: productFacts.liveActivities.caveat,
+        link: ['Set up Live Activities', '/blog/caregiver/baby-care-at-a-glance-shared-live-activity/#how-do-i-set-up-live-glance'],
       },
-      { key: 'darkMode', id: 'dark-mode', title: 'Dark mode for nighttime logging', aliases: 'night mode dark appearance display night feeds', description: 'The app uses a darker theme for nighttime logging. Explicitly turn on the dark mode or let it follow your system settings.' },
+      {
+        key: 'liveGlance', id: 'live-glance', title: 'Live Glance for automatic caregiver updates',
+        aliases: 'iPhone lock screen lockscreen caregiver updates shared sync without opening the app grandma partner remote alexa',
+        note: productFacts.liveGlance.caveat,
+        link: ['See Live Glance in action', '/blog/caregiver/baby-care-at-a-glance-shared-live-activity/'],
+      },
+      { key: 'darkMode', id: 'dark-mode', title: 'Dark mode for nighttime logging', aliases: 'night mode dark appearance display night feeds', description: 'Use a darker screen for night feeds. Turn on dark mode in Nubo or let it follow your phone’s appearance settings.' },
       {
         key: 'midnightEmber', id: 'midnight-ember', title: 'Midnight Ember: Scheduled red night mode',
         aliases: 'red screen red display night theme schedule nighttime dark mode',
@@ -464,13 +469,15 @@ const topics: Topic[] = [
       {
         key: 'alexa', id: 'alexa-skill', title: 'Alexa voice commands and logging',
         aliases: 'Amazon Alexa skill smart speaker hands free voice assistant voice control',
-        description: `Log a feed or ask when your baby last ate. ${productFacts.alexa.benefit} ${productFacts.alexa.caveat}`,
+        description: 'Link your Nubo account to Alexa to log a feed hands-free or ask when your baby last ate. Alexa needs an internet connection.',
+        note: productFacts.alexa.benefit,
         link: ['Set up Alexa', '/alexa/'],
       },
       {
-        key: 'remote', id: 'nubo-remote', title: 'Nubo Remote: Physical Bluetooth button tracker',
+        key: 'remote', id: 'nubo-remote', title: 'Nubo Remote: Baby tracker with physical buttons',
         aliases: 'device hardware screen free physical buttons wearable one tap tracker bluetooth baby tracker',
-        description: 'Press a dedicated button to log a nap, bottle or diaper. The optional Remote records events offline and syncs over Bluetooth with a nearby paired phone. Plus is included for the life of the Remote when each phone connects at least once every 30 days.',
+        description: 'Press a dedicated button to log a nap, bottle or diaper change without picking up your phone. Nubo Remote saves each tap offline and syncs over Bluetooth with a nearby paired phone.',
+        note: 'Plus is included for the life of the Remote. Each paired phone needs to connect to the Remote at least once every 30 days to keep Plus.',
         link: ['How Nubo Remote works', '/device/'],
       },
     ],
@@ -479,11 +486,13 @@ const topics: Topic[] = [
     id: 'switch', title: 'Imports, exports and backups', thumbnail: '/images/feed/backup-return-400.webp',
     entries: [
       {
-        key: 'naraImport', id: 'nara-import', aliases: 'switch switching migrate migration transfer history data import', description: 'Preview dates, new entries and duplicates before saving.',
+        key: 'naraImport', id: 'nara-import', aliases: 'switch switching migrate migration transfer history data import',
+        description: 'Bring supported records from your Nara Baby CSV file into Nubo. Check dates, new entries and duplicates before saving. Sign in to include private pumping records.',
         link: ['How to import from Nara Baby', `${links.nara}#import-from-nara-baby`],
       },
       {
-        key: 'huckleberryImport', id: 'huckleberry-import', aliases: 'switch switching migrate migration transfer history data import', description: 'Review supported records before importing. Nubo uses your phone’s current time zone, so check times around travel.',
+        key: 'huckleberryImport', id: 'huckleberry-import', aliases: 'switch switching migrate migration transfer history data import',
+        description: 'Preview supported records from your Huckleberry CSV file before importing them. Nubo uses your phone’s current time zone, so check the times of entries you made while traveling.',
         link: ['How to import from Huckleberry', `${links.huckleberry}#import-from-huckleberry`],
       },
       {
@@ -540,12 +549,13 @@ export const directory = [
     id: 'upcoming', title: 'Beta & upcoming', thumbnail: '/images/editorial/voice-mic-224.webp',
     entries: [
       ...currentEntries([{
-        key: 'askNubo', id: 'ask-nubo', title: 'Meet Ask Nubo',
+        key: 'askNubo', id: 'ask-nubo', title: 'Ask Nubo about your baby’s logs',
         tagline: `Your private AI baby assistant · ${productFacts.askNubo.caveat}`,
         aliases: 'conversational AI baby tracker ask questions chat baby history on-device offline comparisons averages totals formula mixed bottles',
-        description: 'Ask about your baby’s sleep, feeds or growth in your own words and get an answer in a fraction of a second. Every answer is backed by data from your baby’s logs and comes with easy-to-read visuals.',
+        description: 'Ask about sleep, feeds or growth in your own words and get answers from your baby’s logs, even offline. Ask Nubo is designed to understand and answer over 4 million distinct types of questions. For example, it can add up the formula in mixed bottles so you don’t have to check each feed.',
+        note: askNuboPrivacy,
         questions: [
-          'How is her sleep evolving?',
+          'How much formula did she drink in the last 24 hours?',
           'Does she sleep longer on nights when we give her a bath?',
           'When she wakes up, how long does it take her to fall back asleep on average?',
         ],

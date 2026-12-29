@@ -5,7 +5,7 @@ type Feature = (typeof directory)[number]['entries'][number];
 function details(entry: Feature): string {
   return [entry.tagline && `${entry.tagline}.`, entry.intro, ...entry.benefits.map(([plan, detail]) =>
     `${plan === 'Remote' ? 'Sold separately' : plan}. ${detail}`,
-  )].filter(Boolean).join(' ');
+  ), entry.note].filter(Boolean).join(' ');
 }
 
 // Include available betas, but leave out planned integrations.

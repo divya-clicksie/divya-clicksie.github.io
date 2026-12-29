@@ -18,7 +18,7 @@ const { directory, featureMatcher, featureQuery } = await import(
 const entries = directory.flatMap(topic => topic.entries.map(entry => ({
   id: entry.id,
   match: featureMatcher(entry.title, entry.aliases ?? '', topic.title,
-    [entry.tagline, entry.intro, ...entry.benefits.flat(),
+    [entry.tagline, entry.intro, ...entry.benefits.flat(), entry.note,
       ...(entry.questions ?? [])].join(' ')),
 })));
 
@@ -60,6 +60,14 @@ test('shift questions lead to the record and include free sharing', () => {
   assert.equal(find('When did she wake up?')[0], 'sleep-tracking');
   assert.equal(find('When was the last diaper change?')[0], 'diaper-tracking');
   assert.deepEqual(featureQuery('Nara Baby'), ['nara', 'baby']);
+});
+
+test('Lock Screen searches distinguish the display from caregiver updates', () => {
+  assert.equal(find('live activities')[0], 'live-activity-title');
+  assert.deepEqual(find('live glance'), ['live-glance']);
+  assert.equal(find('lock screen caregiver updates')[0], 'live-glance');
+  assert.ok(find('lock screen').includes('live-activity-title'));
+  assert.ok(find('lock screen').includes('live-glance'));
 });
 
 test('import searches favor migration over incidental matches', () => {
@@ -142,6 +150,7 @@ test('feature anchors are unique and plans and platforms stay explicit', () => {
     ['ask-nubo', ['Free'], ['ios', 'android']],
     ['watch', ['Free'], ['ios']],
     ['live-activity-title', ['Plus'], ['ios']],
+    ['live-glance', ['Plus'], ['ios']],
     ['caregiver-handoff', ['Free'], ['ios', 'android']],
     ['noticed-mondays', ['Free'], ['ios', 'android']],
     ['noticed-all-week', ['Plus'], ['ios', 'android']],

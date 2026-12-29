@@ -9,28 +9,20 @@ import { appSchema } from '../data/appSchema';
 import { appStoreURL, playStoreURL, phoneRequirements } from '../data/destinations';
 import { media } from '../data/discoveryMedia';
 import { directory } from '../data/featureDirectory';
-import { askNuboPrivacy, forecastMinimumAge, forecastOffer, hasForecasts } from '../data/productFacts';
+import { forecastOffer, hasForecasts } from '../data/productFacts';
 import OptionalFullPrint from '../components/imprints/OptionalFullPrint.astro';
 
 const title = 'Nubo App Features | What’s Free and What Plus Adds';
 const description = hasForecasts
-  ? `Track feeds, sleep and diapers for free, share with unlimited caregivers and get nap predictions for babies ${forecastMinimumAge}.`
+  ? `Track feeds, sleep and diapers for free and share with unlimited caregivers. ${forecastOffer}`
   : 'Explore Nubo’s free daily tracking, caregiver sharing, growth, CSV import and export, and extras with Nubo Plus.';
-// Keep the branded entry local to /app/. The directory and app schema also feed other pages.
-const liveGlance = {
-  '@type': 'WebPageElement',
-  '@id': new URL('#live-activity-title', appSchema.url).href,
-  name: 'Live Glance',
-  alternateName: 'iPhone Lock Screen Live Activities',
-  description: 'Your iPhone Lock Screen can update automatically with the latest care, without you having to unlock your phone or open Nubo.',
-};
 const prints = [
   { id: 'sleep-mandala', name: 'Sleep Mandala' },
   { id: 'we-just-changed-you', name: 'We Just Changed You' },
 ] as const;
 ---
 
-<BaseLayout title={title} description={description} jsonLd={[appSchema, liveGlance]} stickyCtaVariant="none">
+<BaseLayout title={title} description={description} jsonLd={appSchema} stickyCtaVariant="none">
   <Header />
   <main id="main-content" data-placement="app">
     <div class="container">
@@ -90,11 +82,11 @@ const prints = [
                 <h2 id={`heading-${topic.id}`}>{topic.title}</h2>
                 <a href="#features">Top <span aria-hidden="true">↑</span></a>
               </div>
-              {topic.entries.map(({ key, id, title, availability, platforms, benefits, intro, tagline, questions, links, aliases }) => (
+              {topic.entries.map(({ key, id, title, availability, platforms, benefits, intro, note, tagline, questions, links, aliases }) => (
                 <article id={id} data-feature={key} data-phones={platforms.join(' ')}
-                  data-aliases={key === 'liveActivities' ? `${aliases} live glance live activities automatic updates without opening the app` : aliases}
+                  data-aliases={aliases}
                   data-plans={benefits.map(([plan]) => plan).join(' ')}>
-                  <h3>{key === 'liveActivities' ? liveGlance.name : title}</h3>
+                  <h3>{title}</h3>
                   <span class:list={['availability', { exclusive: platforms.length === 1 }]}>
                     {tagline && <strong>{tagline}</strong>}{' '}{availability}
                   </span>
@@ -102,23 +94,10 @@ const prints = [
                   {benefits.map(([plan, detail]) => (
                     <p>
                       <strong class="badge" data-plan={plan}>{plan === 'Remote' ? 'Sold separately' : plan}</strong>{' '}
-                      {key === 'liveActivities' ? <strong>However it’s logged, you’re in the loop.</strong> : detail}
+                      {detail}
                     </p>
                   ))}
-                  {key === 'liveActivities' && (
-                    <>
-                      <p>Grandma logs a bottle on her phone. Your partner presses Sleep on Nubo Remote. Or someone asks Alexa to log a diaper change.</p>
-                      <p>{liveGlance.description}</p>
-                      <p>One glance, and you’re caught up.</p>
-                      <p class="glance-note"><em>Requires an active Live Activity and an internet connection. Updates may be delayed.</em></p>
-                    </>
-                  )}
-                  {key === 'askNubo' && (
-                    <>
-                      <p>With an in-app AI language model and analytics engine, Ask Nubo is designed to understand and answer <strong>over 4 million distinct types of questions</strong>.</p>
-                      <p>{askNuboPrivacy}</p>
-                    </>
-                  )}
+                  {note && <p>{note}</p>}
                   {questions && (
                     <ul class="questions" aria-label="Example questions for Ask Nubo">
                       {questions.map(question => <li>“{question}”</li>)}
@@ -362,7 +341,6 @@ const prints = [
   .availability strong { display: block; color: var(--color-brand-dark); }
   .exclusive { color: var(--color-brand-dark); font-weight: 700; }
   article p { max-width: 72ch; margin-top: .625rem; font-size: 1.03125rem; line-height: 1.56; text-wrap: pretty; }
-  .glance-note { font-size: .9375rem; color: var(--color-text-secondary); }
   .questions {
     display: grid;
     justify-items: start;

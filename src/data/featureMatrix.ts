@@ -114,7 +114,7 @@ export const groups: Group[] = [
     id: 'shortcuts', title: 'Shortcuts and devices',
     features: [
       row('iPhone Live Activities', 'liveActivities', 'paid', 'paid', 'listed', { aliases: 'lock screen recent care active timers' }),
-      row('Live Glance', 'liveActivities', 'unavailable', 'unavailable', 'unavailable',
+      row('Live Glance', 'liveGlance', 'unavailable', 'unavailable', 'unavailable',
         { anchor: 'live-glance', nuboPaidPlan: 'Plus', aliases: 'iPhone lock screen automatic caregiver updates' }),
       row('Siri commands', available('siri') ? 'siri' : 'planned', 'paid', 'paid', 'paid'),
       row('Wear OS smartwatch logging', 'planned', 'unlisted', 'unlisted', 'unlisted', { aliases: 'Android watch wearable' }),
