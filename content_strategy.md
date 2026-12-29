@@ -1747,6 +1747,8 @@ These are natural minis (500-700 words). Interleave between full posts for publi
 
 [2026-12-29] REVISED LOCALLY. Updated the existing [iPhone Live Activities article](src/content/blog/baby-care-at-a-glance-shared-live-activity.mdx) to explain Live Glance. Verified setup labels against the iPhone app. Added a sample afternoon with Grandma’s phone, Alexa and Nubo Remote updating one locked iPhone. Checked playback, keyboard controls, reduced motion and the static example without JavaScript. The isolated build and site checks passed. No deployment.
 
+[2026-12-29] CORRECTED LOCALLY. The [Live Glance demo](src/components/editorial/LiveGlanceDemo.astro) starts with Last feed, Last diaper change and Sleep already running. Each source updates its own activity in place. Clarified the requirement in the article and checked the controls in different orders on mobile and desktop. No deployment.
+
 ---
 
 ## Summary Tracker
