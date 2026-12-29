@@ -4,10 +4,14 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import EditorialPicture from '../../components/EditorialPicture.astro';
 import { collectionSchema } from '../../data/editorial';
+import { media } from '../../data/discoveryMedia';
+import { hasImprints } from '../../data/productFacts';
 import { tools } from '../../data/tools';
 
 const title = 'Free baby care tools, printable logs & calculators | Nubo';
-const description = 'Calculate a due date, baby age or corrected age. Record food introductions, print a daily baby log or prepare a caregiver handoff. Free, with no account.';
+const description = hasImprints
+  ? 'Calculate a due date, baby age or corrected age. Make a Sleep Mandala, print a daily baby log or prepare a caregiver handoff. Free, with no account.'
+  : 'Calculate a due date, baby age or corrected age. Record food introductions, print a daily baby log or prepare a caregiver handoff. Free, with no account.';
 const collection = collectionSchema('/tools/', title, description, tools);
 const jsonLd = {
   ...collection,
@@ -27,12 +31,16 @@ const jsonLd = {
     <header class="container">
       <a href="/resources/" class="text-link">← Resources</a>
       <h1>Free baby care tools</h1>
-      <p>Make a handoff sheet, log a day of care or keep a food journal. You can also check a due date or your baby’s age. Everything works in your browser without an account.</p>
+      <p>{hasImprints ? 'Turn sleep logs into art, make a handoff sheet or keep a food journal.' : 'Make a handoff sheet, log a day of care or keep a food journal.'} You can also check a due date or your baby’s age. Everything works in your browser without an account.</p>
     </header>
     <nav class="container" aria-label="Choose a free baby care tool">
-      {tools.map(({ href, title, art, detail }, index) => (
+      {tools.map(({ href, title, art, detail, method }, index) => (
         <a {href}>
-          <div class="art"><EditorialPicture {art} alt="" priority={index === 0} sizes="(min-width: 75rem) 370px, (min-width: 48rem) 30vw, 24vw" /></div>
+          <div class="art">
+            {method === 'sleep-mandala'
+              ? <img {...media['mandala-maker']} alt="" loading="lazy" sizes="(min-width: 75rem) 370px, (min-width: 48rem) 30vw, 24vw" />
+              : <EditorialPicture {art} alt="" priority={index === 0} sizes="(min-width: 75rem) 370px, (min-width: 48rem) 30vw, 24vw" />}
+          </div>
           <div>
             <h2>{title} <span aria-hidden="true">→</span></h2>
             <p>{detail}</p>
@@ -66,6 +74,7 @@ const jsonLd = {
   nav a { display: grid; grid-template-columns: 24vw 1fr; gap: 1rem; align-items: start; }
   .art { aspect-ratio: 1; overflow: hidden; position: relative; border-radius: var(--radius-xl); }
   .art :global(img) { position: absolute; inset: 0; }
+  .art > img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
   h2 { font-size: clamp(1.375rem, 2.2vw, 1.875rem); margin-bottom: .625rem; }
   nav h2 { color: var(--color-brand-dark); }
   nav a:hover h2, nav a:focus-visible h2 { text-decoration: underline; text-underline-offset: .18em; }

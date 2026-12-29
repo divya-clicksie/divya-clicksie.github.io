@@ -23,25 +23,25 @@ export function formatDate(label: string) {
   return new Date(label).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 }
 
+// Anchor every anniversary to the original day, even after a shorter month.
+export function monthAnniversary(start: Date, months: number) {
+  const anchor = new Date(start);
+  anchor.setUTCMonth(start.getUTCMonth() + months + 1, 0);
+  anchor.setUTCDate(Math.min(anchor.getUTCDate(), start.getUTCDate()));
+  return anchor;
+}
+
 export function calendarAge(birth: string, asOf: string) {
   const start = parseDate(birth);
   const end = parseDate(asOf);
   if (!start || !end || end < start) return;
 
-  // Anchor every anniversary to the original day, even after a shorter month.
-  const anniversary = (months: number) => {
-    const anchor = new Date(start);
-    anchor.setUTCMonth(start.getUTCMonth() + months + 1, 0);
-    anchor.setUTCDate(Math.min(anchor.getUTCDate(), start.getUTCDate()));
-    return anchor;
-  };
-
   const days = (end.getTime() - start.getTime()) / day;
   let months = (end.getUTCFullYear() - start.getUTCFullYear()) * 12 + end.getUTCMonth() - start.getUTCMonth();
-  if (anniversary(months) > end) months--;
+  if (monthAnniversary(start, months) > end) months--;
   return {
     days, weeks: Math.floor(days / 7), extraDays: days % 7,
     years: Math.floor(months / 12), months: months % 12,
-    remainingDays: (end.getTime() - anniversary(months).getTime()) / day,
+    remainingDays: (end.getTime() - monthAnniversary(start, months).getTime()) / day,
   };
 }

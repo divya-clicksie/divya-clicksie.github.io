@@ -17,6 +17,7 @@ const Heading = hero ? 'h1' : 'h2';
       <p class="description">{hero
         ? 'Choose from dozens of designs for sleep, feeds, diaper changes and growth. New designs arrive regularly.'
         : 'Turn a month of naps into a colorful mandala or a week of diaper changes into a print that makes you laugh. Choose from dozens of designs, with new ones added regularly.'}</p>
+      {hero && <p class="description"><a class="text-link" href="/tools/sleep-mandala/">Make a free Sleep Mandala from your CSV <span aria-hidden="true">→</span></a></p>}
       {!hero && <p class="description">Save a free PNG of your latest eligible week or month. Nubo Plus adds personalization and print-ready PDFs.</p>}
     </div>
     {!hero && <PrintGallery hero={false} />}

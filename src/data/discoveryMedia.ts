@@ -6,11 +6,11 @@ export interface DiscoveryImage {
   srcset?: string;
 }
 
-function imprint(design: string, alt: string): DiscoveryImage {
+function imprint(design: string, alt: string, widths = [160, 320, 480, 720, 960, 1280]): DiscoveryImage {
   const url = (width: number) => `/images/discovery/imprints/${design}-${width}.webp`;
   return {
     src: url(1280),
-    srcset: [160, 320, 480, 720, 960, 1280].map(width => `${url(width)} ${width}w`).join(', '),
+    srcset: widths.map(width => `${url(width)} ${width}w`).join(', '),
     width: 1280,
     height: 1600,
     alt,
@@ -42,6 +42,8 @@ export const media = {
     alt: 'Nubo Remote with a plus button and four pairs of activity buttons for sleep, nursing, bottles and diapers.',
   },
   'sleep-mandala': imprint('sleep-mandala', 'Sleep Mandala. Thirty days of fictional sleep logs form a circle of teal, gold and coral on deep blue.'),
+  'mandala-maker': imprint('mandala-maker', 'Sophia’s first month of sleep in a circular chart with Month 1 in the center. Fictional logs.', [480, 960, 1280]),
+  'baby-sleep-first-year': imprint('baby-sleep-first-year', 'Sophia’s first year of sleep. Bands of color show naps and nights across 365 fictional days.', [480, 960, 1280]),
   'ella-sleep-mandala': imprint('ella-sleep-mandala', 'Sleep Mandala. Teal, gold and coral bands trace 31 days of sleep in Ella’s third month.'),
   'fresh-again': imprint('fresh-again', 'Fresh Again with Ella. Seven diapers on a clothesline show 76 changes in her second week.'),
   'arm-day': imprint('arm-day', 'Every Day Was Arm Day. Four smiling and sleepy kettlebells show how Ella’s weight changed over her first three months.'),

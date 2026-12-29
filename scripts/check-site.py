@@ -273,6 +273,21 @@ def check(root, imprints, indexnow_manifest=None):
         if route in pages:
             expect(("/images/nubo-horizontal.svg", "Nubo") in pages[route].main_images,
                    route, "missing print logo and wordmark")
+    # The mandala is a downloadable image, with its signature drawn on canvas.
+    mandala = "/tools/sleep-mandala/"
+    if "/imprints/" in pages:
+        tools[mandala] = "/imprints/"
+        sleep_guide = "/blog/product/why-nubo-does-not-predict-your-baby/"
+        expect(sleep_guide in pages and mandala in pages[sleep_guide].main_links, sleep_guide,
+               "missing link to the sleep chart")
+        for article, source in COMPARISON_ARTICLES.items():
+            if source in ("huckleberry", "nara"):
+                expect(article in pages and mandala in pages[article].main_links, article,
+                       "missing link to Sleep Mandala maker")
+                expect(mandala in pages and article in pages[mandala].main_links, mandala,
+                       f"missing {source} comparison")
+    else:
+        expect(mandala not in pages, mandala, "unexpected Imprints tool")
     tool_apps = {}
     tool_answers = {}
     for route, article in tools.items():
@@ -289,6 +304,13 @@ def check(root, imprints, indexnow_manifest=None):
         app = next((item for item in page.graph if item.get("@type") == "WebApplication"), {})
         web = next((item for item in page.graph if item.get("@type") == "WebPage"), {})
         visible = " ".join(" ".join(page.main_text).split())
+        if route == mandala:
+            image = web.get("primaryImageOfPage", {})
+            expect(any(ORIGIN + src == image.get("url") and alt == image.get("caption")
+                       for src, alt in page.main_images if src and alt), route,
+                   "primary image must match a visible sample and its description")
+            expect(page.meta.get("og:image") != pages[article].meta.get("og:image"), route,
+                   "use the sleep chart preview instead of the general Imprints card")
         expect(app.get("url") == url and app.get("isAccessibleForFree") is True and
                app.get("offers", {}).get("price") == 0 and app.get("image") == page.meta.get("og:image"),
                route, "incorrect free tool schema")

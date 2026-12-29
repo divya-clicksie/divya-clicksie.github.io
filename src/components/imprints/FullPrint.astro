@@ -28,13 +28,20 @@
     dialog.addEventListener('click', event => {
       if (event.target === dialog) dialog.close();
     });
+    const next = dialog.querySelector<HTMLButtonElement>('[data-switch]')!;
     let prints: HTMLAnchorElement[] = [];
+    dialog.addEventListener('close', () => {
+      image.removeAttribute('src');
+      image.alt = '';
+      prints = [];
+    });
     let current = 0;
     const show = (index: number) => {
       current = index;
       const link = prints[index];
       title.textContent = link.dataset.full!;
       image.alt = link.dataset.alt || title.textContent;
+      next.hidden = prints.length < 2;
       image.src = link.href;
       applyZoom(false);
     };
@@ -44,9 +51,9 @@
         detail: { action: 'imprint-design', placement: 'imprints' },
       }));
     };
-    dialog.querySelector('[data-switch]')!.addEventListener('click', () => switchPrint(1));
+    next.addEventListener('click', () => switchPrint(1));
     dialog.addEventListener('keydown', event => {
-      if (paper.classList.contains('large') || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (prints.length < 2 || paper.classList.contains('large') || event.altKey || event.ctrlKey || event.metaKey) return;
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
         event.preventDefault();
         switchPrint(event.key === 'ArrowLeft' ? -1 : 1);
@@ -58,7 +65,7 @@
       const link = event.target instanceof Element && event.target.closest('[data-gallery] [data-full]');
       if (!(link instanceof HTMLAnchorElement)) return;
       event.preventDefault();
-      prints = Array.from(link.closest('[data-gallery]')!.querySelectorAll<HTMLAnchorElement>('a[data-full]'));
+      prints = Array.from(link.closest('[data-gallery]')!.querySelectorAll<HTMLAnchorElement>('a[data-full]:not([hidden])'));
       show(prints.indexOf(link));
       link.focus({ preventScroll: true });
       dialog.showModal();

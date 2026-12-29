@@ -1,0 +1,446 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import StoreLinks from '../../components/StoreLinks.astro';
+import Source from '../../components/ComparisonLink.astro';
+import PrintImage from '../../components/imprints/PrintImage.astro';
+import FullPrint from '../../components/imprints/FullPrint.astro';
+import { media } from '../../data/discoveryMedia';
+import { forecastOffer, hasImprints, imprintsPlatforms, imprintsQualifier, onDevice } from '../../data/productFacts';
+import { links } from '../../data/destinations';
+import { sleepMandala as tool } from '../../data/tools';
+
+export function getStaticPaths() {
+  return hasImprints ? [{ params: { imprints: 'sleep-mandala' } }] : [];
+}
+
+const ogImage = '/images/discovery/imprints/mandala-social.jpg';
+const ogImageAlt = 'Turn baby sleep logs into art. Sophia’s Month 1 Sleep Mandala made with fictional logs.';
+const method = '/tools/methodology/#' + tool.method;
+const title = 'Free Baby Sleep Chart from Huckleberry or Nara Baby CSV | Nubo';
+const description = 'Turn your Huckleberry, Nara Baby or Nubo CSV into a free Sleep Mandala. Chart your baby’s first month or year and save a PNG. No upload or account needed.';
+const url = new URL(tool.href, Astro.site).href;
+const sample = media['mandala-maker'];
+const year = media['baby-sleep-first-year'];
+const jsonLd = [
+  {
+    '@type': 'WebPage', '@id': url, name: title, description, url,
+    isPartOf: { '@id': new URL('/tools/', Astro.site).href },
+    primaryImageOfPage: {
+      '@type': 'ImageObject', url: new URL(sample.src, Astro.site).href, caption: sample.alt,
+      width: sample.width, height: sample.height,
+    },
+    mainEntity: { '@id': url + '#tool' }, citation: new URL(method, Astro.site).href,
+    hasPart: tool.questions.map(({ id, question, answer }) => ({
+      '@type': 'Question', '@id': url + '#' + id, name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer },
+    })),
+  },
+  {
+    '@type': 'WebApplication', '@id': url + '#tool', name: tool.title, operatingSystem: 'Any',
+    alternateName: 'Nubo Sleep Mandala maker',
+    applicationCategory: 'LifestyleApplication', description: tool.detail, url, image: new URL(ogImage, Astro.site).href,
+    publisher: { '@id': new URL('/#organization', Astro.site).href },
+    isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+  },
+];
+---
+<BaseLayout {title} {description} {jsonLd} stickyCtaVariant="none" {ogImage} {ogImageAlt} largeImagePreview>
+  <Header />
+  <main id="main-content" data-placement="tool">
+    <section id="tool" aria-labelledby="maker-title">
+      <div class="container studio">
+        <div class="intro">
+          <p class="overline">Nubo Imprints</p>
+          <h1 id="maker-title" tabindex="-1">Turn baby sleep <span>logs into art</span></h1>
+          <p class="lede" id="intro-copy">{tool.detail}</p>
+          <div id="summary" hidden>
+            <p id="record"></p>
+            <p id="warning"></p>
+          </div>
+        </div>
+        <div class="preview" data-gallery>
+          <a href={sample.src} id="original" data-full="Sample Sleep Mandala" data-alt={sample.alt} aria-label="Enlarge sample Sleep Mandala">
+            <img {...sample} sizes="(min-width: 75rem) 440px, (min-width: 48rem) 37vw, 60vw" fetchpriority="high" />
+          </a>
+          <a id="art" data-full="Sleep Mandala" aria-label="Enlarge Sleep Mandala" hidden>
+            <img width="1280" height="1600" alt="Your Sleep Mandala" />
+          </a>
+          <p class="caption">
+            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3 3V7" />
+            </svg>
+            <span id="caption">Sophia’s first month · Sample</span>
+          </p>
+          <details id="guide" hidden>
+            <summary>How to read your print</summary>
+            <p>Each ray is a day, clockwise from the arrow. Read it from midnight at the center to the next midnight at the rim. Color shows recorded sleep. Gaps mean no sleep was logged there.</p>
+            <p id="short-sleep" hidden>Diamonds mark stretches under 15 minutes.</p>
+            <p id="last-entry"></p>
+          </details>
+        </div>
+        <div class="actions">
+          <input id="file" type="file" accept=".csv,text/csv" hidden aria-label="Baby tracker CSV" />
+          <div id="start">
+            <button class="drop" type="button" id="choose" disabled>
+              <span class="btn-primary">
+                <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 7v-2a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v2H6L3 20V7Zm0 13h16l3-10"/>
+                </svg>
+                Choose CSV file
+              </span>
+              <span class="drop-hint">or drop one child’s CSV here</span>
+            </button>
+            <p class="private">
+              <svg aria-hidden="true" width="16" height="18" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                <rect x="2" y="8" width="14" height="10" rx="2"/><path d="M5 8V6a4 4 0 1 1 8 0v2M9 12v2"/>
+              </svg>
+              <span>Your file stays in this browser. No account needed.</span>
+            </p>
+            <noscript>Turn on JavaScript to create your picture in this browser.</noscript>
+            <div class="try">
+              <button type="button" class="text-link" id="sample" disabled>Try sample data</button>
+              <details id="instructions">
+                <summary>Where’s my CSV?</summary>
+                <p><strong>Huckleberry</strong> &nbsp;Open your child’s profile and tap <Source source="hexport">Export tracking data as CSV</Source>. Request the email and save the file from the link within 24 hours.</p>
+                <p><strong>Nara Baby</strong> &nbsp;Tap your child’s photo on the Activity screen, then <Source source="nfaq">Export Data</Source>. Save the CSV to your device.</p>
+                <p><strong>Other trackers</strong> &nbsp;You can also use a Nubo export or a <a class="text-link" href="#formats">compatible sleep CSV</a>.</p>
+              </details>
+            </div>
+          </div>
+          <p id="progress" role="status"></p>
+          <p id="file-error" role="alert"></p>
+          <div id="editor" hidden>
+            <div class="settings">
+              <div class="identity">
+                <label>Baby’s name (optional)
+                  <input id="baby-name" type="text" maxlength="32" placeholder="Name on print" autocomplete="off" spellcheck="false" />
+                </label>
+                <label>Birthday (optional)
+                  <input id="birthday" type="date" autocomplete="off" aria-describedby="birthday-hint" />
+                </label>
+              </div>
+              <p id="birthday-hint" role="status"></p>
+              <div class="range">
+                <label>Print period
+                  <select id="period">
+                    <option value="30">Latest 30 days</option>
+                    <option value="7">Latest 7 days</option>
+                    <option value="all">All logs</option>
+                    <option value="custom">Custom dates</option>
+                  </select>
+                </label>
+                <div class="dates" hidden>
+                  <label>First day<input type="date" id="from" required /></label>
+                  <label>Last day<input type="date" id="to" required /></label>
+                </div>
+                <p id="period-note" role="status"></p>
+              </div>
+              <fieldset>
+                <legend>Colors <span id="color-name"></span></legend>
+                <div id="colors"></div>
+              </fieldset>
+              <details id="customize">
+                <summary>Title, highlight and totals</summary>
+                <div class="options">
+                  <label>Highlight a day<select id="highlight"></select></label>
+                  <label>Print title<input id="print-name" type="text" placeholder="Sleep Mandala" maxlength="36" autocomplete="off" /></label>
+                  <div class="checks">
+                    <label><input type="checkbox" id="dates" /> Show dates</label>
+                    <label><input type="checkbox" id="stats" /> Show totals</label>
+                  </div>
+                  <p id="zone"></p>
+                  <button type="button" class="text-link" id="review">Review print</button>
+                </div>
+              </details>
+            </div>
+            <p id="issue" role="alert"></p>
+            <div class="export">
+              <button type="button" id="save" class="btn-primary">
+                <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                  <path d="M12 3v12m-5-5 5 5 5-5m-14 5v5h18v-5"/>
+                </svg>
+                Download PNG
+              </button>
+              <button type="button" id="share" class="btn-ghost" hidden>Share PNG</button>
+            </div>
+            <p id="saved" role="status"></p>
+            <aside id="after" hidden aria-label="Try Nubo for free">
+              <div data-source="huckleberry" hidden>
+                <h2>Plan the next nap in Nubo</h2>
+                <p>{forecastOffer}</p>
+                <figure>
+                  <img {...media['sleep-window']} sizes="(min-width: 48rem) 330px, 78vw" loading="lazy" />
+                  <figcaption>Example from the app using fictional logs</figcaption>
+                </figure>
+              </div>
+              <div data-source="nara" hidden>
+                <h2>One import for the whole family</h2>
+                <p>Bring your Nara Baby logs to Nubo for free. Give your partner ongoing access and a sitter just the evening. Each gets their own sign-in.</p>
+              </div>
+              <StoreLinks placement="tool" align="center" />
+            </aside>
+            <div class="restart">
+              <button class="text-link" id="replace" type="button">Choose another CSV</button>
+              <button class="text-link" id="clear" type="button">Start fresh</button>
+            </div>
+            <a class="text-link" href="#next" id="continue">Explore more free Imprints in Nubo ↓</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <FullPrint />
+    <section class="container next example" aria-labelledby="first-year">
+      <div class="pitch">
+        <h2 id="first-year">What does a baby’s first year of sleep look like?</h2>
+        <p>In Sophia’s sample chart, a year of afternoon naps forms a coral ring. Each nap sits a little closer to the center on days it started earlier.</p>
+        <p>Try the same 365 days of fictional sleep logs. Switch between <strong>Month 1</strong> and <strong>First year</strong> to see how the picture changes.</p>
+        <button type="button" class="text-link" id="sample-year" disabled>Try the first-year sample</button>
+      </div>
+      <div class="preview" data-gallery>
+        <a href={year.src} data-full="Sophia’s first year of sleep" data-alt={year.alt} aria-label="Enlarge the first-year sleep chart">
+          <img {...year} sizes="(min-width: 48rem) 320px, 60vw" loading="lazy" />
+        </a>
+      </div>
+    </section>
+    <section class="container next" id="next" aria-label="More in the free Nubo app">
+      <div class="pitch">
+        <p class="overline">Nubo Baby Tracker{onDevice(imprintsQualifier)}</p>
+        <div data-source="sample">
+          <h2>Make your next print in the free Nubo app</h2>
+          <p>Import supported Huckleberry or Nara Baby records for free. During setup, tap <strong>Choose CSV file</strong> and review the entries before adding them.</p>
+        </div>
+        <div data-source="huckleberry" hidden>
+          <h2>Bring your Huckleberry history to Nubo for free</h2>
+          <p><strong>{forecastOffer}</strong> See when to start winding down, too. If a nap runs short, log the wake time and Nubo updates the next estimate.</p>
+          <p>During setup, tap <strong>Choose CSV file</strong> and select the same Huckleberry export. Check the child and times, skip duplicates and add the supported records.</p>
+          <a class="text-link" href={links.huckleberry} target="_blank" rel="noopener noreferrer">Compare Huckleberry and Nubo (new tab)</a>
+        </div>
+        <div data-source="nara" hidden>
+          <h2>Move your Nara Baby logs to Nubo for free</h2>
+          <p>Keep tracking naps and feeds together for free. Invite unlimited caregivers. They can see the bottles you share while your pumping log stays private.</p>
+          <p>One parent taps <strong>Choose CSV file</strong> during setup, reviews the supported entries and skips duplicates. Keep your journal and photos in Nara Baby. They may be missing from the CSV.</p>
+          <p>To share, open <strong>Settings → Caregivers → Add Caregiver</strong>. Have your partner scan the code in Nubo to join your baby’s timeline.</p>
+          <a class="text-link" href={links.nara} target="_blank" rel="noopener noreferrer">Compare Nara Baby and Nubo (new tab)</a>
+        </div>
+        <div data-source="nubo" hidden>
+          <h2>Make your next Imprint without a CSV</h2>
+          <p>Open your baby’s tab in Nubo, tap <strong>Imprints</strong> and look under <strong>Your keepsakes</strong>. Add a birth date so Nubo can find completed weeks and months.</p>
+        </div>
+        <div data-source="other" hidden>
+          <h2>See tomorrow’s naps alongside today’s</h2>
+          <p>Log the next nap in Nubo and see sleep across days in Daily Rhythm for free. Invite caregivers to log with you. This CSV works here, but the app imports only supported Huckleberry, Nara Baby and Nubo files.</p>
+        </div>
+        <p>Explore more free Imprints for sleep, feeds, diapers and growth. Save the original PNG for each design’s latest eligible period.</p>
+        <StoreLinks placement="tool" platforms={imprintsPlatforms} />
+      </div>
+      <a class="prints" href="/imprints/" target="_blank" rel="noopener noreferrer">
+        <div>
+          <PrintImage print={media['fresh-again']} sizes="(min-width: 60rem) 230px, 38vw" />
+          <PrintImage print={media['arm-day']} sizes="(min-width: 60rem) 230px, 38vw" />
+        </div>
+        <span class="text-link">Explore the Imprints gallery (new tab)</span>
+      </a>
+    </section>
+    <section class="faq" aria-labelledby="about-tool">
+      <div class="container">
+        <h2 id="about-tool">{tool.helpTitle}</h2>
+        {tool.questions.map(({ id, question, answer }) => (
+          <div>
+            <h3 {id}>{question}</h3>
+            <p>{answer}</p>
+          </div>
+        ))}
+        <a href={method} class="text-link" target="_blank" rel="noopener noreferrer">How times and overlaps work (new tab)</a>
+        <a href="/tools/" class="text-link" target="_blank" rel="noopener noreferrer">All free baby care tools (new tab)</a>
+      </div>
+    </section>
+  </main>
+  <Footer showStores={false} />
+</BaseLayout>
+
+<script>
+  if (import.meta.env.NUBO_HAS_IMPRINTS) import('../../scripts/sleepMandala');
+</script>
+
+<style>
+  [hidden] { display: none !important; }
+  #tool { background: var(--color-canvas); }
+  .studio, .next {
+    display: grid;
+    max-width: 74rem;
+    padding-block: clamp(1.75rem, 5vw, 4.75rem);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  .studio { text-align: center; }
+  .intro, .actions { width: min(100%, 32rem); margin-inline: auto; }
+  .overline { margin-bottom: .5rem; letter-spacing: .14em; }
+  h1 { font-size: clamp(2.125rem, 8.7vw, 3.5rem); line-height: 1.04; letter-spacing: -.05em; text-wrap: balance; }
+  h1 span { color: var(--color-brand-dark); }
+  h1:focus { outline: none; box-shadow: none; }
+  .lede { margin-top: .875rem; line-height: 1.5; text-wrap: pretty; }
+  .preview { align-self: center; margin-inline: auto; width: min(60vw, 17rem); }
+  .preview a {
+    display: block;
+    cursor: zoom-in;
+    width: 100%;
+    padding: clamp(.4rem, 1vw, .85rem);
+    border: 0;
+    background: white;
+    box-shadow: 0 1px 3px #462a111f, 0 14px 28px -8px #613e1e42;
+  }
+  #original { transform: rotate(2.5deg); }
+  .preview :global(img) { width: 100%; height: auto; display: block; }
+  .caption, .btn-primary, .private, .restart, .checks, .checks label, .try { display: flex; align-items: center; gap: .5rem; }
+  .caption { color: var(--color-text-secondary); justify-content: center; margin-top: 1.125rem; font-weight: 550; font-size: .875rem; line-height: 1.35; }
+  .caption svg, .private svg { flex: none; }
+  .drop {
+    width: 100%;
+    border: 1.5px dashed var(--color-brand);
+    background: #fffcf6;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem .875rem;
+    gap: .875rem;
+    border-radius: var(--radius-xl);
+    color: var(--color-brand-dark);
+    font-size: .95rem;
+  }
+  .drop:hover, .dragging .drop { background: var(--color-brand-light); }
+  .dragging { outline: 4px dashed var(--color-brand); outline-offset: -6px; }
+  .drop:hover .btn-primary { background: var(--color-brand-dark); }
+  .drop-hint { display: none; }
+  .private span { max-width: 42ch; }
+  @media (max-width: 26rem) { .private span { max-width: 25ch; } }
+  .private { justify-content: center; font-size: .9rem; color: var(--color-text-secondary); margin: .875rem 0 .375rem; line-height: 1.4; text-wrap: balance; }
+  button.text-link { border: 0; background: transparent; padding: 0; min-height: 44px; }
+  .try, .restart { justify-content: space-between; flex-wrap: wrap; font-size: 1rem; gap: 0 .875rem; }
+  .try { align-items: baseline; justify-content: center; gap: 0 clamp(.875rem, 4vw, 2rem); }
+  summary { font-weight: 650; color: var(--color-brand-dark); padding-block: .625rem; }
+  .try details[open] { text-align: left; width: 100%; }
+  .try details p { margin: .5rem 0; }
+  #progress:not(:empty), [role="alert"]:not(:empty), #saved:not(:empty), #warning:not(:empty) { margin-block: .625rem; font-size: 1rem; line-height: 1.4; }
+  [role="alert"], #warning { color: #8f341a; font-weight: 550; }
+  #tool.editing h1 { font-size: clamp(2rem, 4.3vw, 3.375rem); }
+  #summary { line-height: 1.4; font-size: 1rem; margin-top: .625rem; }
+  #record { text-wrap: balance; color: var(--color-text-secondary); }
+  #editor { font-size: 1rem; }
+  .settings { text-align: left; }
+  .identity, .dates { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .75rem; }
+  .identity { align-items: end; }
+  .identity label { font-size: .9375rem; }
+  .identity input { font-size: 1rem; }
+  .range, .dates { margin-block: .75rem; }
+  #birthday-hint, #period-note:not(:empty) { margin-top: .375rem; }
+  #birthday-hint.invalid { color: #8f341a; }
+  fieldset { border: 0; min-width: 0; }
+  legend, label { font-weight: 650; }
+  #color-name { font-weight: 450; margin-left: .375rem; color: var(--color-text-secondary); }
+  #colors { display: flex; gap: .25rem; flex-wrap: wrap; margin: .375rem 0 .625rem; justify-content: space-between; }
+  #colors :global(input) {
+    appearance: none;
+    cursor: pointer;
+    width: clamp(1.875rem, 8.8vw, 2.75rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 3px solid var(--color-canvas);
+    box-shadow: inset 0 0 0 1px #19212933;
+    background: conic-gradient(var(--paper) 0 40%, var(--a) 40% 60%, var(--b) 60% 80%, var(--c) 80%);
+  }
+  #colors :global(input:checked) { box-shadow: 0 0 0 2px var(--color-brand-dark), inset 0 0 0 1px #19212933; }
+  #customize { border-block: 1px solid #19212933; margin-bottom: 1rem; }
+  .options { display: grid; gap: .875rem; padding-bottom: .875rem; grid-template-columns: minmax(0, 1fr); }
+  select, input:not([type=checkbox], [type=radio]) {
+    min-width: 0;
+    width: 100%;
+    display: block;
+    border-radius: .5rem;
+    border: 1px solid #748389;
+    color: var(--color-ink);
+    background: white;
+    padding: .5rem;
+    font-weight: 400;
+    min-height: 44px;
+    margin-top: .25rem;
+  }
+  select { appearance: none; padding-right: 2rem; background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%231d4556' stroke-width='2'/%3E%3C/svg%3E") no-repeat right .75rem center; }
+  .checks { flex-wrap: wrap; column-gap: 1rem; }
+  .checks label { min-height: 44px; cursor: pointer; font-weight: 500; }
+  input[type=checkbox] { width: 1.15rem; height: 1.15rem; accent-color: var(--color-brand); }
+  .export { display: flex; gap: .625rem; flex-wrap: wrap; }
+  #save { flex: 2 1 auto; }
+  #share { flex: 1 1 auto; padding-inline: .75rem; }
+  #after { margin: 1rem auto; text-align: center; padding: 1.125rem; background: white; border-radius: 1rem; }
+  #after h2 { font-size: 1.5rem; }
+  #after p { margin-block: .625rem 1rem; text-wrap: pretty; }
+  #after img { width: min(100%, 20.625rem); margin-inline: auto; }
+  figcaption, #zone, #birthday-hint, #period-note { color: var(--color-text-secondary); font-size: .925rem; line-height: 1.4; }
+  figcaption { margin: .375rem auto .75rem; }
+  #guide { text-align: center; font-size: .94rem; }
+  #guide p { text-align: left; margin-top: .5rem; }
+  #review { justify-self: start; }
+  #guide[open] { background: white; padding: .5rem 1rem 1rem; border-radius: .75rem; }
+  .editing .preview { width: min(100%, 27rem); }
+  .editing #art { max-width: min(60vw, 17rem); margin-inline: auto; }
+  .editing .caption { margin-top: .875rem; }
+  .editing .studio { row-gap: .75rem; }
+  button:disabled { opacity: .55; cursor: default; }
+  #continue { display: block; text-align: center; margin-top: .5rem; }
+  #saved { text-align: center; }
+  h2 { font-size: clamp(1.875rem, 3.4vw, 2.875rem); line-height: 1.1; letter-spacing: -.04em; }
+  .next { align-items: center; padding-block: var(--section-space); gap: 2.25rem; }
+  .example { border-bottom: 1px solid var(--color-border); }
+  .example .preview { max-width: 20rem; }
+  #tool.editing ~ .example { display: none; }
+  .pitch p:not(.overline) { margin-block: .875rem; text-wrap: pretty; }
+  .prints { display: grid; text-align: center; gap: 1.75rem; }
+  .prints div { display: flex; justify-content: center; align-items: center; padding-block: .5rem; }
+  .prints :global(img) { width: 44%; transform: rotate(-6deg); box-shadow: 0 10px 24px #19212926; }
+  .prints :global(picture + picture img) { transform: translateY(.6rem) rotate(6deg); margin-left: -3%; }
+  .faq { background: var(--color-bg-soft); padding-block: var(--section-space); }
+  .faq .container { max-width: 51rem; }
+  .faq div div { margin-block: 1.75rem; }
+  h3 { font-size: 1.375rem; margin-bottom: .5rem; }
+  .faq a { display: inline-block; margin: .25rem 1.5rem .25rem 0; }
+  @media (pointer: fine) {
+    .drop-hint { display: inline; }
+  }
+  @media (max-width: 47.99rem) and (max-height: 46rem) {
+    #tool:not(.editing) .studio { padding-block: 1rem; gap: 1rem; }
+    #tool:not(.editing) .preview { max-width: 28vh; }
+    #tool:not(.editing) .caption { font-size: .8rem; margin-top: .875rem; }
+  }
+  @container page (min-width: 48rem) {
+    .studio, .next { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 5rem); }
+    .studio { text-align: left; grid-template-rows: 1fr 1fr; row-gap: 1.5rem; }
+    .intro { align-self: end; }
+    h1 { font-size: clamp(2.625rem, 5.1vw, 4.25rem); }
+    h1 span { display: block; }
+    .lede { font-size: clamp(1.125rem, 1.65vw, 1.3125rem); margin-top: 1.25rem; }
+    .preview { grid-column: 2; grid-row: 1 / span 2; width: min(100%, 37vw, 28rem); }
+    .caption { margin-top: 1.75rem; font-size: 1rem; }
+    .editing #art { max-width: none; }
+    #review { display: none; }
+    .editing .preview { position: sticky; top: calc(var(--sticky-top) + 1rem); align-self: start; width: min(95%, 28rem, 54vh); }
+    .editing .studio { grid-template-rows: auto 1fr; padding-block: 2.5rem; }
+    .editing .caption { margin-top: 1rem; }
+    .editing .preview:has(details[open]) { position: static; }
+    .drop { padding-block: 1.75rem; }
+  }
+  @media print {
+    .intro, .actions, .caption, #guide, .next, .faq { display: none; }
+    #tool { background: none; }
+    #tool .studio { display: block; padding: 0; }
+    #tool .preview, #tool #art { width: min(100%, 70vh); max-width: none; }
+    #tool #art, #original { transform: none; padding: 0; box-shadow: none; }
+  }
+  @media (max-width: 23rem) {
+    .try, .restart { font-size: .925rem; }
+    #colors { justify-content: start; gap: .75rem; }
+    #colors :global(input) { width: 2.375rem; }
+  }
+</style>

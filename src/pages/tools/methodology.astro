@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import { hasImprints } from '../../data/productFacts';
 import { tools } from '../../data/tools';
 
 const title = 'Baby care calculators and logs, methods and sources | Nubo';
@@ -28,6 +29,7 @@ const jsonLd = {
       <a href="#allergen-record">Allergen journal</a>
       <a href="#daily-totals">Daily totals</a>
       <a href="#handoff">Handoff notes</a>
+      {hasImprints && <a href="#sleep-mandala">Sleep Mandala</a>}
       <a href="#storage">Saved entries</a>
     </nav>
     <h2 id="due-date">How far along am I on a particular date?</h2>
@@ -61,6 +63,13 @@ const jsonLd = {
     <h2 id="handoff">What does the next caregiver see?</h2>
     <p>The <a href="/tools/caregiver-handoff-builder/">baby handoff sheet</a> puts a date beside each time. Choose <strong>Previous day</strong> for an event before midnight. For a January 1 handoff, an 11:50 pm bottle from the previous day shows December 31 in the note.</p>
     <p>Copying or printing a filled note includes the contact details you typed, even if you chose to leave them out of browser storage. Check the preview before sharing. To send an empty form, use the <a href="/tools/caregiver-handoff-builder/?blank=1">blank handoff sheet</a> or <a href="/tools/baby-log-totalizer/?blank=1">blank daily log</a>. These links skip loading and saving entries.</p>
+    {hasImprints && <>
+      <h2 id="sleep-mandala">How do sleep logs become a picture?</h2>
+      <p>The <a href="/tools/sleep-mandala/">Sleep Mandala maker</a> uses sleep start and end times from one child’s CSV. Overlapping sleep counts once. Sleep that crosses midnight continues on the next day’s ray. The bands follow elapsed time, so the six-hour guides can shift on days when clocks change.</p>
+      <p>When your CSV includes a birthday, you can check it, change it or clear it. Otherwise, enter it only if you want to choose periods by age. Each month starts on the same day of the month as the birthday, or the last day of a shorter month. A January 31 birthday starts Month 2 on February 28 in a non-leap year and Month 3 on March 31.</p>
+      <p>The picture uses your device’s time zone. Huckleberry records local clock times without a time zone. Nara Baby includes a time zone, so a sleep logged while traveling may appear at a different local time here.</p>
+      <p>The file stays in your browser and the tool doesn’t save entries between visits. Choose <strong>Start fresh</strong> to clear the current picture and logs. Downloaded PNGs are separate copies.</p>
+    </>}
     <h2 id="storage">How do I clear entries on a shared phone?</h2>
     <p>Open the tool where you entered the information. <strong>Clear saved values</strong> deletes the saved copy and leaves your work on screen. <strong>Start fresh</strong> also clears the form. In the daily log, both buttons delete saved entries for every date. Neither removes copies from your clipboard, files or messages.</p>
     <p>Anyone using the same browser profile may see saved dates, times and daily log entries. The handoff sheet saves written notes and contacts only if you opt in. Private browsing or clearing site data can erase your work.</p>

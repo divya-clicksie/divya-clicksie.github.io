@@ -7,6 +7,7 @@ interface Props {
   canonicalURL?: string;
   ogImage?: string;
   ogImageAlt?: string;
+  largeImagePreview?: boolean;
   ogType?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   stickyCtaVariant?: 'device' | 'app' | 'none';
@@ -22,6 +23,7 @@ const {
   canonicalURL = is404 ? '/404.html' : pathname,
   ogImage = '/images/shared-social.jpg',
   ogImageAlt,
+  largeImagePreview = pathname === '/',
   ogType = 'website',
   jsonLd,
   stickyCtaVariant = utilityPage ? 'none' : remotePage ? 'device' : 'app',
@@ -120,7 +122,7 @@ const graph = {
     <title>{title}</title>
     <meta name="description" content={description} />
     {is404 && <meta name="robots" content="noindex,follow" />}
-    {pathname === '/' && <meta name="robots" content="max-image-preview:large" />}
+    {largeImagePreview && <meta name="robots" content="max-image-preview:large" />}
     <link rel="canonical" href={canonicalHref} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Nubo blog" />

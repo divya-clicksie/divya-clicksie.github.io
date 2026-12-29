@@ -1,7 +1,7 @@
 ---
 import StoreLinks from '../StoreLinks.astro';
 import { media } from '../../data/discoveryMedia';
-import { platformsFor, qualifierFor } from '../../data/productFacts';
+import { hasImprints, platformsFor, qualifierFor } from '../../data/productFacts';
 
 interface Props {
   source: 'naraImport' | 'huckleberryImport';
@@ -21,6 +21,7 @@ const screen = media[source === 'naraImport' ? 'nara-review' : 'huckleberry-ipho
       <slot />
       <strong>Import free {qualifierFor(source) || 'on iPhone and Android'}</strong>
       <StoreLinks placement="migration" platforms={platforms} />
+      {hasImprints && <a class="text-link" href="/tools/sleep-mandala/">Make a free sleep chart from your {source === 'naraImport' ? 'Nara Baby' : 'Huckleberry'} CSV</a>}
     </figcaption>
   </figure>
 )}
@@ -44,6 +45,7 @@ const screen = media[source === 'naraImport' ? 'nara-review' : 'huckleberry-ipho
   }
   figcaption { flex: 1 1 17rem; line-height: 1.5; }
   strong { display: block; margin: 1.125rem 0 .5rem; }
+  .text-link { display: inline-block; margin-top: .875rem; }
   @media print {
     img { width: 9rem; }
     strong, figure :global(.store-links) { display: none; }

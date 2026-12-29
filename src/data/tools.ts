@@ -1,3 +1,4 @@
+import { hasImprints } from './productFacts';
 import type { EditorialArt } from './editorialMedia';
 import { allergenRecord } from './allergenRecord';
 import { correctedAge } from './correctedAge';
@@ -106,4 +107,50 @@ export const babyAge: Tool = {
   ],
 };
 
-export const tools = [handoff, dailyLog, allergenRecord, dueDate, babyAge, correctedAge];
+export const sleepMandala: Tool = {
+  title: 'Turn baby sleep logs into art',
+  art: 'sounds',
+  href: '/tools/sleep-mandala/',
+  detail: 'A Sleep Mandala is a circular chart of your baby’s naps and nights. Choose a Huckleberry, Nara Baby or Nubo CSV and save your chart as a free PNG.',
+  method: 'sleep-mandala',
+  helpTitle: 'Making a sleep chart from your baby tracker',
+  questions: [
+    {
+      id: 'huckleberry-sleep-chart',
+      question: 'How can I graph my baby’s first year of sleep from Huckleberry?',
+      answer: 'Open your child’s Huckleberry profile and tap Export tracking data as CSV. Download the file from the email within 24 hours. Choose that CSV here, enter your baby’s birthday and select First year under Print period. You can leave feeds and diaper changes in the file. The chart uses only sleep entries.',
+    },
+    {
+      id: 'nara-baby-sleep-chart',
+      question: 'How do I export Nara Baby data to chart more than 14 days of sleep?',
+      answer: 'On the Activity screen in Nara Baby, tap your child’s photo and choose Export Data. Open the CSV here and select All logs under Print period to see every recorded nap and night on one chart. You can do this without a birthday or a spreadsheet.',
+    },
+    {
+      id: 'months-of-life',
+      question: 'How do I make a keepsake for my baby’s first month?',
+      answer: 'Check or enter your baby’s birthday, then choose Month 1 under Print period. For a baby born May 12, that covers May 12 through June 11. You can add a name and choose colors before downloading. Only periods with sleep entries appear. A partial period covers just the dates in your file.',
+    },
+    {
+      id: 'read-mandala',
+      question: 'How do I read a Sleep Mandala?',
+      answer: 'Each ray is one day, starting at the arrow and going clockwise. Follow a ray from midnight at the center to noon halfway out and the next midnight at the rim. Each colored band is recorded sleep. A dot marks a day with a log. A diamond helps you spot a stretch under 15 minutes. A blank space only means there’s no sleep recorded there.',
+    },
+    {
+      id: 'private',
+      question: 'Where does my CSV go?',
+      answer: 'Your browser reads the file here. It never uploads the CSV or sends your logs to the Nubo app. Start fresh clears the preview and imported data from this page. Your original file and any pictures you downloaded stay with you. Check the picture for names and dates before sharing a copy.',
+    },
+    {
+      id: 'formats',
+      question: 'Can I use another baby tracker?',
+      answer: 'You can try a CSV for one child with Type, Start and End columns, or Sleep Start and Sleep End for a sleep-only file. Use Sleep, Nap or Night Sleep as the type and dates like 2025-06-12 19:30. The web tool can read these columns even if the app doesn’t support that tracker.',
+    },
+    {
+      id: 'free',
+      question: 'What can I save for free?',
+      answer: 'Download your Sleep Mandala here as a free PNG. In the Nubo app, you can save the original PNG for the latest eligible period of each design for free. In the app, custom dates, personalization and print-ready PDFs are part of Nubo Plus.',
+    },
+  ],
+};
+
+export const tools = [handoff, dailyLog, ...(hasImprints ? [sleepMandala] : []), allergenRecord, dueDate, babyAge, correctedAge];
