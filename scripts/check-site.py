@@ -524,7 +524,12 @@ def check(root, imprints, indexnow_manifest=None):
         "/blog/tracking/physical-baby-tracker-vs-app/",
         "/blog/caregiver/best-baby-tracker-for-nanny-grandparents/",
     }
-    for route in ("/", "/press/", *comparisons):
+    home_tagline = "Effortless. Intelligent. Private. Free."
+    expect(main_text("/").count(home_tagline) == 1, "/",
+           "expected the homepage tagline once in the page body")
+    expect(home_tagline in pages["/"].meta.get("description", ""), "/",
+           "missing homepage tagline in the meta description")
+    for route in ("/press/", *comparisons):
         expect(route in pages and main_text(route).count(positioning) == 1, route,
                "expected the exact Why choose Nubo answer once in the page body")
     for route in ("/", "/app/", "/pricing/", *comparisons):
