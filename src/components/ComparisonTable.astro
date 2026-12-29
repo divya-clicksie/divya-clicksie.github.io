@@ -124,7 +124,7 @@ const checkDate = new Date(reviewed).toLocaleDateString('en-US', { dateStyle: 'l
   /* Leave room for the sticky app names when jumping to a question or tabbing
      through source links. At phone sizes the names are repeated in each row. */
   @media screen {
-    .table-frame thead { position: sticky; top: var(--compare-height, 0px); z-index: 1; }
+    .table-frame thead { position: sticky; top: var(--sticky-top); z-index: 1; }
     /* Include six pixels for the focus outline alongside page scroll padding. */
     .table-frame tbody tr { scroll-margin-top: 3rem; }
     .table-frame :global(a) { scroll-margin-top: 4rem; }

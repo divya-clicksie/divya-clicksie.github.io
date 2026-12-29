@@ -335,7 +335,7 @@ const fields = [{ id: 'date', label: 'Handoff date' }, ...events, ...notes];
   @media screen and (min-width: 52rem) {
     .jump { display: none; }
     .workspace { grid-template-columns: 1.12fr 1fr; column-gap: clamp(2rem, 6vw, 5rem); align-items: start; }
-    .output { position: sticky; top: 1rem; }
+    .output { position: sticky; top: calc(var(--sticky-top) + 1rem); }
   }
   @media print {
     #editor, .controls, :is(.printing-blank, .needs-date) dd, .filled:not(.printing-blank, .needs-date) div:has(dd:empty) { display: none; }

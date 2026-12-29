@@ -68,7 +68,7 @@ const portraits = [
 
 <BaseLayout stickyCtaVariant="none" {title} {description} {jsonLd} ogImage="/images/nubo-caregiver-demo.jpg"
   ogImageAlt="Three phones in the Nubo demo show the same 3 oz bottle on Dad’s Lock Screen and in Mom’s and Grandma’s Quick Actions.">
-  <Header ctaLabel="Get Nubo" />
+  <Header />
   <main id="main-content">
     <section class="welcome">
       <template id="family-portraits">
@@ -273,18 +273,9 @@ const portraits = [
 </BaseLayout>
 
 <style>
-  @media screen and (width < 60rem) {
-    :global(html) { scroll-padding-top: calc(var(--home-header-height, 3.625rem + 1px) + var(--compare-height, 0px) + .875rem); }
-    :global(.compare-bar[data-sticky]) { top: var(--home-header-height, calc(3.625rem + 1px)); }
-  }
   @media screen and (min-width: 60rem) {
     :global(body) { --content-width: 84rem; }
     main { background: #fcf8ef; }
-  }
-  @media screen and (min-width: 60rem) and (min-height: 35rem) {
-    :global(html) { scroll-padding-top: calc(var(--compare-height, 0px) + 5.5rem); }
-    :global(#site-header) { position: sticky; top: 0; }
-    :global(.compare-bar[data-sticky]) { top: calc(4.5rem + 1px); }
   }
 
   /* Keep the original demos reachable through bookmarks without repeating the feed. */

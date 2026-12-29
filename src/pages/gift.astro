@@ -6,7 +6,7 @@ import Footer from '../components/Footer.astro';
 import StoreLinks from '../components/StoreLinks.astro';
 import { onDevice, hasImprints, imprintsQualifier } from '../data/productFacts';
 import { media } from '../data/discoveryMedia';
-import { amazonURL, links } from '../data/destinations';
+import { links } from '../data/destinations';
 import RemoteBuyButton from '../components/RemoteBuyButton.astro';
 
 const title = 'Nubo Remote | A Baby Shower Gift for New Parents';
@@ -18,7 +18,7 @@ const jsonLd = {
 ---
 
 <BaseLayout title={title} description={description} jsonLd={jsonLd} ogImage="/images/remote/social.jpg">
-  <Header ctaHref={amazonURL} ctaLabel="Buy on Amazon" ctaExternal />
+  <Header />
   <main id="main-content">
     <section class="hero">
       <div class="container">

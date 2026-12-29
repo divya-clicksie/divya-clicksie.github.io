@@ -342,9 +342,18 @@ const graph = {
 
   html {
     font-family: var(--font-body);
-    scroll-padding-top: calc(var(--compare-height, 0px) + .875rem);
+    --sticky-header: var(--header-height, calc(3.625rem + 1px));
+    --sticky-top: calc(var(--sticky-header) + var(--compare-height, 0px));
+    scroll-padding-top: calc(var(--sticky-top) + .875rem);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+  }
+
+  @media (min-width: 64rem) {
+    html { --sticky-header: var(--header-height, calc(4.5rem + 1px)); }
+  }
+  @media (min-width: 60rem) and (height < 35rem) {
+    html { --sticky-header: 0px; }
   }
 
   body {

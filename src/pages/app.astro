@@ -388,7 +388,7 @@ const prints = [
   }
   @media (min-width: 56rem) {
     .directory { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); padding-block: 2.75rem; }
-    #topics { align-self: start; position: sticky; top: calc(var(--compare-height, 0px) + 1rem); max-height: calc(100dvh - var(--compare-height, 0px) - 2rem); overflow: auto; padding: .25rem; }
+    #topics { align-self: start; position: sticky; top: calc(var(--sticky-top) + 1rem); max-height: calc(100dvh - var(--sticky-top) - 2rem); overflow: auto; padding: .25rem; }
     #topics details[open] summary { display: none; }
     #topics details a { min-height: 3.625rem; }
     #topics a[aria-current] { color: var(--color-brand-dark); background: var(--color-bg-soft); border-radius: 2rem; }

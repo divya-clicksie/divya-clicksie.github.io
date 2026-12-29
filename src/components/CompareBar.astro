@@ -426,7 +426,6 @@ const initialHref = preset ? '#comparison-table' : links.apps;
       const phone = mobileDownload && matchMedia('(width < 48rem)').matches;
       const sticky = height < innerHeight / 5 && (innerHeight >= 560 || Boolean(phone));
       bar.toggleAttribute('data-sticky', sticky);
-      document.documentElement.style.setProperty('--compare-row-height', height + 'px');
       document.documentElement.style.setProperty('--compare-height', sticky ? `${height}px` : '0px');
     };
     measure();
@@ -456,7 +455,7 @@ const initialHref = preset ? '#comparison-table' : links.apps;
 
   .compare-bar[data-sticky] {
     position: sticky;
-    top: 0;
+    top: var(--sticky-header);
     z-index: 70;
   }
 

@@ -184,7 +184,7 @@ import ComparisonLink from './ComparisonLink.astro';
   .tools {
     position: sticky;
     z-index: 2;
-    top: 0;
+    top: var(--sticky-top);
     height: var(--tools-height);
     background: white;
     display: flex;
@@ -215,7 +215,7 @@ import ComparisonLink from './ComparisonLink.astro';
   th { text-align: left; }
   thead {
     position: sticky;
-    top: var(--tools-height);
+    top: calc(var(--sticky-top) + var(--tools-height));
     z-index: 1;
     font: 700 clamp(.75rem, 3.25vw, .9375rem)/1.14 var(--font-display);
     letter-spacing: -.02em;
@@ -275,7 +275,7 @@ import ComparisonLink from './ComparisonLink.astro';
   @media (max-height: 30rem) {
     .tools { position: static; }
     tbody, tr[id] { scroll-margin-top: 4.5rem; }
-    thead { top: 0; }
+    thead { top: var(--sticky-top); }
   }
   @media print {
     .tools, thead { position: static; height: auto; }
