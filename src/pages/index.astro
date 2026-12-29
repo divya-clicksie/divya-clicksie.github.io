@@ -1,6 +1,6 @@
 ---
 import Tagline from '../components/Tagline.astro';
-import { taglines } from '../data/positioning';
+import { tagline } from '../data/positioning';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -20,7 +20,7 @@ import { appStoreURL, links, prices } from '../data/destinations';
 import { hasPlusSharing, onDevice, pumpingQualifier } from '../data/productFacts';
 
 const title = 'Free Baby Tracker App for iPhone & Android | Nubo';
-const description = `Track feeds, sleep and diapers with unlimited caregivers on iPhone and Android. ${taglines.home}`;
+const description = `Track feeds, sleep and diapers with unlimited caregivers on iPhone and Android. ${tagline}`;
 const jsonLd = [appSchema, {
   '@type': 'WebPage',
   url: Astro.site!.href,
@@ -134,7 +134,7 @@ const portraits = [
 
     <section class="promise" id="why-nubo" aria-labelledby="why-nubo-title">
       <div class="container">
-        <h2 id="why-nubo-title"><Tagline variant="home" /></h2>
+        <h2 id="why-nubo-title"><Tagline /></h2>
         <p>Everything a baby tracker should be.</p>
         <ul role="list">
           <li>

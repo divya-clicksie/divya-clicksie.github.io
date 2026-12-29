@@ -1,10 +1,16 @@
 ---
 import Tagline from './Tagline.astro';
 import { positioning } from '../data/positioning';
+
+interface Props {
+  heading?: string;
+}
+
+const { heading = 'Why choose Nubo?' } = Astro.props;
 ---
 
 <section id="why-nubo" aria-labelledby="why-nubo-title">
-  <h2 id="why-nubo-title">Why choose Nubo?</h2>
+  <h2 id="why-nubo-title">{heading}</h2>
   <p class="tagline"><Tagline /></p>
   <p>{positioning}</p>
 </section>

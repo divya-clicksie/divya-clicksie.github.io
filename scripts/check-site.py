@@ -524,11 +524,13 @@ def check(root, imprints, indexnow_manifest=None):
         "/blog/tracking/physical-baby-tracker-vs-app/",
         "/blog/caregiver/best-baby-tracker-for-nanny-grandparents/",
     }
-    home_tagline = "Effortless. Intelligent. Private. Free."
-    expect(main_text("/").count(home_tagline) == 1, "/",
-           "expected the homepage tagline once in the page body")
-    expect(home_tagline in pages["/"].meta.get("description", ""), "/",
-           "missing homepage tagline in the meta description")
+    tagline = "Effortless. Intelligent. Private. Free."
+    for route in ("/", "/app/", "/about/", "/press/", *comparisons):
+        expect(route in pages and main_text(route).count(tagline) == 1, route,
+               "expected the app tagline once in the page body")
+    for route in ("/", "/compare/"):
+        expect(tagline in pages[route].meta.get("description", ""), route,
+               "missing app tagline in the meta description")
     for route in ("/press/", *comparisons):
         expect(route in pages and main_text(route).count(positioning) == 1, route,
                "expected the exact Why choose Nubo answer once in the page body")
@@ -537,8 +539,9 @@ def check(root, imprints, indexnow_manifest=None):
             expect(positioning in json.dumps(pages[route].graph, ensure_ascii=False), route,
                    "app positioning differs from the FAQ in JSON-LD")
     for name in ("llms.txt", "llms-full.txt"):
-        expect((root / name).read_text(encoding="utf-8").count(positioning) == 1, name,
-               "expected the exact Why choose Nubo answer once")
+        discovery = (root / name).read_text(encoding="utf-8")
+        expect(discovery.count(tagline) == 1 and discovery.count(positioning) == 1, name,
+               "expected the app tagline and exact Why choose Nubo answer once")
 
     temporary_answer = answers.get("How does Temporary Caregiver Access work?", "")
     automatic_removal = "When time is up, Nubo automatically ends access and clears the shared log from the caregiver’s app."

@@ -1,5 +1,5 @@
 ---
-import { positioning, taglines } from '../data/positioning';
+import { positioning, tagline } from '../data/positioning';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -16,7 +16,7 @@ import { links } from '../data/destinations';
 import { comparisons, rivals, sources, type Source } from '../data/competitorFacts';
 
 const title = `${comparisonHeading} | Nubo vs Huckleberry, Nara Baby & Baby Tracker`;
-const description = `Compare US prices and ${featureCount} features in Nubo, Huckleberry, Nara Baby and Baby Tracker by NIGHP. ${taglines.primary}`;
+const description = `Compare US prices and ${featureCount} features in Nubo, Huckleberry, Nara Baby and Baby Tracker by NIGHP. ${tagline}`;
 const dateModified = '2026-12-28';
 const site = 'https://www.nubotracker.com';
 const guides = rivals.map(id => ({

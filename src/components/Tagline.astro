@@ -1,12 +1,7 @@
 ---
-import { taglines } from '../data/positioning';
+import { tagline } from '../data/positioning';
 
-interface Props {
-  variant?: keyof typeof taglines;
-}
-
-const { variant = 'primary' } = Astro.props;
-const phrases = taglines[variant].split(/(?<=\.) /);
+const phrases = tagline.split(/(?<=\.) /);
 ---
 
 {phrases.map((phrase, index) => <>{index > 0 && ' '}<span>{phrase}</span></>)}

@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { positioning, taglines } from './positioning';
+import { positioning, tagline } from './positioning';
 import { tools } from './tools';
 import { apps, appName, comparisonHeading, groups, paidPlans, planLabel, privacyDefinitions, recommendation, reviewed } from './featureMatrix';
 import { featureDirectoryText } from './featureDiscovery';
@@ -26,7 +26,7 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
       '',
       '## Why choose Nubo?',
       '',
-      taglines.primary,
+      tagline,
       '',
       positioning,
       '',
