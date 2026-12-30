@@ -37,8 +37,8 @@ const mobileLinks = [...navLinks, ['FAQ', '/faq/'], ['Contact', '/contact/']];
     <details class="mobile-menu">
       <summary>
         <span class="sr-only">Menu</span>
-        <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <path d="M3 6h18M3 12h18M3 18h18" />
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 5h18M3 12h18M3 19h18" />
           <path d="m5 5 14 14M19 5 5 19" />
         </svg>
       </summary>
@@ -209,7 +209,7 @@ const mobileLinks = [...navLinks, ['FAQ', '/faq/'], ['Contact', '/contact/']];
     list-style: none;
     justify-content: center;
     border-radius: .25rem;
-    color: #44354a;
+    color: var(--color-brand);
   }
 
   summary::-webkit-details-marker { display: none; }
@@ -243,7 +243,7 @@ const mobileLinks = [...navLinks, ['FAQ', '/faq/'], ['Contact', '/contact/']];
     padding-block: .375rem;
   }
 
-  nav a:hover, nav a[aria-current="page"], summary:hover { color: var(--color-brand); }
+  nav a:hover, nav a[aria-current="page"] { color: var(--color-brand); }
 
   .menu-panel a[aria-current="page"] {
     font-weight: 700;

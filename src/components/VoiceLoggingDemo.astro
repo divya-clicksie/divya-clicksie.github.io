@@ -2,19 +2,6 @@
 import IntelligenceTag from './IntelligenceTag.astro';
 import IntelligencePanel from './IntelligencePanel.astro';
 import { links } from '../data/destinations';
-import { privateIntelligence } from '../data/productFacts';
-
-// The recording is silent. Follow the phrases transcribed on the phone, then the save.
-const phrases = [
-  { start: 0, text: 'In the app, tap the microphone.' },
-  { start: 4, text: '“Baby woke up at seven.”' },
-  { start: 8.9, text: '“He had a wet diaper.”' },
-  { start: 13, text: '“A few minutes later, I fed him 2 ounces of milk and 1 ounce of formula.”' },
-  { start: 21.4, text: '“After that, we did tummy time.”' },
-  { start: 26, text: '“We are now going out for a walk.”' },
-  { start: 29.5, text: 'Review the six entries, then tap Save.' },
-  { start: 32, text: 'All six events are in the log.' },
-];
 ---
 
 <section class="voice-demo" id="voice-logging" aria-labelledby="voice-title">
@@ -25,8 +12,7 @@ const phrases = [
         <span aria-hidden="true">›</span>
       </a>
       <h2 id="voice-title">Missed a few logs? <span>Catch up by voice.</span></h2>
-      <p>Some mornings, there’s barely time to pick up your phone. Tell Nubo what happened when you get a moment. Watch one recording become six entries you can review and save together.</p>
-      <p class="note"><strong>{privateIntelligence}, right on your phone.</strong> Nubo turns spoken English into entries for free, even offline.</p>
+      <p>Your phone turns spoken English into logs you can review and save, even offline.</p>
     </div>
 
     <div class="stage">
@@ -40,11 +26,27 @@ const phrases = [
         aria-label="Voice logging demonstration" aria-describedby="voice-description">
         <a href="/images/voice-demo/morning.mp4">Watch the voice logging demo</a>
       </video>
-      <button class="poster-play" type="button" aria-label="Play demo, 35 seconds" hidden>
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M6 3.5v17L21 12Z"/>
-        </svg>
-        Play demo <span>· 0:35</span>
+      <button class="player" type="button" data-state="cover" hidden>
+        <span class="cover">
+          <svg class="sunrise" viewBox="0 0 240 100" aria-hidden="true">
+            <path d="M71 59a49 49 0 0 1 98 0Z" fill="#ffda8d" />
+            <g stroke="currentColor" stroke-width="5" stroke-linecap="round">
+              {[3, 8, 16, 28, 11, 5, 19, 42, 68, 46, 20, 33, 52, 28, 10, 4, 12, 22, 14, 6, 3].map((height, i) => (
+                <path d={`M${20 + i * 10} ${59 - height / 2}v${height}`} />
+              ))}
+            </g>
+          </svg>
+          <span class="screen-title">See one morning recap turn into <strong>6 logs.</strong></span>
+          <span class="price">Voice logging is free.</span>
+          <span class="action">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6 3.5v17L21 12Z"/>
+            </svg>
+            Play demo <span>· 0:35</span>
+          </span>
+        </span>
+        <span class="action resume">Resume demo</span>
+        <span class="sr-only pause">Pause demo</span>
       </button>
       <p id="voice-description" class="sr-only">
         In this silent recording, a parent taps the microphone and describes a morning in short phrases.
@@ -53,35 +55,6 @@ const phrases = [
         bring the total to six. Each entry can be edited or removed before the parent saves all six together.
       </p>
     </div>
-
-    <div class="playback" hidden>
-      <div class="captions" aria-hidden="true">
-        <span class="prompt current">Play the full morning log.</span>
-        {phrases.map(({start, text}) => (
-          <span data-start={start}>{text}</span>
-        ))}
-      </div>
-      <div class="controls" role="group" aria-label="Voice demo playback">
-        <button class="toggle" type="button" aria-label="Play voice demo">
-          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-            <path class="play" d="M6 3.5v17L21 12Z"/>
-            <path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/>
-          </svg>
-        </button>
-        <input type="range" aria-label="Video position" min="0" max="34.9" step="0.1" value="0" />
-        <span class="time" aria-hidden="true">0:00 / 0:35</span>
-        <button class="replay" type="button" aria-label="Replay voice demo">
-          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/>
-          </svg>
-        </button>
-        <button class="expand" type="button" aria-label="View full screen" hidden>
-          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
-          </svg>
-        </button>
-      </div>
-    </div>
   </div>
 </section>
 <IntelligencePanel />
@@ -89,104 +62,30 @@ const phrases = [
 <script>
   const section = document.querySelector<HTMLElement>('#voice-logging')!;
   const video = section.querySelector('video')!;
-  const controls = section.querySelector<HTMLElement>('.playback')!;
-  const toggle = controls.querySelector<HTMLButtonElement>('button.toggle')!;
-  const posterPlay = section.querySelector<HTMLButtonElement>('.poster-play')!;
-  const seek = controls.querySelector('input')!;
-  const time = controls.querySelector('.time')!;
-  const prompt = controls.querySelector('.prompt')!;
-  const captions = [...controls.querySelectorAll<HTMLElement>('[data-start]')];
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const desktop = matchMedia('(min-width: 60rem)');
-  let autoPlay = !reduced.matches;
+  const player = section.querySelector<HTMLButtonElement>('.player')!;
 
-  function updateTime() {
-    const seconds = video.currentTime;
-    const total = Math.ceil(video.duration || Number(seek.max));
-    const elapsed = video.ended ? total : Math.floor(seconds);
-    time.textContent = '0:' + String(elapsed).padStart(2, '0') + ' / 0:' + total;
-    seek.value = String(seconds);
-    seek.setAttribute('aria-valuetext', elapsed + ' of ' + total + ' seconds');
-    seek.style.setProperty('--progress', (seconds / Number(seek.max)) * 100 + '%');
-    const beforePlay = video.paused && seconds === 0;
-    if (!beforePlay && document.activeElement === posterPlay) {
-      toggle.focus({ preventScroll: true });
-      if (toggle.matches(':focus-visible')) toggle.scrollIntoView({ block: 'nearest' });
-    }
-    posterPlay.hidden = !beforePlay;
-    prompt.classList.toggle('current', beforePlay);
-    captions.forEach((caption, i) => {
-      const next = captions[i + 1];
-      caption.classList.toggle('current', !beforePlay && seconds >= Number(caption.dataset.start) &&
-        (!next || seconds < Number(next.dataset.start)));
-    });
+  function updatePlayer() {
+    const atStart = video.paused && video.currentTime === 0;
+    player.dataset.state = atStart || video.ended ? 'cover' : video.paused ? 'resume' : 'pause';
   }
 
-  function updatePlay() {
-    updateTime();
-    toggle.classList.toggle('playing', !video.paused);
-    toggle.setAttribute('aria-label', video.paused ? 'Play voice demo' : 'Pause voice demo');
-  }
-
-  function play() {
-    video.play().catch(updatePlay);
-  }
-
-  video.addEventListener('play', updatePlay);
-  video.addEventListener('pause', updatePlay);
-  video.addEventListener('timeupdate', updateTime);
-  video.addEventListener('ended', () => {
-    autoPlay = false;
-    updateTime();
-  });
-  posterPlay.addEventListener('click', () => {
-    autoPlay = false;
-    video.scrollIntoView({ block: 'start' });
-    play();
-  });
-  toggle.addEventListener('click', () => {
-    autoPlay = false;
-    if (video.paused) play();
+  player.addEventListener('click', () => {
+    if (video.paused) video.play().catch(updatePlayer);
     else video.pause();
   });
-  controls.querySelector('.replay')!.addEventListener('click', () => {
-    autoPlay = false;
-    video.currentTime = 0;
-    play();
-  });
-  seek.addEventListener('input', () => {
-    autoPlay = false;
-    if (!video.readyState) video.preload = 'auto';
-    video.currentTime = Number(seek.value);
-  });
+  video.addEventListener('play', updatePlayer);
+  video.addEventListener('pause', updatePlayer);
+  video.addEventListener('ended', updatePlayer);
 
-  const expand = controls.querySelector<HTMLButtonElement>('.expand')!;
-  const iosVideo = video as HTMLVideoElement & { webkitEnterFullscreen?: () => void };
-  if (document.fullscreenEnabled || iosVideo.webkitEnterFullscreen) {
-    expand.hidden = false;
-    expand.addEventListener('click', () => {
-      if (document.fullscreenEnabled) video.requestFullscreen().catch(() => { video.controls = true; });
-      else iosVideo.webkitEnterFullscreen?.();
-    });
-    video.addEventListener('fullscreenchange', () => { video.controls = document.fullscreenElement === video; });
-  }
-
-  reduced.addEventListener('change', () => {
-    autoPlay = false;
-    if (reduced.matches) video.pause();
-  });
   if ('IntersectionObserver' in window) {
-    // On phones the first tap is right at the bottom of the recording.
-    const stacked = matchMedia('(width < 48rem)');
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) video.pause();
-      else if (autoPlay && !desktop.matches && entry.intersectionRatio >= (stacked.matches ? .99 : .65)) play();
-    }, { threshold: [0, .65, .99] });
+    });
     observer.observe(video);
   }
+
   video.controls = false;
-  controls.hidden = false;
-  updateTime();
+  player.hidden = false;
 </script>
 
 <style>
@@ -197,6 +96,7 @@ const phrases = [
   }
   .layout {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
     justify-items: center;
     max-width: 72rem;
@@ -204,7 +104,7 @@ const phrases = [
     padding: 1.25rem 5vw;
     gap: 1.25rem;
   }
-  .intro, .playback { width: min(100%, 30rem); text-align: center; }
+  .intro { width: min(100%, 30rem); text-align: center; }
   #intelligence-link {
     display: inline-flex;
     align-items: center;
@@ -227,21 +127,12 @@ const phrases = [
     line-height: 1.03;
   }
   h2 span { color: #ffda8d; }
-  .intro p {
-    margin-top: .6rem;
-    font-size: clamp(1rem, 1.65vw, 1.3125rem);
-    text-wrap: balance;
-    line-height: 1.4;
-  }
-  .intro .note {
-    margin-top: .6rem;
-    color: #b9ebde;
-    font-size: clamp(.875rem, 1.25vw, 1.0625rem);
-  }
+  .intro p { display: none; }
   .stage {
     position: relative;
-    /* Reserve space for the captions and playback controls. */
-    width: min(100%, clamp(15rem, 57svh - 4.75rem, 24rem));
+    /* Keep the full recording below the heading in a portrait viewport. */
+    width: min(100%, clamp(10.75rem, 46svh - 6.5rem, 20rem));
+    container-type: inline-size;
   }
   .wave {
     display: none;
@@ -261,126 +152,105 @@ const phrases = [
     height: auto;
     aspect-ratio: 588 / 1280;
     background: #171419;
-    border-radius: 1.25rem;
-    box-shadow: 0 1.5rem 3rem #00171980;
-  }
-  @media (width < 48rem) {
-    /* Crop the app header and bottom padding, keeping the waveform, Save
-       and microphone in view. Leave native playback and fullscreen uncropped. */
-    video:not([controls]):not(:fullscreen) {
-      aspect-ratio: 588 / 1032;
-      object-fit: cover;
-      object-position: center 80%;
-    }
+    border-radius: 14% / 6.45%;
+    box-shadow: 0 0 0 5px #161317, 0 0 0 7px #a7bcba, 0 0 0 8px #142522, 0 1.5rem 3rem #00171980;
   }
   video:fullscreen { border-radius: 0; }
-  .captions {
-    display: grid;
-    align-items: center;
-    font: italic clamp(1.125rem, 4.9vw, 1.375rem)/1.2 var(--font-speech);
-    text-wrap: balance;
-  }
-  .captions span { grid-area: 1 / 1; visibility: hidden; }
-  .captions .current { visibility: visible; }
-  .controls {
-    display: flex;
-    align-items: center;
-    gap: .4rem;
-    margin-top: .65rem;
-  }
-  button {
-    flex: none;
+  .player {
+    position: absolute;
+    inset: 0;
     display: grid;
     place-items: center;
-    width: 44px;
-    height: 44px;
     border: 0;
-    border-radius: 50%;
-    color: inherit;
+    width: 100%;
+    height: 100%;
+    border-radius: 14% / 6.45%;
     background: transparent;
+    -webkit-tap-highlight-color: transparent;
   }
-  button:hover { background: #ffffff1f; }
-  .poster-play { display: none; }
-  @media (width < 48rem) {
-    .poster-play:not([hidden]) {
-      position: absolute;
-      top: 15.5%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      display: flex;
-      align-items: center;
-      gap: .4rem;
-      width: max-content;
-      height: auto;
-      min-height: 44px;
-      padding: .5rem 1.1rem;
-      border-radius: 2rem;
-      background: #042d31;
-      color: white;
-      font: 700 1rem/1.25 var(--font-display);
-      box-shadow: 0 3px 10px #042d3126;
-    }
-    .poster-play svg, .poster-play span { color: #ffda8d; }
-    .poster-play:focus-visible { outline-color: #042d31; outline-offset: 3px; }
+  .player[hidden] { display: none; }
+  .player:focus-visible { outline-offset: 9px; }
+  .player > * { display: none; }
+  [data-state="cover"] .cover,
+  [data-state="resume"] .resume, [data-state="pause"] .pause { display: flex; }
+  .cover {
+    position: absolute;
+    inset: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9cqw;
+    border-radius: inherit;
+    padding: 10cqw 7cqw;
+    background: var(--color-canvas);
+    color: #042d31;
+    text-align: center;
+    text-wrap: balance;
   }
-  .toggle { color: #042d31; background: #ffda8d; }
-  .toggle:hover { background: white; }
-  [hidden], .toggle.playing .play, .toggle:not(.playing) .pause { display: none; }
-  .time { font-size: .8125rem; font-variant-numeric: tabular-nums; }
-  input {
-    flex: 1;
-    min-width: 0;
-    height: 44px;
-    appearance: none;
-    cursor: pointer;
-    accent-color: #ffda8d;
-    background: linear-gradient(to right, #ffda8d var(--progress), #ffffff52 var(--progress)) center / 100% 4px no-repeat;
+  .cover::before, .cover::after {
+    content: '';
+    position: absolute;
+    border-radius: 2rem;
+    background: #161317;
   }
-  input::-webkit-slider-thumb {
-    appearance: none;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: #ffda8d;
+  .cover::before { top: 1.6%; width: 43%; height: 4.2%; }
+  .cover::after { bottom: 1.5%; width: 35%; height: 1%; }
+  .sunrise { width: 100%; color: var(--color-pumped-ink); }
+  .screen-title {
+    font: 700 clamp(1.25rem, 10cqw, 2rem)/1.15 var(--font-display);
+    letter-spacing: -.045em;
   }
+  .screen-title strong { display: block; font-size: 1.45em; color: var(--color-pumped-ink); }
+  .price {
+    margin-top: -5cqw;
+    color: var(--color-brand-dark);
+    font-size: clamp(.875rem, 6cqw, 1.125rem);
+    line-height: 1.3;
+  }
+  .action {
+    align-items: center;
+    justify-content: center;
+    gap: .3em;
+    width: max-content;
+    height: auto;
+    min-height: 44px;
+    padding: .8em .95em;
+    border-radius: 2rem;
+    background: #042d31;
+    color: white;
+    font: 700 clamp(.875rem, 6cqw, 1.125rem)/1.25 var(--font-display);
+  }
+  .cover .action { display: flex; }
+  .player:hover .action { background: var(--color-brand-dark); }
+  .action svg, .action span { color: #ffda8d; }
   :focus-visible { outline: 3px solid white; outline-offset: 2px; box-shadow: none; }
   @media (max-width: 47.99rem) and (max-height: 45rem) {
     .layout { padding-block: .75rem; gap: 1rem; }
-    .intro p { margin-top: .375rem; }
-    .controls { margin-top: .25rem; }
   }
   @media (min-width: 48rem) {
     .layout {
       grid-template-columns: 1fr 1fr;
-      grid-template-rows: 1fr auto auto 1fr;
       padding: 3rem 5vw;
       column-gap: 7vw;
-      row-gap: 0;
     }
-    .intro, .playback { text-align: left; }
-    .intro { grid-area: 2 / 2; }
+    .intro { grid-area: 1 / 2; text-align: left; }
     h2 { font-size: clamp(2.35rem, 4vw, 4rem); }
     h2 span { display: block; }
-    .intro p { text-wrap: pretty; margin-top: 1.25rem; }
-    .stage { grid-area: 1 / 1 / 5; width: min(30vw, max(14rem, 46svh - 3.4rem), 20rem); }
-    .wave { display: block; }
-    video {
-      border-radius: 14% / 6.45%;
-      box-shadow: 0 0 0 5px #161317, 0 0 0 7px #a7bcba, 0 0 0 8px #142522, 0 1.5rem 3rem #00171980;
+    .intro p {
+      display: block;
+      margin-top: 1.25rem;
+      color: #b9ebde;
+      font-size: clamp(1.0625rem, 1.65vw, 1.3125rem);
+      line-height: 1.45;
+      text-wrap: balance;
     }
-    .playback { grid-area: 3 / 2; margin-top: 1.5rem; }
-    .captions { font-size: clamp(1.375rem, 2.1vw, 1.875rem); }
-    .controls { margin-top: 1.25rem; }
+    .stage { grid-area: 1 / 1; width: min(30vw, max(14rem, 46svh - 3.4rem), 20rem); }
+    .wave { display: block; }
   }
   @media screen and (min-width: 60rem) {
     .layout { column-gap: 3rem; padding: 3rem; }
     .stage { width: min(22vw, clamp(13rem, 31svh, 16.5rem)); }
     h2 { font-size: clamp(2.25rem, 3.7vw, 3.25rem); }
-    .intro p { font-size: 1.1875rem; }
-    .intro .note { font-size: 1rem; }
-    .playback { margin-top: 1rem; }
-    .captions { font-size: 1.5rem; }
-    .controls { margin-top: .75rem; }
   }
   @media print { .voice-demo { display: none; } }
 </style>

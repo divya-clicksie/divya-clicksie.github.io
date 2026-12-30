@@ -114,7 +114,15 @@ const portraits = [
           <path d="M0 21c-40-31-8-45 0-22 17-26 35-7 0 22Z" transform="translate(24 27) rotate(12)"/>
           <path d="M0 12c-21-19-5-27 0-12 10-16 22-4 0 12Z" transform="translate(59 13) rotate(24)"/>
         </svg></span></h1>
-        <p class="lead">Tap to log feeds, naps and diapers. Missed a few? Catch up by voice. Share for free with unlimited caregivers on iPhone and Android.</p>
+        <p class="lead">Tap to log feeds, naps and diapers. Catch&nbsp;up by voice. Share one timeline with unlimited caregivers on iPhone and Android.</p>
+        <a class="sample-log" href="#caregivers">
+          <img src="/images/handoff/bottle.svg" alt="" width="36" height="36" />
+          <span>
+            <strong>3&nbsp;oz bottle</strong>
+            <time datetime="02:14">2:14&nbsp;AM</time> · <span class="sr-only">Logged by </span>Dad
+          </span>
+          <span class="try-demo">Try the demo <span aria-hidden="true">→</span></span>
+        </a>
         <a class="rating" href={appStoreURL} target="_blank" rel="noopener noreferrer">
           <span aria-hidden="true">★★★★★</span>
           <strong>4.9/5</strong> on the US App Store
@@ -123,7 +131,7 @@ const portraits = [
         <p class="account-note">Start without an account. Sign in to share.</p>
         <ul class="trust" aria-label="App highlights" role="list">
           <li><a href="/blog/product/phone-hand-mode-one-handed/">One-handed logging</a></li>
-          <li><a href="#voice-logging">Free voice logging</a></li>
+          <li><a href="#voice-logging">Voice logging</a></li>
           <li><a href="/caregivers/">Unlimited caregivers</a></li>
           <li><a href="/app/#offline-logging">Works offline</a></li>
           <li><a href="/privacy/">No ads or data sales</a></li>
@@ -428,17 +436,32 @@ const portraits = [
     flex: none;
   }
   .opening :global(a:focus-visible) { outline-color: white; box-shadow: none; }
-  @container (width < 21rem) {
-    .rating { font-size: .875rem; }
-    .rating span { font-size: 1em; letter-spacing: 0; }
+  .sample-log { display: none; }
+  @media screen and (width < 60rem) {
+    .rating, .trust { display: none; }
+    .sample-log {
+      display: flex;
+      align-items: center;
+      gap: .625rem;
+      width: min(100%, 22rem);
+      padding: .625rem .875rem;
+      border-radius: 1rem;
+      background: #ffffff12;
+      text-align: left;
+      font-size: .875rem;
+      line-height: 1.4;
+    }
+    .sample-log img { background: var(--color-formula); border-radius: 50%; }
+    .sample-log strong { display: block; font-size: 1rem; }
+    .try-demo { margin-left: auto; color: #ffda8d; font-weight: 700; }
+    .sample-log:is(:hover, :focus-visible) .try-demo { text-decoration: underline; text-underline-offset: .2em; }
   }
-  @container (width < 22.5rem) {
-    .trust { font-size: .8125rem; }
-    .trust li { gap: .35em; }
+  @container (width < 20rem) {
+    .sample-log { gap: .5rem; padding-inline: .625rem; }
   }
   @media (width < 35.5rem) {
     .opening { text-align: center; }
-    .opening .lead, .rating, .trust { justify-self: center; }
+    .opening .lead, .sample-log { justify-self: center; }
     .opening :global(.store-links) { justify-content: center; }
   }
   @media (min-width: 35.5rem) {
