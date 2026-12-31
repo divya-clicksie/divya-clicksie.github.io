@@ -52,10 +52,22 @@ export function singlePhone(phone: HTMLElement) {
   const stage = phone.parentElement!;
   const moments = stage.querySelectorAll<HTMLElement>('.moment');
   const panels = stage.querySelectorAll<HTMLElement>('.shift span');
-  const activities = phone.querySelectorAll<HTMLElement>('.activity');
-  let active = captures.get('dad0')!;
+  const activities = phone.querySelectorAll<HTMLImageElement>('.activity');
+  let active: HTMLImageElement | undefined;
   let previous = '';
+  let preparedNext = false;
   const blocked = new Set<HTMLVideoElement>();
+
+  // Keep hidden scenes out of the opening download. Also prepare the current
+  // scene on direct navigation, which can skip the previous chapter entirely.
+  function prepare(id: string) {
+    const photo = stage.querySelector<HTMLElement>('.moment.' + id);
+    if (photo) photo.hidden = false;
+    if (id === 'dad') captures.get('dad0')!.loading = 'eager';
+    if (id === 'mom' || id === 'forecast') {
+      activities.forEach(image => image.loading = 'eager');
+    }
+  }
 
   // Preserve the native animations where autoplay is supported. The
   // stills underneath also handle reduced motion, buffering and seeking.
@@ -104,6 +116,8 @@ export function singlePhone(phone: HTMLElement) {
     const locked = id === 'mom' || id === 'forecast';
     if (id !== previous) {
       previous = id;
+      preparedNext = false;
+      prepare(id);
       // Get the next still ready without downloading every fallback behind a playing video.
       if (id === 'dad') captures.get('dad5')!.loading = 'eager';
       if (id === 'play') captures.get('morning')!.loading = 'eager';
@@ -117,6 +131,10 @@ export function singlePhone(phone: HTMLElement) {
       if (id !== 'voice') recording(voiceFilm,0,false);
       if (id !== 'dad') recording(dadFilm,0,false);
       moments.forEach(el => el.style.opacity = el.classList.contains(id) ? '1' : '0');
+    }
+    if (running && !preparedNext && duration - elapsed <= 1500) {
+      prepare(story[(scene + 1) % story.length].id);
+      preparedNext = true;
     }
     touch.style.opacity = '0';
     // Call attention to the same card before the recap and after it saves.
@@ -155,7 +173,7 @@ export function singlePhone(phone: HTMLElement) {
     }
     if (!playing && frame !== active) {
       frame.loading = 'eager';
-      active.hidden = true;
+      if (active) active.hidden = true;
       frame.hidden = false;
       active = frame;
     }

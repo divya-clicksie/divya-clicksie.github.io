@@ -1,9 +1,11 @@
 ---
 import { story } from './story';
 import family from './assets/family.webp?url';
+import nightShift from './assets/night-shift.webp?url';
 ---
 {story.map(({photo,id,title,line}) => photo !== undefined && (
-  <figure class:list={['moment',id]} style={`--panel:${photo * 100/3}%; --family:url("${family}")`}>
+  <figure class:list={['moment',id]} hidden={id !== 'shift'} style={`--panel:${photo * 100/3}%; --family:url("${family}")`}>
+    {id === 'shift' && <img src={nightShift} width="804" height="1748" alt="" loading="eager" fetchpriority="high" />}
     {id === 'shift' ?
       <figcaption class="night">
         <span>3 oz of formula</span>
@@ -20,19 +22,10 @@ import family from './assets/family.webp?url';
     color:white; background:var(--shade); text-align:left; border-radius:9cqw;
     box-shadow:0 14px 32px -10px #422b283d;
   }
-  .shift {
-    --feed-height:34.6%;
-    --crib-height:31.2%;
-    opacity:1;
-    background:
-      url('./assets/night-feed-tender.webp') left top / auto var(--feed-height) no-repeat,
-      url('./assets/night-crib.webp') left bottom / auto var(--crib-height) no-repeat #160f0b;
-  }
-  .shift::before {
-    content:""; position:absolute; inset:var(--feed-height) 0 var(--crib-height);
-    background:url('./assets/night-change.webp') left center / auto 100% no-repeat;
-  }
-  .night { position:absolute; inset:0; display:grid; grid-template-rows:var(--feed-height) 34.2% var(--crib-height); padding:0 }
+  .moment[hidden] { display:none }
+  .shift { opacity:1; background:#160f0b }
+  .shift img { display:block; width:100%; height:100% }
+  .night { position:absolute; inset:0; display:grid; grid-template-rows:34.6% 34.2% 31.2%; padding:0 }
   .night span {
     margin:0; display:flex; align-items:end; padding:0 6.6cqw 4cqw; font:600 max(.75rem,6cqw)/1.2 var(--font-body);
     background:linear-gradient(transparent 62%,#160c04bd); text-shadow:0 1px 3px #0008;
