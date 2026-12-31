@@ -8,11 +8,11 @@ import voice from './assets/voice.mp4?url';
 interface Props { photos?: typeof heroPhotos }
 const { photos = heroPhotos } = Astro.props;
 const filterId = Astro.props.photos ? 'alternate-activity-glass' : 'activity-glass';
-const captures = import.meta.glob('./assets/{activity*,dad*,voice*,morning,adjusted}.webp', { eager:true, query:'?url', import:'default' });
+const captures = import.meta.glob('./assets/{activity*,dad*,voice*,morning}.webp', { eager:true, query:'?url', import:'default' });
 const asset = (name:string) => captures[`./assets/${name}.webp`] as string;
 const screens = [
   ...Array.from({length:6}, (_,i) => 'dad'+i),
-  'morning', 'adjusted',
+  'morning',
   ...Array.from({length:12}, (_,i) => 'voice'+(i+1)),
 ];
 ---
@@ -80,8 +80,7 @@ const screens = [
       <div class="recap" hidden style={{ '--screen': `url("${asset('morning')}")` }}>
         <ul>{recapCards.map(message => <li>{message}</li>)}</ul>
       </div>
-      <div class="island"></div>
-      <div class="sleep-focus"></div>
+      <div class="island"><span>Later</span></div>
       <i class="touch"></i>
     </div>
   </div>
@@ -119,14 +118,10 @@ const screens = [
   .handset[data-listening] .island::before { opacity:1 }
   .touch { position:absolute; width:13cqw; height:13cqw; background:#ffd06555; border:3px solid #ffce55; box-shadow:0 0 0 2px #fff9df,0 0 12px #60340080; border-radius:50%; pointer-events:none; z-index:3; opacity:0 }
   :global([data-scene="dad"]) .touch { background:#ef604744; border-color:#ff9072; box-shadow:0 0 0 2px #ac4331,0 0 12px #ef604780 }
-  .island { position:absolute; left:34.5%; top:2.8cqw; width:31%; height:9cqw; background:black; border-radius:6cqw }
+  .island { position:absolute; left:34.5%; top:2.8cqw; width:31%; height:9cqw; background:black; border-radius:6cqw; display:grid; place-items:center }
+  .island span { color:#fff2d2; font:italic 5.5cqw/1 var(--font-speech); letter-spacing:-.02em; opacity:0 }
   .capture { position:absolute; inset:0; width:100%; height:100% }
   .capture[hidden] { display:none }
-  .sleep-focus {
-    position:absolute; inset:16.02% 4% auto; height:11.33%; border-radius:4cqw;
-    box-shadow:0 0 0 .85cqw #ffcf62,0 0 0 220cqw #24153138;
-    opacity:0; pointer-events:none;
-  }
   video.capture { opacity:0; pointer-events:none }
   /* Cover only the recorded transcript line, leaving the waveform and logs visible. */
   .transcript {

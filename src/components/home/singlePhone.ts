@@ -1,13 +1,15 @@
-import { story, voiceSaveAt } from './story';
+import { story, voiceSaveAt, voiceStartAt } from './story';
 
 // All scenes use the same clock, including the side-by-side preview.
-// Times are relative to the beginning of each chapter, in milliseconds.
+// Cue times are in milliseconds from the start of each recording.
 const dadCues = [880,1650,2400,3790,5410];
 const dadHoldAt = 6400; // Switch to the settled sleep entry before the clip ends.
+const laterHold = 5000;
+const laterFade = 280;
 const reviewAt = 14200;
 // Keep partial phrases aligned with the recording and its fallback stills.
 const voiceFrames: [number, string][] = [
-  [1240, ''],
+  [voiceStartAt, ''],
   [2050, '“Ella woke up”'],
   [2700, '“Ella woke up around 6:45.”'],
   [4300, ''],
@@ -20,9 +22,9 @@ const voiceFrames: [number, string][] = [
   [11800, '“Soon after, she had 2 oz of breast milk and 2 oz of formula.”'],
   [reviewAt, ''],
 ];
-const voiceCues = voiceFrames.map(([at]) => at);
+const voiceCues = voiceFrames.slice(1).map(([at]) => at);
 const dad = ['dad0', ...dadCues.map((_,i) => 'dad'+(i+1))];
-const voice = ['morning', ...voiceCues.map((_,i) => 'voice'+(i+1))];
+const voice = voiceFrames.map((_,i) => 'voice'+(i+1));
 
 function setCaption(element: HTMLElement, text: string) {
   if (element.textContent === text) return;
@@ -39,9 +41,9 @@ export function singlePhone(phone: HTMLElement) {
     el => [el.dataset.frame!,el] as const));
   const [dadFilm, voiceFilm] = phone.querySelectorAll('video');
   const speech = get('.transcript');
+  const later = get('.island span');
   const recap = get('.recap');
   const touch = get('.touch');
-  const sleepFocus = get('.sleep-focus');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const stage = phone.parentElement!;
   const moments = stage.querySelectorAll<HTMLElement>('.moment');
@@ -59,6 +61,7 @@ export function singlePhone(phone: HTMLElement) {
     const photo = stage.querySelector<HTMLElement>('.moment.' + id);
     if (photo) photo.hidden = false;
     if (id === 'dad') captures.get('dad0')!.loading = 'eager';
+    if (id === 'voice') captures.get('voice1')!.loading = 'eager';
     if (id === 'recap') captures.get('morning')!.loading = 'eager';
     if (id === 'forecast') {
       phone.querySelectorAll<HTMLImageElement>('img.activity').forEach(image => image.loading = 'eager');
@@ -99,9 +102,9 @@ export function singlePhone(phone: HTMLElement) {
   return (scene:number, elapsed:number, running:boolean) => {
     const {id, photo, rate = 1, duration} = story[scene];
     // The transcript, tap indicators and fallback images use the recording's clock.
-    const ms = elapsed * rate;
+    const ms = elapsed * rate + (id === 'voice' ? voiceStartAt : 0);
     const motion = running && !reduced.matches;
-    speech.toggleAttribute('hidden', id !== 'voice' || ms < 1650 || ms >= reviewAt);
+    speech.toggleAttribute('hidden', id !== 'voice' || ms >= reviewAt);
     const locked = id === 'mom' || id === 'forecast';
     if (id !== previous) {
       returningToNight = previous === 'recap' && id === 'shift';
@@ -111,8 +114,7 @@ export function singlePhone(phone: HTMLElement) {
       prepare(id);
       // Get the next still ready without downloading every fallback behind a playing video.
       if (id === 'dad') captures.get('dad5')!.loading = 'eager';
-      if (id === 'play') captures.get('morning')!.loading = 'eager';
-      if (id === 'voice') captures.get('adjusted')!.loading = 'eager';
+      phone.toggleAttribute('data-listening', id === 'voice');
       phone.style.opacity = photo === undefined ? '1' : '0';
       recap.hidden = id !== 'recap';
       if (photo === undefined) {
@@ -135,11 +137,9 @@ export function singlePhone(phone: HTMLElement) {
       if (returningToNight && ms >= 220) returningToNight = false;
     }
     touch.style.opacity = '0';
-    // Call attention to the same card before the voice log and after it saves.
-    const focusTime = id === 'wake' ? 3200 : id === 'voice' ? 1050 : 0;
-    const focus = Math.min(1, (focusTime - ms) / 320, ms / 220);
-    sleepFocus.style.opacity = String(motion ? Math.max(0,focus) : Number(ms < focusTime));
-    phone.toggleAttribute('data-listening',id === 'voice' && ms >= 1450);
+    // Keep the time cue tied to playback so it pauses and replays with the voice log.
+    const remaining = id === 'voice' ? Math.max(0, laterHold + laterFade - elapsed) : 0;
+    later.style.opacity = String(reduced.matches ? Number(remaining > 0) : Math.min(1, remaining / laterFade));
     if (id === 'recap') return;
     if (photo !== undefined) {
       if (id === 'shift') panels.forEach((panel,i) => {
@@ -161,13 +161,13 @@ export function singlePhone(phone: HTMLElement) {
     const isDad = id === 'dad';
     const film = isDad ? dadFilm : voiceFilm;
     const holding = isDad && ms >= dadHoldAt;
-    const playing = id !== 'wake' && recording(film, ms, motion && !holding, rate);
+    const playing = recording(film, ms, motion && !holding, rate);
     const index = (isDad ? dadCues : voiceCues).filter(at => at <= ms).length;
-    if (!speech.hidden) setCaption(speech, voiceFrames[index-1][1] || 'Listening…');
+    if (!speech.hidden) setCaption(speech, voiceFrames[index][1] || 'Listening…');
     const frames = isDad ? dad : voice;
-    const frame = captures.get(id === 'wake' ? 'adjusted' : frames[index])!;
+    const frame = captures.get(frames[index])!;
     // On a stills-only playback path, preload one step ahead of each tap.
-    if (running && id !== 'wake' && (!motion || blocked.has(film)) && frames[index+1]) {
+    if (running && (!motion || blocked.has(film)) && frames[index+1]) {
       captures.get(frames[index+1])!.loading = 'eager';
     }
     if (!playing && frame !== active) {
@@ -176,13 +176,12 @@ export function singlePhone(phone: HTMLElement) {
       frame.hidden = false;
       active = frame;
     }
-    if (id === 'wake' || !motion) return;
+    if (!motion) return;
     if (isDad) {
       pulse(ms,dadCues.slice(0,3),84.7,46.35);
       pulse(ms,[dadCues[3]],66.3,71.0);
       pulse(ms,[dadCues[4]],84.7,21.6);
     } else {
-      pulse(ms,[850],90.8,91.5);
       pulse(ms,[voiceSaveAt],50,90.5);
     }
   };
