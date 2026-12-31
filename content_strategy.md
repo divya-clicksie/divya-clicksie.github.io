@@ -1749,6 +1749,10 @@ These are natural minis (500-700 words). Interleave between full posts for publi
 
 [2026-12-29] CORRECTED LOCALLY. The [Live Glance demo](src/components/editorial/LiveGlanceDemo.astro) starts with Last feed, Last diaper change and Sleep already running. Each source updates its own activity in place. Clarified the requirement in the article and checked the controls in different orders on mobile and desktop. No deployment.
 
+[2026-12-30] DONE LOCALLY. Added [When baby tracking starts to feel like another chore](src/content/blog/baby-tracking-fatigue.mdx) about dropping optional details and starting again with one note. Kept the page free of product pitches and linked it from [Should I track baby sleep, feeding and diapers?](src/content/blog/why-track-baby-sleep-feeds-diapers.mdx). No deployment.
+
+[2026-12-30] REVISED LOCALLY. Linked the tracking fatigue article from [Resources](src/pages/resources.astro), the first 12 weeks guide and the articles on design, voice logging and feeding averages. Added “When can I stop tracking my baby?” to the [FAQ](src/pages/faq.astro). No deployment.
+
 ---
 
 ## Summary Tracker
@@ -1792,3 +1796,4 @@ Original IDs, planned lengths and completion dates are retained. See the executi
 | BONUS | Designing a second memory for tired parents | 4 | Mini | 600-800 | `DONE` | 2026-12-22 |
 | BONUS | What is responsive caregiving? How to follow your baby’s cues | 4 | Mini | 500-800 | `DONE` | 2026-12-26 |
 | BONUS | Why Nubo doesn’t have an AI chatbot | 4 | Short | 400-450 | `DONE` | 2026-12-22 |
+| BONUS | When baby tracking starts to feel like another chore | 4 | Short | 400-450 | `DONE` | 2026-12-30 |

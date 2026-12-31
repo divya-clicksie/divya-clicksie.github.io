@@ -23,6 +23,7 @@ interface Props {
 }
 
 const { slug, data, section, back, next, headings } = Astro.props;
+const adviceOnly = 'adviceOnly' in data && data.adviceOnly;
 const { title, description, datePublished, dateModified, author, heroImage, tags } = data;
 const cover = articleCover(slug, heroImage);
 // Leave room for a caregiver's eyes, the watch strap and the lock below the bottles.
@@ -76,8 +77,9 @@ const jsonLd = {
 };
 ---
 
-<BaseLayout title={comparison ? title : `${title} | Nubo`} description={description} ogImage={image} ogImageAlt={preview?.alt} ogType="article" jsonLd={jsonLd}>
-  <Header />
+<BaseLayout title={comparison || adviceOnly ? title : `${title} | Nubo`} description={description} ogImage={image} ogImageAlt={preview?.alt} ogType="article" jsonLd={jsonLd}
+  stickyCtaVariant={adviceOnly ? 'none' : undefined}>
+  {!adviceOnly && <Header />}
   <main id="main-content" data-placement="article">
     <article id="article">
       <header class:list={[{ feature: Boolean(cover || comparison) }]}>
@@ -93,13 +95,15 @@ const jsonLd = {
           )}
           <div class="headline">
             <nav aria-label="Article navigation">
-              <a href="/resources/">Resources</a>
+              {adviceOnly ? (
+                <><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog/">Blog</a></>
+              ) : <a href="/resources/">Resources</a>}
               <span aria-hidden="true">/</span>
               {comparison || topic ? <a href={links.apps}>Compare apps</a> : <a href={back}>{section}</a>}
             </nav>
             <h1><Bookmarks heading="" />{title}</h1>
             {(cover || comparison) && data.excerpt && <p class="standfirst">{data.excerpt}</p>}
-            <a class="byline" href={authorPath}>By {author}{comparison && ' at Clicksie'}</a>
+            {!adviceOnly && <a class="byline" href={authorPath}>By {author}{comparison && ' at Clicksie'}</a>}
           </div>
           {comparison && (
             <nav class="topics" aria-label="In this comparison">
@@ -135,7 +139,7 @@ const jsonLd = {
             </a>
           </nav>
         )}
-        {!comparison && <aside class="install" aria-labelledby="get-the-app">
+        {!comparison && !adviceOnly && <aside class="install" aria-labelledby="get-the-app">
           <h2 id="get-the-app">Try Nubo Baby Tracker</h2>
           <p>Free on iPhone and Android. Nubo Remote is optional.</p>
           <StoreLinks placement="article" />
@@ -144,11 +148,31 @@ const jsonLd = {
       </div>
     </article>
   </main>
-  <Footer showStores={false} showTagline={!isComparison && !comparesMethods} />
+  {adviceOnly ? (
+    <footer class="container measure reading-footer">
+      <a href="/blog/">Back to the blog</a>
+      <a href="/privacy-policy/">Privacy policy</a>
+      <a href="/terms-of-use/">Terms of use</a>
+    </footer>
+  ) : <Footer showStores={false} showTagline={!isComparison && !comparesMethods} />}
 </BaseLayout>
 
 <style>
   .measure { max-width: calc(var(--reading-width, 42rem) + 2 * var(--gutter)); }
+  .reading-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1.25rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--color-border);
+    font-size: .9375rem;
+    font-weight: 650;
+    color: var(--color-brand);
+  }
+  .reading-footer a:first-child { margin-right: auto; }
+  @media (max-width: 26rem) {
+    .reading-footer a:first-child { flex-basis: 100%; }
+  }
   .intro { padding-block: clamp(1rem, 3vw, 3rem) 1rem; }
   .feature { background: var(--color-canvas); }
   .feature + .body { padding-top: clamp(1.125rem, 2vw, 1.75rem); }
@@ -165,13 +189,13 @@ const jsonLd = {
     color: var(--color-brand);
   }
   .headline nav span { color: var(--color-text-secondary); font-weight: 400; }
-  .headline a, .contents a, .install .text-link {
+  .headline a, .contents a, .install .text-link, .reading-footer a {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
     text-underline-offset: .2em;
   }
-  .headline a:hover, .contents a:hover { text-decoration: underline; }
+  .headline a:hover, .contents a:hover, .reading-footer a:hover { text-decoration: underline; }
   h1 {
     margin-block: .375rem;
     font-size: clamp(1.75rem, 1.4rem + 3.5vw, 2.875rem);

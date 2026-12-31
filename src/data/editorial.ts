@@ -1,5 +1,5 @@
 import type { CollectionEntry } from 'astro:content';
-import type { EditorialArt } from './editorialMedia';
+import { editorialMedia, type EditorialArt } from './editorialMedia';
 import { forecastMinimumAge, forecastsQualifier, hasForecasts, onDevice } from './productFacts';
 
 export type Post = CollectionEntry<'blog'>;
@@ -151,6 +151,7 @@ const portraits: Partial<Record<string, EditorialArt>> = {
   'baby-care-at-a-glance-shared-live-activity': 'live-shift',
   'baby-sleep-regressions-every-age': 'night-smile',
   'baby-tracking-for-grandparents': 'handoff',
+  'baby-tracking-fatigue': 'family-park',
   'care-recap-caregiver-handoff': 'morning-handoff',
   'best-baby-shower-gifts-for-new-parents': 'laugh-socks',
   'best-baby-tracker-for-nanny-grandparents': 'share-unlimited',
@@ -329,6 +330,10 @@ const articleCards: Record<string, string | undefined> = {
 };
 
 export function articlePreview(slug: string) {
+  if (slug === 'baby-tracking-fatigue') {
+    const { src, alt } = editorialMedia['family-park'];
+    return { src, alt };
+  }
   const name = hasForecasts && slug === 'why-nubo-does-not-predict-your-baby' ? 'sleep-forecasts' : slug;
   const alt = articleCards[name];
   if (!alt) return undefined;

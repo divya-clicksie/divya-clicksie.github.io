@@ -42,6 +42,7 @@ export const editorialMedia = {
   'share-shift': picture('share-shift', 'Two parents lean close to their baby in the warm light of a window.', '50% 53%'),
   'why-life-signature': picture('why-life-signature', 'A newborn sleeps against her mother’s chest while her mother holds her close.', '50% 80%', '50% 76%'),
   'why-life-pillars': picture('why-life-pillars', 'Two generations of caregivers cuddle a sleeping newborn together.', '50% 65%', '54% 58%'),
+  'family-park': picture('family-park', 'Two parents laugh as the father lifts their smiling baby in a sunny park.', '50% 35%', '62% 35%', 627),
   'laugh-socks': picture('laugh-socks', 'A laughing baby kicks off a yellow sock.', '50% 33%', '50% 33%', 627),
   'live-shift': picture('live-shift', 'A parent glances at a phone with a baby tucked against one shoulder.', '50% 56%'),
   'night-smile': picture('night-smile', 'A baby smiles, wide awake beside a softly lit lamp.', '50% 100%', '50% 20%'),
