@@ -3,6 +3,7 @@ import { appName, apps, featureCount, groups, paidPlans, planLabel } from '../da
 import { links } from '../data/destinations';
 import FeatureLegend from './FeatureLegend.astro';
 import FeatureMark from './FeatureMark.astro';
+import AskNuboLabel from './AskNuboLabel.astro';
 import ComparisonLink from './ComparisonLink.astro';
 ---
 
@@ -85,6 +86,7 @@ import ComparisonLink from './ComparisonLink.astro';
                 <td headers={`group-${group.id} ${id} app-${app}`} title={`${appName(app)} · ${label} · ${planLabel(feature, app)}`}>
                   <FeatureMark status={plans[app]} />
                   <span class="sr-only">{planLabel(feature, app)}</span>
+                  {anchor === 'ask-nubo' && app === 'nubo' && <div><AskNuboLabel compact /></div>}
                 </td>
               ))}
             </tr>
