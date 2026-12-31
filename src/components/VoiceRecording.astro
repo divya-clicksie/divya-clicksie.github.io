@@ -1,0 +1,55 @@
+---
+interface Props { narrated?: boolean }
+const { narrated = false } = Astro.props;
+const loading = narrated ? 'eager' : 'lazy';
+const src = narrated ? '/images/voice-demo/morning-narrated.mp4' : '/images/voice-demo/morning.mp4';
+---
+
+<svg class:list={["wave", { narrated }]} viewBox="0 0 560 200" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round">
+  {[6, 18, 38, 70, 40, 96, 142, 82, 46, 16, 32, 92, 128, 76, 44, 20].map((height, i) => (
+    <path d={`M${8 + i * 11} ${100 - height / 2}v${height} M${552 - i * 11} ${100 - height / 2}v${height}`} />
+  ))}
+</svg>
+<video muted={!narrated} playsinline controls {...{ loading }} preload={narrated ? "metadata" : "none"} width="588" height="1280"
+  poster="/images/voice-demo/morning.webp" {src}
+  aria-label="Voice logging demonstration" aria-describedby="voice-description">
+  {narrated && <track kind="captions" label="English" srclang="en" src="/images/voice-demo/morning-narrated.vtt" />}
+  <a href={src} target="_blank" rel="noopener noreferrer">Watch the voice logging demo</a>
+</video>
+<p id="voice-description" class="sr-only">
+  A parent taps the microphone and describes a morning in short phrases.
+  {narrated ? 'A generated voice reads the phrases shown on screen.' : 'This recording is silent.'}
+  Nubo ends a sleep session at 7 AM, adds a wet diaper, and separates a mixed feed into
+  2 ounces of pumped milk and 1 ounce of formula at 7:05 AM. Tummy time and a walk
+  bring the total to six. Each entry can be edited or removed before the parent saves all six together.
+</p>
+
+<style>
+  .wave {
+    display: none;
+    position: absolute;
+    width: 175%;
+    top: 22%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #ffda8d;
+    opacity: .75;
+    pointer-events: none;
+  }
+  .wave.narrated { display: block; opacity: 1; }
+  @media (min-width: 48rem) {
+    .wave { display: block; }
+    .wave.narrated { width: 156%; }
+  }
+  video {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 588 / 1280;
+    background: #171419;
+    border-radius: 14% / 6.45%;
+    box-shadow: 0 0 0 5px #161317, 0 0 0 7px #a7bcba, 0 0 0 8px #142522, 0 1.5rem 3rem #00171980;
+  }
+  video:fullscreen { border-radius: 0; }
+</style>

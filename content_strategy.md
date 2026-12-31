@@ -1753,6 +1753,8 @@ These are natural minis (500-700 words). Interleave between full posts for publi
 
 [2026-12-29] CORRECTED LOCALLY. The [Live Glance demo](src/components/editorial/LiveGlanceDemo.astro) starts with Last feed, Last diaper change and Sleep already running. Each source updates its own activity in place. Clarified the requirement in the article and checked the controls in different orders on mobile and desktop. No deployment.
 
+[2026-12-30] REVISED LOCALLY. The [voice logging guide](src/content/blog/catch-up-baby-logging-after-the-fact.mdx) opens with the iPhone morning demo. The 23-second web edit uses the v4 voiceover and timing from the growth project. Added English captions, links to each moment and an explanation of the two entries for a mixed bottle. Verified the [feature directory](src/data/featureDirectory.ts) event list against the iPhone and Android voice logging code. No deployment.
+
 [2026-12-30] DONE LOCALLY. Added [When baby tracking starts to feel like another chore](src/content/blog/baby-tracking-fatigue.mdx) about dropping optional details and starting again with one note. Kept the page free of product pitches and linked it from [Should I track baby sleep, feeding and diapers?](src/content/blog/why-track-baby-sleep-feeds-diapers.mdx). No deployment.
 
 [2026-12-30] REVISED LOCALLY. Linked the tracking fatigue article from [Resources](src/pages/resources.astro), the first 12 weeks guide and the articles on design, voice logging and feeding averages. Added “When can I stop tracking my baby?” to the [FAQ](src/pages/faq.astro). No deployment.

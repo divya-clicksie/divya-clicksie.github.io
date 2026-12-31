@@ -19,7 +19,7 @@ const entries = directory.flatMap(topic => topic.entries.map(entry => ({
   id: entry.id,
   match: featureMatcher(entry.title, entry.aliases ?? '', topic.title,
     [entry.tagline, entry.intro, ...entry.benefits.flat(), entry.note,
-      ...(entry.questions ?? [])].join(' ')),
+      ...(entry.details ?? []).flat(), ...(entry.questions ?? [])].join(' ')),
 })));
 
 function find(query) {
@@ -88,6 +88,11 @@ test('common comparison terms lead to distinct capabilities', () => {
     'early nap': 'sleep-forecasts',
     'bottle amount prediction': 'bottle-suggestions',
     'natural language voice logging': 'voice',
+    'voice nursing': 'voice',
+    'voice tummy time': 'voice',
+    'voice head circumference': 'voice',
+    'voice temperature': 'voice',
+    'batch voice logging': 'batch-voice-logging',
     'photo scanning': 'photo-logging',
     'daycare sheet': 'photo-logging',
     'daycare app screenshot': 'photo-logging',

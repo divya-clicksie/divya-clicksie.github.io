@@ -1,4 +1,5 @@
 ---
+import VoiceRecording from './VoiceRecording.astro';
 import IntelligenceTag from './IntelligenceTag.astro';
 import IntelligencePanel from './IntelligencePanel.astro';
 import { links } from '../data/destinations';
@@ -16,16 +17,7 @@ import { links } from '../data/destinations';
     </div>
 
     <div class="stage">
-      <svg class="wave" viewBox="0 0 560 200" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round">
-        {[6, 18, 38, 70, 40, 96, 142, 82, 46, 16, 32, 92, 128, 76, 44, 20].map((height, i) => (
-          <path d={`M${8 + i * 11} ${100 - height / 2}v${height} M${552 - i * 11} ${100 - height / 2}v${height}`} />
-        ))}
-      </svg>
-      <video muted playsinline controls {...{ loading: 'lazy' }} preload="none" width="588" height="1280"
-        poster="/images/voice-demo/morning.webp" src="/images/voice-demo/morning.mp4"
-        aria-label="Voice logging demonstration" aria-describedby="voice-description">
-        <a href="/images/voice-demo/morning.mp4">Watch the voice logging demo</a>
-      </video>
+      <VoiceRecording />
       <button class="player" type="button" data-state="cover" hidden>
         <span class="cover">
           <svg class="sunrise" viewBox="0 0 240 100" aria-hidden="true">
@@ -48,12 +40,6 @@ import { links } from '../data/destinations';
         <span class="action resume">Resume demo</span>
         <span class="sr-only pause">Pause demo</span>
       </button>
-      <p id="voice-description" class="sr-only">
-        In this silent recording, a parent taps the microphone and describes a morning in short phrases.
-        Nubo ends a sleep session at 7 AM, adds a wet diaper, and separates a mixed feed into
-        2 ounces of pumped milk and 1 ounce of formula at 7:05 AM. Tummy time and a walk
-        bring the total to six. Each entry can be edited or removed before the parent saves all six together.
-      </p>
     </div>
   </div>
 </section>
@@ -134,28 +120,6 @@ import { links } from '../data/destinations';
     width: min(100%, clamp(10.75rem, 46svh - 6.5rem, 20rem));
     container-type: inline-size;
   }
-  .wave {
-    display: none;
-    position: absolute;
-    width: 175%;
-    top: 22%;
-    left: 50%;
-    transform: translateX(-50%);
-    color: #ffda8d;
-    opacity: .75;
-    pointer-events: none;
-  }
-  video {
-    display: block;
-    position: relative;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 588 / 1280;
-    background: #171419;
-    border-radius: 14% / 6.45%;
-    box-shadow: 0 0 0 5px #161317, 0 0 0 7px #a7bcba, 0 0 0 8px #142522, 0 1.5rem 3rem #00171980;
-  }
-  video:fullscreen { border-radius: 0; }
   .player {
     position: absolute;
     inset: 0;
@@ -245,7 +209,6 @@ import { links } from '../data/destinations';
       text-wrap: balance;
     }
     .stage { grid-area: 1 / 1; width: min(30vw, max(14rem, 46svh - 3.4rem), 20rem); }
-    .wave { display: block; }
   }
   @media screen and (min-width: 60rem) {
     .layout { column-gap: 3rem; padding: 3rem; }

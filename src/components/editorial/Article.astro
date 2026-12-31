@@ -7,6 +7,7 @@ import WhyNubo from '../WhyNubo.astro';
 import { appIdentity } from '../../data/appSchema';
 import Bookmarks from './Bookmarks.astro';
 import StoryPicture from './StoryPicture.astro';
+import VoiceRecap from './VoiceRecap.astro';
 import StoreLinks from '../StoreLinks.astro';
 import { chatGPTComparisonURL, comparisonChoices } from '../../data/comparisonChoices';
 import { links } from '../../data/destinations';
@@ -26,6 +27,7 @@ const { slug, data, section, back, next, headings } = Astro.props;
 const adviceOnly = 'adviceOnly' in data && data.adviceOnly;
 const { title, description, datePublished, dateModified, author, heroImage, tags } = data;
 const cover = articleCover(slug, heroImage);
+const voiceDemo = Astro.url.pathname === links.voiceGuide;
 // Leave room for a caregiver's eyes, the watch strap and the lock below the bottles.
 const portrait = cover && 'art' in cover ? cover.art : undefined;
 const tall = portrait && ['live-shift', 'share-unlimited', 'voice-whisper', 'pump-sides', 'night-smile'].includes(portrait);
@@ -49,6 +51,17 @@ const jsonLd = {
   mainEntityOfPage: url,
   headline: title,
   description,
+  ...(voiceDemo && {
+    video: {
+      '@type': 'VideoObject',
+      name: 'One morning, six logs in Nubo Baby Tracker',
+      description: 'A parent describes a wake-up, diaper change, mixed bottle, tummy time and walk in one recording, then saves six entries together.',
+      thumbnailUrl: new URL('/images/voice-demo/morning.webp', Astro.site).href,
+      contentUrl: new URL('/images/voice-demo/morning-narrated.mp4', Astro.site).href,
+      uploadDate: '2026-12-30',
+      duration: 'PT23S',
+    },
+  }),
   ...(comparison && {
     abstract: data.excerpt,
     about: [
@@ -82,13 +95,13 @@ const jsonLd = {
   {!adviceOnly && <Header />}
   <main id="main-content" data-placement="article">
     <article id="article">
-      <header class:list={[{ feature: Boolean(cover || comparison) }]}>
+      <header class:list={[{ feature: Boolean(cover || comparison), 'voice-demo': voiceDemo }]}>
         <div class:list={['container', 'intro', {
-          illustrated: Boolean(cover),
+          illustrated: Boolean(cover) && !voiceDemo,
           comparison: Boolean(comparison),
           measure: !comparison && !cover,
         }]}>
-          {cover && (
+          {cover && !voiceDemo && (
             <div class:list={['cover', { tall, device }]}>
               <StoryPicture cover={cover} sizes="(min-width: 80rem) 35rem, (min-width: 48rem) 44vw, 100vw" priority />
             </div>
@@ -105,6 +118,7 @@ const jsonLd = {
             {(cover || comparison) && data.excerpt && <p class="standfirst">{data.excerpt}</p>}
             {!adviceOnly && <a class="byline" href={authorPath}>By {author}{comparison && ' at Clicksie'}</a>}
           </div>
+          {voiceDemo && <VoiceRecap />}
           {comparison && (
             <nav class="topics" aria-label="In this comparison">
               {contents.map(({ slug, text }) => (
@@ -211,6 +225,31 @@ const jsonLd = {
   }
   .byline { font-size: .9375rem; color: var(--color-text-secondary); font-weight: 600; }
   .topics { display: none; border-bottom: 1px solid var(--color-border); }
+  .voice-demo {
+    background: radial-gradient(ellipse at 27% 50%, #246361, transparent 64%), #042d31;
+    color: var(--color-canvas);
+    overflow: clip;
+  }
+  .voice-demo .intro {
+    display: grid;
+    max-width: 74rem;
+    grid-template-areas: "headline" "phone" "chapters";
+    grid-template-columns: minmax(0, 1fr);
+    gap: .875rem;
+    padding-block: .5rem 1.75rem;
+  }
+  .voice-demo .headline { grid-area: headline; }
+  .voice-demo nav, .voice-demo nav span, .voice-demo .byline { color: #b9ebde; }
+  .voice-demo h1 { font-size: clamp(1.875rem, 9cqw, 3.25rem); }
+  .voice-demo .standfirst { margin-block: .75rem 0; font-size: clamp(1rem, 3.7cqw, 1.1875rem); }
+  @container page (min-width: 48rem) {
+    .voice-demo .intro {
+      grid-template-areas: "phone headline" "phone chapters";
+      grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+      column-gap: 5%;
+      padding-block: clamp(1.5rem, 4vh, 3.5rem);
+    }
+  }
   .topics a, .more a {
     display: flex;
     align-items: center;
@@ -303,6 +342,8 @@ const jsonLd = {
     .measure.intro h1, .comparison h1 { font-size: clamp(2.375rem, 4.5vw, 3.4rem); }
   }
   @media print {
+    .voice-demo, .voice-demo .byline { color: black; }
+    .voice-demo .intro { display: block; }
     .intro nav, .cover, .contents, .install, .more { display: none; }
     .feature { background: none; }
     .feature + .body { padding-top: .5rem; }

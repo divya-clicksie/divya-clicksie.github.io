@@ -82,7 +82,7 @@ const prints = [
                 <h2 id={`heading-${topic.id}`}>{topic.title}</h2>
                 <a href="#features">Top <span aria-hidden="true">↑</span></a>
               </div>
-              {topic.entries.map(({ key, id, title, availability, platforms, benefits, intro, note, tagline, questions, links, aliases }) => (
+              {topic.entries.map(({ key, id, title, availability, platforms, benefits, intro, details, note, tagline, questions, links, aliases }) => (
                 <article id={id} data-feature={key} data-phones={platforms.join(' ')}
                   data-aliases={aliases}
                   data-plans={benefits.map(([plan]) => plan).join(' ')}>
@@ -97,6 +97,13 @@ const prints = [
                       {detail}
                     </p>
                   ))}
+                  {details && (
+                    <dl>
+                      {details.map(([term, detail]) => (
+                        <div><dt>{term}</dt>{' '}<dd>{detail}</dd>{' '}</div>
+                      ))}
+                    </dl>
+                  )}
                   {note && <p>{note}</p>}
                   {questions && (
                     <ul class="questions" aria-label="Example questions for Ask Nubo">
@@ -341,6 +348,12 @@ const prints = [
   .availability strong { display: block; color: var(--color-brand-dark); }
   .exclusive { color: var(--color-brand-dark); font-weight: 700; }
   article p { max-width: 72ch; margin-top: .625rem; font-size: 1.03125rem; line-height: 1.56; text-wrap: pretty; }
+  article dl { margin-block: 1rem; font-size: 1rem; line-height: 1.4; }
+  article dl div { display: grid; gap: .125rem 1rem; padding-block: .5rem; }
+  article dl div + div { border-top: 1px solid var(--color-border); }
+  article dt { color: var(--color-brand-dark); font-weight: 700; }
+  #voice dl div { grid-template-columns: 6.75rem 1fr; }
+  #batch-voice-logging dt { font: italic 1.125rem/1.4 var(--font-speech); }
   .questions {
     display: grid;
     justify-items: start;
@@ -381,6 +394,7 @@ const prints = [
   #app-downloads { background: var(--color-canvas); padding-block: var(--section-space); }
   #app-downloads p { max-width: 48ch; }
   @media (min-width: 40rem) {
+    #batch-voice-logging dl div { grid-template-columns: 1fr 16rem; align-items: center; }
     #filters { grid-template-columns: minmax(0, 1fr) 10rem 10rem; gap: 1rem; }
     .search { grid-column: auto; }
     .versions { grid-template-columns: 1fr 1fr; }

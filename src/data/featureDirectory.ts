@@ -11,6 +11,7 @@ interface Entry {
   note?: string;
   tagline?: string;
   questions?: string[];
+  details?: [string, string][];
   // A feature can have different benefits in Free and Plus, or its benefits can have separate entries.
   split?: Partial<Record<'Free' | 'Plus', string>>;
   link?: [string, string];
@@ -52,15 +53,32 @@ const topics: Topic[] = [
       },
       {
         key: 'voice', id: 'voice', title: 'Natural-language AI voice logging',
-        aliases: 'in app speech recognition speech to log voice to text voice catch up dictate hands free offline AI logging',
-        description: 'Say what happened in English and Nubo turns your words into a draft entry on your phone, even offline. Try “She had three ounces of formula at 2:14\u00a0a.m.” Review or correct the feed type, time and amount before saving.',
-        note: 'A saved transcript can sync with caregivers or go into a backup.',
-        link: ['Log a missed feed or nap', links.voiceGuide],
+        aliases: 'in app speech recognition speech to log voice to text voice catch up dictate hands free offline AI logging breastfeeding height',
+        description: 'Speak naturally in English to log multiple events in one recording. Pause briefly between events. Nubo turns your words into entries you can check and edit on your phone, even offline.',
+        details: [
+          ['Bottles', 'How much formula, pumped breast milk or both your baby drank'],
+          ['Nursing', 'Left, right or both sides and how long your baby nursed'],
+          ['Diapers', 'Dry, wet, dirty or mixed'],
+          ['Sleep', 'When a nap or nighttime sleep started and ended'],
+          ['Growth', 'Weight, length and head circumference'],
+          ['Temperature', 'Readings in °F or °C'],
+          ['Activities', 'Tummy time, walks, playtime, baths and reading'],
+          ['Observations', 'A voice note for details you want to remember'],
+        ],
+        note: voiceTranscriptPrivacy,
+        link: ['Watch one recording turn into six logs', links.voiceGuide],
       },
       {
-        key: 'voice', id: 'batch-voice-logging', title: 'Voice catch-up: Batch voice logging',
-        aliases: 'multiple events single recording speech natural language AI logging missed retrospective',
-        description: 'Catch up on several missed events in one spoken request in English. Describe a bottle and a diaper change together, then check each proposed entry before saving.',
+        key: 'voice', id: 'batch-voice-logging', title: 'Catch up on a busy morning by voice',
+        aliases: 'batch voice logging multiple events single recording speech natural language AI logging missed retrospective',
+        description: 'Tap the microphone once and describe the morning in English, pausing between events. You can say “five minutes later” and let Nubo work out the time.',
+        details: [
+          ['“She drank three ounces of formula at eight this morning.”', '8:00\u00a0a.m. · 3\u00a0oz of formula'],
+          ['“Five minutes later I changed a wet diaper.”', '8:05\u00a0a.m. · Wet diaper'],
+          ['“She napped from nine to ten.”', '9:00 to 10:00\u00a0a.m. · 1 hour of sleep'],
+        ],
+        note: 'If your partner already logged the diaper, remove that draft and save the bottle and nap together.',
+        link: ['See how to review and save your entries', links.voiceGuide],
       },
       {
         key: 'logging', id: 'feeding-tracking', title: 'Breastfeeding tracker and nursing timer',
