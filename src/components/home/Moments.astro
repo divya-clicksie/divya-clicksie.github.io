@@ -6,6 +6,7 @@ import CardPhoto from './CardPhoto.astro';
 import CardDemo from './CardDemo.astro';
 import StoreLinks from '../StoreLinks.astro';
 import FamilyDemo from '../FamilyDemo.astro';
+import AskNuboLabel from '../AskNuboLabel.astro';
 import { filters, moments, order, picks } from './moments';
 import { prices } from '../../data/destinations';
 import { hasForecasts } from '../../data/productFacts';
@@ -63,7 +64,7 @@ const sizes = '(min-width: 1350px) 406px, (min-width: 960px) 31vw, (min-width: 6
           <div class:list={['back','demo-theme',post.color,post.art]} inert>
             {daycare ? <DaycareReview href={post.href} /> : <>
               <div class="bar">
-                <h3>{post.label}</h3>
+                <h3>{post.art === 'ask-formula' ? <AskNuboLabel text={post.label} /> : post.label}</h3>
                 <button type="button" aria-label={'Back to ' + topic}><span aria-hidden="true">←</span> Back</button>
               </div>
               <div class="demo">
@@ -104,7 +105,7 @@ const sizes = '(min-width: 1350px) 406px, (min-width: 960px) 31vw, (min-width: 6
           <li>Feeds, sleep, diapers and more</li>
           <li>Unlimited caregivers</li>
           <li>Offline voice logging</li>
-          <li>Answers from your logs with Ask Nubo</li>
+          <li><span>Answers from your logs with <AskNuboLabel /></span></li>
           {hasForecasts && <li>Free nap and bedtime predictions.</li>}
         </ul>
         <strong>No subscription required</strong>
@@ -369,6 +370,12 @@ const sizes = '(min-width: 1350px) 406px, (min-width: 960px) 31vw, (min-width: 6
   }
   .bar { display:flex; align-items:center; justify-content:space-between; gap:.75rem }
   .bar h3 { font-size:1rem; line-height:1.2; color:white; letter-spacing:0 }
+  .ask-formula .bar { --beta-color:#ded5ed }
+  @container (width < 20rem) {
+    .ask-formula .bar { gap:.375rem }
+    .ask-formula .bar h3 { font-size:.9375rem }
+    .ask-formula .bar button { padding-inline:.5rem }
+  }
   .bar button { flex:none; border:1px solid #ffffff5c; color:white; background:#ffffff14; border-radius:2rem; min-height:44px; padding:0 .8rem; font:700 .96rem var(--font-display) }
   .bar button:hover { background:#ffffff30 }
   /* Reserve room for the examples before their images load. */

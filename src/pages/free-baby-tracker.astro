@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import StoreLinks from '../components/StoreLinks.astro';
+import AskNuboLabel from '../components/AskNuboLabel.astro';
 import EditorialPicture from '../components/EditorialPicture.astro';
 import FeatureDemo from '../components/editorial/FeatureDemo.astro';
 import Heading2 from '../components/editorial/Heading2.astro';
@@ -77,7 +78,7 @@ const freeFeatures = directory.flatMap(topic => topic.entries)
       <div class="container">
         <div>
           <h1>Is Nubo Baby Tracker <span>free?</span></h1>
-          <p class="lead"><strong>Yes,</strong> Nubo is free on iPhone and Android. Track feeds, sleep and diapers with unlimited caregivers. Log by voice. Ask Nubo answers questions about your logs.</p>
+          <p class="lead"><strong>Yes,</strong> Nubo is free on iPhone and Android. Track feeds, sleep and diapers with unlimited caregivers. Log by voice. <AskNuboLabel /> answers questions about your logs.</p>
           <p class="promise">No ads. No subscription. No Remote needed.</p>
           <StoreLinks placement="hero" />
           <a class="text-link" href="#what-happens-when-the-plus-preview-ends">The Plus Preview ends without a charge.<span aria-hidden="true">&nbsp;↓</span></a>
