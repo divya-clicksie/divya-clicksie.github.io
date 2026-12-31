@@ -39,6 +39,7 @@ export function singlePhone(phone: HTMLElement) {
     el => [el.dataset.frame!,el] as const));
   const [dadFilm, voiceFilm] = phone.querySelectorAll('video');
   const speech = get('.transcript');
+  const recap = get('.recap');
   const touch = get('.touch');
   const sleepFocus = get('.sleep-focus');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -48,6 +49,7 @@ export function singlePhone(phone: HTMLElement) {
   const activities = phone.querySelectorAll<HTMLElement>('.activity');
   let active: HTMLImageElement | undefined;
   let previous = '';
+  let returningToNight = false;
   let preparedNext = false;
   const blocked = new Set<HTMLVideoElement>();
 
@@ -57,6 +59,7 @@ export function singlePhone(phone: HTMLElement) {
     const photo = stage.querySelector<HTMLElement>('.moment.' + id);
     if (photo) photo.hidden = false;
     if (id === 'dad') captures.get('dad0')!.loading = 'eager';
+    if (id === 'recap') captures.get('morning')!.loading = 'eager';
     if (id === 'forecast') {
       phone.querySelectorAll<HTMLImageElement>('img.activity').forEach(image => image.loading = 'eager');
     }
@@ -101,6 +104,8 @@ export function singlePhone(phone: HTMLElement) {
     speech.toggleAttribute('hidden', id !== 'voice' || ms < 1650 || ms >= reviewAt);
     const locked = id === 'mom' || id === 'forecast';
     if (id !== previous) {
+      returningToNight = previous === 'recap' && id === 'shift';
+      stage.style.removeProperty('--loop-fade');
       previous = id;
       preparedNext = false;
       prepare(id);
@@ -109,6 +114,7 @@ export function singlePhone(phone: HTMLElement) {
       if (id === 'play') captures.get('morning')!.loading = 'eager';
       if (id === 'voice') captures.get('adjusted')!.loading = 'eager';
       phone.style.opacity = photo === undefined ? '1' : '0';
+      recap.hidden = id !== 'recap';
       if (photo === undefined) {
         phone.toggleAttribute('data-locked',locked);
         phone.toggleAttribute('data-forecast',id === 'forecast');
@@ -122,12 +128,19 @@ export function singlePhone(phone: HTMLElement) {
       prepare(story[(scene + 1) % story.length].id);
       preparedNext = true;
     }
+    // A brief fade marks the loop without delaying the first 4 AM scene.
+    if (returningToNight || id === 'recap') {
+      const fade = returningToNight ? 1 - ms / 220 : 1 - (duration - ms) / 170;
+      stage.style.setProperty('--loop-fade', String(motion ? Math.max(0, fade) : 0));
+      if (returningToNight && ms >= 220) returningToNight = false;
+    }
     touch.style.opacity = '0';
-    // Call attention to the same card before the recap and after it saves.
+    // Call attention to the same card before the voice log and after it saves.
     const focusTime = id === 'wake' ? 3200 : id === 'voice' ? 1050 : 0;
     const focus = Math.min(1, (focusTime - ms) / 320, ms / 220);
     sleepFocus.style.opacity = String(motion ? Math.max(0,focus) : Number(ms < focusTime));
     phone.toggleAttribute('data-listening',id === 'voice' && ms >= 1450);
+    if (id === 'recap') return;
     if (photo !== undefined) {
       if (id === 'shift') panels.forEach((panel,i) => {
         // Give the headline a quiet opening before revealing Dad's entries.

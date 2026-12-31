@@ -1,6 +1,7 @@
 ---
 import StoryMoments from './StoryMoments.astro';
 import { heroPhotos } from './heroPhotos';
+import { recapCards } from './story';
 import dad from './assets/dad.mp4?url';
 import voice from './assets/voice.mp4?url';
 
@@ -76,6 +77,9 @@ const screens = [
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h3l2-3h6l2 3h3q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 2-2zm8 2a5 5 0 1 0 .01 10A5 5 0 0 0 12 8z" fill-rule="evenodd"/><circle cx="12" cy="13" r="3.5"/></svg>
         </div>
       </div>
+      <div class="recap" hidden style={{ '--screen': `url("${asset('morning')}")` }}>
+        <ul>{recapCards.map(message => <li>{message}</li>)}</ul>
+      </div>
       <div class="island"></div>
       <div class="sleep-focus"></div>
       <i class="touch"></i>
@@ -87,6 +91,10 @@ const screens = [
   .stage {
     position:relative; aspect-ratio:402/874; container-type:inline-size;
     width:clamp(9rem,min(94cqw,var(--demo-height,calc(88svh - 11.6rem)) * 402 / 874),20.5rem);
+  }
+  .stage::after {
+    content:""; position:absolute; inset:-.5%; border-radius:9cqw; pointer-events:none;
+    background:#221710; opacity:var(--loop-fade,0);
   }
   .handset {
     position:absolute; inset:0; opacity:0;
@@ -150,6 +158,30 @@ const screens = [
   .diaper { background:#f4aa32 }
   .activity b { font-size:7.2cqw; color:white; letter-spacing:-.015em }
   .activity small { font-size:3.5cqw }
+  /* Keep the app's profile and navigation around the closing cards. */
+  .recap { position:absolute; inset:0; background:var(--screen) center / 100% 100% }
+  .recap::before {
+    content:"4:00"; position:absolute; top:4.85cqw; left:11.5%; width:14%; line-height:6.4cqw;
+    background:#f8f3e7; color:#080706; font-weight:600; text-align:center; letter-spacing:-.035em;
+  }
+  .recap ul {
+    position:absolute; inset:15.12% 0 10.8%; display:grid; grid-template-rows:repeat(6,1fr);
+    gap:2.24cqw; padding:1.86cqw 4cqw 0; background:#f8f3e7; list-style:none;
+  }
+  .recap li {
+    display:grid; place-items:center; border-radius:4.15cqw; color:white;
+    font:650 6.45cqw/1.1 var(--font-body); letter-spacing:-.032em;
+    box-shadow:inset 0 .7cqw 1cqw -.2cqw #ffffff30,0 1cqw 3.5cqw #35281024;
+  }
+  .recap li:nth-child(1) { background:var(--color-sleep) }
+  .recap li:nth-child(2) { background:var(--color-nursing) }
+  .recap li:nth-child(3) { background:var(--color-formula) }
+  .recap li:nth-child(4) { background:var(--color-pumped) }
+  .recap li:nth-child(5) { background:var(--color-diaper) }
+  .recap li:last-child { background:#087ba7; border-radius:4.15cqw 4.15cqw 0 0 }
+  .recap::after {
+    content:""; position:absolute; inset:0; background:inherit; clip-path:inset(88.2% 0 0);
+  }
   .handset:not([data-forecast]) :is(img.activity,.home), .handset[data-forecast] :is(div.activity,.handoff) { display:none }
   .shortcuts { position:absolute; inset:auto 4% 0; height:30cqw; display:flex; align-items:center; justify-content:center }
   .shortcuts em { font:italic 6.2cqw/1.2 var(--font-speech); color:#ffdda6; text-wrap:balance }

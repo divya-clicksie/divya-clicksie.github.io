@@ -15,6 +15,15 @@ const handoff = 'Dad logs it. Mom checks later.';
 const voice = 'Catch up by voice.';
 const nap = 'Plan around the next nap.';
 
+export const recapCards = [
+  'Let your partner sleep',
+  'Know when baby ate',
+  'Catch up by voice',
+  'Plan around naps',
+  'Unlimited caregivers',
+  'No ads. No data sales.',
+];
+
 // The product shows what happened. Photo interludes tell the family's story.
 // Every beat has a stable still for paused navigation and reduced motion.
 export const story: Beat[] = [
@@ -33,6 +42,8 @@ export const story: Beat[] = [
   { id:'forecast', caption:nap, label:'8:45 AM · Wind down around 8:55', line:'Ella might nap around 9:05 AM. Mom heads home to wind down.', duration:4800, still:3100 },
   { id:'nap', caption:nap, label:'9:10 AM · Back home', photo:3, title:'Down for a nap.',
     line:'They headed home to wind down. Now Ella’s asleep.', duration:3500, still:2000 },
+  { id:'recap', caption:'', label:'What Nubo helps you do',
+    line:recapCards.join('. '), duration:7000, still:3500 },
 ];
 export const storyLength = story.reduce((sum, beat) => sum + beat.duration, 0);
 export const starts = story.map((_, i) => story.slice(0,i).reduce((sum, beat) => sum + beat.duration, 0));
