@@ -25,6 +25,12 @@ function picture(name: string, alt: string, focus: string, wideFocus = focus, he
 }
 
 export const editorialMedia = {
+  'export-plane': {
+    src: '/images/feed/export-940.webp',
+    srcset: [400, 720, 940].map(width => `/images/feed/export-${width}.webp ${width}w`).join(', '),
+    width: 940, height: 1671, focus: '50% 10%', wideFocus: '50% 10%',
+    alt: 'A paper airplane folded from a baby log leaves a heart-shaped trail.',
+  },
   'food-face': {
     src: '/images/feed/food-face-940.webp',
     srcset: [400, 720, 940].map(width => `/images/feed/food-face-${width}.webp ${width}w`).join(', '),

@@ -101,6 +101,9 @@ Blog and guide layouts provide article metadata and store links. Keep the public
 | Catch up after a night shift | `/blog/caregiver/care-recap-caregiver-handoff/` | `/app/#caregiver-handoff`, `/app/#handoff` |
 | Follow a baby’s cues | `/blog/caregiver/responsive-caregiving/` | `/app/#observations`, `/caregivers/` |
 | Stay connected from outside the NICU | `/blog/caregiver/staying-connected-with-your-baby-in-the-nicu/` | `/caregivers/#invite`, `/blog/product/fenton-preemie-growth-charts/` |
+| Reconcile a daycare daily report | `/blog/caregiver/daycare-daily-report/` | `/app/#photo-logging`, `/tools/caregiver-handoff-builder/` |
+| Track twins on separate timelines | `/twins/` | `/app/#profiles`, `/caregivers/#invite` |
+| Check an exported baby log | `/blog/privacy/export-baby-tracker-data/` | `/app/#csv-export`, `/privacy/#backup-status` |
 | Print a handoff | `/blog/caregiver/returning-to-work-baby-caregiver-handoff/` | `/blog/caregiver/grandma-baby-handoff-checklist/` |
 | Keep pumping private | `/blog/privacy/pumping-tracker-private-data/` | `/exclusive-pumping/`, `/blog/feeding/exclusive-pumping-tracker/` |
 | Understand a nap | `/blog/product/why-nubo-does-not-predict-your-baby/` | `/app/#sleep`, `/pricing/` |
@@ -1754,6 +1757,10 @@ These are natural minis (500-700 words). Interleave between full posts for publi
 
 [2026-12-30] REVISED LOCALLY. Linked the tracking fatigue article from [Resources](src/pages/resources.astro), the first 12 weeks guide and the articles on design, voice logging and feeding averages. Added “When can I stop tracking my baby?” to the [FAQ](src/pages/faq.astro). No deployment.
 
+[2026-12-30] DONE LOCALLY. Added the [daycare pickup walkthrough](src/content/blog/daycare-daily-report.mdx), [twins page and printable log](src/pages/twins.astro) and [export guide and checklist](src/content/blog/export-baby-tracker-data.mdx). The downloadable CSV is a fictional reading example based on both apps’ export formats. Inspected the mobile code and ran focused iOS simulator and Android unit tests. Live photo extraction, fresh exports on released devices and the two-phone twins handoff still need hands-on verification. No deployment.
+
+[2026-12-30] REVISED LOCALLY. Independent simulated parent reviews of the daycare, twins and export pages prompted an unanswered pickup message, both twins’ last bottles, cross-phone handoff steps and a per-child checklist for checking records before erasing a phone. Checked the profile picker, second invitation, CSV sharing and import labels against both mobile codebases. The examples are fictional. No deployment.
+
 [2026-12-30] REVISED LOCALLY. Separated the Ask Nubo (beta) label from free access across the site, comparison tables, articles and generated summaries. No deployment.
 
 ---
@@ -1800,3 +1807,5 @@ Original IDs, planned lengths and completion dates are retained. See the executi
 | BONUS | What is responsive caregiving? How to follow your baby’s cues | 4 | Mini | 500-800 | `DONE` | 2026-12-26 |
 | BONUS | Why Nubo doesn’t have an AI chatbot | 4 | Short | 400-450 | `DONE` | 2026-12-22 |
 | BONUS | When baby tracking starts to feel like another chore | 4 | Short | 400-450 | `DONE` | 2026-12-30 |
+| BONUS | How to log a daycare report without counting a bottle twice | 4 | Mini | 600-800 | `DONE` | 2026-12-30 |
+| BONUS | How to keep your baby’s history when you switch apps | 4 | Guide | 800-1,000 | `DONE` | 2026-12-30 |

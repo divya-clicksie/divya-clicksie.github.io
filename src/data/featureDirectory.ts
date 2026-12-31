@@ -117,6 +117,7 @@ const topics: Topic[] = [
         key: 'logging', id: 'profiles', title: 'Multiple children, twins and siblings',
         aliases: 'multiple babies child profiles concurrent timers independent timelines',
         description: 'Give each child a separate timeline. Switch profiles to start a second nap timer while the first one keeps running.',
+        link: ['See two overlapping naps and print a twin log', '/twins/'],
       },
       {
         key: 'reminders', id: 'reminders', title: 'Scheduled reminders and notifications',
@@ -148,6 +149,7 @@ const topics: Topic[] = [
         aliases: photoAliases,
         note: productFacts.photoLogging.caveat,
         link: ['How photo logging protects your privacy', '/privacy/#photo-logging'],
+        relatedLink: ['Check a daycare report for duplicate bottles', '/blog/caregiver/daycare-daily-report/'],
       },
       {
         key: 'smartSessions', id: 'smart-sessions', title: 'Smart Sessions: Grouping related logs',
@@ -507,7 +509,12 @@ const topics: Topic[] = [
         description: `${productFacts.backup.benefit} ${productFacts.backup.caveat}`,
         link: ['Check your backup or restore your logs', '/faq/#backup-status'],
       },
-      { key: 'csvExport', id: 'csv-export', title: 'CSV data export', aliases: 'spreadsheet download data logs records Excel portability', description: 'Export baby logs as a CSV file you can open in a spreadsheet. Review the entries before sharing a copy.' },
+      {
+        key: 'csvExport', id: 'csv-export', title: 'CSV data export',
+        aliases: 'spreadsheet download data logs records Excel portability',
+        description: 'Export baby logs as a CSV file you can open in a spreadsheet. Review the entries before sharing a copy.',
+        link: ['Check what your CSV contains', '/blog/privacy/export-baby-tracker-data/'],
+      },
     ],
   },
 ];

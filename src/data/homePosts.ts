@@ -80,7 +80,7 @@ export const homePosts = [
   post('twins-pair', 'teal', 'Free twin tracking', ['Track each twin’s', 'naps separately'],
     'Give each baby a profile. If only one twin falls asleep, start the nap timer in that baby’s profile.',
     'Two tiny outfits, one with suns and one with moons, represent separate baby profiles and sleep logs for twins.',
-    '/app/#profiles', 'Track more than one child'),
+    '/twins/', 'See how to track twins'),
   post('nursing-clock', 'mauve', 'Free Quick Log & nursing timers', ['Which side did I', 'nurse on last?'],
     'Nubo shows which side you finished on last. Tap to start a nursing timer and tap again to switch sides.',
     'Arrows between two stopwatches illustrate switching sides with Nubo’s free breastfeeding timers.',

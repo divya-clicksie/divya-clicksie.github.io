@@ -1,0 +1,44 @@
+---
+import PrintBrand from '../PrintBrand.astro';
+import PrintSheetButton from '../PrintSheetButton.astro';
+const checks = [
+  'Open the exported file outside the tracker. Compare the child’s name and dates with the original log.',
+  'Find an early feed. Check the time and any amounts or nursing minutes you recorded.',
+  'Find a recent sleep entry. Check the start and wake times, especially across midnight.',
+  'Find a favorite note or milestone. Save it separately if the export left it out.',
+  'Save the photos you want to keep, then open the copies outside the tracker.',
+  'Keep the export somewhere private you can reach from another device.',
+];
+---
+<section class="print-sheet" aria-labelledby="export-checks">
+  <h3 id="export-checks">My baby log export checklist</h3>
+  <p>Use one sheet per child. Skip anything you didn’t track.</p>
+  <p class="screen">Print a copy to keep your place. Checkmarks may reset when you leave this page.</p>
+  <p class="paper">Keep the completed sheet private.</p>
+  <div class="fields"><span>Child</span><span>Export date</span></div>
+  <PrintSheetButton label="Print the checklist" />
+  {checks.map(check => <label><input type="checkbox" />{check}</label>)}
+  <h4>If you’re switching phones</h4>
+  <label><input type="checkbox" />On the new phone, open the tracker. Look for the latest entry and your favorite note.</label>
+  <label><input type="checkbox" />Missing something? On the new phone, check the export and any notes or photos you saved separately.</label>
+  <strong>Keep the old phone intact until you can open everything you want to keep on the new one.</strong>
+  <PrintBrand path="/blog/privacy/export-baby-tracker-data/" />
+</section>
+<style>
+  section { border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: clamp(1rem, 3vw, 1.75rem); margin-top: 1.25rem; line-height: 1.4; }
+  h3 { font-size: 1.375rem; }
+  h4 { font-size: 1.15rem; margin-top: 1rem; }
+  label { display: flex; gap: .85rem; align-items: start; padding-block: .875rem; cursor: pointer; }
+  label + label { border-top: 1px solid var(--color-border); }
+  input { width: 1.3rem; height: 1.3rem; flex: none; margin-top: .15rem; accent-color: var(--color-brand); }
+  p { margin-top: .4rem; font-size: .9375rem; color: var(--color-text-secondary); }
+  .fields, .paper { display: none; }
+  @media print {
+    section { break-before: page; padding: 0; border: none; }
+    .screen { display: none; }
+    .paper { display: block; }
+    .fields { display: flex; gap: .4in; margin-block: .2in; }
+    .fields span { flex: 1; border-bottom: 1px solid; padding-bottom: .2in; }
+    label { padding-block: .12in; font-size: 13pt; }
+  }
+</style>

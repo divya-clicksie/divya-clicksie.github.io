@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import StoreLinks from '../components/StoreLinks.astro';
+import PrintBrand from '../components/PrintBrand.astro';
+import PrintSheetButton from '../components/PrintSheetButton.astro';
+
+const title = 'Free Baby Tracker for Twins | Separate Feeds and Nap Timers | Nubo';
+const description = 'Keep a separate log for each twin, run two nap timers and share feeds with caregivers for free on iPhone and Android. Print a two-column log for the next shift.';
+const jsonLd = {
+  '@type': 'WebPage', name: title, description, url: 'https://www.nubotracker.com/twins/',
+  about: { '@id': 'https://www.nubotracker.com/app/#app' },
+};
+const morning = [
+  ['8:50', 'Drank 2 oz', 'Awake'],
+  ['9:05', 'Fell asleep', 'Awake'],
+  ['9:12', 'Asleep', 'Drank 3 oz'],
+  ['9:20', 'Asleep', 'Fell asleep'],
+  ['9:42', 'Woke after 37 min', 'Still asleep'],
+  ['10:00', 'Awake', 'Woke after 40 min'],
+];
+---
+<BaseLayout {title} {description} {jsonLd} ogImage="/images/feed/twins-pair-940.webp" ogImageAlt="A tiny sun print outfit beside a matching moon print outfit.">
+  <Header />
+  <main id="main-content">
+    <section class="intro">
+      <div class="container">
+        <img src="/images/feed/twins-pair-720.webp"
+          srcset="/images/feed/twins-pair-400.webp 400w, /images/feed/twins-pair-720.webp 720w, /images/feed/twins-pair-940.webp 940w"
+          width="940" height="1671" sizes="(min-width: 76rem) 566px, (min-width: 48rem) 44vw, 100vw"
+          alt="Two little bodysuits, one covered in suns and the other in moons." fetchpriority="high" />
+        <div>
+          <p class="eyebrow">Free baby tracker for twins</p>
+          <h1>Which twin had the last bottle?</h1>
+          <p class="lead">Compare the last bottle in each baby’s Nubo profile. In the example below, Sam had the last one. He drank 3 oz at 9:12 a.m. and June drank 2 oz at 8:50 a.m.</p>
+          <p>Separate profiles, nap timers and caregiver sharing are free on iPhone and Android.</p>
+          <StoreLinks placement="hero" />
+          <a class="text-link" href="#print">Get the printable twin log ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container pair">
+      <div>
+        <h2>What if only one baby wakes up?</h2>
+        <p>Tap the baby’s name at the top of Nubo’s home screen. Choose the twin who woke up, check the name and stop just that baby’s sleep timer.</p>
+        <p>At 9:42 a.m., stop June’s timer. Sam’s timer keeps running even while you’re looking at June’s log.</p>
+        <h2>Can my partner finish a nap I started?</h2>
+        <p>Yes. If you started Sam’s <a href="/app/#shared-timers">shared timer</a> on iPhone, your partner can open Sam’s profile on Android and stop that same timer when he wakes.</p>
+        <p>At the 9:45 a.m. handoff, you can say, “June’s up. Sam’s been asleep since 9:20 a.m. Can you stop his timer when he wakes?”</p>
+      </div>
+      <figure class="example">
+        <figcaption>A morning with June and Sam</figcaption>
+        <p>Two fictional profiles shown side by side here for comparison</p>
+        <table>
+          <thead><tr><th scope="col">Time <small>(a.m.)</small></th><th scope="col">June</th><th scope="col">Sam</th></tr></thead>
+          <tbody>
+            {morning.map(([time, june, sam]) => (
+              <tr><th scope="row">{time}</th><td>{june}</td><td>{sam}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="recap"><strong>Last bottles</strong> · Sam had the later bottle, 3 oz at 9:12 a.m. June’s was 2 oz at 8:50 a.m.</p>
+      </figure>
+    </section>
+
+    <section class="setup">
+      <div class="container pair">
+        <div>
+          <h2>How do we share both babies’ logs?</h2>
+          <p>One parent sets up <a href="/app/#profiles">a profile for each child</a> and invites the other caregiver to each one. Sign in with separate accounts.</p>
+          <ol>
+            <li>Once you have the first profile, tap the baby’s name on the home screen. Choose <strong>Add Profile → Set up a new baby’s profile</strong> for the second twin.</li>
+            <li>In the first profile, open <strong>Settings → Caregivers → Add Caregiver</strong>. Choose <strong>Ongoing</strong> if your partner needs the full shared history, including notes.</li>
+            <li>On the other phone, choose <strong>Collaborate with the caregiver</strong> and <a href="/caregivers/#invite">scan the invitation</a>.</li>
+            <li>Switch to the second twin and send a new invitation. On your partner’s phone, tap the first baby’s name, then <strong>Add Profile → Collaborate with the caregiver</strong>. Scan the second code.</li>
+          </ol>
+          <p>For a sitter, choose <a href="/caregivers/#temporary-caregiver-access">Temporary access</a> for each child. You can include the last 24 hours or share only new entries.</p>
+        </div>
+        <div>
+          <h2>What if I put the bottle under the wrong name?</h2>
+          <p>Check both profiles with your partner before changing anything. If either phone was offline, let it reconnect first. Your partner may already have logged the bottle under the right name.</p>
+          <p>Suppose you saved Sam’s 9:12 a.m. bottle under June. If it’s missing from Sam’s log, add it there with the original time, milk type and amount.</p>
+          <p>In June’s log, open the mistaken entry for editing, check the details and use the trash icon. Confirm removal only when you’re sure it’s Sam’s bottle.</p>
+          <p>Now look for one 3 oz bottle at 9:12 a.m. under Sam. Switch to June and check that her 2 oz bottle at 8:50 a.m. is still there.</p>
+          <a class="text-link" href="/caregivers/#professionals">Plan the first shift with a caregiver →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container pair paper" id="print">
+      <div>
+        <h2>A printable daily log for twins</h2>
+        <p>Write each baby’s name at the top of their column. Each sheet has 12 lines per baby. Print a spare if you need more room, and put the date on both sheets.</p>
+      </div>
+      <div class="print-sheet">
+        <h3>Daily log for twins</h3>
+        <PrintSheetButton label="Print all 12 rows per baby" />
+        <p class="preview">Preview · 3 of 12 rows per baby</p>
+        <p>Date __________________</p>
+        <p>One column per baby. Use one line per feed or nap.</p>
+        <p><strong>Feeds</strong> · Time, milk type and amount finished (oz or mL), or minutes nursed. Nursing time tells you how long your baby fed. It can’t tell you how much they drank.</p>
+        <p><strong>Naps</strong> · Start and wake times. If you write “still asleep,” ask the next caregiver to add the wake time.</p>
+        <table aria-label="One column per baby">
+          <thead><tr><th scope="col">Name</th><th scope="col">Name</th></tr></thead>
+          <tbody>{Array.from({length: 12}, () => <tr><td></td><td></td></tr>)}</tbody>
+        </table>
+        <strong class="notes">For the next caregiver</strong>
+        <PrintBrand path="/twins/" />
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .intro { background: var(--color-canvas); }
+  .intro .container, .pair { display: grid; gap: clamp(1.75rem, 4vw, 4rem); }
+  .intro .container { padding-bottom: 2.25rem; }
+  .intro img { width: calc(100% + 2 * var(--gutter)); max-width: none; margin-inline: calc(-1 * var(--gutter)); height: auto; aspect-ratio: 1.45; object-fit: cover; object-position: 50% 21%; }
+  .eyebrow { font: 700 1.125rem/1.3 var(--font-display); color: var(--color-brand); margin-bottom: .6rem; }
+  h1, h2, h3, figcaption { line-height: 1.08; letter-spacing: -.04em; text-wrap: balance; }
+  h1 { font-size: clamp(2.25rem, 5vw, 4rem); max-width: 17ch; }
+  h2 { font-size: clamp(1.875rem, 3vw, 2.625rem); }
+  p + h2 { margin-top: 2rem; }
+  .lead { font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.45; }
+  p, ol { font-size: 1.1rem; line-height: 1.6; text-wrap: pretty; max-width: 56ch; }
+  p:not(.eyebrow), ol, .text-link, .intro :global(.store-links) { margin-top: 1rem; }
+  ol { padding-left: 1.2em; }
+  li + li { margin-top: .8rem; }
+  li::marker { font-weight: 700; color: var(--color-brand); }
+  a { text-decoration: underline; text-underline-offset: .16em; font-weight: 650; }
+  .pair { padding-block: var(--section-space); }
+  .setup { background: var(--color-bg-soft); }
+  .example, .print-sheet { border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: clamp(.875rem, 2vw, 1.625rem); }
+  figcaption, h3 { font: 700 clamp(1.35rem, 2vw, 1.65rem)/1.2 var(--font-display); }
+  .example p, .print-sheet p { font-size: 1rem; line-height: 1.45; }
+  .example figcaption + p { margin-top: .375rem; color: var(--color-text-secondary); }
+  table { width: 100%; margin-block: 1.125rem; border-collapse: collapse; text-align: left; line-height: 1.32; font-variant-numeric: tabular-nums; }
+  th, td { padding: .8rem .45rem; }
+  .example tr > :first-child { padding-left: 0; width: 22%; }
+  .example td, .example tbody th { border-bottom: 1px solid var(--color-border); }
+  .example td { width: 39%; }
+  .example thead th:nth-child(2) { background: var(--color-bg-peach); color: var(--color-formula-ink); }
+  .example thead th:last-child { background: var(--color-brand-light); color: var(--color-brand-dark); }
+  .example tbody tr:first-child td:first-of-type, .example tbody tr:nth-child(3) td:last-child { font-weight: 700; color: var(--color-brand-dark); }
+  .preview { color: var(--color-text-secondary); }
+  .notes { display: block; padding-bottom: 2.2rem; border-bottom: 1px solid var(--color-border); }
+  .print-sheet p + p { margin-top: .5rem; }
+  .print-sheet th, .print-sheet td { width: 50%; border: 1px solid var(--color-border); height: 2.5rem; }
+  @media screen {
+    .print-sheet tbody tr:nth-child(n+4) { display: none; }
+  }
+  @media (min-width: 48rem) {
+    .intro .container, .pair { grid-template-columns: 1fr 1fr; align-items: center; }
+    .intro .container { padding-block: clamp(2rem, 4vw, 4rem); }
+    .intro img { margin: 0; width: 100%; aspect-ratio: 1.16; border-radius: var(--radius-2xl); object-position: 50% 16%; }
+    .setup .pair { align-items: start; }
+  }
+  @media print {
+    .preview { display: none; }
+    .paper { display: block; padding: 0; }
+    .paper > div:first-child, .intro, .setup, .pair:not(.paper) { display: none; }
+    .print-sheet { padding: 0; border: none; color: black; }
+    .print-sheet p { font-size: 11pt; max-width: none; }
+    .print-sheet th, .print-sheet td { height: .43in; border-color: #555; }
+  }
+</style>

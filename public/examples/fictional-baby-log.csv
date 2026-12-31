@@ -1,0 +1,5 @@
+Event Type,Start Date,Start Time,End Date,End Time,Duration (seconds),Quantity,Units,Source,Tags,Attributes,Notes,Original Timestamp,Event Data
+Note,12/11/2026,07:15 AM,,,,,,,,,First belly laugh at the blue sock,1796973300000,"{""eventName"":""note"",""startDateTime"":1796973300000,""noteDescription"":""First belly laugh at the blue sock""}"
+Sleep,12/11/2026,12:15 AM,12/11/2026,01:00 AM,2700,,,,,,,1796948100000,"{""eventName"":""sleep"",""startDateTime"":1796948100000,""stopDateTime"":1796950800000}"
+Formula,12/10/2026,11:50 PM,,,,3,oz,,,,,1796946600000,"{""eventName"":""bottle"",""startDateTime"":1796946600000,""quantity"":3,""units"":""oz""}"
+profile,,,,,,,,,,"{""name"":""Mika"",""exportVersion"":2,""eventDataVersion"":1,""units"":""oz""}",,,

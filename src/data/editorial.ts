@@ -164,6 +164,8 @@ const portraits: Partial<Record<string, EditorialArt>> = {
   'cluster-feeding-what-it-is': 'nursing-secret',
   'co-parenting-newborn-tracking': 'caregivers-newborn',
   'contact-napping-newborn': 'voice-whisper',
+  'daycare-daily-report': 'bag',
+  'export-baby-tracker-data': 'export-plane',
   'designing-a-second-memory-for-tired-parents': 'morning-handoff',
   'eat-play-sleep-routine-newborns': 'tummy',
   'exclusive-pumping-return-to-work': 'bag',
@@ -330,6 +332,10 @@ const articleCards: Record<string, string | undefined> = {
 };
 
 export function articlePreview(slug: string) {
+  if (slug === 'daycare-daily-report' || slug === 'export-baby-tracker-data') {
+    const { src, alt } = editorialMedia[slug === 'daycare-daily-report' ? 'bag' : 'export-plane'];
+    return { src, alt };
+  }
   if (slug === 'baby-tracking-fatigue') {
     const { src, alt } = editorialMedia['family-park'];
     return { src, alt };

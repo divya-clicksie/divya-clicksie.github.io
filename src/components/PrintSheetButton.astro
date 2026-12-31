@@ -1,0 +1,34 @@
+---
+interface Props { label: string }
+---
+<button class="text-link" type="button" data-print-only hidden>{Astro.props.label}</button>
+
+<script>
+  if (typeof window.print === 'function' && CSS.supports('selector(:has(*))')) {
+    document.querySelectorAll<HTMLButtonElement>('[data-print-only]').forEach(button => {
+      const sheet = button.closest('.print-sheet');
+      if (!sheet) return;
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        sheet.setAttribute('data-selected-sheet', '');
+        window.addEventListener('afterprint', () => sheet.removeAttribute('data-selected-sheet'), { once: true });
+        window.print();
+      });
+    });
+  }
+</script>
+
+<style>
+  button:not([hidden]) { margin-top: .5rem; min-height: 44px; background: none; border: 0; text-decoration: underline; }
+  button[hidden] { display: none; }
+  @media print {
+    button, :global(body:has([data-selected-sheet]) *:not(:has([data-selected-sheet]), [data-selected-sheet], [data-selected-sheet] *)) {
+      display: none !important;
+    }
+    :global(.print-sheet[data-selected-sheet]) {
+      break-before: auto;
+      break-after: auto;
+      margin: 0;
+    }
+  }
+</style>
