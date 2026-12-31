@@ -8,7 +8,7 @@ import StoreLinks from '../StoreLinks.astro';
 import FamilyDemo from '../FamilyDemo.astro';
 import { filters, moments, order, picks } from './moments';
 import { prices } from '../../data/destinations';
-import { forecastOffer, hasForecasts } from '../../data/productFacts';
+import { hasForecasts } from '../../data/productFacts';
 
 const sync = moments.find(({post}) => post.art === 'share-shift')?.post;
 const firstPage = picks.length;
@@ -101,11 +101,11 @@ const sizes = '(min-width: 1350px) 406px, (min-width: 960px) 31vw, (min-width: 6
         <h3>Nubo Free</h3>
         <p>Everyday tracking for the whole family.</p>
         <ul role="list">
-          <li>Feeds, sleep and diapers</li>
+          <li>Feeds, sleep, diapers and more</li>
           <li>Unlimited caregivers</li>
           <li>Offline voice logging</li>
           <li>Answers from your logs with Ask Nubo</li>
-          {hasForecasts && <li>{forecastOffer}</li>}
+          {hasForecasts && <li>Free nap and bedtime predictions.</li>}
         </ul>
         <strong>No subscription required</strong>
       </div>
@@ -113,11 +113,11 @@ const sizes = '(min-width: 1350px) 406px, (min-width: 960px) 31vw, (min-width: 6
         <h3>Nubo Plus</h3>
         <p>Everything in Free, plus optional conveniences.</p>
         <ul role="list">
-          <li>Auto Reminders after feeds</li>
+          <li>Photo logging</li>
           <li>Live Activities on iPhone</li>
           <li>Voice logging with Alexa</li>
           <li>Extra color themes</li>
-          <li>Feeds and sleep together on one chart</li>
+          <li>Customized artwork (Imprints)</li>
         </ul>
         <strong>{prices.ios.yearly}/year <small>on the US App Store</small></strong>
       </div>
