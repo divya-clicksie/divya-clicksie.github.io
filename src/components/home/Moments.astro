@@ -4,7 +4,6 @@ import DaycareReview from './DaycareReview.astro';
 import DaycareScan from './DaycareScan.astro';
 import CardPhoto from './CardPhoto.astro';
 import CardDemo from './CardDemo.astro';
-import StoreLinks from '../StoreLinks.astro';
 import FamilyDemo from '../FamilyDemo.astro';
 import { filters, moments, order, picks } from './moments';
 
@@ -91,19 +90,6 @@ const sizes = '(min-width: 1350px) 406px, (min-width: 960px) 31vw, (min-width: 6
   <div class="more">
     <button class="btn-ghost" type="button" hidden>More moments <span aria-hidden="true">↓</span></button>
     <a href="/app/">See all features <span aria-hidden="true">→</span></a>
-  </div>
-</section>
-
-<section class="closing" id="buy" aria-labelledby="start">
-  <div class="book">
-    <img src="/images/editorial/family-book-768.webp" srcset="/images/editorial/family-book-768.webp 768w, /images/editorial/family-book-1536.webp 1536w"
-      sizes="(min-width: 960px) 50vw, 100vw" width="768" height="512" alt="Two parents share a picture book with their baby." loading="lazy" />
-  </div>
-  <div class="install">
-    <h2 id="start">Start with <em>the next feed.</em></h2>
-    <p>Log it for free without an account. Sign in when you’re ready to invite someone.</p>
-    <StoreLinks placement="closing" align="center" />
-    <div class="details"><a href="/privacy/">How we protect your data</a><a href="/pricing/">Free and Plus</a></div>
   </div>
 </section>
 
@@ -354,14 +340,6 @@ const sizes = '(min-width: 1350px) 406px, (min-width: 960px) 31vw, (min-width: 6
     .share-shift :global(.guide h2) { font-size:1.8rem; margin-bottom:.4rem }
     .share-shift :global(.intro) { font-size:1rem; line-height:1.3 }
   }
-  .closing { background:#234957; color:#fff8e9; display:grid; align-items:stretch; text-align:center }
-  .book img { width:100%; height:100%; object-fit:cover }
-  .install { padding:clamp(2rem,5vw,5rem) var(--gutter); display:grid; justify-items:center; align-content:center; gap:1rem }
-  .install h2 { font-size:clamp(2.2rem,4.6vw,4.5rem) }
-  .install em { color:#ffdda3; display:block }
-  .install p { max-width:38ch; font-size:clamp(1rem,1.4vw,1.2rem); text-wrap:balance; line-height:1.5 }
-  .details { display:flex; gap:1.5rem; font-size:.94rem; flex-wrap:wrap; justify-content:center }
-  .details a { color:inherit; text-decoration:underline; text-underline-offset:4px }
   @media (min-width:41.25rem) {
     .grid { grid-template-columns:repeat(2,minmax(0,1fr)); max-width:none }
     .heading { justify-content:space-between; align-items:baseline }
@@ -371,9 +349,6 @@ const sizes = '(min-width: 1350px) 406px, (min-width: 960px) 31vw, (min-width: 6
     .choices { display:flex; flex-wrap:wrap; gap:.5rem }
     label { display:none }
     .choices button { padding-inline:.85rem; font-size:.95rem }
-    .closing { grid-template-columns:1fr 1fr }
-    .book { min-height:22rem; position:relative }
-    .book img { position:absolute; inset:0 }
   }
   @media (min-width:60rem) {
     .moments { padding-block:clamp(3rem,5vw,4.75rem) 5rem }

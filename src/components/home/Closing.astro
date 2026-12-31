@@ -1,0 +1,31 @@
+---
+import StoreLinks from '../StoreLinks.astro';
+---
+<section class="closing" id="buy" aria-labelledby="start">
+  <div class="book">
+    <img src="/images/editorial/family-book-768.webp" srcset="/images/editorial/family-book-768.webp 768w, /images/editorial/family-book-1536.webp 1536w"
+      sizes="(min-width: 960px) 50vw, 100vw" width="768" height="512" alt="Two parents share a picture book with their baby." loading="lazy" />
+  </div>
+  <div class="install">
+    <h2 id="start">Start with <em>the next feed.</em></h2>
+    <p>Log it for free without an account. Sign in when you’re ready to invite someone.</p>
+    <StoreLinks placement="closing" align="center" />
+    <div class="details"><a href="/privacy/">How we protect your data</a><a href="/pricing/">Free and Plus</a></div>
+  </div>
+</section>
+
+<style>
+  .closing { background:#234957; color:#fff8e9; display:grid; align-items:stretch; text-align:center }
+  .book img { width:100%; height:100%; object-fit:cover }
+  .install { padding:clamp(2rem,5vw,5rem) var(--gutter); display:grid; justify-items:center; align-content:center; gap:1rem }
+  .install h2 { font-size:clamp(2.2rem,4.6vw,4.5rem); letter-spacing:-.055em; line-height:1.09 }
+  .install em { font:italic 400 1em/1.09 var(--font-speech); letter-spacing:-.045em; color:#ffdda3; display:block }
+  .install p { max-width:38ch; font-size:clamp(1rem,1.4vw,1.2rem); text-wrap:balance; line-height:1.5 }
+  .details { display:flex; gap:1.5rem; font-size:.94rem; flex-wrap:wrap; justify-content:center }
+  .details a { color:inherit; text-decoration:underline; text-underline-offset:4px }
+  @media (min-width:41.25rem) {
+    .closing { grid-template-columns:1fr 1fr }
+    .book { min-height:22rem; position:relative }
+    .book img { position:absolute; inset:0 }
+  }
+</style>

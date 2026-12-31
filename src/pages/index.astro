@@ -6,6 +6,9 @@ import Hero from '../components/home/Hero.astro';
 import nightShift from '../components/home/assets/night-shift.webp?url';
 import Pillars from '../components/home/Pillars.astro';
 import Moments from '../components/home/Moments.astro';
+import Closing from '../components/home/Closing.astro';
+import EditorialPicture from '../components/EditorialPicture.astro';
+import RemoteBuyButton from '../components/RemoteBuyButton.astro';
 import { appSchema } from '../data/appSchema';
 import { tagline } from '../data/positioning';
 
@@ -35,6 +38,93 @@ const jsonLd = [appSchema, {
     <Hero />
     <Pillars />
     <Moments />
+
+    <section id="privacy" aria-labelledby="privacy-title">
+      <div class="container spread">
+        <div class="portrait">
+          <EditorialPicture art="privacy-hands" sizes="(min-width: 80rem) 520px, (min-width: 50rem) 40vw, (min-width: 24rem) 256px, 66vw" />
+        </div>
+        <div class="copy">
+          <h2 id="privacy-title">Privacy <em>by design</em></h2>
+          <p>Your baby’s log lives on your phone. Nubo keeps no permanent copy on its servers.</p>
+          <dl>
+            <div>
+              <dt>On your phone</dt>
+              <dd>You can log without an account. Voice logging and Ask Nubo run on your phone offline.</dd>
+            </div>
+            <div>
+              <dt>With caregivers</dt>
+              <dd>You choose who can see your baby’s timeline or add to it. Timeline entries shared between caregivers use end-to-end encryption.</dd>
+            </div>
+            <div>
+              <dt>Pumping and nursing</dt>
+              <dd>Your pumping records stay private in your account. As profile owner, you choose who sees nursing details or just the total time.</dd>
+            </div>
+            <div>
+              <dt>In your backup</dt>
+              <dd>Nubo saves an encrypted copy to your connected iCloud or Google Drive account.</dd>
+            </div>
+          </dl>
+          <a class="text-link" href="/privacy/">How Nubo protects your data <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="remote" aria-labelledby="remote-title">
+      <div class="container spread">
+        <div class="copy">
+          <h2 id="remote-title">Nubo <em>Remote</em></h2>
+          <p>Use the Remote’s physical buttons to log feeds, sleep and diaper changes without touching a screen.</p>
+          <p>Press Sleep when your baby drifts off and Awake when they wake up. The free app shows when the nap started and how long it lasted.</p>
+          <p>The Remote is optional and sold separately.</p>
+          <div class="actions" data-placement="home-remote">
+            <RemoteBuyButton />
+            <a class="text-link" href="/device/">Explore Nubo Remote <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="hand">
+          <img src="/images/remote/remote-in-hand-640.webp"
+            srcset="/images/remote/remote-in-hand-400.webp 400w, /images/remote/remote-in-hand-640.webp 640w, /images/remote/remote-in-hand-920.webp 920w"
+            sizes="(min-width: 75rem) 320px, (min-width: 50rem) 27vw, 210px" width="640" height="1124"
+            loading="lazy" alt="A thumb presses the Sleep button on Nubo Remote." />
+        </div>
+      </div>
+    </section>
+
+    <Closing />
   </main>
   <Footer showTagline={false} showStores={false} />
 </BaseLayout>
+
+<style>
+  #privacy { background:#edf5f1 }
+  #remote { background:var(--color-canvas) }
+  .spread {
+    display:grid; align-items:center; max-width:41rem; gap:1.75rem;
+    padding-block:clamp(2rem,5vw,4.5rem);
+  }
+  .portrait { width:min(75%,16rem); aspect-ratio:1; justify-self:center }
+  .copy { display:grid; justify-items:start; gap:1.1rem; font-size:clamp(1rem,1.35vw,1.15rem); line-height:1.5; text-wrap:pretty }
+  h2 { color:#35233f; font-size:clamp(2.1rem,8.5vw,3.75rem); line-height:1.1; letter-spacing:-.055em }
+  em { color:#963954; font:italic 400 1em/1.1 var(--font-speech); letter-spacing:-.045em }
+  h2 + p { font-size:1.15em; line-height:1.4 }
+  dl { display:grid; gap:1rem }
+  dt { color:var(--color-brand-dark); font:700 1.12em/1.4 var(--font-display); margin-bottom:.12rem }
+  .text-link { display:inline-flex; align-items:center; gap:.35rem; min-height:44px; font-size:1rem }
+  #remote .spread { padding-bottom:0 }
+  .actions { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1.5rem }
+  .hand { width:min(100%,21rem); justify-self:center; position:relative; isolation:isolate }
+  .hand::before {
+    content:""; position:absolute; inset:9% 0 0; border-radius:100% 100% 0 0;
+    background:var(--color-bg-peach); z-index:-1;
+  }
+  .hand img { width:62%; margin:auto }
+  @media (min-width:50rem) {
+    .spread { max-width:var(--content-width); grid-template-columns: .9fr 1fr; gap:clamp(2rem,6vw,6rem) }
+    .portrait { width:100% }
+    h2 { font-size:clamp(2.6rem,4.7vw,3.75rem) }
+    #remote .spread { grid-template-columns:1fr .9fr; padding-top:clamp(2rem,4vw,4rem) }
+    #remote .copy { padding-bottom:clamp(2rem,4vw,4rem) }
+    .hand { align-self:end; width:100% }
+  }
+</style>
