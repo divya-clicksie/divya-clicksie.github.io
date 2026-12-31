@@ -66,6 +66,7 @@ export default defineConfig({
       hooks: {
         'astro:config:setup': ({ command, injectRoute }) => {
           if (command !== 'dev') return;
+          injectRoute({ pattern: '/hero-lab/families/', entrypoint: fileURLToPath(new URL('./src/dev/hero/Families.astro', import.meta.url)) });
           for (const path of ['', 'family/', 'phones/', 'single/']) {
             const file = path ? 'Preview' : 'Compare';
             injectRoute({ pattern: '/hero-lab/' + path, entrypoint: fileURLToPath(new URL('./src/dev/hero/' + file + '.astro', import.meta.url)) });

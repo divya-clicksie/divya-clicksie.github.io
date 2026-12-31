@@ -1,10 +1,13 @@
 ---
 import StoryMoments from './StoryMoments.astro';
-import wallpaper from './assets/wallpaper.webp?url';
+import { heroPhotos } from './heroPhotos';
 import dad from './assets/dad.mp4?url';
 import voice from './assets/voice.mp4?url';
 
-const captures = import.meta.glob('./assets/*.webp', { eager:true, query:'?url', import:'default' });
+interface Props { photos?: typeof heroPhotos }
+const { photos = heroPhotos } = Astro.props;
+const filterId = Astro.props.photos ? 'alternate-activity-glass' : 'activity-glass';
+const captures = import.meta.glob('./assets/{activity*,dad*,voice*,morning,adjusted}.webp', { eager:true, query:'?url', import:'default' });
 const asset = (name:string) => captures[`./assets/${name}.webp`] as string;
 const screens = [
   ...Array.from({length:6}, (_,i) => 'dad'+i),
@@ -12,8 +15,13 @@ const screens = [
   ...Array.from({length:12}, (_,i) => 'voice'+(i+1)),
 ];
 ---
-<div class="stage" aria-hidden="true">
-  <StoryMoments />
+<div class="stage" aria-hidden="true" style={{
+  '--bottle': `url("${photos.bottle}")`,
+  '--play': `url("${photos.play}")`,
+  '--bassinet': `url("${photos.bassinet}")`,
+  '--nap': photos.napBackground,
+}}>
+  <StoryMoments nightShift={photos.nightShift} />
   <div class="handset">
     <div class="display">
       <template>
@@ -26,7 +34,7 @@ const screens = [
         <video class="capture" {src} muted playsinline preload="none" disablepictureinpicture></video>
       ))}
       <div class="transcript" hidden></div>
-      <div class="locked" style={`--wallpaper:url("${wallpaper}")`}>
+      <div class="locked" style={`--wallpaper:url("${photos.wallpaper}"); --glass:url(#${filterId})`}>
         <div class="status">
           <svg viewBox="0 0 76 16" fill="currentColor">
           <rect x="0" y="10" width="3.6" height="5" rx=".9"/><rect x="5" y="7" width="3.6" height="8" rx=".9"/><rect x="10" y="4" width="3.6" height="11" rx=".9"/><rect x="15" y="1" width="3.6" height="14" rx=".9"/>
@@ -39,7 +47,7 @@ const screens = [
         <time>6:40</time>
         <!-- The white labels and colored backgrounds share one image per activity. -->
         <svg width="0" height="0" style="position:absolute">
-          <filter id="activity-glass" color-interpolation-filters="linearRGB">
+          <filter id={filterId} color-interpolation-filters="linearRGB">
             <feColorMatrix type="luminanceToAlpha" />
             <feComponentTransfer result="glass">
               <feFuncA type="table" tableValues=".8 .8 1" />
@@ -128,7 +136,7 @@ const screens = [
   .date { font-size:4.9cqw; font-weight:600; text-shadow:0 1px 4px #24160d45 }
   time { display:block; font-size:25cqw; font-weight:700; line-height:1; letter-spacing:-.045em; text-shadow:0 2px 10px #2a1c112a }
   .activities { position:absolute; inset:auto 3% 30cqw; display:grid; gap:2cqw }
-  .activity { display:block; width:100%; height:auto; filter:url(#activity-glass) drop-shadow(0 1cqw 2cqw #19112d2b) }
+  .activity { display:block; width:100%; height:auto; filter:var(--glass) drop-shadow(0 1cqw 2cqw #19112d2b) }
   .handset:not([data-forecast]) :is(.a2,.a3,.a4), .handset[data-forecast] :is(.a0,.a1,.a5) { display:none }
   .shortcuts { position:absolute; inset:auto 11% 9cqw; display:flex; justify-content:space-between }
   .shortcuts svg { width:13cqw; height:13cqw; padding:3.3cqw; background:#17120e70; border:1px solid #ffffff70; border-radius:50%; backdrop-filter:blur(8px) }

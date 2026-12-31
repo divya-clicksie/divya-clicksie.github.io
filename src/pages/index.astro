@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Hero from '../components/home/Hero.astro';
-import nightShift from '../components/home/assets/night-shift.webp?url';
+import { heroPhotos } from '../components/home/heroPhotos';
 import Pillars from '../components/home/Pillars.astro';
 import Moments from '../components/home/Moments.astro';
 import Closing from '../components/home/Closing.astro';
@@ -33,7 +33,7 @@ const jsonLd = [appSchema, {
 
 <BaseLayout stickyCtaVariant="none" {title} {description} {jsonLd} ogImage="/images/nubo-caregiver-demo.jpg"
   ogImageAlt="Three phones in the Nubo demo show the same 3 oz bottle on Dad’s Lock Screen and in Mom’s and Grandma’s Quick Actions.">
-  <link slot="preloads" rel="preload" as="image" href={nightShift} fetchpriority="high" />
+  <link slot="preloads" rel="preload" as="image" href={heroPhotos.nightShift} fetchpriority="high" />
   <Header />
   <main id="main-content">
     <Hero />

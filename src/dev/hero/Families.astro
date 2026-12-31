@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SinglePhone from '../../components/home/SinglePhone.astro';
+import { story } from '../../components/home/story';
+import nightShift from '../../components/home/assets/night-shift.webp?url';
+import wallpaper from '../../components/home/assets/wallpaper.webp?url';
+import bottle from '../../components/home/assets/morning-bottle.webp?url';
+import play from '../../components/home/assets/morning-play.webp?url';
+import bassinet from '../../components/home/assets/bassinet.webp?url';
+import family from '../../components/home/assets/family.webp?url';
+
+const original = {
+  nightShift, wallpaper, bottle, play, bassinet,
+  // The nap is the last panel of the original four-photo sheet.
+  napBackground: `url("${family}") right 22% / 400% auto`,
+};
+const chapters = ['Night shift', 'Quick Log', 'Lock Screen', 'Playtime', 'Voice log', 'Wake time', 'Walk', 'Forecast', 'Nap'];
+---
+<BaseLayout title="Compare hero families | Nubo" description="Two family photo sets in the same homepage demo." stickyCtaVariant="none">
+  <main id="main-content">
+    <header>
+      <img src="/images/nubo-horizontal.svg" width="98" height="24" alt="Nubo" />
+      <h1>Hero demo</h1>
+    </header>
+    <section class="pair" aria-label="Family photo comparison" data-scene="shift">
+      <div>
+        <h2><b>A</b> Original</h2>
+        <SinglePhone photos={original} />
+      </div>
+      <div>
+        <h2><b>B</b> Homepage</h2>
+        <SinglePhone />
+      </div>
+    </section>
+    <p id="caption">{story[0].label}</p>
+    <div class="controls" role="group" aria-label="Control both demos">
+      <button id="toggle" type="button">Play both</button>
+      {story.map(({label, line}, i) =>
+        <button type="button" data-chapter aria-pressed={i === 0} aria-label={chapters[i] + '. ' + label + ' ' + line}>{chapters[i]}</button>
+      )}
+    </div>
+  </main>
+</BaseLayout>
+
+<script>
+  import { runClock } from '../../components/home/clock';
+  import { singlePhone } from '../../components/home/singlePhone';
+  import { starts, story, storyLength } from '../../components/home/story';
+
+  const pair = document.querySelector<HTMLElement>('.pair')!;
+  const players = Array.from(pair.querySelectorAll<HTMLElement>('.handset'), singlePhone);
+  const caption = document.querySelector<HTMLElement>('#caption')!;
+  const toggle = document.querySelector<HTMLButtonElement>('#toggle')!;
+  const chapters = document.querySelectorAll<HTMLButtonElement>('[data-chapter]');
+  let previous = -1;
+  let playing = false;
+
+  const send = runClock((time, running) => {
+    const position = time % storyLength;
+    const scene = story.findIndex((beat, i) => position < starts[i] + beat.duration);
+    if (previous !== scene || playing !== running) {
+      previous = scene;
+      playing = running;
+      pair.dataset.scene = story[scene].id;
+      toggle.textContent = running ? 'Pause both' : 'Play both';
+      chapters.forEach((button, i) => button.setAttribute('aria-pressed', String(scene === i)));
+    }
+    for (const render of players) render(scene, position - starts[scene], running, caption);
+  }, pair, story[0].still);
+
+  // Hold the opening comparison until the reviewer starts playback.
+  if (playing) send('toggle');
+  send('seek:' + story[0].still);
+  let atStill = true;
+  toggle.onclick = () => {
+    if (atStill) send('seek:' + starts[previous]);
+    atStill = false;
+    send('toggle');
+  };
+  chapters.forEach((button, i) => {
+    button.onclick = () => {
+      atStill = !playing;
+      send('seek:' + (starts[i] + (atStill ? story[i].still : 0)));
+    };
+  });
+</script>
+
+<style>
+  :global(astro-dev-toolbar) { display:none }
+  main {
+    min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:1rem; color:#35233f; background:var(--color-canvas); font-family:var(--font-display);
+  }
+  header, h2, .controls { display:flex; align-items:center; justify-content:center }
+  header { gap:1rem; margin-bottom:1rem }
+  h1 { font-size:1.1rem; padding-left:1rem; border-left:1px solid #d6c6c1 }
+  .pair { display:grid; grid-template-columns:repeat(2,1fr); gap:clamp(1.75rem,7vw,5rem) }
+  h2 { font-size:clamp(.85rem,3.4vw,1.1rem); gap:.5rem; margin-bottom:1.25rem }
+  b { background:#35233f; color:white; font-size:.8rem; border-radius:50%; width:1.65rem; line-height:1.65rem; text-align:center }
+  .pair :global(.stage) { width:min(40vw,clamp(13rem,(100svh - 16rem) * .46,20.5rem)) }
+  #caption {
+    display:grid; place-items:center; text-align:center; text-wrap:balance; min-height:2.8em; margin:1.25rem 0 .5rem;
+    font-weight:700; color:#963954;
+  }
+  #caption[data-quote] { font:italic 1.1rem/1.25 var(--font-speech) }
+  .controls { gap:.25rem; flex-wrap:wrap; max-width:64rem }
+  button { border:0; border-radius:2rem; min-height:44px; padding:0 .8rem; font:700 .9rem var(--font-display); color:inherit; background:transparent }
+  button:hover { background:#eee3da }
+  button[aria-pressed=true] { background:#35233f; color:white }
+  #toggle { background:var(--color-brand); color:white; min-width:7rem }
+  #toggle:hover { background:var(--color-brand-dark) }
+  @media (max-width:46rem) {
+    .controls { max-width:26rem }
+    button { padding:0 .65rem; font-size:.84rem }
+    #toggle { min-width:6rem }
+    .pair :global(.moment span) { font-size:6.2cqw }
+  }
+</style>

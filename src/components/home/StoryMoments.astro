@@ -1,11 +1,11 @@
 ---
 import { story } from './story';
-import family from './assets/family.webp?url';
-import nightShift from './assets/night-shift.webp?url';
+interface Props { nightShift: string }
+const { nightShift } = Astro.props;
 ---
 {story.map(({photo,id,title,line}) => photo !== undefined && (
-  <figure class:list={['moment',id]} hidden={id !== 'shift'} style={`--panel:${photo * 100/3}%; --family:url("${family}")`}>
-    {id === 'shift' && <img src={nightShift} width="804" height="1748" alt="" loading="eager" fetchpriority="high" />}
+  <figure class:list={['moment',id]} hidden={id !== 'shift'}>
+    {id === 'shift' && <img src={nightShift} width="754" height="1639" alt="" loading="eager" fetchpriority="high" />}
     {id === 'shift' ?
       <figcaption class="night">
         <span>3 oz of formula</span>
@@ -41,14 +41,13 @@ import nightShift from './assets/night-shift.webp?url';
   .play figcaption { grid-row:1; padding-block:7cqw 6cqw }
   .play em { font-size:10.2cqw }
   .play span { text-wrap:balance }
-  .play::before { content:""; background:url('./assets/morning-bottle.webp') 60% 35% / cover }
-  .play::after { content:""; background:url('./assets/morning-play.webp') center / cover }
-  .outside { --shade:#21351f; --photo:url('./assets/bassinet.webp') center / cover }
-  .nap { --shade:#443022 }
-  /* Use the family contact sheet unless a scene has its own photo. */
+  .play::before { content:""; background:var(--bottle) 60% 35% / cover }
+  .play::after { content:""; background:var(--play) center / cover }
+  .outside { --shade:#21351f; --photo:var(--bassinet) center / cover }
+  .nap { --shade:#443022; --photo:var(--nap) }
   .moment:not(.shift,.play)::before {
     content:""; position:absolute; inset:17% 0 0;
-    background:linear-gradient(var(--shade),transparent 22%),var(--photo, var(--family) var(--panel) 22% / 400% auto) no-repeat;
+    background:linear-gradient(var(--shade),transparent 22%),var(--photo) no-repeat;
   }
   figcaption { position:relative; padding:9cqw 7cqw 0 }
   em { display:block; font:italic 11.4cqw/1.02 var(--font-speech); color:#ffdda6; letter-spacing:-.035em; text-wrap:balance }
