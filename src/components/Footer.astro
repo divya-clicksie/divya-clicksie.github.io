@@ -2,6 +2,7 @@
 import StoreLinks from './StoreLinks.astro';
 import Tagline from './Tagline.astro';
 import SiteLogo from './SiteLogo.astro';
+import { copyrightYear } from '../data/copyright';
 import { alexaURL, amazonURL, links } from '../data/destinations';
 import { hasImprints, imprintsQualifier } from '../data/productFacts';
 
@@ -11,7 +12,6 @@ interface Props {
 }
 
 const { showStores = true, showTagline = true } = Astro.props;
-const currentYear = new Date().getFullYear();
 const sections = [
   {
     title: 'Nubo app',
@@ -108,7 +108,7 @@ const sections = [
     <div class="footer-bottom">
       <p>Nubo is not a medical device and is not intended to diagnose, treat, cure, or prevent medical conditions.</p>
       <div class="footer-legal">
-        <span>&copy; {currentYear} Clicksie LLC</span>
+        <span>&copy; {copyrightYear} Clicksie LLC</span>
         <a href="/privacy-policy/">Privacy policy</a>
         <a href="/terms-of-use/">Terms of use</a>
       </div>
