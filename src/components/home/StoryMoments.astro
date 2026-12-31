@@ -1,0 +1,61 @@
+---
+import { story } from './story';
+import family from './assets/family.webp?url';
+---
+{story.map(({photo,id,title,line}) => photo !== undefined && (
+  <figure class:list={['moment',id]} style={`--panel:${photo * 100/3}%; --family:url("${family}")`}>
+    {id === 'shift' ?
+      <figcaption class="night">
+        <span>3 oz of formula</span>
+        <span>Wet diaper</span>
+        <span>Back to sleep</span>
+      </figcaption> :
+      <figcaption><em>{title}</em><span>{line}</span></figcaption>}
+  </figure>
+))}
+<style>
+  .moment {
+    --shade:#34241b;
+    position:absolute; inset:0; margin:0; opacity:0; pointer-events:none; overflow:hidden;
+    color:white; background:var(--shade); text-align:left; border-radius:9cqw;
+    box-shadow:0 14px 32px -10px #422b283d;
+  }
+  .shift {
+    --feed-height:34.6%;
+    --crib-height:31.2%;
+    opacity:1;
+    background:
+      url('./assets/night-feed-tender.webp') left top / auto var(--feed-height) no-repeat,
+      url('./assets/night-crib.webp') left bottom / auto var(--crib-height) no-repeat #160f0b;
+  }
+  .shift::before {
+    content:""; position:absolute; inset:var(--feed-height) 0 var(--crib-height);
+    background:url('./assets/night-change.webp') left center / auto 100% no-repeat;
+  }
+  .night { position:absolute; inset:0; display:grid; grid-template-rows:var(--feed-height) 34.2% var(--crib-height); padding:0 }
+  .night span {
+    margin:0; display:flex; align-items:end; padding:0 6.6cqw 4cqw; font:600 max(.75rem,6cqw)/1.2 var(--font-body);
+    background:linear-gradient(transparent 62%,#160c04bd); text-shadow:0 1px 3px #0008;
+  }
+  /* Match the first frame while the playback script loads. */
+  @media (scripting:enabled) and (prefers-reduced-motion:no-preference) {
+    .night span { opacity:0 }
+  }
+  .night span:last-child { padding-bottom:6cqw; background:linear-gradient(transparent 62%,#000b) }
+  .play { --shade:#233129; display:grid; grid-template-rows:auto 1fr 2fr }
+  .play figcaption { grid-row:1; padding-block:7cqw 6cqw }
+  .play em { font-size:10.2cqw }
+  .play span { text-wrap:balance }
+  .play::before { content:""; background:url('./assets/morning-bottle.webp') 60% 35% / cover }
+  .play::after { content:""; background:url('./assets/morning-play.webp') center / cover }
+  .outside { --shade:#21351f; --photo:url('./assets/bassinet.webp') center / cover }
+  .nap { --shade:#443022 }
+  /* Use the family contact sheet unless a scene has its own photo. */
+  .moment:not(.shift,.play)::before {
+    content:""; position:absolute; inset:17% 0 0;
+    background:linear-gradient(var(--shade),transparent 22%),var(--photo, var(--family) var(--panel) 22% / 400% auto) no-repeat;
+  }
+  figcaption { position:relative; padding:9cqw 7cqw 0 }
+  em { display:block; font:italic 11.4cqw/1.02 var(--font-speech); color:#ffdda6; letter-spacing:-.035em; text-wrap:balance }
+  span { display:block; font:500 max(.75rem,6.1cqw)/1.26 var(--font-body); margin-top:3cqw; text-wrap:pretty }
+</style>

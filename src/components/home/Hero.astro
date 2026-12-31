@@ -1,0 +1,99 @@
+---
+import StoreLinks from '../StoreLinks.astro';
+import { appStoreURL } from '../../data/destinations';
+import SinglePhone from './SinglePhone.astro';
+import Playback from './Playback.astro';
+
+interface Props { variant?: 'single' | 'family' | 'phones' }
+const { variant = 'single' } = Astro.props;
+const single = variant === 'single';
+const family = variant === 'family';
+---
+<section class:list={['hero', {family, single}]} aria-labelledby="headline">
+  <div class="copy">
+    <h1 id="headline">A free baby tracker
+      <em>that remembers for you.<svg aria-hidden="true" viewBox="0 0 73 54" fill="none" stroke="#c35c60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M0 21c-40-31-8-45 0-22 17-26 35-7 0 22Z" transform="translate(24 27) rotate(12)"/>
+        <path d="M0 12c-21-19-5-27 0-12 10-16 22-4 0 12Z" transform="translate(59 13) rotate(24)"/>
+      </svg></em>
+    </h1>
+    <p>{single
+      ? 'Log feeds, naps and diapers by tap or voice. Share one timeline with unlimited caregivers, free on iPhone and Android.'
+      : 'Tap to log feeds, naps and diapers. Catch up by voice. Share one timeline with unlimited caregivers on iPhone and Android.'}</p>
+    <a class="rating" href={appStoreURL} target="_blank" rel="noopener noreferrer">
+      <span aria-hidden="true">★★★★★</span> <strong>4.9/5</strong> on the US App Store
+    </a>
+    <StoreLinks placement="hero" align="center" />
+    {single ? (
+      <small class="plan">Themes and iPhone Live Activities require <a href="/pricing/">Nubo Plus</a>.</small>
+    ) : <small>Start without an account. Sign in to share.</small>}
+    {single ? <a href="#features" class="try">See how Nubo fits your day <span aria-hidden="true">↓</span></a> :
+      <a href="#caregivers" class="try">Try the interactive demo <span aria-hidden="true">↓</span></a>}
+  </div>
+  <div class="show">
+    <div class="art" data-scene={single ? "shift" : "0"}>
+      <slot><SinglePhone /></slot>
+    </div>
+    <Playback {family} {single} />
+  </div>
+</section>
+
+<style>
+  :global(astro-dev-toolbar) { display:none }
+  .hero { background:var(--color-canvas); display:grid; align-items:center; justify-content:center; text-align:center;
+    color:#35233f; padding:1.65rem var(--gutter) 1.25rem; gap:1.25rem; grid-template-columns:min(100%,36rem); }
+  .copy { display:grid; gap:.85rem; justify-items:center; container-type:inline-size }
+  h1 { font-size:min(11.1cqi,3.25rem); letter-spacing:-.055em; line-height:1.04; }
+  h1 em { font:italic min(9.5cqi,2.8rem)/1.12 var(--font-speech); color:#963954; letter-spacing:-.048em; display:block; position:relative }
+  h1 svg { display:none; width:1.13em; position:absolute; top:.08em; left:calc(100% + .2em) }
+  p { font-size:1rem; line-height:1.45; max-width:43ch; text-wrap:balance; letter-spacing:-.015em; color:var(--color-ink) }
+  .rating { display:none }
+  .rating span { color:#996314; font-size:1.25em; letter-spacing:.08em; vertical-align:-.05em; margin-right:.25rem }
+  small { color:var(--color-text-secondary); font-size:.875rem; margin-top:-.65rem }
+  .plan { margin-top:0; max-width:45ch; font-size:clamp(.9rem,1.16vw,.98rem); line-height:1.4; text-wrap:balance }
+  .plan a { color:var(--color-brand-dark); font-weight:700; text-underline-offset:.18em; white-space:nowrap; text-decoration:underline }
+  .try { display:inline-flex; align-items:center; gap:.5rem; font:700 1rem/1.25 var(--font-display); color:var(--color-brand); min-height:44px; margin-block:-.65rem }
+  .try span { font:1.3rem var(--font-body) }
+  .try:hover, .rating:hover { text-decoration:underline; text-underline-offset:.2em }
+  .show { min-width:0; }
+  .art { position:relative; isolation:isolate; container-type:inline-size; aspect-ratio:1.1; width:100% }
+  .family .art { aspect-ratio:1.18 }
+  @media (max-width:59.99rem) {
+    .single .copy .try { display:none }
+  }
+  @media (max-width:35.5rem) and (max-height:46rem) {
+    .single .copy p { line-height:1.32 }
+  }
+  .single .show { overflow:clip; overflow-clip-margin:1rem; display:grid; grid-template-columns:100%; align-items:center }
+  .single .art { aspect-ratio:auto; padding-block:1.1rem 1.4rem; display:grid; justify-items:center }
+  @media (max-width:59.99rem) {
+    /* Keep the story with the headline. The header still offers Get Nubo. */
+    .hero.single { container-type:inline-size; padding-top:clamp(.5rem,1.55svh,1.2rem); gap:clamp(.5rem,1.35svh,.9rem); justify-items:center }
+    .single .copy { display:contents }
+    .single h1 { font-size:clamp(1.6rem,min(11.1cqi,4.65svh),3.25rem) }
+    .single h1 em { font-size:.86em }
+    .single .show { width:100%; grid-row:2 }
+    .single .art { padding-block:.9rem 1rem }
+  }
+  @media (min-width:60rem) {
+    .hero.single { padding-block:1rem 1.5rem }
+    .single .show { padding-right:3% }
+  }
+  @media (max-width:59.99rem) {
+    .family .show { grid-row:1 }
+    .family { padding-top:.85rem; padding-bottom:1.75rem }
+    .copy :global(.store-links) { width:100% }
+  }
+  @media (min-width:60rem) {
+    .hero { grid-template-columns:min(41vw,35rem) min(47vw,40rem); gap:min(4vw,4rem); text-align:left; padding:clamp(2rem,3vw,3rem) 0 clamp(2rem,4vw,4rem) }
+    .copy { justify-items:start; gap:1.3rem; --store-badge-width:clamp(10.5rem,14vw,12rem) }
+    .copy :global(.store-links) { margin-left:calc(var(--store-badge-width) * -.05) }
+    h1 { font-size:10.92cqi; letter-spacing:-.05em; text-wrap:pretty }
+    h1 em { font-size:9.24cqi; width:fit-content }
+    h1 svg { display:block }
+    p { font-size:clamp(1.125rem,1.55vw,1.3125rem); line-height:1.55 }
+    .rating { display:block; font-size:1rem }
+    .try { font-size:1.1rem }
+    small { font-size:.97rem }
+  }
+</style>

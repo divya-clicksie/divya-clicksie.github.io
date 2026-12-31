@@ -1,0 +1,16 @@
+---
+import photo from './cards/review/sleep-mandala.webp?url';
+import small from './cards/review/sleep-mandala-560.webp?url';
+const { sizes, loading = 'lazy' } = Astro.props as { sizes:string; loading?:'lazy'|'eager' };
+---
+<span class="framed">
+  <img src={photo} srcset={small+' 560w, '+photo+' 1100w'} {sizes}
+    alt="Two parents look at Ella’s framed Sleep Mandala." width="1100" height="1100" {loading} />
+  <img class="print" src="/images/discovery/imprints/ella-sleep-mandala-720.webp" alt="" width="720" height="900" {loading} />
+</span>
+<style>
+  /* Align the original Nubo export to the mat in the square photograph. */
+  .framed { display:block; position:relative; width:100%; aspect-ratio:1 }
+  img { display:block; width:100%; height:auto }
+  .print { position:absolute; top:16.1%; left:29.7%; width:42.55%; height:51.85%; filter:brightness(.91) }
+</style>

@@ -1,0 +1,68 @@
+---
+import report from './app/daycare-report.webp?url';
+import avatar from './app/avatar.webp?url';
+---
+<div class="scene" data-daycare-scan>
+  <slot />
+  <div class="display" aria-hidden="true">
+    <div class="status">
+      9:41 <i></i>
+      <svg width="16%" viewBox="0 0 50 13" fill="currentColor">
+        <path d="M0 11V8h2v3zm3 0V6h2v5zm3 0V4h2v7zm3 0V2h2v9zM14 5Q21-2 28 5l-1.6 1.5Q21 1.5 15.6 6.5zm2.6 2.5Q21 3.5 25.4 7.5l-1.6 1.6Q21 6.5 18.2 9.1zM19 10q2-2 4 0l-2 2z"/>
+        <rect x="31" y="2" width="17" height="9" rx="2" fill="none" stroke="currentColor"/>
+        <rect x="32.5" y="3.5" width="14" height="6" rx="1"/>
+      </svg>
+    </div>
+    <div class="heading"><span>‹</span>Scanning photo<img src={avatar} alt="" /></div>
+    <div class="preview">
+      <img src={report} alt="" loading="lazy" width="1024" height="1526" />
+      <svg viewBox="0 0 100 146" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M0 12V0h12M88 0h12v12M0 134v12h12m76 0h12v-12"/>
+      </svg>
+    </div>
+    <div class="progress"></div>
+    <b>Processing your photo…</b>
+    <span>You’ll review each event before saving.</span>
+    <div class="cancel">Cancel scan</div>
+  </div>
+</div>
+<style>
+  /* Keep the display registered to the glass as the card crops the square photo. */
+  .scene { position:absolute; left:-10%; width:122%; aspect-ratio:1; top:50%; transform:translateY(-50%) }
+  .display {
+    position:absolute; inset:15.9% 15.54% 15.55% 52.1%; container-type:inline-size;
+    display:flex; flex-direction:column; align-items:center; border-radius:14% / 6.7%;
+    background:#faf4e9; color:#171719; font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.2; --ink:#00899b;
+  }
+  .status,.heading { display:flex; justify-content:space-between; align-items:center; width:100% }
+  .status { font-size:4.1cqw; padding:2.4% 8% 3% 11%; font-weight:600 }
+  .status i { width:36%; height:8cqw; border-radius:5cqw; background:black }
+  .heading { padding:3% 5%; border-bottom:1px solid #0001; font-size:6cqw; letter-spacing:-.04em }
+  .heading img,.heading span { width:10cqw; height:10cqw; border-radius:50%; object-fit:cover; object-position:center 12% }
+  .heading span { background:white; color:#666; font-size:9cqw; text-align:center; line-height:.94 }
+  .preview { width:55%; margin:auto 0 8%; position:relative; padding:2%; color:var(--ink) }
+  .preview img { display:block; width:100%; height:auto; border-radius:2cqw; box-shadow:0 1cqw 3cqw #0003 }
+  .preview svg { position:absolute; inset:0; width:100%; overflow:visible }
+  .preview::after {
+    content:""; position:absolute; inset:47% 0 auto; height:1.2cqw;
+    background:var(--ink); box-shadow:0 0 2.5cqw 1cqw #06c8d8aa;
+  }
+  .progress { width:7cqw; height:7cqw; border-radius:50%; border:1cqw solid #a0d9df; border-top-color:var(--ink) }
+  b { margin:5% auto; font-size:7cqw; letter-spacing:-.045em }
+  .display > span { font-size:4.6cqw; color:#63636a; text-align:center; width:90% }
+  .cancel { font-size:5cqw; color:var(--ink); margin:auto 0 9%; font-weight:500 }
+  .display::after { position:absolute; bottom:1%; content:""; height:1.2cqw; width:35%; background:#111; border-radius:2cqw }
+  @media (prefers-reduced-motion:no-preference) {
+    .scene.visible .preview::after { animation:sweep 1.8s ease-in-out 2.5 alternate forwards }
+    .scene.visible .progress { animation:spin .9s linear 5 }
+  }
+  @keyframes sweep { from { top:2% } to { top:96% } }
+  @keyframes spin { to { transform:rotate(1turn) } }
+</style>
+<script>
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) entry.target.classList.toggle('visible', entry.intersectionRatio >= .45);
+  }, {threshold:.45});
+  document.querySelectorAll('[data-daycare-scan]').forEach(scene => observer.observe(scene));
+</script>

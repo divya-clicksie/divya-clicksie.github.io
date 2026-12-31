@@ -1,0 +1,320 @@
+---
+import ScenarioDemo from './ScenarioDemo.astro';
+import SitterExample from './SitterExample.astro';
+import FramedPrint from './FramedPrint.astro';
+import voice4 from './assets/card-voice4.webp?url';
+import voice8 from './assets/card-voice8.webp?url';
+import voice12 from './assets/card-voice12.webp?url';
+import feed from './assets/activity0.webp?url';
+
+const { art } = Astro.props as { art: string };
+// Crops of the same sample sessions in the iOS and Android simulators.
+// Website controls, time labels and explanations stay outside the captures.
+const captures = import.meta.glob('./app/*.webp', { eager:true, query:'?url', import:'default' });
+const capture = (key:string) => captures['./app/'+key+'.webp'] as string;
+const library = (key:string) => '/images/discovery/app/'+key+'-1080.webp';
+const print = '/images/discovery/imprints/ella-sleep-mandala-1280.webp';
+const voice = [
+  [voice4,'“Ella woke up at 6:45.”','Sleep ends at 6:45 AM.'],
+  [voice8,'“15 minutes later, a wet diaper.”','A wet diaper at 7 AM.'],
+  [voice12,'“Five minutes later, 4 oz of formula.”','A 4 oz formula feed at 7:05 AM. Review all three entries before saving.'],
+];
+const choices: Record<string,string[]> = {
+  'sitter-view':['Sitter','Full details'],
+  overnight:['Overnight','Today'],
+  twins:['Mia','Leo'],
+  onehand:['Left hand','Right hand'],
+  handoff:['1. Start','2. Stop','3. Total'],
+  'ember-night':['Dark','Midnight Ember'],
+  'sleep-mandala':['Month','Detail','Framed'],
+  'share-unlimited':['Try a duration','Invite screen'],
+  'why-life-signature':['Minutes','Clock times'],
+};
+const steps = choices[art];
+---
+<moment-demo data-kind={art}>
+  {art === 'share-shift' && <>
+    <strong>Mom logged 3 oz at 2:14 AM.</strong>
+    <p>You can see the same bottle in your Journal without waking Mom.</p>
+    <figure><figcaption>Mom’s Journal</figcaption>
+      <img src={library('handoff-owner')} alt="Mom’s entry, 3 oz of formula at 2:14 AM." /></figure>
+    <figure><figcaption>Your Journal</figcaption>
+      <img src={library('handoff-partner')} alt="The shared entry, 3 oz of formula at 2:14 AM." /></figure>
+    <button type="button" class="try" data-family aria-haspopup="dialog">Try logging a new bottle →</button>
+  </>}
+  {art === 'nursing-clock' && <>
+    <strong>You finished on the right.</strong>
+    <p>Look for the underline beneath R. This feed lasted 35 minutes, with 15 on the left and 20 on the right.</p>
+    <img class="row" src={capture('nursing')} alt="Just finished nursing, L 15m and R 20m, with R underlined." />
+    <div class="magnify"><img src={capture('nursing')} alt="Close-up of the last side marker." /></div>
+  </>}
+  {art === 'onehand' && <strong>Move the bottle button to your free hand.</strong>}
+  {art === 'voice-newborn' && <p><b>Ella’s sleep timer started at 4 AM.</b> In the app, tap the mic. Say this in English.</p>}
+  {art === 'handoff' && <strong>One nap, two phones.</strong>}
+  {art === 'ember-night' && <strong>Check a bottle at 3 AM.</strong>}
+  {art === 'sleep-mandala' && <strong>Ella’s month of sleep.</strong>}
+  {art === 'share-unlimited' && <strong>Share the log for a few hours.</strong>}
+  {art === 'why-life-signature' && <>
+    <strong>One nap. 45 minutes logged.</strong>
+    <p>Nubo grouped two sleep entries automatically. The five-minute gap stays out of the total.</p>
+  </>}
+  <ScenarioDemo {art}>
+  {steps && <div class="switch" role="group" aria-label="Change example view">
+    {steps.map((name,i)=><button type="button" data-index={i} aria-pressed={i===0?'true':'false'}>{name}</button>)}
+  </div>}
+  </ScenarioDemo>
+  {art === 'onehand' && <>
+    {['left','right'].map((hand,i)=><div data-panel hidden={i!==0} class="hands">
+      <img src={'/images/phone-hand/'+hand+'-960.webp'} alt={'Nubo Quick Actions with controls on the '+hand+' and labels on the opposite side.'}/>
+    </div>)}
+    <p>In App Preferences, open Quick Actions and choose Phone Hand. You can switch hands anytime for free.</p>
+  </>}
+  {art === 'voice-newborn' && <>
+    <div class="phrases" role="group" aria-label="Review the voice note one phrase at a time">
+      {voice.map(([,quote],i)=><button type="button" data-index={i} aria-pressed={i===0?'true':'false'}>{quote}</button>)}
+    </div>
+    {voice.map(([frame,,description],i)=><div data-panel hidden={i!==0}>
+      <div class="sheet">
+        <img src={frame} alt={description} />
+        <img src={frame} alt={i===0?'Save 1 event':'Save '+(i+1)+' events'} />
+      </div>
+    </div>)}
+    <p>In the app, tap a pencil to edit before saving.</p>
+  </>}
+  {art === 'handoff' && <>
+    <div data-panel>
+      <p>Ella falls asleep at 9:14 AM. You start the sleep timer on your iPhone.</p>
+      <img class="row" src={capture('ios-timer')} alt="The iPhone Sleep timer starts at zero."/>
+    </div>
+    <div data-panel hidden>
+      <p>Ella wakes at 9:55 AM. Grandma taps the Sleep icon on her Android to stop the timer.</p>
+      <img class="row" src={capture('android-timer')} alt="Grandma’s running timer just before wake-up, at 40 minutes and 55 seconds."/>
+    </div>
+    <div data-panel hidden>
+      <p>You and Grandma both see the same 41-minute nap in the Journal.</p>
+      <figure><figcaption>Your iPhone</figcaption>
+        <img class="row" src={capture('ios-finished')} alt="Sleep from 9:14 to 9:55 AM, 41 minutes." /></figure>
+      <figure><figcaption>Grandma’s Android</figcaption>
+        <img class="row" src={capture('android-finished')} alt="Sleep from 9:14 to 9:55 AM, 41 minutes." /></figure>
+    </div>
+  </>}
+  {art === 'yawn' && <>
+    <strong>About 10 minutes until wind-down.</strong>
+    <p>It’s 11:35 AM. Nubo suggests winding down around 11:45 and estimates sleep around 11:55.</p>
+    <figure><figcaption>Last nap · Logged</figcaption>
+      <img src={library('sleep-history')} alt="Ella slept from 9:14 to 9:55 AM, for 41 minutes." /></figure>
+    <figure><figcaption>Next nap · Estimate</figcaption>
+      <img src={library('sleep-window')} alt="Wind down around 11:45 AM. Sleep likely around 11:55 AM." /></figure>
+  </>}
+  {art === 'ember-night' && <>
+    {['dark','ember'].map((mode,i)=><div data-panel hidden={i!==0}>
+      <img class="row" src={capture(mode)} alt={steps[i]+'. Formula feed, 46 minutes ago, 3 oz.'}/>
+      <p>{['Dark mode is free. Choose Dark in App Preferences or follow your phone’s appearance.',
+        'With Plus, set the hours for Midnight Ember. Nubo switches back automatically in the morning.'][i]}</p>
+    </div>)}
+  </>}
+  {art === 'milk-stats' && <>
+    <strong>7 oz logged so far today.</strong>
+    <p>In Journal, open All logs and tap Bottle. The total stays at the top while you check each feed.</p>
+    <img class="row" src={capture('bottles')} alt="Bottle total 7 oz. 4 oz at 10:30 AM and 3 oz at 7:15 AM."/>
+  </>}
+  {art === 'sleep-mandala' && <>
+    <div class="gallery">
+      <div data-panel><img src={print} alt="Ella’s Sleep Mandala, with a day of sleep logs in each of 31 segments." /></div>
+      <div data-panel hidden class="detail"><img src={print} alt="Close-up of individual sleep intervals in the artwork." /></div>
+      <div data-panel hidden class="room"><FramedPrint loading="eager" sizes="(min-width: 480px) 405px, 95vw" /></div>
+    </div>
+    <p>Tap your baby’s name, then Imprints. Save your latest available Sleep Mandala free to print at home. Plus adds PDF export.</p>
+  </>}
+  {art === 'pump-sides' && <>
+    <strong>Only you see the 4 oz you pumped.</strong>
+    <p>With separate accounts, caregivers see the 3 oz bottle you logged for your baby. The pumping session stays private.</p>
+    <figure><figcaption>Only you</figcaption>
+      <img src={library('private-pump')} alt="Private pump session from 1:14 to 1:34 AM, 2 oz per side." /></figure>
+    <figure><figcaption>Shared with caregivers</figcaption>
+      <img src={library('shared-milk')} alt="Pumped milk bottle at 2:14 AM, 3 oz." /></figure>
+  </>}
+  {art === 'share-unlimited' && <>
+    <div data-panel><SitterExample /></div>
+    <div data-panel hidden>
+      <div class="invite"><img src="/images/night-shift/sitter-960.webp" alt="Invite caregiver. Temporary profile access, four hours, sharing the last 24 hours of logs." /></div>
+      <p>In Invite caregiver, choose Temporary. Set the duration and choose whether to share recent logs.</p>
+    </div>
+    <p>Approve your sitter after they scan your QR code. When time is up, the shared log clears from their app. Separate copies can remain.</p>
+  </>}
+  {art === 'why-life-signature' && <>
+    <div class="timeline" aria-label="25 minutes asleep, 5 minute gap, then 20 asleep">
+      <div></div><div></div><div></div>
+    </div>
+    <div class="segments" data-panel><span>25m asleep</span><span>5m gap</span><span>20m asleep</span></div>
+    <div class="segments" data-panel hidden><span>2:00 to 2:25</span><span>2:25 to 2:30</span><span>2:30 to 2:50</span></div>
+    <figure><figcaption>Journal · This afternoon</figcaption>
+      <img class="row" src={capture('nap-break')} alt="Sleep, 45 minutes total. 2 to 2:25 PM and 2:30 to 2:50 PM." /></figure>
+  </>}
+  {art === 'night-feed-hero' && <>
+    <strong>At 1 oz per tap, three taps log 3 oz.</strong>
+    <p>Tap the bottle button on the Remote. Your phone can stay locked nearby.</p>
+    <div class="remote">
+      <div class="device">
+        <img src="/images/remote/remote-front-640.webp" alt="Nubo Remote" />
+        <button type="button" data-tap aria-label="Tap the bottle to add one ounce"></button>
+      </div>
+      <svg class="signal" viewBox="0 0 90 60" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 24q5 6 0 12m7-19q11 13 0 26m7-33q17 20 0 40"/>
+        <rect x="43" y="2" width="37" height="56" rx="7"/>
+        <rect x="54" y="27" width="15" height="12" rx="2"/>
+        <path d="M57 27v-4a4.5 4.5 0 0 1 9 0v4M58 51h7"/>
+      </svg>
+      <div class="count"><span>1 oz per tap</span><b aria-live="polite">0 oz</b>
+        <button type="button" data-replay>Replay</button>
+      </div>
+    </div>
+    <figure class="sync">
+      <figcaption>Shared Journal</figcaption>
+      <img src={library('handoff-partner')} alt="3 oz of formula at 2:14 AM."/>
+    </figure>
+  </>}
+  {art === 'alexa-hands' && <>
+    <strong>“Alexa, tell Newborn Tracker that my child had three ounces of formula.”</strong>
+    <p>Newborn Tracker is the name of Nubo’s Alexa skill. Link your account and choose your baby first.</p>
+    <figure><figcaption>Journal</figcaption>
+      <img src={library('handoff-owner')} alt="A 3 oz formula bottle logged at 2:14 AM." /></figure>
+  </>}
+  {art === 'live-glance' && <>
+    <strong>2 hours and 40 minutes ago.</strong>
+    <p>It’s 6:40 AM. Ella’s last feed was formula at 4 AM.</p>
+    <figure><figcaption>iPhone Lock Screen · Last feed</figcaption>
+      <img src={feed} alt="Ella’s last feed, formula at 4 AM, 2 hours and 40 minutes ago." />
+    </figure>
+    <p>In Nubo, open Settings, then App Preferences. Under Live Activities, turn on Last feed.</p>
+    <p class="privacy">Feed details are visible to anyone looking at your Lock Screen.</p>
+  </>}
+</moment-demo>
+
+<script>
+  // Only start a walkthrough when the card flips. Selecting any step
+  // gives the visitor control for the rest of that viewing.
+  class MomentDemo extends HTMLElement {
+    private timer = 0;
+    private observer?: MutationObserver;
+
+    connectedCallback() {
+      const back = this.closest<HTMLElement>('.back')!;
+      const buttons = [...this.querySelectorAll<HTMLButtonElement>('[data-index]')];
+      const views = this.querySelectorAll<HTMLElement>('[data-panel]');
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      const kind = this.dataset.kind;
+      const stop = () => window.clearTimeout(this.timer);
+      const select = (index:number) => {
+        stop();
+        buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+        views.forEach((view,i)=>view.hidden=i!==index);
+      };
+      buttons.forEach((button,index)=>button.onclick=()=>select(index));
+
+      const play = (index=0) => {
+        select(index);
+        if (index < buttons.length-1 && !motion.matches) {
+          this.timer = window.setTimeout(()=>play(index+1),kind==='handoff' ? 4400 : 3400);
+        }
+      };
+      const tap = this.querySelector<HTMLButtonElement>('[data-tap]');
+      let ounces = 0;
+      const setBottle = (amount:number) => {
+        stop();
+        ounces = amount;
+        this.querySelector('b')!.textContent = ounces+' oz';
+        this.querySelector('.sync')!.classList.toggle('ready', ounces===3);
+        if (ounces && !motion.matches) {
+          tap!.animate([{scale:'.78'},{scale:'1.14'},{scale:'1'}],320);
+          this.querySelector('.signal')!.animate([{opacity:.15},{opacity:1}],{duration:450,delay:160});
+        }
+      };
+      const replay = (amount=0) => {
+        setBottle(amount);
+        if (amount<3) this.timer=window.setTimeout(()=>replay(amount+1),780);
+      };
+      if (tap) {
+        tap.onclick=()=>setBottle(ounces%3+1);
+        this.querySelector<HTMLButtonElement>('[data-replay]')!.onclick=()=>replay();
+      }
+      const preview = () => {
+        stop();
+        if (back.inert) return;
+        if (tap) motion.matches ? setBottle(3) : replay();
+        else if (kind==='voice-newborn'||kind==='handoff') motion.matches ? select(2) : play();
+        else select(kind==='onehand' ? 1 : 0);
+      };
+      this.observer = new MutationObserver(preview);
+      this.observer.observe(back, {attributes:true, attributeFilter:['inert']});
+      preview();
+    }
+
+    disconnectedCallback() {
+      window.clearTimeout(this.timer);
+      this.observer?.disconnect();
+    }
+  }
+  customElements.define('moment-demo',MomentDemo);
+</script>
+
+<style>
+  moment-demo, [data-panel], figure { display:grid; gap:.55rem; min-width:0; align-content:start; margin:0 }
+  moment-demo { color:#fffbf3; font-size:clamp(.98rem,4.5cqw,1.1rem); line-height:1.35 }
+  [hidden] { display:none }
+  strong { font:700 clamp(1.42rem,7.2cqw,2rem)/1.14 var(--font-display); letter-spacing:-.035em; text-wrap:balance }
+  p { text-wrap:pretty; color:inherit }
+  figure { gap:.3rem }
+  figcaption { font-weight:700; color:var(--accent) }
+  img { display:block; width:100%; height:auto }
+  .row,.hands,.invite,.gallery,.sheet { overflow:hidden; border-radius:1rem }
+  .switch { display:flex; gap:.18rem; padding:.25rem; background:#ffffff14; border-radius:1rem; align-items:stretch }
+  button { background:none; color:inherit; border:none; font:700 clamp(.88rem,4cqw,1rem)/1.15 var(--font-display); min-height:44px; border-radius:.8rem }
+  button:focus-visible { outline:2px solid white; outline-offset:2px }
+  .switch button { flex:1 1 auto; padding:.25rem .42rem }
+  button:hover { background:#ffffff17 }
+  button[aria-pressed=true] { background:var(--accent); color:var(--shade) }
+  .try { background:var(--accent); color:var(--shade); min-height:48px; border-radius:2rem; margin-top:.3rem }
+  .try:hover { background:white }
+  .hands { aspect-ratio:320/315; width:min(76cqw,18rem); margin-inline:auto }
+  .hands img { margin-top:-32.4% }
+  .invite { aspect-ratio:.96; width:min(76cqw,15rem); margin-inline:auto }
+  .invite img { margin-top:-15% }
+  .magnify { width:58%; aspect-ratio:1.65; border-radius:1rem; overflow:hidden; margin-left:auto; position:relative; box-shadow:0 0 0 2px var(--accent) }
+  .magnify img { position:absolute; width:224%; max-width:none; right:0; bottom:0 }
+  [data-kind="voice-newborn"] { gap:.45rem; font-size:1rem }
+  [data-kind="voice-newborn"] [data-panel] { gap:.35rem }
+  .phrases { display:grid; background:#ffffff10; padding:.22rem; border-radius:1rem }
+  .phrases button { display:flex; align-items:center; gap:.55rem; font:600 clamp(.94rem,4cqw,1.04rem)/1.23 var(--font-body); text-align:left; padding:.4rem .65rem }
+  .phrases button::before { content:""; width:.42rem; height:.42rem; flex:none; border-radius:100%; background:currentColor }
+  .privacy { font-size:.94rem; line-height:1.4 }
+  [data-kind="voice-newborn"] .sheet { width:min(76cqw,14.5rem) }
+  /* Keep the recorded review rows and Save control legible by omitting the
+     waveform and part of the unused space above Save in each native frame. */
+  .sheet { background:#f8f4e9; display:grid; gap:0; width:min(100%,20rem); margin-inline:auto }
+  .sheet img:first-child { margin-top:-70%; margin-bottom:-59% }
+  .sheet img:last-child { clip-path:inset(85% 0 0); margin-top:-184.8%; margin-bottom:-5% }
+  .gallery { width:min(65cqw,15rem); justify-self:center; background:#123f57; aspect-ratio:4/5 }
+  .gallery > div { height:100%; overflow:hidden; grid-template-rows:100%; align-content:stretch }
+  .gallery img { width:100%; height:100%; object-fit:cover }
+  .gallery > .room { align-items:center; grid-template-columns:125%; justify-content:center }
+  .detail img { transform:scale(2.2); transform-origin:35% 19% }
+  [data-kind="handoff"] [data-panel] { min-height:min(83cqw,19rem); align-content:center }
+  .timeline { display:grid; grid-template-columns:25fr 5fr 20fr; gap:3px; border-radius:.7rem; overflow:hidden }
+  .timeline div { height:1.5rem; background:#ceb7ff }
+  .timeline div:nth-child(2) { background:#ffce81 }
+  .segments { grid-template-columns:repeat(3,1fr); gap:.25rem; margin-top:-.45rem; color:#e4d7ff; font-size:.9em; font-weight:700; text-align:center }
+  .segments span:nth-child(2) { color:#ffce81 }
+  .remote { display:flex; justify-content:center; align-items:center; gap:4cqw }
+  .signal { width:19cqw; color:var(--accent) }
+  .device { position:relative; width:min(29cqw,6.5rem); flex-shrink:0 }
+  [data-tap] { position:absolute; inset:51% auto auto 14%; width:36%; min-width:44px; height:20%; box-shadow:0 0 0 3px #e78639; background:#f5bc6640; border-radius:42% }
+  .count { display:grid; justify-items:center; gap:.3em }
+  .count b { font:700 2.2em var(--font-display); color:var(--accent) }
+  [data-replay] { border:1px solid #ffffff85; padding:.5em 1.25em; border-radius:2rem }
+  .sync:not(.ready) { visibility:hidden }
+  @media (prefers-reduced-motion:no-preference) {
+    [data-panel]:not([hidden]), .ready img { animation:appear .24s ease-out }
+    @keyframes appear { from { opacity:.6; transform:translateY(3px) } }
+  }
+</style>

@@ -1,0 +1,131 @@
+---
+import StoryMoments from './StoryMoments.astro';
+import wallpaper from './assets/wallpaper.webp?url';
+import dad from './assets/dad.mp4?url';
+import voice from './assets/voice.mp4?url';
+
+const captures = import.meta.glob('./assets/*.webp', { eager:true, query:'?url', import:'default' });
+const asset = (name:string) => captures[`./assets/${name}.webp`] as string;
+const screens = [
+  ...Array.from({length:6}, (_,i) => 'dad'+i),
+  'morning', 'adjusted',
+  ...Array.from({length:12}, (_,i) => 'voice'+(i+1)),
+];
+---
+<div class="stage" aria-hidden="true">
+  <StoryMoments />
+  <div class="handset">
+    <div class="display">
+      {screens.map((name,i) => (
+        <img class="capture" data-frame={name} src={asset(name)} width="804" height="1748"
+          alt="" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} hidden={i !== 0}/>
+      ))}
+      {[dad,voice].map(src => (
+        <video class="capture" {src} muted playsinline preload="none" disablepictureinpicture></video>
+      ))}
+      <div class="transcript" hidden></div>
+      <div class="locked" style={`--wallpaper:url("${wallpaper}")`}>
+        <div class="status">
+          <svg viewBox="0 0 76 16" fill="currentColor">
+          <rect x="0" y="10" width="3.6" height="5" rx=".9"/><rect x="5" y="7" width="3.6" height="8" rx=".9"/><rect x="10" y="4" width="3.6" height="11" rx=".9"/><rect x="15" y="1" width="3.6" height="14" rx=".9"/>
+          <path d="M24 5Q34-4 44 5L42 7Q34 0 26 7ZM27 9Q34 2 41 9L39 11Q34 6 29 11ZM31 12Q34 9 37 12L34 15Z"/>
+          <rect x="49" y="2" width="23" height="12" rx="3" fill="none" stroke="currentColor" opacity=".6"/>
+          <rect x="50.5" y="3.5" width="18" height="9" rx="1.8"/><rect x="73.5" y="6" width="1.5" height="4" rx=".7"/>
+          </svg>
+        </div>
+        <div class="date">Tuesday, December 29</div>
+        <time>6:40</time>
+        <!-- The white labels and colored backgrounds share one image per activity. -->
+        <svg width="0" height="0" style="position:absolute">
+          <filter id="activity-glass" color-interpolation-filters="linearRGB">
+            <feColorMatrix type="luminanceToAlpha" />
+            <feComponentTransfer result="glass">
+              <feFuncA type="table" tableValues=".8 .8 1" />
+            </feComponentTransfer>
+            <!-- Shade the colors while keeping white text at full brightness. -->
+            <feComponentTransfer in="SourceGraphic">
+              <feFuncR type="gamma" amplitude="1" exponent="1.3" offset="0" />
+              <feFuncG type="gamma" amplitude="1" exponent="1.3" offset="0" />
+              <feFuncB type="gamma" amplitude="1" exponent="1.3" offset="0" />
+            </feComponentTransfer>
+            <feComposite operator="in" in2="glass" />
+          </filter>
+        </svg>
+        <div class="activities">
+          {[5,0,1,4,2,3].map(n=><img class={'activity a'+n} src={asset('activity'+n)} alt=""/>)}
+        </div>
+        <div class="shortcuts">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h12v3H6zm0 4h12l-3 5v9q0 2-3 2t-3-2v-9zm6 7a1.5 1.5 0 1 0 .01 3A1.5 1.5 0 0 0 12 13Z" fill-rule="evenodd"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h3l2-3h6l2 3h3q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 2-2zm8 2a5 5 0 1 0 .01 10A5 5 0 0 0 12 8z" fill-rule="evenodd"/><circle cx="12" cy="13" r="3.5"/></svg>
+        </div>
+      </div>
+      <div class="island"></div>
+      <div class="sleep-focus"></div>
+      <i class="touch"></i>
+    </div>
+  </div>
+</div>
+
+<style>
+  .stage {
+    position:relative; aspect-ratio:402/874; container-type:inline-size;
+    /* Leave space for the header, headline, caption and playback controls. */
+    width:clamp(9rem,min(80cqw,(88svh - 11.6rem) * .46),20.5rem);
+  }
+  .handset {
+    position:absolute; inset:0; opacity:0;
+    color:#212328; background:#111; border-radius:13.5% / 6.24%;
+    box-shadow:0 0 0 5px #121214, 0 0 0 6px #c0bdb5, 0 0 0 8px #726f69, 0 0 0 9px #d1cdc2,
+      5px 12px 14px #36251d30, 12px 26px 36px -10px #432f2542;
+
+    font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.2; font-variant-numeric:tabular-nums; text-align:left;
+  }
+  @media (min-width:60rem) {
+    .stage { width:clamp(14rem,min(46cqw,calc((100svh - 15.2rem) * .46)),20.5rem) }
+  }
+  .handset::before,.handset::after {
+    content:""; width:3px; position:absolute; border-radius:3px; height:14cqw; background:linear-gradient(#797570,#d7d3c8 8%,#959189 92%,#625f59);
+  }
+  .handset::before { top:23%; left:-11px; box-shadow:0 18cqw #a6a19a }
+  .handset::after { top:29%; right:-11px; height:23cqw }
+  .display { position:absolute; inset:0; border-radius:inherit; clip-path:inset(0 round 13.5% / 6.24%); overflow:hidden; isolation:isolate; background:#fbf5eb; font-size:4.3cqw }
+  .island::after { content:""; position:absolute; top:25%; right:8%; background:radial-gradient(#243455,#101020 55%,#151619); width:4cqw; height:4cqw; border-radius:50% }
+  .island::before { content:""; position:absolute; left:9%; top:36%; width:2.2cqw; height:2.2cqw; border-radius:50%; background:#f99e39; opacity:0 }
+  .handset[data-listening] .island::before { opacity:1 }
+  .touch { position:absolute; width:13cqw; height:13cqw; background:#ffd06555; border:3px solid #ffce55; box-shadow:0 0 0 2px #fff9df,0 0 12px #60340080; border-radius:50%; pointer-events:none; z-index:3; opacity:0 }
+  :global([data-scene="dad"]) .touch { background:#ef604744; border-color:#ff9072; box-shadow:0 0 0 2px #ac4331,0 0 12px #ef604780 }
+  .island { position:absolute; left:34.5%; top:2.8cqw; width:31%; height:9cqw; background:black; border-radius:6cqw }
+  .capture { position:absolute; inset:0; width:100%; height:100% }
+  .capture[hidden] { display:none }
+  .sleep-focus {
+    position:absolute; inset:16.02% 4% auto; height:11.33%; border-radius:4cqw;
+    box-shadow:0 0 0 .85cqw #ffcf62,0 0 0 220cqw #24153138;
+    opacity:0; pointer-events:none;
+  }
+  video.capture { opacity:0; pointer-events:none }
+  /* Cover only the recorded transcript line, leaving the waveform and logs visible. */
+  .transcript {
+    position:absolute; inset:56cqw 2% auto; line-height:12cqw; text-align:center;
+    background:#f8f3e7; mask-image:linear-gradient(transparent,#000 20% 80%,transparent);
+    font-size:4.1cqw; font-weight:600; color:#898681;
+  }
+  .transcript[data-quote]:not([hidden]) {
+    display:grid; place-items:center; height:14cqw; top:55cqw; padding-inline:1cqw;
+    color:#211921; font:italic 4.6cqw/1.15 var(--font-speech); letter-spacing:-.02em; text-wrap:pretty;
+    mask-image:linear-gradient(transparent,#000 10% 90%,transparent);
+  }
+  .locked {
+    position:absolute; inset:0; display:none; color:white; text-align:center; padding-top:18cqw;
+    background:linear-gradient(#0f090b73,transparent 38%,#100c0d33 60%,#191d1d 77%),var(--wallpaper) center -30cqw / 100% auto no-repeat, #191d1d;
+  }
+  .handset[data-locked] .locked { display:block }
+  .status { position:absolute; top:6cqw; right:9cqw; width:19cqw }
+  .date { font-size:4.9cqw; font-weight:600; text-shadow:0 1px 4px #24160d45 }
+  time { display:block; font-size:25cqw; font-weight:700; line-height:1; letter-spacing:-.045em; text-shadow:0 2px 10px #2a1c112a }
+  .activities { position:absolute; inset:auto 3% 30cqw; display:grid; gap:2cqw }
+  .activity { display:block; width:100%; height:auto; filter:url(#activity-glass) drop-shadow(0 1cqw 2cqw #19112d2b) }
+  .handset:not([data-forecast]) :is(.a2,.a3,.a4), .handset[data-forecast] :is(.a0,.a1,.a5) { display:none }
+  .shortcuts { position:absolute; inset:auto 11% 9cqw; display:flex; justify-content:space-between }
+  .shortcuts svg { width:13cqw; height:13cqw; padding:3.3cqw; background:#17120e70; border:1px solid #ffffff70; border-radius:50%; backdrop-filter:blur(8px) }
+</style>

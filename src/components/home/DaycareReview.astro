@@ -1,0 +1,186 @@
+---
+import report from './app/daycare-report.webp?url';
+import avatar from './app/avatar.webp?url';
+import walk from './app/walk.svg?url';
+
+const { href } = Astro.props;
+// Fictional entries on the PhotoLoggingResearch 217eb14254607eb2 form.
+// This lab previews walk recognition alongside the current iOS draft types.
+const drafts = [
+  {title:'Diaper', detail:'Wet', start:'08:10', icon:'diaper'},
+  {title:'Formula', detail:'140', start:'08:50', icon:'bottle'},
+  {title:'Diaper', detail:'Dirty', start:'09:51', icon:'diaper'},
+  {title:'Sleep', start:'10:45', end:'11:35', icon:'sleep'},
+  {title:'Note', detail:'Mashed banana', start:'12:05'},
+  {title:'Formula', detail:'120', start:'13:10', icon:'bottle'},
+  {title:'Diaper', detail:'Wet', start:'13:45', icon:'diaper'},
+  {title:'Walk', start:'14:00', end:'14:25', icon:'walk'},
+];
+---
+<daycare-review>
+  <div class="top">
+    <button type="button" aria-label="Back to Photo logging">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="m13 3-7 7 7 7"/></svg>
+    </button>
+    <h3>Review events</h3>
+    <img src={avatar} alt="" width="34" height="34" />
+  </div>
+  <a class="report" href={report} target="_blank" rel="noopener noreferrer" aria-label="View Yael’s original daycare report in a new tab">
+    <img src={report} width="40" height="54" alt="" loading="lazy" />
+    <span><b>Yael · Jul 6, 2026</b>America/Los_Angeles</span>
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="M10 6v8m-4-4h8m1 5 6 6"/></svg>
+  </a>
+  <div class="summary">{drafts.length} drafts<button type="button">Deselect all</button></div>
+  <div class="list">
+    {drafts.map(({title,detail,start,end,icon}) =>
+      <div class="draft">
+        <label><input type="checkbox" checked /></label>
+        <button type="button" class="edit" aria-haspopup="dialog">
+          <span class="icon" aria-hidden="true">
+            {icon ? <i style={{'--glyph':'url('+(icon==='walk' ? walk : '/images/handoff/'+icon+'.svg')+')'}} /> :
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4q5-2 10 1 5-3 10-1v16q-5-2-10 1-5-3-10-1ZM12 5v16M5 8l4 .5M5 11l4 .5M5 14l4 .5M15 8.5l4-.5M15 11.5l4-.5M15 14.5l4-.5"/></svg>}
+          </span>
+          <span><b>{title}</b><span class="detail"></span></span>
+          <span class="times"></span>
+          <svg width="9" height="14" viewBox="0 0 9 14" fill="none" stroke="#a6a6af" stroke-width="1.6"><path d="M1 1l6 6-6 6"/></svg>
+        </button>
+        <dialog aria-label={'Edit '+title+' draft'}>
+          <form method="dialog">
+            <div class="summary"><button type="button">Cancel</button><b>Edit event</b></div>
+            <b>{title}</b>
+            <label>{end ? 'Start' : 'Time'}<input name="start" type="time" required value={start} /></label>
+            {end && <label>End<input name="end" type="time" required value={end} /></label>}
+            {title==='Diaper' && <label>Diaper<select name="detail"><option selected={detail==='Wet'}>Wet</option><option selected={detail==='Dirty'}>Dirty</option></select></label>}
+            {title==='Formula' && <label>Amount (mL)<input name="detail" type="number" min="1" required value={detail} /></label>}
+            {title==='Note' && <label>Food<input name="detail" maxlength="24" required value={detail} /></label>}
+            <button class="primary" value="apply">Apply</button>
+          </form>
+        </dialog>
+      </div>
+    )}
+  </div>
+  <div class="hint">Tap a draft to edit it. <a href={href}>About photo logging</a></div>
+  <div class="count" role="status"></div>
+  <button type="button" class="save primary"></button>
+</daycare-review>
+
+<script>
+  class DaycareReview extends HTMLElement {
+    connectedCallback() {
+      if (this.dataset.ready) return;
+      this.dataset.ready = 'true';
+      const all = this.querySelector<HTMLButtonElement>('.summary button')!;
+      const boxes = [...this.querySelectorAll<HTMLInputElement>('input[type=checkbox]')];
+      const count = this.querySelector<HTMLElement>('.count')!;
+      const save = this.querySelector<HTMLButtonElement>('.save')!;
+      const list = this.querySelector<HTMLElement>('.list')!;
+      const total = boxes.length;
+      const update = () => {
+        const n = boxes.filter(box => box.checked).length;
+        const events = n === 1 ? '1 event' : n + ' events';
+        all.textContent = n === total ? 'Deselect all' : 'Select all';
+        all.disabled = list.inert;
+        count.textContent = list.inert ? events+' saved in this example' : n+' of '+total+' selected';
+        save.disabled = !n;
+        save.textContent = list.inert ? 'Review again' : n ? 'Save '+events : 'Select events';
+      };
+      all.onclick = () => {
+        const check = boxes.some(box => !box.checked);
+        boxes.forEach(box => box.checked = check);
+        update();
+      };
+      save.onclick = () => { list.inert = !list.inert; update(); };
+      this.closest('article')!.querySelector('.front button')!.addEventListener('click', () => {
+        list.inert = false;
+        update();
+      });
+      const clock = (value:string) => {
+        const [hour, minute] = value.split(':');
+        return (+hour % 12 || 12)+':'+minute+(+hour < 12 ? ' AM' : ' PM');
+      };
+      boxes.forEach(box => {
+        box.onchange = update;
+        const row = box.closest('.draft')!;
+        const edit = row.querySelector('button')!;
+        const title = edit.querySelector('b')!.textContent;
+        const dialog = row.querySelector('dialog')!;
+        const form = dialog.querySelector('form')!;
+        const start = form.elements.namedItem('start') as HTMLInputElement;
+        const end = form.elements.namedItem('end') as HTMLInputElement | null;
+        const detail = form.elements.namedItem('detail') as HTMLInputElement | HTMLSelectElement | null;
+        const render = () => {
+          const summary = end ? (end.valueAsNumber-start.valueAsNumber)/60000+'m' : detail!.value+(title==='Formula'?' mL':'');
+          const time = clock(start.value)+(end ? '\nto '+clock(end.value) : '');
+          edit.querySelector('.detail')!.textContent = summary;
+          edit.querySelector('.times')!.textContent = time;
+          box.setAttribute('aria-label', 'Include '+title+', '+summary+', '+time);
+        };
+        render();
+        edit.onclick = () => {
+          const before = new FormData(form);
+          dialog.returnValue = '';
+          dialog.onclose = () => {
+            if (dialog.returnValue === 'apply') render();
+            else before.forEach((value,key) => (form.elements.namedItem(key) as HTMLInputElement).value = String(value));
+            end?.setCustomValidity('');
+          };
+          dialog.showModal();
+        };
+        if (end) {
+          form.oninput = () => end.setCustomValidity(end.value <= start.value ? 'Choose an end time after the start.' : '');
+        }
+        dialog.querySelector('button')!.onclick = () => dialog.close();
+        dialog.onkeydown = event => event.stopPropagation();
+      });
+      update();
+    }
+  }
+  customElements.define('daycare-review', DaycareReview);
+</script>
+<style>
+  daycare-review {
+    --teal:#007986; --sub:#60616c;
+    display:flex; flex-direction:column; width:100%; padding:2.5cqw 4cqw 4cqw;
+    color:#171719; font:400 clamp(.8rem,3.7cqw,.93rem)/1.23 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  }
+  button { padding:0; background:none; border:none; color:var(--teal) }
+  button:disabled { opacity:.55; cursor:default }
+  a { color:var(--teal) }
+  a:hover,.summary button:hover { text-decoration:underline }
+  .top,.report,.summary,.draft,.edit,.icon,.draft > label,form label { display:flex; align-items:center }
+  .top,.summary,form label { justify-content:space-between }
+  .top { padding-bottom:2cqw; margin-bottom:2.5cqw; border-bottom:1px solid #27221b12 }
+  .top button { display:grid; place-items:center; width:40px; height:40px; border-radius:50%; background:white; color:var(--sub) }
+  .top img { width:34px; height:34px; object-fit:cover; object-position:center 12%; border-radius:50%; margin:0 3px }
+  h3 { font-family:inherit; font-weight:500; font-size:1.55em; letter-spacing:-.04em; color:inherit }
+  .report,.list { border-radius:1em; background:white; color:var(--sub) }
+  .report { padding:2cqw 3cqw; gap:3cqw }
+  .report img { object-fit:cover; width:10cqw; height:13.5cqw; border-radius:5px }
+  .report svg { margin-left:auto; color:var(--teal) }
+  b { display:block; color:#16161a; font-size:1.17em; font-weight:600; margin-bottom:.12em }
+  .summary { padding:0 .2em; color:var(--sub); font-size:1.08em; font-weight:500 }
+  .summary button { min-height:42px }
+  .list { display:grid; flex:auto; grid-template-rows:repeat(8,1fr) }
+  .draft { position:relative; min-height:max(47px,13cqw) }
+  .draft + .draft::before { content:""; position:absolute; inset:0 0 auto 12%; height:1px; background:#e8e7ec }
+  .draft > label { cursor:pointer; width:12%; justify-content:center; align-self:stretch }
+  input[type=checkbox] { appearance:none; cursor:pointer; width:1.55em; height:1.55em; border-radius:50%; border:1.5px solid #a4a5ae }
+  input:checked { background:#00899b; border-color:transparent }
+  input:checked::before { content:""; display:block; width:34%; height:64%; transform:rotate(45deg); border:solid white; border-width:0 2px 2px 0; margin:8% auto }
+  .edit { align-self:stretch; flex:1; text-align:left; gap:2cqw; padding:1cqw 2.6cqw 1cqw 0; color:inherit }
+  .edit:hover b { color:var(--teal) }
+  .edit > span:nth-child(2) { overflow-wrap:anywhere }
+  .times { margin-left:auto; color:#19191d; white-space:pre; text-align:right; line-height:1.35 }
+  .icon { flex:none; width:9cqw; aspect-ratio:1; border-radius:25%; justify-content:center; background:#e0f4f6; color:#00899b }
+  .icon i { width:70%; height:70%; background:currentColor; mask:var(--glyph) center / contain no-repeat }
+  .icon svg { width:70% }
+  .hint,.count { color:var(--sub); text-align:center; padding:2.1cqw 0 }
+  .count { padding-top:.5cqw }
+  .primary { background:#007e8d; color:white; border-radius:.58em; font-size:1.15em; font-weight:600; min-height:46px; width:100% }
+  .primary:enabled:hover { background:#006e7b }
+  dialog { width:min(92vw,23rem); background:#faf4e9; border:0; border-radius:18px; padding:1rem; margin:auto; color:inherit; font:inherit; font-size:1rem }
+  dialog::backdrop { background:#211a2180 }
+  form { display:grid; gap:.85rem }
+  form label { padding:.7rem; background:white; border-radius:.7rem }
+  form input,select { width:60%; color:var(--teal); background:#f2f3f6; border-radius:.4rem; border:none; padding:.45rem }
+</style>

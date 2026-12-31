@@ -1,0 +1,40 @@
+---
+import FramedPrint from './FramedPrint.astro';
+import EditorialPicture from '../EditorialPicture.astro';
+import type { EditorialArt } from '../../data/editorialMedia';
+
+import type { Photo } from './scenarios';
+import { homePosts } from '../../data/homePosts';
+const { art, photo, sizes } = Astro.props as { art: string; photo: Photo; sizes: string };
+const feed = photo.startsWith('feed:') ? photo.slice(5) : '';
+const src = (width:number) => '/images/feed/'+feed+'-'+width+'.webp';
+const descriptions: Record<string,string> = {
+  'evening-sitter': 'The sitter and baby wave goodbye together at the front door.',
+  'daycare-sheet': 'Nubo scans a thumbnail of Yael’s report on the phone beside the printed daycare log.',
+  'work-return': 'A smiling baby reaches for Dad’s nose as he comes home from work.',
+  'share-shift': 'One parent quietly checks a phone while the other sleeps.',
+  'voice-newborn': 'A mother dictates a note with her baby resting on her shoulder.',
+  handoff: 'Grandma stays beside the crib as a parent leaves the room.',
+  yawn: 'A smiling baby enjoys a morning walk while Mom checks her phone.',
+  'milk-stats': 'A father checks his phone during his baby’s appointment.',
+  'pump-sides': 'A milk pump and collection container sit beside a separate bottle for a feed.',
+  'share-unlimited': 'A parent heads out while Grandma looks after the baby.',
+  'why-life-signature': 'A sleepy baby stirs, one hand beside their cheek.',
+  'ember-night': 'A mother holds her baby and checks her phone in a dim red nursery.',
+  'alexa-hands': 'Dad speaks toward a smart speaker while holding his baby with both hands beside folded towels.',
+};
+const files = import.meta.glob('./cards/**/*.webp', {eager:true,query:'?url',import:'default'});
+const image = (suffix:string) =>
+  (files[`./cards/review/${art}${suffix}.webp`] ?? files[`./cards/${art}${suffix}.webp`]) as string;
+---
+{art === 'sleep-mandala' ? <FramedPrint {sizes} /> : image('') ?
+  <img src={image('')} srcset={image('-560') ? image('-560')+' 560w, '+image('')+' 1100w' : undefined}
+    {sizes} loading="lazy" width="1100" height="1100" alt={descriptions[art]} /> :
+  feed ? <img class="portrait" src={src(720)} loading="lazy" {sizes}
+    srcset={[400,720,940].map(w=>src(w)+' '+w+'w').join(', ')}
+    alt={homePosts.find(item=>item.art===feed)?.alt} /> :
+  <EditorialPicture art={photo as EditorialArt} sizes={art === 'night-feed-hero' ? '(min-width: 960px) 650px, 150vw' : sizes} />}
+<style>
+  .portrait { object-position:top }
+  img { width:100%; height:100%; object-fit:cover }
+</style>

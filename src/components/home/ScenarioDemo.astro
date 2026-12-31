@@ -1,0 +1,132 @@
+---
+import QuickActionHistory from '../QuickActionHistory.astro';
+import FormulaQuickLog from '../FormulaQuickLog.astro';
+import WidgetPreview from '../WidgetPreview.astro';
+import SitterExample from './SitterExample.astro';
+import { media } from '../../data/discoveryMedia';
+
+const { art } = Astro.props as {art:string};
+const notes: Record<string,string[]> = {
+  'sitter-drawer':['Spare socks','“Bottom drawer, behind the tiny hats. There’s usually one inside the other.”','For the sitter','Choose who can read these instructions. Invited caregivers can read the details you share. Only the owner can edit them.'],
+  'grandma-book':['The bedtime book','“Stop at the blue butterfly. She likes to turn back and find it again.”','For Grandma','Choose Grandma as a reader. Next visit, she can look up the bedtime routine without asking you to write it out again.'],
+  'song':['From Dad · 6:20 PM','“I sang the wheels on the bus. Apparently the wipers are hilarious.”','For everyone on the profile','Reading is free. Nubo removes the message after seven days.'],
+  'first-laugh':['First laugh · May 8','“Grandpa sneezed. Then he spent ten minutes pretending to sneeze.”','Grandma’s note','Grandma can add a note to the milestone on the shared profile. The rest of the family can read the story, too.'],
+};
+const lists: Record<string,[string,string[][],string]> = {
+  'work-return':['Since your last visit at 1 PM', [['Bottle','3 oz · 2:10 PM'],['Nap','41 min · 3:05 PM'],['Wet diaper','4:12 PM']], 'If you checked Nubo at lunch, you’ll see entries added since then.'],
+  'weekend':['Grandma arrives Friday at 5 PM', [['Last 24 hours','Included'],['New entries','Read and log'],['Access ends','Sunday · 5 PM']], 'Choose two days of temporary access and include recent history. Grandma can check the afternoon nap before she logs the next one.'],
+  'two-milks':['One feed, 3 oz in all', [['Pumped milk','2 oz · 8:10 AM'],['Formula','1 oz · 8:14 AM']], 'Nubo can group both entries as a combo feed. The 2 oz of pumped milk and 1 oz of formula still count toward separate totals.'],
+  'ask-formula':['“How much formula did she drink in the last 24 hours?”', [['Formula bottle','3 oz'],['Mixed bottle','1 oz formula + 2 oz milk'],['Formula logged','4 oz']], 'In this example, only the formula counts. Your question, the records used and the answer stay on your phone.'],
+  'interval':['You chose a two-hour reminder.', [['8:00 AM bottle','Alert at 10:00 AM'],['9:15 AM bottle','Alert moves to 11:15 AM']], 'The time you log for the next feed resets your reminder. Allow notifications on your phone. You choose the interval.'],
+};
+const titles: Record<string,string> = {
+  'sitter-view':'The same 14 minutes, two views.',
+  twins:'Mia fell asleep first.',
+};
+---
+{art === 'midnight-bottle' && <>
+  <strong>3 oz at 11:50 PM, just 25 minutes ago.</strong>
+  <p>At 12:15 AM, the last bottle is still right here. The Y marks yesterday.</p>
+  <QuickActionHistory activity="formula" rows={[{range:'11:50 PM',detail:'3 oz',yesterday:true},{range:'8:35 PM',detail:'2 oz',yesterday:true}]} />
+  <p>On your shared profile, tap the Formula card in Quick Actions for the last 24 hours.</p>
+</>}
+{art === 'evening-sitter' && <>
+  <strong>Try changing what’s shared.</strong>
+  <SitterExample />
+  <p>Approve your sitter after they scan your QR code. They can log even if you hide earlier entries. When access ends, the log clears from their app. Screenshots can remain.</p>
+</>}
+{art === 'encore' && <>
+  <strong>2:14 PM. Then 2:17 PM.</strong>
+  <img class="print" src={media['we-just-changed-you'].src} alt={media['we-just-changed-you'].alt}/>
+  <p>For your own keepsake, add your baby’s birth date and log changes. After the week ends, open Imprints to save your latest available print as a free PNG.</p>
+</>}
+{art === 'quick-taps' && <FormulaQuickLog />}
+{art === 'watch-nap' && <>
+  <strong>42 minutes and counting.</strong>
+  <img class="watch" src={media['watch-sleep'].src} alt={media['watch-sleep'].alt}/>
+  <p>Tap Woke up to stop the timer. Requires watchOS 11 or later and a paired iPhone with iOS 18 or later.</p>
+</>}
+{art === 'flight' && <>
+  <strong>“Three ounces of formula at 2:14 AM.”</strong>
+  <img src={media['voice-review'].src} alt={media['voice-review'].alt}/>
+  <p>Check the draft before saving. The app hides the transcript once you save the entry.</p>
+</>}
+{art === 'widget-feed' && <>
+  <strong>The last bottle was formula.</strong>
+  <WidgetPreview kind="feeding" />
+  <p>The 3 oz bottle is already in today’s 5 oz formula total. The 2 oz of pumped milk is what your baby drank.</p>
+</>}
+{art === 'widget-grandma' && <>
+  <strong>Up at 4:04 PM. Changed at 4:37 PM.</strong>
+  <WidgetPreview kind="activity" />
+  <p>On Grandma’s phone, add Activity at a glance twice for the same baby. Choose Sleep for one and Diaper for the other.</p>
+</>}
+{notes[art] && <>
+  <strong>{notes[art][0]}</strong>
+  <blockquote>{notes[art][1]}<footer>{notes[art][2]}</footer></blockquote>
+  <p>{notes[art][3]}</p>
+</>}
+{lists[art] && <>
+  <strong>{lists[art][0]}</strong>
+  <dl>{lists[art][1].map(([key,value])=><div><dt>{key}</dt><dd>{value}</dd></div>)}</dl>
+  <p>{lists[art][2]}</p>
+</>}
+{titles[art] && <strong>{titles[art]}</strong>}
+<slot />
+{art === 'overnight' && <>
+  <strong>Example bottle logs</strong>
+  {['Overnight starts at 7 PM. The 10 PM bottle is one of the three logged overnight.', 'Today starts at midnight. The earlier bottle still appears in Overnight.'].map((text,i)=>
+    <div data-panel hidden={i>0}>
+      <b>{i===0?'Three overnight, two after midnight.':'Two since midnight.'}</b>
+      <dl>{[['10:00 PM',2],['2:14 AM',3],['6:10 AM',2.5]].slice(i).map(([time,oz])=><div><dt>Bottle · {oz} oz</dt><dd>{time}</dd></div>)}</dl>
+      <p>{text}</p>
+    </div>)}
+</>}
+{art === 'sitter-view' && <>
+  {(['nursing-total','nursing-detail'] as const).map((key,i)=><div data-panel hidden={i>0}>
+    <img src={media[key].src} alt={media[key].alt}/>
+    <p>{i===0?'The sitter sees the start, end and total time for your feed.':'A caregiver you choose can also see 8 minutes on the left and 6 on the right.'}</p>
+  </div>)}
+  <p>The owner sets this for nursing sessions logged by someone else.</p>
+</>}
+{art === 'twins' && <>
+  {['Mia','Leo'].map((name,i)=><div data-panel hidden={i>0}>
+    <dl><div><dt>{name} · Sleep</dt><dd>{i===0?'9:10 AM':'9:28 AM'}</dd></div>
+      <div><dt>At 9:35 AM</dt><dd>{i===0?'25 min':'7 min'} asleep</dd></div></dl>
+    <p>{i===0?'Switch to Leo’s profile to check his timer. Mia’s keeps going.':'Leo fell asleep 18 minutes later. Stopping his timer leaves Mia’s running.'}</p>
+  </div>)}
+</>}
+{art==='daycare-voice' && <>
+  <strong>“She drank 140 mL of formula at 8:50 AM, had a dirty diaper at 9:51 and napped from 10:45 to 11:35.”</strong>
+  <div>
+    <fieldset>
+      <legend>Yael · July 6, 2026</legend>
+      <label><input type="checkbox" checked />08:50 · Formula · 140 mL</label>
+      <label><input type="checkbox" checked />09:51 · Dirty diaper</label>
+      <label><input type="checkbox" checked />10:45 to 11:35 · Nap</label>
+    </fieldset>
+    <p>Review the drafts on your phone. The app hides the transcript after you save.</p>
+  </div>
+</>}
+<style>
+  strong { font:700 clamp(1.4rem,7.1cqw,2rem)/1.14 var(--font-display); letter-spacing:-.035em; text-wrap:balance }
+  p { color:inherit; text-wrap:pretty }
+  a { color:var(--accent); text-decoration:underline; text-underline-offset:.18em }
+  img { width:100%; border-radius:.8rem }
+  .print,.watch { width:min(73%,15rem); justify-self:center }
+  .watch { width:min(58%,12rem) }
+  [hidden] { display:none }
+  [data-panel]:not([hidden]) { display:grid; gap:.7rem }
+  blockquote,dl,fieldset { margin:.25rem 0; border:0; min-width:0; background:#fffbf1; color:#35233f; padding:1rem; border-radius:1rem }
+  fieldset { padding:.7rem }
+  fieldset label { padding-block:.4rem }
+  blockquote { font:italic clamp(1.32rem,6.6cqw,1.75rem)/1.3 var(--font-speech) }
+  footer { margin-top:.75rem; color:#873e52; font:700 1rem/1.4 var(--font-display) }
+  dl div,label { display:flex; align-items:center; gap:.55rem; padding-block:.65rem; min-height:44px }
+  dl div { justify-content:space-between }
+  dd { margin:0; text-align:right; font-weight:700 }
+  dl div+div,label+label { border-top:1px solid #35233f26 }
+  legend { float:left; width:100%; font-weight:700; padding-bottom:.4rem }
+  label { cursor:pointer; clear:both }
+  input { width:1.25rem; height:1.25rem; flex:none; accent-color:var(--color-brand) }
+</style>

@@ -1,0 +1,89 @@
+---
+import Tagline from '../Tagline.astro';
+import { links } from '../../data/destinations';
+import { guidePaths } from '../../data/comparisonGuides';
+---
+<section class="promise" id="why-nubo" aria-labelledby="why-nubo-title">
+  <div class="container">
+    <h2 id="why-nubo-title"><Tagline /></h2>
+    <p>Everything a baby tracker should be.</p>
+    <ul role="list">
+      <li>
+        <a href={links.voice}>
+          <svg aria-hidden="true" viewBox="0 0 32 32">
+            <path d="M6 12a7 7 0 1 1 13-1" />
+            <path d="M10.5 19V8.5a2 2 0 0 1 4 0V16v-2a2 2 0 0 1 4 0v3-1.5a2 2 0 0 1 4 0V18v-1a2 2 0 0 1 4 0v5a8 8 0 0 1-8 8h-2c-3 0-5-1-7-3.5L4 19a2.2 2.2 0 0 1 3.4-2.8Z" />
+          </svg>
+          <h3>Effortless</h3>
+          <p>Log with one hand. <span>Catch up by voice.</span></p>
+        </a>
+      </li>
+      <li>
+        <a href="/app/#ask-nubo">
+          <svg aria-hidden="true" viewBox="0 0 32 32">
+            <path d="M13 5q1 12 11 13-10 1-11 12Q12 19 2 18 12 17 13 5ZM24 2q0 6 6 6-6 0-6 6 0-6-6-6 6 0 6-6Z" />
+          </svg>
+          <h3>Intelligent</h3>
+          <p>Ask about feeds, sleep and patterns. <span>Get answers from your logs.</span></p>
+        </a>
+      </li>
+      <li>
+        <a href="/privacy/">
+          <svg aria-hidden="true" viewBox="0 0 32 32">
+            <path d="M16 2c4 3 8 4 12 5v7q0 10-12 16Q4 24 4 14V7q6-1 12-5Z" />
+            <path d="m10.5 15.5 4 4 7-8" />
+          </svg>
+          <h3>Private</h3>
+          <p>No ads or data sales. <span>You choose who sees your baby’s data.</span></p>
+        </a>
+      </li>
+      <li>
+        <a href={links.free}>
+          <svg aria-hidden="true" viewBox="0 0 32 32">
+            <path d="M16 28C13 25.5 2 18.5 2 11a7.5 7.5 0 0 1 14-3.5A7.5 7.5 0 0 1 30 11c0 7.5-11 14.5-14 17Z" />
+          </svg>
+          <h3>Free</h3>
+          <p>Track with unlimited caregivers. <span>No subscription required.</span></p>
+        </a>
+      </li>
+    </ul>
+    <a class="text-link compare-free" href={guidePaths.free}>Compare free baby trackers <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<style>
+  .promise { padding:1.4rem var(--gutter) 0; background:white; text-align:center; text-wrap:balance }
+  .container { max-width:73rem; padding:0 0 .75rem; border-bottom:1px solid var(--color-border) }
+  h2, h3 { color:var(--color-brand-dark) }
+  h2 { font-size:clamp(1.4rem,7vw,2rem); letter-spacing:-.045em }
+  .container > p { margin-top:.35rem; font-size:1rem; line-height:1.35 }
+  ul {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.15rem .85rem;
+    margin:1.25rem auto 0; padding:0; list-style:none; max-width:35rem;
+    color:var(--color-text-secondary); font-size:clamp(.9375rem,4vw,1rem); line-height:1.35;
+  }
+  li a { display:flex; flex-wrap:wrap; justify-content:center; align-items:center;
+    align-content:start; gap:.35rem; height:100%; border-radius:.5rem }
+  li p { flex-basis:100% }
+  li span { display:block }
+  h3 { font-size:clamp(1.05rem,4.75vw,1.3rem) }
+  li a:is(:hover,:focus-visible) h3 { text-decoration:underline; text-underline-offset:.15em }
+  svg { width:1.5rem; height:auto; fill:none; stroke:var(--color-brand);
+    stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round }
+  li:last-child svg { stroke:#963954 }
+  .compare-free { display:inline-flex; align-items:center; justify-content:center; gap:.35rem;
+    min-height:44px; margin-top:.5rem; font-size:1rem }
+  @media (min-width:48rem) {
+    .promise { padding-top:clamp(2rem,3.5vw,3rem) }
+    .container { padding-bottom:1.3rem }
+    h2 { font-size:clamp(1.9rem,3.65vw,3rem) }
+    .container > p { margin-top:.55rem; font-size:1.2rem }
+    ul { grid-template-columns:repeat(4,minmax(0,1fr)); max-width:none; gap:clamp(1rem,2.5vw,2rem);
+      margin-top:1.75rem; font-size:clamp(1rem,1.35vw,1.1rem); line-height:1.45 }
+    li a { flex-direction:column; flex-wrap:nowrap; justify-content:start; gap:.45rem }
+    li p { flex-basis:auto }
+    svg { width:2.25rem }
+    h3 { font-size:clamp(1.2rem,1.9vw,1.5rem) }
+    .compare-free { margin-top:1rem; font-size:1.0625rem }
+  }
+</style>

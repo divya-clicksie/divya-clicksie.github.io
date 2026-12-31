@@ -592,7 +592,8 @@ def check(root, imprints, indexnow_manifest=None):
     for anchor in ("voice", "family-sharing", "private-pumping", "csv-export", "watch", "sleep-forecasts"):
         plans, _ = feature_entries.get(anchor, ([], []))
         expect("Free" in plans, "/app/", f"expected Free for #{anchor}")
-    expect("free baby tracker app" in main_text("/").lower(), "/", "missing product category in visible content")
+    expect("free baby tracker" in main_text("/").lower(), "/", "missing free baby tracker in visible content")
+    expect("free baby tracker app" in pages["/"].title.lower(), "/", "missing product category in page title")
     if not art:
         expect(not any(name.startswith("images/discovery/imprints/") for name in files),
                "images", "unavailable examples were published")
@@ -606,11 +607,17 @@ def check(root, imprints, indexnow_manifest=None):
                    and not any("Nubo Imprints" in (value or "") for value in page.meta.values()),
                    route, "unavailable Imprints content")
     else:
-        for path in ("/", "/app/", "/imprints/"):
+        # The homepage uses moment cards. The app and gallery keep the original print anchors.
+        gallery_prints = (("sleep-mandala", "sleep-mandala"), ("we-just-changed-you", "we-just-changed-you"))
+        for path, prints in {
+            "/": (("moment-sleep-mandala", "ella-sleep-mandala"), ("moment-encore", "we-just-changed-you")),
+            "/app/": gallery_prints,
+            "/imprints/": gallery_prints,
+        }.items():
             if path not in pages:
                 continue
-            for sample in ("sleep-mandala", "we-just-changed-you"):
-                expect(sample in pages[path].ids, path, f"missing #{sample}")
+            for anchor, sample in prints:
+                expect(anchor in pages[path].ids, path, f"missing #{anchor}")
                 expect(f"/images/discovery/imprints/{sample}-1280.webp" in pages[path].targets,
                        path, f"missing full artwork for {sample}")
     if imprints:
