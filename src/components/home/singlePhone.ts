@@ -1,4 +1,4 @@
-import { story } from './story';
+import { story, voiceSaveAt } from './story';
 
 // All scenes use the same clock, including the side-by-side preview.
 // Times are relative to the beginning of each chapter, in milliseconds.
@@ -183,7 +183,7 @@ export function singlePhone(phone: HTMLElement) {
       pulse(ms,[dadCues[4]],84.7,21.6);
     } else {
       pulse(ms,[850],90.8,91.5);
-      pulse(ms,[duration * rate - 170],50,90.5);
+      pulse(ms,[voiceSaveAt],50,90.5);
     }
   };
 }
