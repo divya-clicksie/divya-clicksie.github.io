@@ -129,7 +129,7 @@ export const privacyOverview: Record<PrivacyFeature, PrivacyRow> = {
   voice: {
     label: 'Turn speech into entries on your phone',
     plans: plans('voice', 'unlisted', 'unavailable', 'unlisted', 'unknown'),
-    note: 'Nubo turns speech into entries on your phone. Saved text can be shared. Huckleberry offers paid voice logging but doesn’t list on-device processing. Vaava Plus sends audio for transcription. Miara handles spoken notes on your phone and uploads recordings of doctor visits.',
+    note: 'Nubo turns speech into entries on your phone. The app hides the transcript after you save an entry. Huckleberry offers paid voice logging but doesn’t list on-device processing. Vaava Plus sends audio for transcription. Miara handles spoken notes on your phone and uploads recordings of doctor visits.',
   },
   ai: {
     label: 'Ask AI about your baby’s log offline',

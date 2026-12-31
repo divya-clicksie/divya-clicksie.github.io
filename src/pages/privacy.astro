@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { aiTrainingPolicy, askNuboPrivacy, automaticBackups, backupLimit, onDevice, hasImprints, imprintsQualifier, photoDisclosure, privateIntelligence, productFacts } from '../data/productFacts';
+import { aiTrainingPolicy, askNuboPrivacy, automaticBackups, backupLimit, onDevice, hasImprints, imprintsQualifier, photoDisclosure, privateIntelligence, productFacts, voiceTranscriptPrivacy } from '../data/productFacts';
 
 const title = 'Privacy in Plain Language | Nubo Baby Tracker';
 const description = 'See what Nubo processes on your phone, how optional photo logging uses cloud AI, what caregivers can see and where backups go.';
@@ -73,8 +73,8 @@ const jsonLd = {
         <div>
           <dt>In-app voice logging</dt>
           <dd>
-            <p>Your phone turns spoken English into entries you can review before saving, even offline. A saved entry can include a transcript of what you said.</p>
-            <p>When you <a href="#sharing">share your baby’s timeline</a>, caregivers can read the entry and its transcript. Your encrypted backup can include both.</p>
+            <p>Your phone turns spoken English into entries you can review before saving, even offline.</p>
+            <p>When you <a href="#sharing">share your baby’s timeline</a>, caregivers can read the entries and notes you share. {voiceTranscriptPrivacy}</p>
           </dd>
         </div>
       </dl>

@@ -1,7 +1,7 @@
 import { homeDemos, type HomeDemo } from './homeDemos';
 import { links } from './destinations';
 import {
-  automaticBackups, forecastOffer, available, hasForecasts, hasMondayNoticed, onDevice, qualifierFor, type Capability,
+  automaticBackups, forecastOffer, available, hasForecasts, hasMondayNoticed, onDevice, qualifierFor, voiceTranscriptPrivacy, type Capability,
 } from './productFacts';
 
 export interface HomePost {
@@ -241,9 +241,9 @@ export const homePosts = [
       intelligence: { processor: 'alexa', message: 'Nubo picks out the amount and milk type from the transcript. Alexa reads back the details.' },
     }),
   post('voice-mic', 'rust', 'Free offline voice logging', ['Who can read', 'my transcript?'],
-    'If you share your baby’s log, a saved transcript can sync with caregivers alongside the entry. Nubo processes spoken English on your phone, even offline.',
+    voiceTranscriptPrivacy,
     'A baby bottle doubles as a microphone to illustrate on-device processing of spoken feed entries.',
-    '/privacy/#sharing', 'See what syncs', {
+    '/privacy/#private-intelligence', 'How voice logging works', {
       intelligence: { processor: 'phone', message: 'Your speech is processed privately on your phone, even offline.' },
     }),
   post('preferences', 'violet', 'Free Quick Actions', ['Reorder your', 'Quick Actions'],

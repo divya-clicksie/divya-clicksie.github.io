@@ -27,6 +27,7 @@ export const forecastUpdate = 'If your baby falls asleep early or takes an extra
 export const productFactsReviewed = '2026-12-23';
 export const privateIntelligence = 'Private intelligence';
 export const askNuboPrivacy = 'Your question, the records used and the answer stay on your phone whether you’re online or offline.';
+export const voiceTranscriptPrivacy = 'After you save an entry, no one can read the transcript in the app. Your backups can include it.';
 export const aiTrainingPolicy = 'We do not use your baby’s data or your interactions with Nubo to train AI models. This includes what you say during voice logging, saved transcripts, notes you write, questions you ask Nubo, photos you scan and the details extracted from them.';
 // Match the notice shown before "Scan photo" in the app.
 export const photoRetention = 'Nubo’s scanning service retains no photos or extracted details. OpenAI may retain data for up to 30 days for safety monitoring.';
@@ -115,7 +116,7 @@ export const productFacts = {
   watch: feature('Apple Watch', 'Log feeds, sleep, diapers and activities from your wrist.', 'Free',
     'Requires a compatible Apple Watch paired with an iPhone.', 'US App Store compatibility and release notes', iphone),
   voice: feature('In-app voice logging', 'Say what happened in English, review the entry and save it.', 'Free',
-    'Voice processing runs on your phone. Saved records can sync when connected.', 'Voice logging access policy and US store descriptions', both),
+    `Your phone processes your speech. ${voiceTranscriptPrivacy}`, 'Voice logging access policy and US store descriptions', both),
   askNubo: feature('Ask Nubo', askNuboPrivacy, 'Free',
     'Available in beta', 'Ask Nubo beta on iPhone and Android', released),
   siri: feature('Siri', 'Siri uses a separate access check from the in-app microphone.', 'Plus',

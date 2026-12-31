@@ -7,7 +7,7 @@ import StoreLinks from '../components/StoreLinks.astro';
 import EditorialPicture from '../components/EditorialPicture.astro';
 import { media } from '../data/discoveryMedia';
 import { links } from '../data/destinations';
-import { onDevice, hasImprints, imprintsQualifier, hasNursingControls, nursingQualifier, pumpingQualifier } from '../data/productFacts';
+import { onDevice, hasImprints, imprintsQualifier, hasNursingControls, nursingQualifier, pumpingQualifier, voiceTranscriptPrivacy } from '../data/productFacts';
 
 const platforms = pumpingQualifier || 'on iPhone or Android';
 const preview = articlePreview('exclusive-pumping-tracker');
@@ -72,7 +72,7 @@ const screenSizes = '(min-width: 64rem) 448px, (min-width: 48rem) 42vw, (min-wid
           {hasNursingControls && <p>For nursing, the profile owner can <a href={links.nursing}>choose who sees the time on each side{onDevice(nursingQualifier)}</a> for sessions others logged. The total stays visible.</p>}
 
           <h3>What if I use my voice or add a note?</h3>
-          <p>Caregivers can see <a href="/privacy/#sharing">notes and saved voice transcripts</a> attached to a shared feed. Nubo processes English speech on your phone, even offline. Check the entry for private details before saving.</p>
+          <p>Caregivers can read <a href="/privacy/#sharing">notes you add to a shared feed</a>. {voiceTranscriptPrivacy}</p>
 
           <h3>What if I share a file?</h3>
           <p>Anyone you send a file to can keep a copy, even without access to your baby’s timeline. {hasImprints && <>In <a href="/privacy/#imprints">Nubo Imprints{onDevice(imprintsQualifier)}</a>, a Milk Bar print can include your total pumping time. </>}Check the contents before sending.</p>

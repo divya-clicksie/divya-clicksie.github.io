@@ -1,5 +1,5 @@
 import { links } from './destinations';
-import { aiTrainingPolicy, askNuboPrivacy, attributionAliases, caregiverHistoryAliases, forecastUpdate, photoAliases, platformsFor, privateIntelligence, productFacts, type Capability, type Platform } from './productFacts';
+import { aiTrainingPolicy, askNuboPrivacy, attributionAliases, caregiverHistoryAliases, forecastUpdate, photoAliases, platformsFor, privateIntelligence, productFacts, voiceTranscriptPrivacy, type Capability, type Platform } from './productFacts';
 
 interface Entry {
   key: Capability;
@@ -139,7 +139,7 @@ const topics: Topic[] = [
         key: 'intelligence', id: 'ai-assisted-tracking', title: privateIntelligence,
         aliases: 'Nubo Intelligence AI logging smart tracking artificial intelligence on device smart insights pattern recognition',
         split: {
-          Free: 'Your phone processes English voice entries and answers questions about your logs, even offline. Once you save an entry, its transcript can sync with caregivers or go into a backup.',
+          Free: `Your phone processes English voice entries and answers questions about your logs, even offline. ${voiceTranscriptPrivacy}`,
           Plus: 'Your phone compares your logs locally so you can check Nubo Noticed any day of the week without uploading your baby’s history for analysis.',
         },
         link: ['What stays on your phone?', '/privacy/#private-intelligence'],

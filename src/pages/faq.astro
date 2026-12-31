@@ -7,7 +7,7 @@ import StoreLinks from '../components/StoreLinks.astro';
 import { amazonURL, links } from '../data/destinations';
 import {
   automaticBackups, backupLimit, backupStatus, caregiverDelivery, caregiverRecovery, caregiverRejoin, onDevice, hasForecasts, forecastsQualifier, forecastUpdate, hasNursingControls, nursingQualifier, hasPlusSharing,
-  pumpingQualifier, privateIntelligence, productFacts, hasImprints, imprintsQualifier, freeImportAnswer,
+  pumpingQualifier, privateIntelligence, productFacts, hasImprints, imprintsQualifier, freeImportAnswer, voiceTranscriptPrivacy,
 } from '../data/productFacts';
 
 const title = 'Nubo Baby Tracker FAQ | App, Sharing, Plus and Remote Help';
@@ -70,7 +70,7 @@ const groups: FAQGroup[] = [
       },
       {
         q: 'Where does my voice go?',
-        a: ['In the app, Nubo processes English speech on your phone, even offline. A saved entry can include a transcript that syncs with caregivers once connected.', `${productFacts.alexa.benefit} The skill requires Nubo Plus, a linked account and an internet connection.`],
+        a: [`In the app, Nubo processes English speech on your phone, even offline. ${voiceTranscriptPrivacy}`, `${productFacts.alexa.benefit} The skill requires Nubo Plus, a linked account and an internet connection.`],
       },
       {
         id: 'photo-logging',

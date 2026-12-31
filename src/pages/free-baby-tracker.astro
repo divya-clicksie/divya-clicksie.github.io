@@ -12,7 +12,7 @@ import { links } from '../data/destinations';
 import { directory } from '../data/featureDirectory';
 import {
   forecastOffer, forecastsQualifier, freeImportAnswer, hasForecasts, hasMondayNoticed,
-  hasPlusSharing, onDevice, productFacts, pumpingQualifier,
+  hasPlusSharing, onDevice, productFacts, pumpingQualifier, voiceTranscriptPrivacy,
 } from '../data/productFacts';
 
 const title = 'Is Nubo Baby Tracker free? | What you get without a subscription';
@@ -129,7 +129,7 @@ const freeFeatures = directory.flatMap(topic => topic.entries)
       </section>
       <section>
         <h2>Is voice logging free?</h2>
-        <p>Yes, in-app voice logging is free in English, even offline. Your phone processes your words. Review the entry before saving it. Saved entries and transcripts can sync with caregivers.</p>
+        <p>Yes, in-app voice logging is free in English, even offline. Your phone processes your words. Review the entry before saving it. {voiceTranscriptPrivacy}</p>
       </section>
       {hasForecasts && <section>
         <h2>Which sleep predictions are free{onDevice(forecastsQualifier)}?</h2>

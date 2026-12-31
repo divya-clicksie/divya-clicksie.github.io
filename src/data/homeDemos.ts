@@ -133,7 +133,7 @@ export const homeDemos = {
   colors: demo('Colorful mode', example('Quick Actions', ['Sleep', '41 min'], ['Formula', '3 oz'], ['Diaper', 'Wet'])),
   bag: demo('A ten-minute walk', example('Walk', ['4:20 PM', '10 min', 'Walked to the park and back.'])),
   advanced: demo('Growth views', example('Growth', ['Weight', '5 kg'], ['Length', '57 cm'], ['Chart', 'Weight for length'])),
-  'voice-mic': demo('A saved voice entry', screen(media['voice-result'], 'Your words and the bottle amount')),
+  'voice-mic': demo('Review before saving', screen(media['voice-result'], 'Your words and the bottle amount')),
   preferences: demo('Sleep first, then bottles', example('Quick Actions', ['Sleep', '41 min'], ['Formula', '3 oz'], ['Diaper', 'Wet'])),
   journal: demo('For the next checkup', example('Journal · Notes', ['December 6', '2:14 AM', 'What should we write down about night feeds?'])),
   'backup-return': demo('', screen(media['nara-review'])),

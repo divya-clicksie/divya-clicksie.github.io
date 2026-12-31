@@ -1,7 +1,7 @@
 ---
 import IntelligenceTag from './IntelligenceTag.astro';
 import { links } from '../data/destinations';
-import { askNuboPrivacy, forecastMinimumAge, forecastsQualifier, hasForecasts, hasMondayNoticed, onDevice, privateIntelligence } from '../data/productFacts';
+import { askNuboPrivacy, forecastMinimumAge, forecastsQualifier, hasForecasts, hasMondayNoticed, onDevice, privateIntelligence, voiceTranscriptPrivacy } from '../data/productFacts';
 ---
 
 <dialog id="intelligence-panel" aria-labelledby="intelligence-title">
@@ -23,7 +23,7 @@ import { askNuboPrivacy, forecastMinimumAge, forecastsQualifier, hasForecasts, h
       <dt>Spot changes in routines</dt>
       <dd>With enough logs, Nubo Noticed can show how daily bottle totals have changed. {hasMondayNoticed ? 'Read available observations free on Mondays or any day with Nubo Plus.' : 'Read available observations with Nubo Plus.'}</dd>
       <dt>Log by voice <span>Free</span></dt>
-      <dd>Describe a feed and a diaper change in English. Your phone processes your words offline. Review both entries before saving. A saved transcript can sync with caregivers or go into a backup.</dd>
+      <dd>Describe a feed and a diaper change in English. Your phone processes your words offline. Review both entries before saving. {voiceTranscriptPrivacy}</dd>
       {hasForecasts && (
         <>
           <dt>Plan the next nap or bedtime <span>Free</span></dt>
