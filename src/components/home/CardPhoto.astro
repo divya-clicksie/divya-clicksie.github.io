@@ -1,4 +1,6 @@
 ---
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import FramedPrint from './FramedPrint.astro';
 import EditorialPicture from '../EditorialPicture.astro';
 import type { EditorialArt } from '../../data/editorialMedia';
@@ -23,12 +25,19 @@ const descriptions: Record<string,string> = {
   'ember-night': 'A mother holds her baby and checks her phone in a dim red nursery.',
   'alexa-hands': 'Dad speaks toward a smart speaker while holding his baby with both hands beside folded towels.',
 };
-const files = import.meta.glob('./cards/**/*.webp', {eager:true,query:'?url',import:'default'});
-const image = (suffix:string) =>
-  (files[`./cards/review/${art}${suffix}.webp`] ?? files[`./cards/${art}${suffix}.webp`]) as string;
+const files = import.meta.glob<ImageMetadata>('./cards/**/*.webp', {eager:true,import:'default'});
+const photoFile = (suffix:string) =>
+  files[`./cards/review/${art}${suffix}.webp`] ?? files[`./cards/${art}${suffix}.webp`];
+const full = photoFile('');
+const small = photoFile('-560');
+const candidates = full && art !== 'sleep-mandala' ? await Promise.all([420, 560, 760, 1100].map(async width => {
+  const file = width === 560 && small ? small : full;
+  const { src } = file.width === width ? file : await getImage({ src: file, width });
+  return src + ' ' + width + 'w';
+})) : [];
 ---
-{art === 'sleep-mandala' ? <FramedPrint {sizes} /> : image('') ?
-  <img src={image('')} srcset={image('-560') ? image('-560')+' 560w, '+image('')+' 1100w' : undefined}
+{art === 'sleep-mandala' ? <FramedPrint {sizes} /> : full ?
+  <img src={full.src} srcset={candidates.join(', ')}
     {sizes} loading="lazy" width="1100" height="1100" alt={descriptions[art]} /> :
   feed ? <img class="portrait" src={src(720)} loading="lazy" {sizes}
     srcset={[400,720,940].map(w=>src(w)+' '+w+'w').join(', ')}

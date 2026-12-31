@@ -1,5 +1,6 @@
 ---
-import report from './app/daycare-report.webp?url';
+import { Image } from 'astro:assets';
+import report from './app/daycare-report.webp';
 import avatar from './app/avatar.webp?url';
 ---
 <div class="scene" data-daycare-scan>
@@ -15,7 +16,7 @@ import avatar from './app/avatar.webp?url';
     </div>
     <div class="heading"><span>‹</span>Scanning photo<img src={avatar} alt="" /></div>
     <div class="preview">
-      <img src={report} alt="" loading="lazy" width="1024" height="1526" />
+      <Image src={report} alt="" loading="lazy" width={96} densities={[1, 2, 3]} />
       <svg viewBox="0 0 100 146" fill="none" stroke="currentColor" stroke-width="1.6">
         <path d="M0 12V0h12M88 0h12v12M0 134v12h12m76 0h12v-12"/>
       </svg>
@@ -51,7 +52,7 @@ import avatar from './app/avatar.webp?url';
   .progress { width:7cqw; height:7cqw; border-radius:50%; border:1cqw solid #a0d9df; border-top-color:var(--ink) }
   b { margin:5% auto; font-size:7cqw; letter-spacing:-.045em }
   .display > span { font-size:4.6cqw; color:#63636a; text-align:center; width:90% }
-  .cancel { font-size:5cqw; color:var(--ink); margin:auto 0 9%; font-weight:500 }
+  .cancel { font-size:5cqw; color:#006f7e; margin:auto 0 9%; font-weight:500 }
   .display::after { position:absolute; bottom:1%; content:""; height:1.2cqw; width:35%; background:#111; border-radius:2cqw }
   @media (prefers-reduced-motion:no-preference) {
     .scene.visible .preview::after { animation:sweep 1.8s ease-in-out 2.5 alternate forwards }
