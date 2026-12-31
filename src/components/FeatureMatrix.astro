@@ -85,7 +85,6 @@ import ComparisonLink from './ComparisonLink.astro';
                 <td headers={`group-${group.id} ${id} app-${app}`} title={`${appName(app)} · ${label} · ${planLabel(feature, app)}`}>
                   <FeatureMark status={plans[app]} />
                   <span class="sr-only">{planLabel(feature, app)}</span>
-                  {app === 'nubo' && feature.nuboBeta && <small aria-hidden="true">Beta</small>}
                 </td>
               ))}
             </tr>
@@ -279,7 +278,7 @@ import ComparisonLink from './ComparisonLink.astro';
   }
   @media print {
     .tools, thead { position: static; height: auto; }
-    .search:not([hidden]), td small[aria-hidden] { display: none; }
+    .search:not([hidden]) { display: none; }
     .matrix table { font-size: 9pt; }
     .matrix th, .matrix td { padding: .25rem; height: auto; color: black; }
     .matrix tr { break-inside: avoid; }
