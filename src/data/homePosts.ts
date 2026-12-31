@@ -274,11 +274,11 @@ export const homePosts = [
     'A golden plus-shaped balloon illustrates the optional preview of Nubo Plus features.',
     '/faq/#billing', 'Check preview eligibility'),
   post('night-feed-hero', 'rust', 'Nubo Remote · Sold separately', ['Log a bottle with', 'your phone locked'],
-    'Phone out of reach? Tap the bottle button on the optional Nubo Remote. Each press adds the amount you chose during setup. The Remote syncs with your paired phone over Bluetooth.',
+    'Phone out of reach? Tap the bottle button on the optional Nubo Remote. Each press adds the amount you chose during setup.',
     'A hand presses the Formula button on Nubo Remote beside a bed to log a bottle without using a phone.',
     '/device/', 'Explore Nubo Remote'),
   post('remote-nap', 'forest', 'Nubo Remote · Sold separately', ['Time a nap', 'with Nubo Remote'],
-    'Press Sleep when your baby falls asleep and Awake when they wake up. The Remote saves both times and syncs with your paired phone over Bluetooth.',
+    'Press Sleep when your baby falls asleep and Awake when they wake up. Check the start time and length of the nap in the app.',
     'A father cradles his sleeping baby with Nubo Remote mounted beside the chair.',
     '/device/', 'Explore Nubo Remote'),
 ].filter((entry): entry is HomePost => entry !== null);

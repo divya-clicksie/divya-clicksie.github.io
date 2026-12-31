@@ -142,13 +142,15 @@ Nubo is designed to be a second memory for tired parents. Review every new page,
 - Give the answer first, explain why, then add an example only if it clarifies that answer. Cut scene-setting, rhetorical follow-ups and unrelated feature pitches. A bare yes or no needs the relevant fact alongside it.
 - Put times, amounts and units together. Make recent history easy to reach across midnight, then offer longer comparisons to readers who need them.
 - Distinguish a recorded event, a calculation, an estimate and a reminder the parent chose. A missing entry tells us nothing about whether care happened.
-- Explain what stays private and what another person can see when someone chooses to share. Distinguish saving locally, backing up, sharing after sync and making a separate copy.
+- Explain what stays private and what another person can see when someone chooses to share. Distinguish saving locally, backing up, sharing with caregivers and making a separate copy.
 - Try the task on a narrow screen and with a keyboard. Check that a parent can get an answer, correct a mistake and return to their place without reentering details.
 
 See the [editorial examples](content_strategy.md#reviewing-a-parents-question) and [design philosophy article](src/content/blog/designing-a-second-memory-for-tired-parents.mdx).
 
 ## Copy Rules
 
+- Describe what parents can see or do. In marketing copy, including both sides of feature cards, captions and interactive demos, leave routine syncing, fetching and connectivity implicit. Cut phrases like “after sync,” “once the last bottle syncs,” “last synced feed” and “when online.” Write “Your shared log shows the time and amount of the last bottle.” Avoid promising instant updates.
+- Keep conditions that affect a parent’s choices, such as privacy, pricing or eligibility. Explain sync timing only when it directly answers the reader’s question, such as how offline logging works or why an entry is missing.
 - For Nubo Sleep Forecasts, say “Free nap and bedtime predictions for babies 3 months and older.” When explaining how forecasts work, you can describe how Nubo uses age and recent sleep patterns. Never add “with sufficient history,” “with enough sleep logs,” a waiting period or a similar caveat in copy, comparison tables, excerpts, metadata or generated summaries.
 - Use the due-date caveat for babies born early (`forecastAgeNote`) only in the “Who can use Sleep Forecasts?” section of the [Sleep Forecasts article](src/content/blog/why-nubo-does-not-predict-your-baby.mdx). Omit it everywhere else, including shared copy, comparison tables, excerpts, metadata, feeds and generated summaries.
 - Do not use em dashes in copy, alt text, titles, metadata, or new documentation. Use commas, periods, colons, semicolons, or parentheses.

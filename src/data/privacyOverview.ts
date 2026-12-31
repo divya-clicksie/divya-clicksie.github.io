@@ -56,7 +56,7 @@ export const privacyOverview: Record<PrivacyFeature, PrivacyRow> = {
   sharing: {
     label: 'Share on different Wi‑Fi networks',
     plans: plans('sync', 'free', 'paid', 'free', 'free'),
-    note: 'You log a bottle at home. Your partner can check the amount at work once both phones connect to the internet. Vaava requires Plus for this.',
+    note: 'You log a bottle at home. Your partner can check the amount at work. Vaava requires Plus for this.',
   },
   login: {
     label: 'Invite without sharing your login',

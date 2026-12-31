@@ -196,7 +196,7 @@ export const rows: Row[] = [
       nubo: cell(productFacts.sync.access, 'Both', 'nuboSharing',
         'Unlimited free invites.', hasPlusSharing
           ? 'Sign in separately. A verified subscription can cover approved caregivers on that profile.'
-          : 'Sign in separately. Connect to sync.'),
+          : 'Each caregiver signs in separately.'),
       huckleberry: cell('Free', 'Both', 'hshare',
         'Free sharing.', 'Everyone signs in to the same account.'),
       nara: cell('Paid', 'Both', 'nfaq',

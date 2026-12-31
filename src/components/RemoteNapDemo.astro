@@ -4,7 +4,7 @@ import RemoteBuyButton from './RemoteBuyButton.astro';
 const scenes = [
   { id: 'home', label: 'Mom · First day back at work', title: '“Did she fall', accent: 'asleep?”', line: 'At home, Ella drifts off in Grandma’s arms.' },
   { id: 'tap', label: 'Grandma · 10:32 AM', title: 'One little', accent: 'tap.', line: 'Grandma presses the Sleep button on Nubo Remote.' },
-  { id: 'sync', label: 'Grandma · At home', title: 'Her phone', accent: 'stays locked.', line: 'Grandma’s paired phone syncs over Bluetooth and shares the nap over the internet.' },
+  { id: 'sync', label: 'Grandma · At home', title: 'Her phone', accent: 'stays locked.', line: 'Grandma can keep holding Ella while Nubo records the nap.' },
   { id: 'family', label: 'Mom · 10:36 AM', title: '“I didn’t even', accent: 'have to ask.”', line: 'Mom’s Lock Screen shows the nap timer Grandma started. Dad sees it in the free app.' },
 ];
 const phones = ['Mom', 'Grandma', 'Dad'];
@@ -107,8 +107,8 @@ const phones = ['Mom', 'Grandma', 'Dad'];
     <div class="note">
       <p class="pairing">Before work, Mom invites Grandma to Ella’s timeline. Grandma pairs her phone with the Remote.</p>
       <p class="saved">The Remote saves the time, even if Grandma’s phone is in another room.</p>
-      <p class="sharing">Grandma keeps her phone nearby with Bluetooth on and Nubo running in the background.</p>
-      <noscript>Grandma presses Sleep at 10:32 AM. Her paired phone syncs with the Remote and shares the nap. Dad sees Ella’s nap in the free app and Mom sees it on her iPhone’s active Sleep Live Activity with Nubo Plus.</noscript>
+      <p class="sharing">The nap starts at 10:32 AM in the family’s shared log.</p>
+      <noscript>Grandma presses Sleep at 10:32 AM. Dad sees Ella’s nap in the free app and Mom sees it on her iPhone’s active Sleep Live Activity with Nubo Plus.</noscript>
       <p class="access">Mom has a Sleep Live Activity running on her iPhone with Nubo Plus.</p>
     </div>
     <div class="purchase" data-placement="nap-demo"><RemoteBuyButton /></div>

@@ -151,7 +151,7 @@ const groups: FAQGroup[] = [
       },
       {
         q: 'What can my sitter see?',
-        a: `With temporary access, you choose whether to share recent logs so your sitter can check the last feed, nap or diaper change. On iPhone, the option is called “Share logs from the last 24 hours.” With ongoing access, a sitter can see earlier shared logs, notes and saved voice transcripts.${hasNursingControls ? ` The owner can hide side details for nursing logged by others${onDevice(nursingQualifier)}. The sitter still sees the total nursing time.` : ''}`,
+        a: `With temporary access, you choose whether to share recent logs so your sitter can check the last feed, nap or diaper change. On iPhone, the option is called “Share logs from the last 24 hours.” With ongoing access, a sitter can see earlier shared logs and notes.${hasNursingControls ? ` The owner can hide side details for nursing logged by others${onDevice(nursingQualifier)}. The sitter still sees the total nursing time.` : ''}`,
       },
       {
         q: 'Can someone else log a bottle without seeing my pumping history?',
@@ -174,7 +174,7 @@ const groups: FAQGroup[] = [
       {
         q: 'Who needs to subscribe?',
         a: hasPlusSharing
-          ? 'No one needs Plus for shared tracking. An approved caregiver can link an active subscription to their Nubo account. Once Nubo verifies it and the phones sync, everyone approved for that baby gets Plus. It works from iPhone to Android and the other way around. The purchaser manages billing. Existing subscriptions keep renewing unless canceled separately.'
+          ? 'No one needs Plus for shared tracking. An approved caregiver can link an active subscription to their Nubo account. The verified subscription covers everyone approved for that baby. It works from iPhone to Android and the other way around. The purchaser manages billing. Existing subscriptions keep renewing unless canceled separately.'
           : 'No one needs Plus for shared tracking. If you want extras like Auto Reminders and Midnight Ember, check Plus access in your app. The purchaser manages billing. Each store shows its price and renewal terms before you subscribe.',
       },
       {
@@ -191,7 +191,7 @@ const groups: FAQGroup[] = [
       },
       {
         q: 'What happens when Plus expires?',
-        a: `Your logs, daily tracking, caregiver sync and CSV export remain free.${hasPlusSharing ? ' Once the app syncs, that expired subscription no longer gives other caregivers Plus.' : ''} Another valid source of Plus still applies. Without one, you lose Plus tools like Auto Reminders and Midnight Ember. The owner can still read existing Care Vault entries.`,
+        a: `Your logs, daily tracking, caregiver sync and CSV export remain free.${hasPlusSharing ? ' An expired subscription no longer gives other caregivers Plus.' : ''} Another valid source of Plus still applies. Without one, you lose Plus tools like Auto Reminders and Midnight Ember. The owner can still read existing Care Vault entries.`,
       },
     ],
     related: [['Compare plans', '/pricing/'], ['Apple billing help', 'https://support.apple.com/en-us/118428'], ['Google Play billing help', 'https://support.google.com/googleplay/answer/7018481?hl=en']],

@@ -25,7 +25,7 @@ export const comparisonRows = [
   row('voice', 'English in-app voice logging'),
   row('sync', 'Invited caregivers', 'Unlimited', 'Unlimited'),
   row('temporaryCaregiverAccess'),
-  row('offline', 'Log offline and sync when connected'),
+  row('offline', 'Log offline'),
   row('backup'),
   row('pumping'),
   row('nursing', 'Nursing details by caregiver', 'Owner sets access', 'Owner sets access'),

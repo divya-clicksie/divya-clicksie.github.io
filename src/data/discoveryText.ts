@@ -82,7 +82,7 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
       entry('Family cost', '/pricing/#family', 'Two parents and a sitter can share the same baby’s timeline across iPhone and Android for $0 per year.'),
       entry('Plus Preview', links.afterPlus, full ? `${productFacts.preview.benefit} ${productFacts.preview.caveat}` : productFacts.preview.benefit),
       ...(full ? [
-        ...(hasPlusSharing ? [entry('When shared access ends', links.afterPlus, 'Removal or expiration ends that shared access after sync. Other valid access continues. A Preview, Remote or shared access cannot extend Plus to another caregiver.')] : []),
+        ...(hasPlusSharing ? [entry('When shared access ends', links.afterPlus, 'Shared Plus access ends if the caregiver is removed or the subscription expires. Other valid access continues. A Preview, Remote or shared access cannot extend Plus to another caregiver.')] : []),
         entry('After Plus', links.afterPlus, 'Keep your logs and continue tracking, syncing and exporting CSV files for free. The Preview ends automatically. A separate store subscription renews until canceled. The purchaser manages it in the store that billed them.'),
       ] : []),
       '',

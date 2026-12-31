@@ -95,7 +95,7 @@ export const topics: Record<Category, Topic> = {
     heading: 'Using Nubo Baby Tracker and the Remote',
     intro: 'Try a shortcut, read a chart or see how the optional Nubo Remote gets a button press onto your phone.',
     question: 'Where does a feed go when I press the Remote?',
-    example: 'The Remote saves the button press and sends it to a nearby paired phone over Bluetooth. Other caregivers see the feed after the phones connect to the internet and sync.',
+    example: 'The Remote saves the time of your tap. A nearby paired phone adds the feed to the log you share with other caregivers.',
     shortcuts: [
       ['Check how the Remote syncs', '/blog/product/nubo-bluetooth-sync/'],
       ['Check your iPhone Lock Screen with Nubo Plus', '/blog/caregiver/baby-care-at-a-glance-shared-live-activity/'],

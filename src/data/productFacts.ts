@@ -40,7 +40,7 @@ export const backupStatus = 'Open Settings → Backup & Restore and look under L
 export const backupLimit = 'If the only copy was on a lost phone, signing in can’t bring those entries back.';
 export const caregiverRejoin = 'Invited caregivers can rejoin on the new phone with a fresh invitation. The primary caregiver can deregister the old phone.';
 export const caregiverDelivery = 'Your phone encrypts each shared entry before sending it. Your caregiver’s phone can receive it later, when it comes online.';
-export const caregiverRecovery = 'If your baby’s shared log falls out of sync on two caregivers’ phones for any reason, Nubo can automatically detect and resolve differences over the internet. Neither caregiver needs to step in. Encryption protects your baby’s privacy, and this self-healing process helps keep caregiver sync reliable.';
+export const caregiverRecovery = 'Nubo automatically checks for missed updates and brings your shared log back in sync. You don’t need to enter the same feed twice.';
 
 // Keep one independent platform decision for artwork and Plus export options.
 const imprints: Verification = { ...released };
@@ -84,12 +84,12 @@ export const productFacts = {
   newbornGuidance: feature('What To Expect', 'See what’s typical for your baby’s stage of development. Nubo checks your baby’s recent sleep, feeding and wet diaper logs against the guidance for their current age.', 'Free',
     'Available from birth through day 90 for babies born at 37 weeks or later with a birth date in their profile.', 'What To Expect guide for iPhone and Android', both),
   offline: feature('Offline tracking', 'Keep logging when you lose your connection.', 'Free',
-    'Caregiver updates need a connection to sync.', 'Free plan and local event storage', released),
+    'You can log feeds, sleep and diapers without an account.', 'Free plan and local event storage', released),
   backup: feature('Personal encrypted backups',
     `${automaticBackups} Nubo saves an encrypted copy to your connected iCloud account on iPhone or Google Drive on Android. ${backupStatus} You can also start a backup manually.`, 'Free',
     'To restore a backup, use the same cloud account. You don’t need the same Nubo account.', 'Backup & Restore on iPhone and Android', released),
   sync: feature('Caregiver sync', 'Invite unlimited caregivers on iPhone and Android.', 'Free',
-    'Sign in, accept the invitation and connect to sync the shared timeline.', 'US store descriptions and caregiver plan', both),
+    'Each caregiver signs in separately and joins the same baby profile.', 'US store descriptions and caregiver plan', both),
   caregiverAttribution: feature('Caregiver-specific log attribution',
     'Nubo records who last added, edited or deleted an entry. The primary caregiver decides whether other caregivers can see who logged it.', 'Free',
     '', 'Log attribution and visibility confirmed by the product owner', released),
@@ -111,7 +111,7 @@ export const productFacts = {
     'The profile owner sets access. Total time stays visible.', 'Sharing Access policy',
     released),
   plusSharing: feature('Shared Nubo Plus', 'One active Nubo Plus subscription covers all approved caregivers on the same baby profile.', 'Plus',
-    'Access follows a verified subscriber after sync. The purchaser manages billing. Record visibility stays separate.', 'Plus sharing grants and sync',
+    'Link the subscription to your Nubo account for verification. The purchaser manages billing. Sharing Plus leaves record permissions unchanged.', 'Plus sharing grants and sync',
     released),
   watch: feature('Apple Watch', 'Log feeds, sleep, diapers and activities from your wrist.', 'Free',
     'Requires a compatible Apple Watch paired with an iPhone.', 'US App Store compatibility and release notes', iphone),
@@ -171,8 +171,8 @@ export const productFacts = {
   liveActivities: feature('Live Activities', 'Check a running timer, the last logged feed, the last diaper change or a sleep forecast without unlocking your iPhone.', 'Plus',
     'Enable Live Activities on a compatible iPhone and choose what to show on your Lock Screen in App Preferences.', 'Live Activities access and iPhone settings',
     { ios: 'release', android: 'unsupported' }),
-  liveGlance: feature('Live Glance', 'Your iPhone Lock Screen can update automatically when another caregiver’s entry syncs from the app, Nubo Remote or Alexa. If Grandma logs a 4:12\u00a0p.m. bottle and her phone syncs at 4:25\u00a0p.m., you still see the original feed time.', 'Plus',
-    'Requires an active Live Activity and an internet connection. Updates may be delayed.', 'Live Glance caregiver updates on iPhone',
+  liveGlance: feature('Live Glance', 'Grandma logs a bottle at 4:12\u00a0p.m. You can see the feed time on your iPhone Lock Screen without opening Nubo.', 'Plus',
+    'Live Glance updates an existing Live Activity with entries from the app, Nubo Remote or Alexa.', 'Live Glance caregiver updates on iPhone',
     { ios: 'release', android: 'unsupported' }),
   activityUpdates: feature('Android activity updates', 'Follow active timers in Android notifications.', 'Free',
     'The Android release switch is off.', 'Android activity updates and notification settings',
@@ -193,7 +193,7 @@ export const productFacts = {
     'Standard dark mode remains free.', 'Appearance preferences', released),
   preview: feature('Plus Preview', 'Eligible families can try Plus for 14 days with a one-time Preview, without subscribing.', 'Mixed',
     'The preview can start when you create a profile for a baby who has arrived or confirm their arrival. Existing Plus access or a paired Remote can affect eligibility. Earlier previews may last seven days. Free tracking continues without a charge.', 'Promotional preview activation and expiry', released),
-  remote: feature('Nubo Remote', 'Log with dedicated buttons and sync by Bluetooth near a paired phone.', 'Remote',
+  remote: feature('Nubo Remote', 'Press a button to log a feed, nap or diaper change while your phone stays in your pocket.', 'Remote',
     'Sold separately. Nubo Plus is included for the life of the Remote. Each paired phone keeps Plus with at least one Bluetooth connection every 30 days. The Remote reconnects automatically in the background when nearby.', 'Remote setup and device entitlement window', released),
   billing: feature('Nubo Plus', 'Add optional tools to the free app.', 'Plus',
     'The purchaser manages renewal and cancellation in the store used to subscribe.', 'Store billing and subscription products', released),

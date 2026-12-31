@@ -32,7 +32,7 @@ const topics: Topic[] = [
       {
         key: 'quickLog', id: 'last-feed', title: 'When was the last feed?',
         aliases: 'bottle overnight recent history midnight eat ate drink drank how much amount feeding since elapsed last event timing',
-        description: 'Quick Actions shows how long ago the last recorded feed was. For a bottle, you can see the time and how much your baby drank. Feeds logged by other caregivers appear after sync.',
+        description: 'Quick Actions shows how long ago the last recorded feed was. You can see the time and amount of the last bottle, even if someone else logged it.',
         note: 'Tap the card for the last 24 hours. At 12:15\u00a0a.m., you can still see the 11:50\u00a0p.m. bottle without switching to yesterday.',
         link: ['Compare days in Journal', '#journal'],
       },
@@ -128,8 +128,8 @@ const topics: Topic[] = [
       {
         key: 'offline', id: 'offline-logging', title: 'Offline logging without an account',
         aliases: 'no wifi internet connection airplane local account free no login sign in anonymous',
-        description: 'Quick Log, English voice logging and the nursing and sleep timers work offline without an account. Sign in to share with caregivers. Shared entries sync when the phones reconnect.',
-        link: ['Check your backup after reconnecting', '/faq/#backup-status'],
+        description: 'Quick Log, English voice logging and the nursing and sleep timers work offline without an account. Sign in to share with caregivers.',
+        link: ['Check your latest backup', '/faq/#backup-status'],
       },
       {
         key: 'logging', id: 'profiles', title: 'Multiple children, twins and siblings',
@@ -248,7 +248,7 @@ const topics: Topic[] = [
       {
         key: 'sync', id: 'family-sharing', title: 'Family sharing with unlimited caregivers',
         aliases: 'partner sync shared baby log family sync household multiple caregiver grandma grandpa nanny sitter cross platform',
-        description: 'Invite unlimited caregivers on iPhone and Android to share one baby timeline. Once your partner’s bottle entry syncs, you can check the time and amount without asking them.',
+        description: 'Invite unlimited caregivers on iPhone and Android to share one baby timeline. Check the time and amount of the bottle your partner logged without waking them.',
         link: ['Invite a caregiver', '/caregivers/#invite'],
       },
       {
@@ -278,7 +278,7 @@ const topics: Topic[] = [
       {
         key: 'sync', id: 'caregiver-permissions', title: 'Caregiver access management',
         aliases: 'permission roles remove revoke caregiver edit delete shared record privacy',
-        description: 'The profile owner can remove a caregiver. Once the change syncs, Nubo clears the shared log from that caregiver’s app and stops sending updates. They can keep screenshots and files saved elsewhere.',
+        description: 'The profile owner can remove a caregiver to stop future updates and clear the shared log from that caregiver’s app. They can keep screenshots and files saved elsewhere.',
         link: ['See what caregivers can view', '/privacy/#sharing'],
       },
       {
@@ -343,7 +343,7 @@ const topics: Topic[] = [
       {
         key: 'sync', id: 'encrypted-caregiver-sharing', title: 'Encrypted caregiver sharing',
         aliases: 'privacy data encryption encrypted sync secure shared records family caregivers',
-        description: 'Your phone encrypts shared entries before sending them to approved caregivers. Nubo automatically checks for missed updates to keep your shared log in sync.',
+        description: 'Your phone encrypts shared entries before sending them to approved caregivers.',
         link: ['Read the privacy policy', '/privacy-policy/'],
       },
       {
@@ -466,6 +466,7 @@ const topics: Topic[] = [
         key: 'widgets', id: 'home-screen-widgets', title: 'Home Screen widgets',
         aliases: 'widget glance recent care home screen shortcut',
         description: productFacts.widgets.benefit,
+        link: ['Set up Home Screen widgets on iPhone or Android', '/blog/product/home-screen-widgets/'],
       },
       {
         key: 'liveActivities', id: 'live-activity-title', title: 'iPhone Lock Screen Live Activities',
@@ -489,14 +490,14 @@ const topics: Topic[] = [
       {
         key: 'alexa', id: 'alexa-skill', title: 'Alexa voice commands and logging',
         aliases: 'Amazon Alexa skill smart speaker hands free voice assistant voice control',
-        description: 'Link your Nubo account to Alexa to log a feed hands-free or ask when your baby last ate. Alexa needs an internet connection.',
+        description: 'Link your Nubo account to Alexa to log a feed hands-free or ask when your baby last ate.',
         note: productFacts.alexa.benefit,
         link: ['Set up Alexa', '/alexa/'],
       },
       {
         key: 'remote', id: 'nubo-remote', title: 'Nubo Remote: Baby tracker with physical buttons',
         aliases: 'device hardware screen free physical buttons wearable one tap tracker bluetooth baby tracker',
-        description: 'Press a dedicated button to log a nap, bottle or diaper change without picking up your phone. Nubo Remote saves each tap offline and syncs over Bluetooth with a nearby paired phone.',
+        description: 'Press a dedicated button to log a nap, bottle or diaper change without picking up your phone. Nubo Remote remembers the time of each tap, even when your phone is in another room.',
         note: 'Plus is included for the life of the Remote. Each paired phone needs to connect to the Remote at least once every 30 days to keep Plus.',
         link: ['How Nubo Remote works', '/device/'],
       },

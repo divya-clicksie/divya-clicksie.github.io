@@ -179,7 +179,7 @@ export const guideTables: Record<Exclude<GuideTopic, 'free' | 'privacy'>, { ques
       { app: 'Miara', facts: [miara, finding('miaraSupport', 'support', 'A one-use code expires in seven days.', 'We couldn’t confirm a time limit after joining.')] },
       { app: 'Sofi', facts: [sofi, finding('sofiSharing', 'support', 'Invite by email and code. One person can start a timer and another can stop it. The owner can remove people.')] },
       { app: 'Pebbi', facts: [pebbi, finding('pebbiAccess', 'support', 'Set an end date for Log only or View only access.')] },
-      { app: 'Huckleberry', facts: [huckleberry, finding('hshare', 'support', 'Updates sync when both phones are online.', 'We couldn’t verify a device limit or individual sitter controls.')] },
+      { app: 'Huckleberry', facts: [huckleberry, finding('hshare', 'support', 'Caregivers use the same login to share a log.', 'We couldn’t verify a device limit or individual sitter controls.')] },
     ],
   },
   sleep: {
