@@ -4,10 +4,12 @@ import { amazonURL, prices } from '../data/destinations';
 const { retail, amazon } = prices.remote;
 ---
 
-<a class="btn-primary remote-buy" href={amazonURL} target="_blank" rel="noopener noreferrer"
-  aria-label={`Buy on Amazon for $${amazon}. Retail price $${retail}.`}>
+<a class="btn-primary remote-buy" href={amazonURL} target="_blank" rel="noopener noreferrer">
   Buy on Amazon
-  <span class="prices"><s>${retail}</s> <strong>${amazon}</strong></span>
+  <span class="prices">
+    <span class="sr-only">Retail price </span><s>${retail}</s>
+    <span class="sr-only">Amazon price </span><strong>${amazon}</strong>
+  </span>
 </a>
 
 <style>

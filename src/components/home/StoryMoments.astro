@@ -1,5 +1,6 @@
 ---
 import { story } from './story';
+import { heroPhotos, nightShiftSource } from './heroPhotos';
 import pickup from './assets/hero/morning-handoff.webp?url';
 interface Props { nightShift: string }
 const { nightShift } = Astro.props;
@@ -7,7 +8,12 @@ const { nightShift } = Astro.props;
 {story.map(({photo,id,title}) => photo !== undefined && (
   <figure class:list={['moment',id]} hidden={id !== 'shift'}
     style={id === 'pickup' ? {backgroundImage:`url("${pickup}")`} : undefined}>
-    {id === 'shift' && <img src={nightShift} width="754" height="1639" alt="" loading="eager" fetchpriority="high" />}
+    {id === 'shift' && (
+      <picture>
+        {nightShift === heroPhotos.nightShift && <source {...nightShiftSource} />}
+        <img src={nightShift} width="754" height="1639" alt="" loading="eager" fetchpriority="high" />
+      </picture>
+    )}
     {id === 'shift' ?
       <figcaption class="night">
         <time datetime="04:00">
@@ -49,7 +55,7 @@ const { nightShift } = Astro.props;
   }
   .moment[hidden] { display:none }
   .shift { opacity:1; background:#160f0b }
-  .shift img { display:block; width:100%; height:100% }
+  .shift picture, .shift img { display:block; width:100%; height:100% }
   .night { position:absolute; inset:0; display:grid; grid-template-rows:34.6% 34.2% 31.2%; padding:0 }
   .night time {
     position:absolute; top:5cqw; left:5cqw; display:flex; align-items:end; gap:1.6cqw;

@@ -43,7 +43,7 @@ export const editorialMedia = {
   'privacy-yours': picture('privacy-yours', 'A baby’s hand wraps around an adult’s finger under a tiny gold heart.', '50% 36%', '50% 39%'),
   'privacy-hands': picture('privacy-hands', 'Adult hands gently cup a newborn’s feet.', 'center', 'center', 600, [400, 600]),
   'voice-mic': picture('voice-mic', 'A bottle with a microphone in place of the nipple.', '50% 36%', '50% 36%', 1034),
-  'onehand': picture('onehand', 'A baby holds a parent’s left thumb. The phone in the parent’s right hand shows Nubo Quick Actions.', '50% 34%'),
+  'onehand': picture('onehand', 'A baby holds a parent’s left thumb. The phone in the parent’s right hand shows Nubo Quick Actions.', '50% 34%', '50% 34%', 940, insetWidths),
   'using-nubo': picture('using-nubo', 'A baby holds a parent’s thumb beside a phone showing Nubo Quick Actions on an orange blanket.', '60% 44%'),
   'share-shift': picture('share-shift', 'Two parents lean close to their baby in the warm light of a window.', '50% 53%'),
   'why-life-signature': picture('why-life-signature', 'A newborn sleeps against her mother’s chest while her mother holds her close.', '50% 80%', '50% 76%'),
