@@ -47,7 +47,7 @@ function render(time: number, running: boolean) {
     scenes.forEach((button, i) => {
       button.setAttribute('aria-pressed', String(i === scene));
       if (renderPhone) button.toggleAttribute('data-done', i < scene);
-      captions[i].hidden = i !== scene;
+      else captions[i].hidden = i !== scene;
     });
     if (!renderPhone) write('[data-time]', ['8:14','8:24','9:34'][scene]);
     if (!renderPhone) write('[data-value="diaper"]', ['Wet · 32m ago','Wet · 42m ago','Wet · 1h 52m ago'][scene]);

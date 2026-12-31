@@ -67,7 +67,7 @@ const family = variant === 'family';
   .art { position:relative; isolation:isolate; container-type:inline-size; aspect-ratio:1.1; width:100% }
   .family .art { aspect-ratio:1.18 }
   .single .show { overflow:clip; overflow-clip-margin:1rem; display:grid; grid-template-columns:100%; align-items:center }
-  .single .art { aspect-ratio:auto; padding-block:1.1rem 1.4rem; display:grid; justify-items:center }
+  .single .art { aspect-ratio:auto; padding-block:1.1rem .75rem; display:grid; justify-items:center }
   @media (max-width:59.99rem) {
     .hero.single {
       --headline-size:clamp(1.5rem,min(9.6cqi,4svh),3.25rem);
@@ -85,7 +85,7 @@ const family = variant === 'family';
     .single .art {
       /* Allow two headline lines, 44px controls and 3rem of spacing. */
       --demo-height:calc(100svh - var(--sticky-header) - 2 * var(--headline-size) - 44px - 3rem);
-      padding-block:.875rem .75rem;
+      padding-top:.875rem;
     }
   }
   @media (min-width:60rem) {
