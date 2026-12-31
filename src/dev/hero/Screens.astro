@@ -1,0 +1,173 @@
+---
+interface Props { family: boolean }
+const { family } = Astro.props;
+const cards = [
+  ['formula', 'Formula', '2h 20m ago · 4 oz', 'bottle'],
+  ['sleep', 'Sleep', 'Awake · 48m', 'sleep'],
+  ['nursing', 'Nursing', '14 min', 'nursing-left', 'nursing-right'],
+  ['diaper', 'Diaper', 'Wet · 32m ago', 'pee', 'poop'],
+  ['bath', 'Bath', 'Yesterday', 'bath'],
+];
+---
+<div class:list={['stage', {family}]} aria-hidden="true">
+  {!family && <svg class="sky" viewBox="0 0 600 520" fill="#ffdb98">
+    <path fill="#35233f" d="M28 232C68 65 168 34 295 47S572 91 589 263 474 521 294 505  -14 409 28 232Z"/>
+    <defs><path id="spark" d="M0-13Q1-1 10 0Q1 1 0 13Q-1 1-10 0Q-1-1 0-13" /></defs>
+    <use href="#spark" x="542" y="128"/><use href="#spark" x="560" y="156"/>
+    <use href="#spark" x="42" y="318"/><use href="#spark" x="56" y="347"/>
+    <path d="M562 44a25 25 0 1 0 24 29 22 22 0 0 1-24-29" fill="#e6a34b"/>
+    <path d="M30 132q-39-19-21-31 10-4 16 9 12-22 22-9 6 10-17 31z" fill="none" stroke="#c35c60" stroke-width="4" stroke-linecap="round"/>
+  </svg>}
+  {(family ? ['Dad'] : ['Mom','Dad']).map(owner => (
+    <div class:list={['phone', owner === 'Dad' ? 'front' : 'rear']}>
+      <div class="glass">
+        {!family && <div class="status"><b data-time>8:14</b><i></i><span>▴ ▰</span></div>}
+        <div class="profile">
+          <img src="/images/editorial/night-smile-224.webp" alt="" width="32" height="32" />
+          <strong>Ella</strong><small>{owner === 'Dad' ? '1 oz / tap ⌄' : 'Quick Actions'}</small>
+        </div>
+        {cards.slice(0, family ? 2 : 5).map(([key, label, value, ...icons]) => (
+          <div class={key}>
+            <div class="row">
+              <div class="values"><span class="action">{key === 'formula' ? <span data-stamp>Previous bottle</span> : label} ›</span>
+                <b data-value={key}>{value}</b>
+                {key === 'nursing' && <small>{owner === 'Mom' ? 'Ended on the right' : 'Totals only'}</small>}
+              </div>
+              <div class="icons">
+                {icons.map(icon => <i><img src={'/images/handoff/'+icon+'.svg'} alt="" width="32" height="32"/></i>)}
+              </div>
+            </div>
+            {key === 'formula' && owner === 'Dad' &&
+              <div class="history">
+                <b>Recent bottle logs</b>
+                <span>8:14 AM · Dad <strong>3 oz</strong></span>
+                <span>5:54 AM · Mom <strong>4 oz</strong></span>
+              </div>}
+          </div>
+        ))}
+        {!family && <div class="tabs"><span>Quick Actions</span> Journal</div>}
+        {owner === 'Mom' && <div class="lock">
+          <img src="/images/editorial/voice-whisper-600.webp" alt="" width="600" height="600"/>
+          <div class="clock">8:24</div>
+          <div class="tile">Ella’s nap timer<b data-live>Awake · 58m</b><span data-start>Since 7:26 AM</span></div>
+          <div class="tile feed">Last logged bottle<b>10m ago</b>Formula at 8:14 AM</div>
+        </div>}
+      </div>
+      {!family && <strong class="owner">{owner === 'Dad' ? 'Dad’s phone' : 'Mom’s phone'}</strong>}
+    </div>
+  ))}
+  {family && <>
+    <svg class="trail" viewBox="0 0 100 60" fill="none" stroke="#ffe09f" stroke-width="3" stroke-linecap="round">
+      <path d="M4 33Q48-12 56 21T37 33Q38 10 89 40" stroke-dasharray="3 7"/>
+      <path d="M85 26l8 17-18 1"/>
+    </svg>
+    <div class="receipt">
+      <div class="recipient"><img src="/images/family-demo/mom.svg" alt="" width="24" height="24"/>Mom’s phone</div>
+      <div class="result"><i></i><div><b data-result>Previous bottle</b><span data-detail>4 oz · 5:54 AM</span></div></div>
+    </div>
+  </>}
+</div>
+
+<style>
+  .stage { position:absolute; inset:0; color:#35233f; font-variant-numeric:tabular-nums; line-height:1.22; }
+  .sky { width:100%; position:absolute; left:0; top:4% }
+  .phone { --tone:#176e71; --paper:#fff9ee; position:absolute; width:40%; padding:1.2cqw; border-radius:6.8cqw;
+    background:linear-gradient(135deg,#545055,#15141b 30%,#28252d); box-shadow:0 0 0 .24cqw #997569, inset 0 0 0 .3cqw #edcbaf,0 2.5cqw 4.5cqw #22122b3b;
+    font-size:2.12cqw; }
+  .front { left:10%; top:5%; z-index:2; transform:rotate(-4deg); }
+  .rear { right:9%; top:10%; transform:rotate(5deg); --tone:#315f78; }
+  .glass { height:74.8cqw; background:var(--paper); padding:1cqw 1.5cqw; border-radius:5.7cqw; overflow:hidden; position:relative; }
+  .owner { position:absolute; bottom:100%; padding-bottom:1.35cqw; left:0; right:0; text-align:center;
+    font:700 max(.84rem,2.55cqw)/1.1 var(--font-display); }
+  .status { display:flex; align-items:center; justify-content:space-between; padding:0 2cqw; height:3.5cqw; font-size:1.8cqw; color:#222 }
+  .status i { width:10cqw; height:2.6cqw; position:absolute; left:50%; transform:translateX(-50%); background:#19171e; border-radius:3cqw }
+  .profile, .row, .icons, .tabs, .recipient, .result { display:flex; align-items:center; gap:1.1cqw }
+  .profile { height:6.7cqw; padding:0 1cqw; font-size:1.25em }
+  .profile img { width:4.5cqw; border-radius:50% }
+  .profile small { margin-left:auto; color:var(--tone); font-size:.73em; font-weight:600 }
+  .row { background:var(--tone); color:white; padding:0 1.45cqw; height:10.25cqw; border-radius:1.95cqw; margin-bottom:1cqw; justify-content:space-between; position:relative }
+  .values { display:grid; gap:.45cqw; white-space:nowrap; letter-spacing:-.02em }
+  .values b { font-size:1.18em; letter-spacing:-.04em }
+  .values small { font-size:.86em }
+  .icons i, .result i { display:grid; place-items:center; border-radius:100%; width:5.6cqw; aspect-ratio:1; background:white; position:relative }
+  .icons img { width:70%; filter:brightness(0) saturate(100%) invert(32%) sepia(17%) saturate(1570%) hue-rotate(144deg) }
+  .result i::before { content:""; background:var(--tone); width:70%; height:70%; mask:var(--image) center / contain no-repeat }
+  .tabs { justify-content:space-evenly; border-top:1px solid #45213321; font-size:.9em; padding-top:.9cqw }
+  .tabs span { color:var(--tone); font-weight:700 }
+  .tabs::after { content:""; position:absolute; width:12cqw; height:.5cqw; background:#1d1820; bottom:.75cqw; border-radius:2cqw }
+  .history { display:grid; gap:1cqw; background:white; padding:0 1.5cqw; margin-top:0; max-height:0; overflow:hidden; border-radius:0 0 2cqw 2cqw;
+    transition:max-height .5s, padding .5s, margin .5s }
+  .history span { border-top:1px solid #dad5ce; padding-top:.65cqw }
+  .history strong { float:right }
+  :global([data-open]) .history { max-height:21cqw; margin-top:-1cqw; padding-block:1.25cqw; margin-bottom:1cqw; }
+  :global([data-open]) .front .formula .row { border-bottom-left-radius:0; border-bottom-right-radius:0 }
+  .lock { position:absolute; inset:0; padding:2cqw 2.2cqw 4cqw; background:#35233f; color:white; display:flex; flex-direction:column; gap:1.3cqw; isolation:isolate;
+    opacity:0; transform:translateY(-7%); transition:opacity .5s, transform .55s }
+  .lock img { position:absolute; inset:0; width:100%; height:78%; object-fit:cover; object-position:55%; z-index:-1;
+    mask-image:linear-gradient(#0006,#000 30%,#000 74%,transparent) }
+  .clock { text-align:center; font:600 8.2cqw/1.2 var(--font-display); letter-spacing:-.06em; margin-bottom:auto }
+  .tile { background:#5b4192ed; border-radius:2.25cqw; padding:1.3cqw 2cqw; box-shadow:0 .2cqw 1cqw #261d2566 }
+  .tile b { display:block; font-size:1.55em; letter-spacing:-.025em }
+  .feed { background:#156157 }
+  :global([data-scene="1"]) .lock { opacity:1; transform:none }
+  .family .front { width:47%; top:auto; bottom:2%; left:4%; font-size:2.6cqw; transform:rotate(-4deg); box-shadow:0 1.5cqw 4cqw #23162a40,inset 0 0 0 .32cqw #f3cba9 }
+  .family .glass { height:23cqw; padding:1.25cqw 1.6cqw; }
+  .family .profile { height:7.2cqw; padding:0 1.3cqw 1cqw }
+  .family .profile img { width:5.2cqw }
+  .family .row { height:13.3cqw; padding:0 1.8cqw; border-radius:2.2cqw 2.2cqw 4.3cqw 4.3cqw }
+  .family .icons i { width:7.8cqw }
+  .family .sleep { display:none }
+  :global([data-scene="1"]) .family .sleep { display:block }
+  :global([data-scene="1"]) .family .formula { display:none }
+  :global([data-open]) .family .profile { display:none }
+  :global([data-open]) .family .row { display:none }
+  :global([data-open]) .family .history { margin:0; padding:2.55cqw 2.1cqw; border-radius:4cqw; font-size:1em; }
+  .trail { position:absolute; top:60%; left:48%; width:14% }
+  .receipt { position:absolute; bottom:7%; right:3%; width:41.5%; border-radius:3.75cqw; background:#fffaf2; box-shadow:0 1.5cqw 5cqw #23162a42; padding:1.6cqw 2.25cqw; }
+  .recipient { font-size:2.55cqw; font-weight:600; color:#574356; margin-bottom:1.1cqw }
+  .recipient img { width:4.5cqw }
+  .result { gap:1.5cqw }
+  :global([data-previous]) .result b { font-size:3.18cqw }
+  .result i { --image:url(/images/handoff/bottle.svg); --tone:white; width:7.8cqw; background:var(--color-formula) }
+  .result b, .result span { display:block; font-size:3.22cqw; white-space:nowrap; letter-spacing:-.03em; }
+  .result span { font-size:2.6cqw; margin-top:.35cqw }
+  :global([data-scene="1"]) .result i { --image:url(/images/handoff/sleep.svg); background:var(--color-sleep) }
+  :global([data-asleep]) .sleep .icons img { display:none }
+  :global([data-asleep]) .sleep .icons i::before { content:""; background:var(--tone); border-radius:15%; width:35%; height:35% }
+  :global([data-open]) .front .bath { display:none }
+  :global([data-open]) .front .diaper { display:none }
+  :global([data-open]) .front .tabs { margin-top:5cqw }
+  :global([data-open]) .family .history { align-content:center; height:100% }
+  :global([data-match]) .stage:not(.family) .formula .row {
+    box-shadow:0 0 0 .44cqw #ffcf74;
+    background:#165e57;
+  }
+  :global([data-match]) .stage:not(.family) .formula .row b { color:#fff2be }
+  .action { position:relative }
+  .action::before { content:""; width:5cqw; height:5cqw; background:#ffda96b0; border-radius:100%; position:absolute; right:0; top:-1cqw; opacity:0 }
+  :global([data-touch]) .front .formula .action::before { opacity:1; box-shadow:0 0 0 1cqw #ffda9650 }
+  .values { text-align:left }
+  .diaper .values { font-size:.93em }
+  :global([data-scene="1"]) .family .profile small { font-size:0 }
+  :global([data-scene="1"]) .family .profile small::after { content:"Dad’s phone"; font-size:2.35cqw }
+  .front :global(.pulse)::after { content:""; position:absolute; inset:-.5cqw; border-radius:100%; background:#ffda8d8a; box-shadow:0 0 0 .4cqw #ffda8d; animation:tap .55s ease-out forwards }
+  @keyframes tap { from {transform:scale(.5)} to {transform:scale(1.65); opacity:0} }
+  @media (prefers-reduced-motion:reduce) {
+    .lock,.history { transition:none }
+    .front :global(.pulse)::after { animation:none; display:none }
+  }
+  @media (max-width:34rem) {
+    .stage:not(.family) .glass { padding-inline:1cqw }
+    .stage:not(.family) .values { font-size:2.46cqw }
+    .stage:not(.family) .profile small { font-size:2.12cqw }
+    .stage:not(.family) .nursing .icons { gap:.6cqw }
+    .stage:not(.family) .nursing .values { font-size:2.26cqw }
+    .stage:not(.family) .row { gap:.35cqw; padding-inline:1.1cqw }
+    .stage:not(.family) .diaper .values { font-size:2.12cqw }
+    .stage:not(.family) .history { font-size:2.44cqw }
+    .stage:not(.family) .tile { font-size:2.43cqw }
+    .family .values { font-size:2.97cqw }
+    .family .recipient, .result span { font-size:3cqw }
+    .family .result b { font-size:3.7cqw }
+  }
+</style>

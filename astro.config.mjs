@@ -61,6 +61,18 @@ export default defineConfig({
     }),
     mdx(),
     feedEditor,
+    {
+      name: 'local-hero-previews',
+      hooks: {
+        'astro:config:setup': ({ command, injectRoute }) => {
+          if (command !== 'dev') return;
+          for (const path of ['', 'family/', 'phones/', 'single/']) {
+            const file = path ? 'Preview' : 'Compare';
+            injectRoute({ pattern: '/hero-lab/' + path, entrypoint: fileURLToPath(new URL('./src/dev/hero/' + file + '.astro', import.meta.url)) });
+          }
+        },
+      },
+    },
     releaseAssets,
   ],
   output: 'static',

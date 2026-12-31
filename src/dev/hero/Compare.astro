@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const variants = [['family', 'Family photo'], ['phones', 'Two phones'], ['single', 'Single phone']];
+---
+<BaseLayout title="Compare homepage previews | Nubo" description="Local side-by-side homepage previews." stickyCtaVariant="none">
+  <main>
+    <header>
+      <h1><img src="/images/nubo-horizontal.svg" width="98" height="24" alt="Nubo" /> Hero previews</h1>
+      <div role="group" aria-label="Preview size">
+        <button data-mode="desktop" aria-pressed="true">Desktop</button>
+        <button data-mode="mobile" aria-pressed="false">Mobile</button>
+      </div>
+      <select aria-label="Choose previews">
+        <option value="ABC">All three</option>
+        <option value="AB">A + B</option>
+        <option value="AC">A + C</option>
+        <option value="BC">B + C</option>
+      </select>
+      <div class="actions">
+        <button id="toggle">Pause all</button>
+        <button id="restart">Replay</button>
+      </div>
+    </header>
+    <section aria-label="Synchronized homepage previews">
+      {variants.map(([path,name],i) =>
+        <article data-letter={'ABC'[i]}>
+          <a href={'/hero-lab/'+path+'/'} target="_blank" rel="noopener noreferrer">
+            <b>{'ABC'[i]}</b> {name} <span>Open ↗</span>
+          </a>
+          <div class="viewport">
+            <iframe title={name} src={'/hero-lab/'+path+'/?paired'}></iframe>
+          </div>
+        </article>)}
+    </section>
+  </main>
+</BaseLayout>
+
+<script>
+  import { runClock } from '../../components/home/clock';
+  import { story } from '../../components/home/story';
+  const main = document.querySelector('main')!;
+  const modes = document.querySelectorAll<HTMLButtonElement>('[data-mode]');
+  const frames = document.querySelectorAll<HTMLIFrameElement>('iframe');
+  const toggle = document.querySelector<HTMLButtonElement>('#toggle')!;
+  const selection = document.querySelector('select')!;
+  const requested = new URLSearchParams(location.search).get('show');
+  if (requested && ['AB','AC','BC'].includes(requested)) selection.value = requested;
+  let mobile = location.hash === '#mobile' || (!location.hash && matchMedia('(max-width: 850px)').matches);
+
+  function size() {
+    const count = selection.value.length;
+    main.style.setProperty('--count',String(count));
+    main.classList.toggle('triple',count === 3);
+    for (const card of document.querySelectorAll<HTMLElement>('article')) {
+      card.hidden = !selection.value.includes(card.dataset.letter!);
+    }
+    const width = mobile ? 390 : 1280;
+    const height = mobile ? 844 : 820;
+    main.classList.toggle('mobile',mobile);
+    modes.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.mode === (mobile ? 'mobile' : 'desktop'))));
+    for (const frame of frames) {
+      const box = frame.parentElement!;
+      const scale = box.clientWidth / width;
+      box.style.height = height * scale + 'px';
+      frame.width = String(width);
+      frame.height = String(height);
+      frame.style.transform = 'scale(' + scale + ')';
+    }
+  }
+  selection.onchange = () => {
+    const url = new URL(location.href);
+    url.searchParams.set('show',selection.value);
+    history.replaceState(null,'',url);
+    size();
+  };
+  modes.forEach(btn => btn.onclick = () => { mobile = btn.dataset.mode === 'mobile'; history.replaceState(null, '', '#' + btn.dataset.mode); size(); });
+  window.addEventListener('resize',size);
+  size();
+
+  const send = runClock((time,running) => {
+    const label = running ? 'Pause all' : 'Play all';
+    if (toggle.textContent !== label) toggle.textContent = label;
+    for (const frame of frames) {
+      frame.contentWindow?.dispatchEvent(new CustomEvent('hero-frame',{detail:{time,running}}));
+    }
+  }, undefined, story[0].still);
+  toggle.onclick = () => send('toggle');
+  document.querySelector<HTMLButtonElement>('#restart')!.onclick = () => send('restart');
+</script>
+
+<style>
+  :global(astro-dev-toolbar) { display:none }
+  main { min-height:100vh; background:#edeae5; color:#35233f; font-family:var(--font-display) }
+  header, h1, header div, a { display:flex; align-items:center; gap:.5rem }
+  header { flex-wrap:wrap; justify-content:space-between; padding:.8rem 2.25vw; background:white; border-bottom:1px solid #35233f21 }
+  h1 { font-size:1.12rem; gap:1rem }
+  h1 img { width:5.75rem }
+  h1::after { content:''; height:22px; width:1px; background:#ded8d0; order:-1 }
+  h1 img { order:-2 }
+  header div { background:#f3f1ef; border-radius:2rem; gap:.2rem; padding:.2rem }
+  button { background:transparent; border-radius:2rem; color:inherit; font-weight:700; font-size:.94rem; min-height:40px; padding:0 1.15rem; border:none }
+  button:hover { background:#e3ded8 }
+  [aria-pressed=true], [aria-pressed=true]:hover { background:#35233f; color:white }
+  #toggle { color:white; background:var(--color-brand); min-width:7.5rem }
+  .actions { background:none }
+  section { display:grid; margin:auto; gap:1.5vw; grid-template-columns:repeat(var(--count,3),minmax(0,1fr)); padding:1.25rem 2.25vw 2rem; max-width:2600px }
+  .mobile section { max-width:calc(clamp(600px, 92.42vh - 145px, 780px) + 6vw); }
+  .mobile.triple section { max-width:calc(clamp(900px, 138.63vh - 218px, 1170px) + 7.5vw); }
+  select { background:#f3f1ef; border:0; border-radius:2rem; color:inherit; padding:.65rem 1rem; font-size:.94rem; font-weight:700; cursor:pointer }
+  @media (max-width:960px) { .triple a { font-size:.91rem; gap:.3rem } .triple a span { font-size:.79rem } }
+  @media (max-width:740px) { .triple section { grid-template-columns:100% } .mobile.triple section { max-width:422px } }
+  a { font-size:1.05rem; font-weight:700; padding:0 .25rem .8rem }
+  a span { margin-left:auto; color:var(--color-brand); font-size:.9rem }
+  a:hover span { text-decoration:underline }
+  b { border-radius:50%; background:#35233f; font:700 .85rem/28px var(--font-display); color:white; width:28px; text-align:center }
+  .viewport { border-radius:1rem; overflow:hidden; box-shadow:0 3px 22px #2e253612,0 0 0 1px #392d3917; background:var(--color-canvas) }
+  iframe { border:none; transform-origin:0 0; display:block }
+  @media(max-width:925px) {
+    header { justify-content:center }
+    h1 { width:100%; justify-content:center }
+    button { padding:0 .7rem; font-size:.85rem }
+    #toggle { min-width:5.8rem }
+  }
+  @media(max-width:680px) {
+    section { grid-template-columns:100%; gap:1.5rem; padding:1rem }
+    .mobile section { max-width:422px }
+  }
+</style>
