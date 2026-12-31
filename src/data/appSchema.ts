@@ -1,5 +1,5 @@
 import { appStoreURL, links, playStoreURL, productNames } from './destinations';
-import { positioning } from './positioning';
+import { positioning, productSummary } from './positioning';
 import { featureList } from './featureDiscovery';
 
 const site = 'https://www.nubotracker.com';
@@ -9,7 +9,8 @@ export const appIdentity = {
   '@type': 'MobileApplication',
   '@id': site + '/app/#app',
   name: productNames.app,
-  description: positioning,
+  description: productSummary,
+  abstract: positioning,
 };
 
 export const appSchema = {

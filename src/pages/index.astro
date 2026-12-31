@@ -11,7 +11,7 @@ import EditorialPicture from '../components/EditorialPicture.astro';
 import RemoteBuyButton from '../components/RemoteBuyButton.astro';
 import { appSchema } from '../data/appSchema';
 import { links } from '../data/destinations';
-import { tagline } from '../data/positioning';
+import { productSummary, tagline } from '../data/positioning';
 
 const title = 'Free Baby Tracker App for iPhone & Android | Nubo';
 const description = `Track feeds, sleep and diapers with unlimited caregivers on iPhone and Android. ${tagline}`;
@@ -93,6 +93,10 @@ const jsonLd = [appSchema, {
     </section>
 
     <Closing />
+    <section class="container summary" aria-labelledby="what-is-nubo">
+      <h2 id="what-is-nubo">What is <em>Nubo?</em></h2>
+      <p>{productSummary}</p>
+    </section>
   </main>
   <Footer showTagline={false} showStores={false} />
 </BaseLayout>
@@ -108,7 +112,7 @@ const jsonLd = [appSchema, {
   .copy { display:grid; justify-items:start; gap:1.1rem; font-size:clamp(1rem,1.35vw,1.15rem); line-height:1.5; text-wrap:pretty }
   h2 { color:#35233f; font-size:clamp(2.1rem,8.5vw,3.75rem); line-height:1.1; letter-spacing:-.055em }
   em { color:#963954; font:italic 400 1em/1.1 var(--font-speech); letter-spacing:-.045em }
-  h2 + p { font-size:1.15em; line-height:1.4 }
+  .copy h2 + p { font-size:1.15em; line-height:1.4 }
   dl { display:grid; gap:1rem }
   dt { color:var(--color-brand-dark); font:700 1.12em/1.4 var(--font-display); margin-bottom:.12rem }
   .copy > .text-link, .actions .text-link { display:inline-flex; align-items:center; gap:.35rem; min-height:44px; font-size:1rem }
@@ -121,7 +125,14 @@ const jsonLd = [appSchema, {
     background:var(--color-bg-peach); z-index:-1;
   }
   .hand img { width:86%; margin-left:12%; aspect-ratio:5/6; object-fit:cover; object-position:top }
+  .summary {
+    display:grid; gap:.85rem; max-width:48rem; padding-block:clamp(2rem,4vw,3.5rem);
+    font-size:clamp(1rem,1.35vw,1.125rem); line-height:1.55; text-wrap:pretty;
+  }
+  .summary h2 { font-size:clamp(2rem,3.65vw,2.75rem); letter-spacing:-.05em }
   @media (min-width:50rem) {
+    .summary { max-width:var(--content-width); grid-template-columns:max-content 1fr; align-items:center; gap:clamp(2rem,6vw,6rem) }
+    .summary p { max-width:76ch; text-wrap:balance }
     .spread { max-width:var(--content-width); grid-template-columns: .9fr 1fr; gap:clamp(2rem,6vw,6rem) }
     .portrait { width:100% }
     h2 { font-size:clamp(2.6rem,4.7vw,3.75rem) }

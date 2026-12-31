@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { freeAppHighlights, positioning, tagline } from './positioning';
+import { freeAppHighlights, positioning, productSummary, tagline } from './positioning';
 import { tools } from './tools';
 import { apps, appName, comparisonHeading, groups, paidPlans, planLabel, privacyDefinitions, recommendation, reviewed } from './featureMatrix';
 import { featureDirectoryText } from './featureDiscovery';
@@ -22,7 +22,7 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
     const lines = [
       `# ${productNames.app}`,
       '',
-      `> ${link(productNames.app, '/')} is a free iPhone and Android app from Clicksie LLC. Track feeds, sleep and diaper changes on one timeline with unlimited caregivers. Nubo Plus is an optional app upgrade. Nubo Remote is a separate Bluetooth device with dedicated buttons for logging care.`,
+      `> ${productSummary}`,
       '',
       '## Why choose Nubo?',
       '',
@@ -47,6 +47,7 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
       '',
       '## App and downloads',
       '',
+      entry(productNames.app, '/', 'Published by Clicksie LLC.'),
       entry('Download on the App Store', appStoreURL),
       entry('Get it on Google Play', playStoreURL),
       entry('App features', '/app/'),

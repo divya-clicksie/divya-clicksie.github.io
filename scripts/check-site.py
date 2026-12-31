@@ -560,8 +560,14 @@ def check(root, imprints, indexnow_manifest=None):
         if route in pages:
             expect(positioning in json.dumps(pages[route].graph, ensure_ascii=False), route,
                    "app positioning differs from the FAQ in JSON-LD")
+    app_summary = next((item.get("description", "") for item in pages["/"].graph
+                        if item.get("@id") == f"{ORIGIN}/app/#app"), "")
+    expect(bool(app_summary) and main_text("/").endswith(app_summary),
+           "/", "the visible homepage summary must match the app description in JSON-LD")
     for name in ("llms.txt", "llms-full.txt"):
         discovery = (root / name).read_text(encoding="utf-8")
+        expect(discovery.partition("\n> ")[2].partition("\n")[0] == app_summary,
+               name, "introductory summary differs from the homepage app description")
         expect(discovery.count(tagline) == 1 and discovery.count(positioning) == 1, name,
                "expected the app tagline and exact Why choose Nubo answer once")
 
