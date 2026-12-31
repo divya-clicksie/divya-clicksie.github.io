@@ -30,16 +30,6 @@ function setCaption(element: HTMLElement, text: string) {
   element.toggleAttribute('data-quote', text.startsWith('“'));
 }
 
-// Repeat the transcript at page size so the recorded text stays legible
-// even when the entire handset has to fit on a short screen.
-function voiceCaption(ms: number) {
-  if (ms < voiceCues[1]) return '7:35 AM · Mom taps the mic';
-  if (ms < voiceCues[4]) return voiceFrames[2][1];
-  if (ms < voiceCues[8]) return voiceFrames[6][1];
-  if (ms < reviewAt) return voiceFrames[10][1];
-  return '7:35 AM · Mom checks the times and taps Save';
-}
-
 export function singlePhone(phone: HTMLElement) {
   // Browsers can ignore loading="lazy" when scripting is disabled. Keep the
   // phone screens inert until the player runs, leaving the collage visible.
@@ -55,7 +45,7 @@ export function singlePhone(phone: HTMLElement) {
   const stage = phone.parentElement!;
   const moments = stage.querySelectorAll<HTMLElement>('.moment');
   const panels = stage.querySelectorAll<HTMLElement>('.shift span');
-  const activities = phone.querySelectorAll<HTMLImageElement>('.activity');
+  const activities = phone.querySelectorAll<HTMLElement>('.activity');
   let active: HTMLImageElement | undefined;
   let previous = '';
   let preparedNext = false;
@@ -67,8 +57,8 @@ export function singlePhone(phone: HTMLElement) {
     const photo = stage.querySelector<HTMLElement>('.moment.' + id);
     if (photo) photo.hidden = false;
     if (id === 'dad') captures.get('dad0')!.loading = 'eager';
-    if (id === 'mom' || id === 'forecast') {
-      activities.forEach(image => image.loading = 'eager');
+    if (id === 'forecast') {
+      phone.querySelectorAll<HTMLImageElement>('img.activity').forEach(image => image.loading = 'eager');
     }
   }
 
@@ -103,18 +93,11 @@ export function singlePhone(phone: HTMLElement) {
     touch.style.transform = 'translate(-50%,-50%) scale(' + (1.04+progress*.86) + ')';
   }
 
-  return (scene:number, elapsed:number, running:boolean, caption:HTMLElement) => {
+  return (scene:number, elapsed:number, running:boolean) => {
     const {id, photo, rate = 1, duration} = story[scene];
-    // Captions, tap indicators and fallback images use the recording's clock.
+    // The transcript, tap indicators and fallback images use the recording's clock.
     const ms = elapsed * rate;
     const motion = running && !reduced.matches;
-    const label = id === 'dad'
-      ? ms < 3150 ? '4:00 AM · One tap per oz in Midnight Ember'
-      : ms < 4800 ? '4:00 AM · Dad logs a wet diaper'
-      : '4:00 AM · Dad starts the sleep timer'
-      : id === 'voice' ? voiceCaption(ms)
-      : story[scene].label;
-    setCaption(caption, label);
     speech.toggleAttribute('hidden', id !== 'voice' || ms < 1650 || ms >= reviewAt);
     const locked = id === 'mom' || id === 'forecast';
     if (id !== previous) {
@@ -129,7 +112,7 @@ export function singlePhone(phone: HTMLElement) {
       if (photo === undefined) {
         phone.toggleAttribute('data-locked',locked);
         phone.toggleAttribute('data-forecast',id === 'forecast');
-        get('time').textContent = id === 'mom' ? '6:40' : '8:45';
+        get('time').textContent = id === 'mom' ? '6:45' : '8:45';
       }
       if (id !== 'voice') recording(voiceFilm,0,false);
       if (id !== 'dad') recording(dadFilm,0,false);

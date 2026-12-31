@@ -20,7 +20,7 @@ const mobileLinks = [...navLinks, ['FAQ', '/faq/'], ['Contact', '/contact/']];
 ---
 
 <a class="skip-link" href="#main-content">Skip to content</a>
-<header class="site-header" id="site-header" data-placement="header">
+<header class:list={['site-header', { home: pathname === '/' }]} id="site-header" data-placement="header">
   <div class="container header-inner">
     <a href="/" class="logo" aria-label="Nubo Baby Tracker home">
       <SiteLogo brandOnMobile />
@@ -32,7 +32,15 @@ const mobileLinks = [...navLinks, ['FAQ', '/faq/'], ['Contact', '/contact/']];
       ))}
     </nav>
 
-    <a class="header-cta" href={links.downloads} data-open-stores>Get Nubo</a>
+    <a class="header-cta" href={links.downloads} data-open-stores aria-label="Get Nubo">
+      {pathname === '/' && (
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+        </svg>
+      )}
+      <span>Get Nubo</span>
+    </a>
 
     <details class="mobile-menu">
       <summary>
@@ -77,9 +85,25 @@ const mobileLinks = [...navLinks, ['FAQ', '/faq/'], ['Contact', '/contact/']];
 <script>
   const header = document.getElementById('site-header');
   if (header) {
-    const measure = () => document.documentElement.style.setProperty('--header-height', `${header.offsetHeight}px`);
+    const demo = document.querySelector('[data-home-demo]');
+    let demoObserver: IntersectionObserver | undefined;
+    let measuredHeight = 0;
+    const measure = () => {
+      const height = header.offsetHeight;
+      if (height === measuredHeight) return;
+      measuredHeight = height;
+      document.documentElement.style.setProperty('--header-height', `${height}px`);
+      if (demo && 'IntersectionObserver' in window) {
+        // The sticky header covers the last part of the demo as it scrolls away.
+        demoObserver?.disconnect();
+        demoObserver = new IntersectionObserver(([entry]) => {
+          header.toggleAttribute('data-past-demo', !entry.isIntersecting && entry.boundingClientRect.bottom <= height);
+        }, { root: document, rootMargin: `-${height}px 0px 0px` });
+        demoObserver.observe(demo);
+      }
+    };
     measure();
-    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(header);
+    if ('ResizeObserver' in window) new ResizeObserver(() => requestAnimationFrame(measure)).observe(header);
     else window.addEventListener('resize', measure);
   }
 
@@ -196,6 +220,25 @@ const mobileLinks = [...navLinks, ['FAQ', '/faq/'], ['Contact', '/contact/']];
   }
 
   .header-cta:hover { background: var(--color-brand-dark); }
+  .header-cta svg { display: none; }
+  @media (max-width: 59.99rem) {
+    .site-header.home { --masthead-height: 3.375rem; }
+    .home .mobile-menu summary svg { width: 23px; height: 23px; }
+  }
+  @media screen and (max-width: 59.99rem) and (scripting: enabled) {
+    .home:not([data-past-demo]) .header-inner { column-gap: 0; }
+    .home:not([data-past-demo]) .header-cta {
+      min-width: 44px;
+      padding: 0;
+      color: var(--color-brand);
+      background: transparent;
+    }
+    .home:not([data-past-demo]) .header-cta svg { display: block; }
+    .home:not([data-past-demo]) .header-cta span { display: none; }
+  }
+  @media (max-width: 59.99rem) and (prefers-reduced-motion: no-preference) {
+    .home .header-cta { transition: background-color .16s ease, color .16s ease; }
+  }
   @media screen and (width < 60rem), screen and (min-height: 35rem) {
     .site-header { position: sticky; top: 0; }
   }

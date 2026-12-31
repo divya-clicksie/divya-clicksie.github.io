@@ -9,8 +9,8 @@ const scenes = single ? story.map(({label,line}) => [label,line]) : [
 ---
 <div class:list={["playback",{story:single}]} role="group" aria-label="Preview playback">
   <div class="caption">
-    {scenes.map(([name, title, detail], i) =>
-      <div data-caption={i} hidden={i !== 0}>{single ? <small>{name}</small> : <><strong>{title}</strong><span>{detail}</span></>}</div>)}
+    {scenes.map(([, title, detail], i) =>
+      <div data-caption={i} hidden={i !== 0}>{single ? <small>{story[i].caption}</small> : <><strong>{title}</strong><span>{detail}</span></>}</div>)}
   </div>
   <div class="controls">
     <button class="toggle" type="button" aria-label="Pause preview">
@@ -55,12 +55,9 @@ const scenes = single ? story.map(({label,line}) => [label,line]) : [
   .story { display:contents }
   .story .caption {
     align-items:center; max-width:29rem; margin:0 auto; text-wrap:balance;
-    /* Reserve both lines so the phone stays still as the transcript changes. */
-    font:italic clamp(1.05rem,1.45vw,1.25rem)/1.15 var(--font-speech);
-    min-height:2lh;
+    min-height:2.42rem;
   }
   .story small { font:700 clamp(.84rem,1.1vw,.96rem)/1.35 var(--font-display); color:#963954; letter-spacing:.018em }
-  .story small[data-quote] { font:inherit; letter-spacing:-.02em; text-wrap:pretty }
   .story .controls { margin:auto; width:min(100%,24rem); gap:.22rem }
   .story .scene::before,.story .scene::after { bottom:calc(50% - 2px); height:4px }
   .story .scene[data-done]::after { transform:none; background:#963954 }
@@ -69,7 +66,7 @@ const scenes = single ? story.map(({label,line}) => [label,line]) : [
   .story .toggle,.story .replay { width:38px; min-height:38px }
   .story .toggle { margin-right:.4rem }
   .story .replay { margin-left:.15rem }
-  @media(max-width:59.99rem) { .story .caption { grid-row:1 } }
+  @media(max-width:59.99rem) { .story .caption { display:none } }
   @media(min-width:60rem) { .story .controls { margin-top:.5rem } }
-  @media(max-width:360px) { .story .controls { gap:2px } .story small { font-size:.8rem; letter-spacing:0 } }
+  @media(max-width:360px) { .story .controls { gap:2px } }
 </style>

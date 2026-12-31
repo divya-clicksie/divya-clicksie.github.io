@@ -44,8 +44,8 @@ const screens = [
           </svg>
         </div>
         <div class="date">Tuesday, December 29</div>
-        <time>6:40</time>
-        <!-- The white labels and colored backgrounds share one image per activity. -->
+        <time>6:45</time>
+        <!-- The forecast cards have their labels baked into the images. -->
         <svg width="0" height="0" style="position:absolute">
           <filter id={filterId} color-interpolation-filters="linearRGB">
             <feColorMatrix type="luminanceToAlpha" />
@@ -62,12 +62,17 @@ const screens = [
           </filter>
         </svg>
         <div class="activities">
+          <div class="activity timer">Ella’s sleep timer<b>2h 45m</b><small>Since 4:00 AM</small></div>
+          <div class="activity bottle">Ella’s last feed<b>2h 45m ago</b><small>Formula at 4:00 AM</small></div>
+          <div class="activity diaper">Ella’s last diaper<b>2h 45m ago</b><small>Pee at 4:00 AM</small></div>
           <template>
-            {[5,0,1,4,2,3].map(n=><img class={'activity a'+n} src={asset('activity'+n)} loading="lazy" alt=""/>)}
+            {[4,2,3].map(n=><img class="activity" src={asset('activity'+n)} loading="lazy" alt=""/>)}
           </template>
         </div>
         <div class="shortcuts">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h12v3H6zm0 4h12l-3 5v9q0 2-3 2t-3-2v-9zm6 7a1.5 1.5 0 1 0 .01 3A1.5 1.5 0 0 0 12 13Z" fill-rule="evenodd"/></svg>
+          <em class="handoff">Mom sees what Dad logged.</em>
+          <em class="home">Nap time is soon.<br />Time to head home.</em>
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h3l2-3h6l2 3h3q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 2-2zm8 2a5 5 0 1 0 .01 10A5 5 0 0 0 12 8z" fill-rule="evenodd"/><circle cx="12" cy="13" r="3.5"/></svg>
         </div>
       </div>
@@ -81,8 +86,7 @@ const screens = [
 <style>
   .stage {
     position:relative; aspect-ratio:402/874; container-type:inline-size;
-    /* Leave space for the header, headline, caption and playback controls. */
-    width:clamp(9rem,min(80cqw,(88svh - 11.6rem) * .46),20.5rem);
+    width:clamp(9rem,min(94cqw,var(--demo-height,calc(88svh - 11.6rem)) * 402 / 874),20.5rem);
   }
   .handset {
     position:absolute; inset:0; opacity:0;
@@ -123,8 +127,8 @@ const screens = [
     font-size:4.1cqw; font-weight:600; color:#898681;
   }
   .transcript[data-quote]:not([hidden]) {
-    display:grid; place-items:center; height:14cqw; top:55cqw; padding-inline:1cqw;
-    color:#211921; font:italic 4.6cqw/1.15 var(--font-speech); letter-spacing:-.02em; text-wrap:pretty;
+    display:grid; place-items:center; height:16cqw; top:54cqw; padding-inline:1cqw;
+    color:#211921; font:italic 5.4cqw/1.1 var(--font-speech); letter-spacing:-.02em; text-wrap:balance;
     mask-image:linear-gradient(transparent,#000 10% 90%,transparent);
   }
   .locked {
@@ -136,8 +140,24 @@ const screens = [
   .date { font-size:4.9cqw; font-weight:600; text-shadow:0 1px 4px #24160d45 }
   time { display:block; font-size:25cqw; font-weight:700; line-height:1; letter-spacing:-.045em; text-shadow:0 2px 10px #2a1c112a }
   .activities { position:absolute; inset:auto 3% 30cqw; display:grid; gap:2cqw }
-  .activity { display:block; width:100%; height:auto; filter:var(--glass) drop-shadow(0 1cqw 2cqw #19112d2b) }
-  .handset:not([data-forecast]) :is(.a2,.a3,.a4), .handset[data-forecast] :is(.a0,.a1,.a5) { display:none }
-  .shortcuts { position:absolute; inset:auto 11% 9cqw; display:flex; justify-content:space-between }
-  .shortcuts svg { width:13cqw; height:13cqw; padding:3.3cqw; background:#17120e70; border:1px solid #ffffff70; border-radius:50%; backdrop-filter:blur(8px) }
+  .activity { width:100%; filter:var(--glass) drop-shadow(0 1cqw 2cqw #19112d2b) }
+  div.activity {
+    display:grid; align-content:center; gap:1cqw; aspect-ratio:756/214; border-radius:6.6cqw;
+    font:500 4.2cqw/1.15 var(--font-body); color:#ffffffdc;
+  }
+  .timer { background:#8c73da }
+  .bottle { background:#32aa86 }
+  .diaper { background:#f4aa32 }
+  .activity b { font-size:7.2cqw; color:white; letter-spacing:-.015em }
+  .activity small { font-size:3.5cqw }
+  .handset:not([data-forecast]) :is(img.activity,.home), .handset[data-forecast] :is(div.activity,.handoff) { display:none }
+  .shortcuts { position:absolute; inset:auto 4% 0; height:30cqw; display:flex; align-items:center; justify-content:center }
+  .shortcuts em { font:italic 6.2cqw/1.2 var(--font-speech); color:#ffdda6; text-wrap:balance }
+  .shortcuts svg { display:none }
+  /* Desktop already shows the story below the phone. */
+  @media (min-width:60rem) {
+    .shortcuts { inset:auto 11% 9cqw; height:auto; justify-content:space-between }
+    .shortcuts em { display:none }
+    .shortcuts svg { display:block; width:13cqw; height:13cqw; padding:3.3cqw; background:#17120e70; border:1px solid #ffffff70; border-radius:50%; backdrop-filter:blur(8px) }
+  }
 </style>

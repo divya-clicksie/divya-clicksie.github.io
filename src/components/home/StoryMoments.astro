@@ -1,10 +1,12 @@
 ---
 import { story } from './story';
+import pickup from './assets/hero/morning-handoff.webp?url';
 interface Props { nightShift: string }
 const { nightShift } = Astro.props;
 ---
-{story.map(({photo,id,title,line}) => photo !== undefined && (
-  <figure class:list={['moment',id]} hidden={id !== 'shift'}>
+{story.map(({photo,id,title}) => photo !== undefined && (
+  <figure class:list={['moment',id]} hidden={id !== 'shift'}
+    style={id === 'pickup' ? {backgroundImage:`url("${pickup}")`} : undefined}>
     {id === 'shift' && <img src={nightShift} width="754" height="1639" alt="" loading="eager" fetchpriority="high" />}
     {id === 'shift' ?
       <figcaption class="night">
@@ -24,8 +26,16 @@ const { nightShift } = Astro.props;
         <span>3 oz of formula</span>
         <span>Wet diaper</span>
         <span>Back to sleep</span>
+      </figcaption> : id === 'pickup' ?
+      <figcaption>
+        <time datetime="06:45">6:45 <small>AM</small></time>
+        <span class="photo-caption">Mom glances</span>
       </figcaption> :
-      <figcaption><em>{title}</em><span>{line}</span></figcaption>}
+      <figcaption>
+        {id === 'outside' && <em class="walk">On a walk…</em>}
+        <em>{title}</em>
+        {id === 'play' && <em>It’s Playtime.</em>}
+      </figcaption>}
   </figure>
 ))}
 <style>
@@ -47,7 +57,7 @@ const { nightShift } = Astro.props;
     font:700 max(.5625rem,4.6cqw)/1 Arial,sans-serif; text-shadow:0 0 .45em #ff302875;
   }
   .night svg { height:max(.875rem,7.8cqw); width:auto; filter:drop-shadow(0 0 .22em #ff302875) }
-  .night span {
+  .night span, .photo-caption {
     margin:0; display:flex; align-items:end; padding:0 6.6cqw 4cqw; font:600 max(.75rem,6cqw)/1.2 var(--font-body);
     background:linear-gradient(transparent 62%,#160c04bd); text-shadow:0 1px 3px #0008;
   }
@@ -56,19 +66,30 @@ const { nightShift } = Astro.props;
     .night span { opacity:0 }
   }
   .night span:last-child { padding-bottom:6cqw; background:linear-gradient(transparent 62%,#000b) }
-  .play { --shade:#233129; display:grid; grid-template-rows:auto 1fr 2fr }
-  .play figcaption { grid-row:1; padding-block:7cqw 6cqw }
-  .play em { font-size:10.2cqw }
-  .play span { text-wrap:balance }
-  .play::before { content:""; background:var(--bottle) 60% 35% / cover }
-  .play::after { content:""; background:var(--play) center / cover }
-  .outside { --shade:#21351f; --photo:var(--bassinet) center / cover }
+  .photo-caption {
+    position:absolute; inset:auto 0 0; padding-block:18cqw 6cqw;
+    background:linear-gradient(transparent,#100b0780 45%,#100b07d9);
+  }
+  .pickup { background-size:cover; background-position:center }
+  .pickup figcaption { position:static; padding:5cqw }
+  .pickup time {
+    display:inline-block; padding:1.4cqw 3cqw; border-radius:3cqw; background:#291c14cf;
+    font:600 8cqw/1.1 var(--font-body); letter-spacing:-.04em; color:#fff5e9;
+  }
+  .pickup small { font-size:.6em; letter-spacing:0 }
+  .play { --shade:#233129; text-align:center }
+  .play figcaption { display:grid; height:100%; padding:0; grid-template-rows:auto 1fr 2fr auto }
+  .play em { padding:7cqw 7cqw 6cqw; font-size:10.2cqw }
+  .play figcaption::before { content:""; grid-row:2; background:var(--bottle) 60% 35% / cover }
+  .play figcaption::after { content:""; grid-row:3; background:var(--play) center / cover }
+  .outside { --shade:#21351f; --photo:var(--bassinet) center / cover; text-align:center }
+  .outside figcaption { padding-top:7cqw }
+  .outside .walk { font-size:7.2cqw; margin-bottom:2.5cqw }
   .nap { --shade:#443022; --photo:var(--nap) }
-  .moment:not(.shift,.play)::before {
+  .outside::before, .nap::before {
     content:""; position:absolute; inset:17% 0 0;
     background:linear-gradient(var(--shade),transparent 22%),var(--photo) no-repeat;
   }
   figcaption { position:relative; padding:9cqw 7cqw 0 }
   em { display:block; font:italic 11.4cqw/1.02 var(--font-speech); color:#ffdda6; letter-spacing:-.035em; text-wrap:balance }
-  span { display:block; font:500 max(.75rem,6.1cqw)/1.26 var(--font-body); margin-top:3cqw; text-wrap:pretty }
 </style>

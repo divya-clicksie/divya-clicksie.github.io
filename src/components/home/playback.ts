@@ -54,7 +54,7 @@ function render(time: number, running: boolean) {
     previous = scene;
   }
   controls.style.setProperty('--progress', String(ms / (renderPhone ? story[scene].duration : interval)));
-  if (renderPhone) return renderPhone(scene, ms, running, captions[scene].querySelector('small')!);
+  if (renderPhone) return renderPhone(scene, ms, running);
   const oz = scene ? 3 : [550,1200,1850].filter(t => ms >= t).length;
   const synced = scene !== 0 || ms >= 2450;
   const asleep = scene === 1 && ms >= 1600;
