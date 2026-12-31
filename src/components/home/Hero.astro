@@ -66,15 +66,17 @@ const family = variant === 'family';
   .show { min-width:0; }
   .art { position:relative; isolation:isolate; container-type:inline-size; aspect-ratio:1.1; width:100% }
   .family .art { aspect-ratio:1.18 }
-  @media (max-width:35.5rem) and (max-height:46rem) {
-    .single .copy p { line-height:1.32 }
-  }
   .single .show { overflow:clip; overflow-clip-margin:1rem; display:grid; grid-template-columns:100%; align-items:center }
   .single .art { aspect-ratio:auto; padding-block:1.1rem 1.4rem; display:grid; justify-items:center }
   @media (max-width:59.99rem) {
     /* Keep the story with the headline. The header still offers Get Nubo. */
     .hero.single { container-type:inline-size; padding-top:clamp(.5rem,1.55svh,1.2rem); gap:clamp(.5rem,1.35svh,.9rem); justify-items:center }
     .single .copy { display:contents }
+    .single .copy > p { display:none }
+    .single .rating {
+      display:block; font-size:clamp(.875rem,3.9vw,1rem); line-height:1.4;
+      min-height:44px; padding-block:.625rem; margin-block:-.5rem; text-wrap:balance;
+    }
     .single h1 { font-size:clamp(1.6rem,min(11.1cqi,4.65svh),3.25rem) }
     .single h1 em { font-size:.86em }
     .single .show { width:100%; grid-row:2 }

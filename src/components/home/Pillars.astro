@@ -2,7 +2,6 @@
 import Tagline from '../Tagline.astro';
 import { links } from '../../data/destinations';
 import { guidePaths } from '../../data/comparisonGuides';
-import { forecastOffer } from '../../data/productFacts';
 ---
 <section class="promise" id="why-nubo" aria-labelledby="why-nubo-title">
   <div class="container">
@@ -16,7 +15,8 @@ import { forecastOffer } from '../../data/productFacts';
             <path d="M10.5 19V8.5a2 2 0 0 1 4 0V16v-2a2 2 0 0 1 4 0v3-1.5a2 2 0 0 1 4 0V18v-1a2 2 0 0 1 4 0v5a8 8 0 0 1-8 8h-2c-3 0-5-1-7-3.5L4 19a2.2 2.2 0 0 1 3.4-2.8Z" />
           </svg>
           <h3>Effortless</h3>
-          <p>Log a feed or diaper change with one tap. <span>Catch up by voice, even offline.</span></p>
+          <p class="summary">Log with a tap or your voice.</p>
+          <p class="detail">Log a feed or diaper change with one tap. <span>Catch up by voice, even offline.</span></p>
         </a>
       </li>
       <li>
@@ -25,7 +25,8 @@ import { forecastOffer } from '../../data/productFacts';
             <path d="M13 5q1 12 11 13-10 1-11 12Q12 19 2 18 12 17 13 5ZM24 2q0 6 6 6-6 0-6 6 0-6-6-6 6 0 6-6Z" />
           </svg>
           <h3>Intelligent</h3>
-          <p>{forecastOffer} <span>Get answers from your baby’s logs.</span></p>
+          <p class="summary">Ask “How long was the nap?”</p>
+          <p class="detail">Free sleep forecasts. <span>Get answers from your baby’s logs.</span></p>
         </a>
       </li>
       <li>
@@ -35,7 +36,8 @@ import { forecastOffer } from '../../data/productFacts';
             <path d="m10.5 15.5 4 4 7-8" />
           </svg>
           <h3>Private</h3>
-          <p>Your baby’s log lives on your devices. Nubo keeps no permanent copy on its servers. <span>No ads. No data sales.</span></p>
+          <p class="summary">Choose who sees the log.</p>
+          <p class="detail">Your baby’s log lives on your devices. Nubo keeps no permanent copy on its servers. <span>No ads. No data sales.</span></p>
         </a>
       </li>
       <li>
@@ -44,7 +46,8 @@ import { forecastOffer } from '../../data/productFacts';
             <path d="M16 28C13 25.5 2 18.5 2 11a7.5 7.5 0 0 1 14-3.5A7.5 7.5 0 0 1 30 11c0 7.5-11 14.5-14 17Z" />
           </svg>
           <h3>Free</h3>
-          <p>Track feeds, sleep and diapers with unlimited caregivers. <span>No subscription required.</span></p>
+          <p class="summary">Invite caregivers for free.</p>
+          <p class="detail">Track feeds, sleep and diapers with unlimited caregivers. <span>No subscription required.</span></p>
         </a>
       </li>
     </ul>
@@ -57,19 +60,20 @@ import { forecastOffer } from '../../data/productFacts';
   .container { max-width:73rem; padding:0 0 .75rem; border-bottom:1px solid var(--color-border) }
   h2, h3 { color:var(--color-brand-dark) }
   h2 { font-size:clamp(1.4rem,7vw,2rem); letter-spacing:-.045em }
-  .container > p { margin-top:.35rem; font-size:1rem; line-height:1.35 }
+  .container > p, h3, .detail { display:none }
   ul {
-    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.15rem .85rem;
-    margin:1.25rem auto 0; padding:0; list-style:none; max-width:35rem;
-    color:var(--color-text-secondary); font-size:clamp(.9375rem,4vw,1rem); line-height:1.35;
+    margin:.75rem auto 0; padding:0; list-style:none; max-width:28rem;
+    font-size:1rem; line-height:1.4; text-align:left; text-wrap:pretty;
   }
-  li a { display:flex; flex-wrap:wrap; justify-content:center; align-items:center;
-    align-content:start; gap:.35rem; height:100%; border-radius:.5rem }
-  li p { flex-basis:100% }
+  li + li { border-top:1px solid #e4ebea }
+  li a { display:flex; align-items:center; gap:.75rem; padding:1rem 0; height:100%; border-radius:.5rem }
+  li a::after {
+    content:""; flex:none; width:.45rem; height:.45rem; margin-left:auto; margin-right:.25rem;
+    border:solid var(--color-brand); border-width:2px 2px 0 0; transform:rotate(45deg);
+  }
   li span { display:block }
-  h3 { font-size:clamp(1.05rem,4.75vw,1.3rem) }
-  li a:is(:hover,:focus-visible) h3 { text-decoration:underline; text-underline-offset:.15em }
-  svg { width:1.5rem; height:auto; fill:none; stroke:var(--color-brand);
+  li a:is(:hover,:focus-visible) :is(h3,.summary) { text-decoration:underline; text-underline-offset:.15em }
+  svg { flex:none; width:1.5rem; height:auto; fill:none; stroke:var(--color-brand);
     stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round }
   li:last-child svg { stroke:#963954 }
   .compare-free { display:inline-flex; align-items:center; justify-content:center; gap:.35rem;
@@ -78,11 +82,14 @@ import { forecastOffer } from '../../data/productFacts';
     .promise { padding-top:clamp(2rem,3.5vw,3rem) }
     .container { padding-bottom:1.3rem }
     h2 { font-size:clamp(1.9rem,3.65vw,3rem) }
-    .container > p { margin-top:.55rem; font-size:1.2rem }
-    ul { grid-template-columns:repeat(4,minmax(0,1fr)); max-width:none; gap:clamp(1rem,2.5vw,2rem);
+    .container > p, h3, .detail { display:block }
+    .summary, li a::after { display:none }
+    .container > p { margin-top:.55rem; font-size:1.2rem; line-height:1.35 }
+    ul { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); max-width:none; gap:clamp(1rem,2.5vw,2rem);
+      text-align:center; text-wrap:balance; color:var(--color-text-secondary);
       margin-top:1.75rem; font-size:clamp(1rem,1.35vw,1.1rem); line-height:1.45 }
-    li a { flex-direction:column; flex-wrap:nowrap; justify-content:start; gap:.45rem }
-    li p { flex-basis:auto }
+    li + li { border:0 }
+    li a { flex-direction:column; gap:.45rem; padding:0 }
     svg { width:2.25rem }
     h3 { font-size:clamp(1.2rem,1.9vw,1.5rem) }
     .compare-free { margin-top:1rem; font-size:1.0625rem }

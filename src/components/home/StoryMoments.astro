@@ -8,6 +8,19 @@ const { nightShift } = Astro.props;
     {id === 'shift' && <img src={nightShift} width="754" height="1639" alt="" loading="eager" fetchpriority="high" />}
     {id === 'shift' ?
       <figcaption class="night">
+        <time datetime="04:00">
+          <svg viewBox="0 0 51 24" fill="currentColor" aria-hidden="true">
+            <path d="M1 0 3 2v8l-1.5 1.5L0 10V1zm11 0 1 1v9l-1.5 1.5L10 10V2z
+              M4 10.5h5l1.5 1.5L9 13.5H4L2.5 12zM11.5 12.5 13 14v9l-1 1-2-2v-8z"/>
+            <circle cx="17.5" cy="7" r="1.7"/><circle cx="17.5" cy="17" r="1.7"/>
+            {[22,38].map(x => (
+              <path transform={`translate(${x} 0)`} d="M2 0h9L8 3H5zM2 24l3-3h3l3 3z
+                M1 1l2 2v7l-1.5 1.5L0 10V2zm11 0 1 1v8l-1.5 1.5L10 10V3z
+                M1.5 12.5 3 14v7l-2 2-1-1v-8zm10 0L13 14v8l-1 1-2-2v-7z"/>
+            ))}
+          </svg>
+          AM
+        </time>
         <span>3 oz of formula</span>
         <span>Wet diaper</span>
         <span>Back to sleep</span>
@@ -28,6 +41,12 @@ const { nightShift } = Astro.props;
   .shift { opacity:1; background:#160f0b }
   .shift img { display:block; width:100%; height:100% }
   .night { position:absolute; inset:0; display:grid; grid-template-rows:34.6% 34.2% 31.2%; padding:0 }
+  .night time {
+    position:absolute; top:5cqw; left:5cqw; display:flex; align-items:end; gap:1.6cqw;
+    padding:2.3cqw 3cqw; border-radius:3cqw; background:#160b0bec; color:#ff6059;
+    font:700 max(.5625rem,4.6cqw)/1 Arial,sans-serif; text-shadow:0 0 .45em #ff302875;
+  }
+  .night svg { height:max(.875rem,7.8cqw); width:auto; filter:drop-shadow(0 0 .22em #ff302875) }
   .night span {
     margin:0; display:flex; align-items:end; padding:0 6.6cqw 4cqw; font:600 max(.75rem,6cqw)/1.2 var(--font-body);
     background:linear-gradient(transparent 62%,#160c04bd); text-shadow:0 1px 3px #0008;

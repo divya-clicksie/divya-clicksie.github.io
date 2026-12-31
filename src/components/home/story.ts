@@ -13,7 +13,7 @@ type Beat = {
 // Every beat has a stable still for paused navigation and reduced motion.
 export const story: Beat[] = [
   { id:'shift', label:'Dad logs it. Mom checks when she wakes.', photo:0,
-    line:'Dad gives Ella 3 oz of formula, changes a wet diaper and puts her back to bed.', duration:5000, still:4000 },
+    line:'At 4:00 AM, Dad gives Ella 3 oz of formula, changes a wet diaper and puts her back to bed.', duration:5000, still:4000 },
   { id:'dad', label:'4:00 AM · Dad logs in Midnight Ember', line:'Dad taps once per ounce, logs a wet diaper and starts the sleep timer.', duration:7400, still:6800 },
   { id:'mom', label:'6:40 AM · Mom sees what Dad logged', line:'Ella has been asleep for 2h 40m. Mom sees the bottle and wet diaper on her Lock Screen.', duration:4500, still:3200 },
   { id:'play', label:'7:25 AM · Playtime', photo:1, title:'Logging can wait.',
