@@ -18,17 +18,25 @@ const family = variant === 'family';
       </svg></em>
     </h1>
     <p>{single
-      ? 'Log feeds, naps and diapers by tap or voice. Share one timeline with unlimited caregivers, free on iPhone and Android.'
+      ? 'Log feeds, sleep and diapers with a tap or your voice. Get personalized sleep forecasts, understand your baby\'s patterns, and keep every caregiver in sync.'
       : 'Tap to log feeds, naps and diapers. Catch up by voice. Share one timeline with unlimited caregivers on iPhone and Android.'}</p>
+    {single && (
+      <ul class="trust" role="list">
+        <li>No ads</li>
+        <li>Unlimited caregivers</li>
+        <li>Free to start</li>
+      </ul>
+    )}
     <a class="rating" href={appStoreURL} target="_blank" rel="noopener noreferrer">
       <span aria-hidden="true">★★★★★</span> <strong>4.9/5</strong> on the US App Store
     </a>
     <StoreLinks placement="hero" align="center" />
-    {single ? (
-      <small class="plan">Themes and iPhone Live Activities require <a href="/pricing/">Nubo Plus</a>.</small>
-    ) : <small>Start without an account. Sign in to share.</small>}
-    {single ? <a href="#features" class="try">See how Nubo fits your day <span aria-hidden="true">↓</span></a> :
-      <a href="#caregivers" class="try">Try the interactive demo <span aria-hidden="true">↓</span></a>}
+    {!single && (
+      <>
+        <small>Start without an account. Sign in to share.</small>
+        <a href="#caregivers" class="try">Try the interactive demo <span aria-hidden="true">↓</span></a>
+      </>
+    )}
   </div>
   <div class="show">
     <div class="art" data-scene={single ? "shift" : "0"}>
@@ -47,20 +55,17 @@ const family = variant === 'family';
   h1 em { font:italic min(9.5cqi,2.8rem)/1.12 var(--font-speech); color:#963954; letter-spacing:-.048em; display:block; position:relative }
   h1 svg { display:none; width:1.13em; position:absolute; top:.08em; left:calc(100% + .2em) }
   p { font-size:1rem; line-height:1.45; max-width:43ch; text-wrap:balance; letter-spacing:-.015em; color:var(--color-ink) }
+  .trust { display:flex; flex-wrap:wrap; justify-content:center; gap:.35em; list-style:none; font-size:clamp(.75rem,3.6vw,1rem); line-height:1.25 }
+  .trust li { padding:.2em .55em; border-radius:2em; background:#dde9d2; color:#00732e; white-space:nowrap }
   .rating { display:none }
   .rating span { color:#996314; font-size:1.25em; letter-spacing:.08em; vertical-align:-.05em; margin-right:.25rem }
   small { color:var(--color-text-secondary); font-size:.875rem; margin-top:-.65rem }
-  .plan { margin-top:0; max-width:45ch; font-size:clamp(.9rem,1.16vw,.98rem); line-height:1.4; text-wrap:balance }
-  .plan a { color:var(--color-brand-dark); font-weight:700; text-underline-offset:.18em; white-space:nowrap; text-decoration:underline }
   .try { display:inline-flex; align-items:center; gap:.5rem; font:700 1rem/1.25 var(--font-display); color:var(--color-brand); min-height:44px; margin-block:-.65rem }
   .try span { font:1.3rem var(--font-body) }
   .try:hover, .rating:hover { text-decoration:underline; text-underline-offset:.2em }
   .show { min-width:0; }
   .art { position:relative; isolation:isolate; container-type:inline-size; aspect-ratio:1.1; width:100% }
   .family .art { aspect-ratio:1.18 }
-  @media (max-width:59.99rem) {
-    .single .copy .try { display:none }
-  }
   @media (max-width:35.5rem) and (max-height:46rem) {
     .single .copy p { line-height:1.32 }
   }

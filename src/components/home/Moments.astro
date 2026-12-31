@@ -46,12 +46,11 @@ const sizes = '(min-width: 1350px) 406px, (min-width: 960px) 31vw, (min-width: 6
               <h3>{title} <em>{emphasis}</em></h3>
               <p>{copy}</p>
               <a class="example" href={post.href}>{post.action} →</a>
-              <button class="example" type="button" aria-label={(daycare ? 'Photo logging, review 8 events' : action) + ', flip card'} hidden>
+              <button class="example" type="button" aria-label={daycare ? 'Review 8 events from a photo' : undefined} hidden>
                 {daycare ? 'Review 8 events' : action}
-                <span class="flip-cue" aria-hidden="true">
-                  {post.art === picks[0] && <span class="hint"><span>Tap</span><span>Click</span> to flip</span>}
-                  {post.art !== picks[0] && <span class="flip-label">Flip</span>}
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <span class="flip-cue">
+                  {post.art === picks[0] && <span class="hint">See it in Action</span>}
+                  <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M6 10V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5M6 17v2a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2" />
                     <path d="M21 9c4 4-2 6-9 6-3 0-6-.5-9-2m4-1-4 1 1 4" />
                   </svg>
@@ -305,13 +304,11 @@ const sizes = '(min-width: 1350px) 406px, (min-width: 960px) 31vw, (min-width: 6
   .example { display:flex; justify-content:space-between; align-items:center; gap:.4rem; text-align:left; margin-top:auto; background:none; border:none; border-top:1px solid #503c2c20; padding-top:.7rem; min-height:49px; font:700 1.04rem var(--font-display); color:var(--color-brand) }
   .example::after { content:""; position:absolute; inset:0; border-radius:1.55rem }
   .flip-cue { display:flex; align-items:center; gap:.4rem; border-radius:2rem; background:#e4eeed; padding:.45rem; white-space:nowrap; font-size:.87rem }
-  .flip-label,.hint { padding-left:.35rem }
-  .hint span:last-child { display:none }
-  @media (hover:hover) and (pointer:fine) {
-    .hint span:first-child { display:none }
-    .hint span:last-child { display:inline }
+  .hint { padding-left:.35rem }
+  @container (max-width:19rem) {
+    .example:has(.hint) { font-size:.9375rem }
+    .flip-cue:has(.hint) { font-size:.8125rem; gap:.2rem; padding:.45rem .3rem }
   }
-  @container (max-width:21rem) { .hint span { display:none } .hint::after { content:"Flip" } }
   .example:focus-visible { outline:none }
   .example:focus-visible::after { outline:3px solid var(--color-brand); outline-offset:4px }
   .example:is(:hover,:focus-visible) .flip-cue { color:white; background:var(--color-brand) }

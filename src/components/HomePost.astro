@@ -66,14 +66,14 @@ const sizes = 'auto, (min-width: 60rem) 34vw, (min-width: 40rem) 50vw, 100vw';
           <path d="M6 10V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5M6 17v2a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2" />
           <path d="M21 9c4 4-2 6-9 6-3 0-6-.5-9-2m4-1-4 1 1 4" />
         </svg>
-        {first && <span class="flip-label"><span class="tap">Tap</span><span class="click">Click</span> to flip</span>}
+        {first && <span class="flip-label">See it in Action</span>}
       </span>
     </div>
     <div class="caption">
       <h2 id={`${art}-title`}>{heading[0]} <em>{heading[1]}</em></h2>
       {caption && <p>{caption}</p>}
       <a class="action" href={href}>{action} <span aria-hidden="true">→</span></a>
-      <button type="button" class="action open" aria-label={`${openLabel}, ${label}, flip card`} hidden>
+      <button type="button" class="action open" aria-label={`${openLabel}, ${label}`} hidden>
         <span>{openLabel}</span>
         <svg aria-hidden="true" width="32" height="20" viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M1 10h29m-9-8 9 8-9 8" />
@@ -425,11 +425,6 @@ const sizes = 'auto, (min-width: 60rem) 34vw, (min-width: 40rem) 50vw, 100vw';
     color: var(--shade);
     background: var(--accent);
   }
-  .click { display: none; }
-  @media (hover: hover) and (pointer: fine) {
-    .click { display: inline; }
-    .tap { display: none; }
-  }
   .feature-heading > div, .back .feature {
     text-wrap: balance;
     color: white;
@@ -526,10 +521,6 @@ const sizes = 'auto, (min-width: 60rem) 34vw, (min-width: 40rem) 50vw, 100vw';
     }
     @container (width < 21rem) {
       .voice-whisper .front, .message-note .front { min-height: 39rem; }
-    }
-    @container (width < 22rem) {
-      .flip-cue:has(.flip-label) { padding-inline: .45rem; }
-      .flip-label { display: none; }
     }
     .post .art {
       position: relative;
