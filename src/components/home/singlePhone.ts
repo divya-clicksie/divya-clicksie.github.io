@@ -41,6 +41,9 @@ function voiceCaption(ms: number) {
 }
 
 export function singlePhone(phone: HTMLElement) {
+  // Browsers can ignore loading="lazy" when scripting is disabled. Keep the
+  // phone screens inert until the player runs, leaving the collage visible.
+  phone.querySelectorAll('template').forEach(template => template.replaceWith(template.content));
   const get = (selector:string) => phone.querySelector<HTMLElement>(selector)!;
   const captures = new Map(Array.from(phone.querySelectorAll<HTMLImageElement>('[data-frame]'),
     el => [el.dataset.frame!,el] as const));

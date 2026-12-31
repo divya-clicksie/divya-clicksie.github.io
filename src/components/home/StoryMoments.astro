@@ -18,7 +18,9 @@ import nightShift from './assets/night-shift.webp?url';
 <style>
   .moment {
     --shade:#34241b;
-    position:absolute; inset:0; margin:0; opacity:0; pointer-events:none; overflow:hidden;
+    /* Extend photos slightly into the handset bezel so the video never
+       outgrows the opening photo when Chrome rounds fractional pixels. */
+    position:absolute; inset:-.5%; margin:0; opacity:0; pointer-events:none; overflow:hidden;
     color:white; background:var(--shade); text-align:left; border-radius:9cqw;
     box-shadow:0 14px 32px -10px #422b283d;
   }

@@ -16,10 +16,12 @@ const screens = [
   <StoryMoments />
   <div class="handset">
     <div class="display">
-      {screens.map(name => (
-        <img class="capture" data-frame={name} src={asset(name)} width="804" height="1748"
-          alt="" loading="lazy" hidden/>
-      ))}
+      <template>
+        {screens.map(name => (
+          <img class="capture" data-frame={name} src={asset(name)} width="804" height="1748"
+            alt="" loading="lazy" hidden/>
+        ))}
+      </template>
       {[dad,voice].map(src => (
         <video class="capture" {src} muted playsinline preload="none" disablepictureinpicture></video>
       ))}
@@ -52,7 +54,9 @@ const screens = [
           </filter>
         </svg>
         <div class="activities">
-          {[5,0,1,4,2,3].map(n=><img class={'activity a'+n} src={asset('activity'+n)} loading="lazy" alt=""/>)}
+          <template>
+            {[5,0,1,4,2,3].map(n=><img class={'activity a'+n} src={asset('activity'+n)} loading="lazy" alt=""/>)}
+          </template>
         </div>
         <div class="shortcuts">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h12v3H6zm0 4h12l-3 5v9q0 2-3 2t-3-2v-9zm6 7a1.5 1.5 0 1 0 .01 3A1.5 1.5 0 0 0 12 13Z" fill-rule="evenodd"/></svg>
