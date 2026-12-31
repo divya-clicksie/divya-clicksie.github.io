@@ -242,7 +242,7 @@ export const rows: Row[] = [
     id: 'watch', label: 'Watch or voice?',
     values: {
       nubo: cell(productFacts.watch.access, 'Varies', 'nuboWatch',
-        'Both free.', 'Apple Watch with paired iPhone. English voice on iPhone and Android.'),
+        'Both free.', 'Apple Watch with paired iPhone. Voice logging on iPhone and Android.'),
       huckleberry: cell('Plus or Premium', 'Varies', 'hprice',
         'Both paid.', 'Apple Watch and AI logging in Plus and Premium.'),
       nara: cell('Paid', 'iOS', 'nfaq',
@@ -288,7 +288,7 @@ export function pairRows(pair: Rival): PairRow[] {
     };
   }
   const sharing = cell(productFacts.sync.access, 'Both', 'nuboSharing', 'Free', 'Separate logins');
-  const voice = cell(productFacts.voice.access, 'Both', 'nuboVoice', 'Free', 'English, even offline');
+  const voice = cell(productFacts.voice.access, 'Both', 'nuboVoice', 'Free', 'Works offline');
   const naps = cell(productFacts.forecasts.access, forecast ? 'Varies' : 'Both', 'nuboForecasts',
     `Free${forecast}`, `For babies ${forecastMinimumAge}`);
   const watch = cell(productFacts.watch.access, 'iOS', 'nuboWatch', 'Free', 'With iPhone');
@@ -301,7 +301,7 @@ export function pairRows(pair: Rival): PairRow[] {
     question('watch', 'Apple Watch', watch,
       cell('Plus or Premium', 'iOS', 'hwatch', 'Paid', 'Plus or Premium')),
     question('questions', 'Ask about logs',
-      cell(productFacts.askNubo.access, 'Both', 'nuboAsk', 'Free', 'Ask Nubo (beta)'),
+      cell(productFacts.askNubo.access, 'Both', 'nuboAsk', 'Free', 'Ask Nubo'),
       cell('Paid', 'Both', 'hprice', 'Paid', 'Berry with Premium')),
     question('sharing', 'Share a log', sharing,
       cell('Free', 'Both', 'hshare', 'Free', 'Shared login')),

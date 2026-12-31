@@ -88,8 +88,8 @@ export const homeStories = [
     ],
     closing: 'Try your first voice entry',
     next: hasForecasts
-      ? `Voice logging in English is free. Personalized nap and bedtime predictions${onDevice(forecastsQualifier)} are free for babies ${forecastMinimumAge}.`
-      : 'Log a feed by voice in English for free, even when you’re offline.',
+      ? `Voice logging is free. Personalized nap and bedtime predictions${onDevice(forecastsQualifier)} are free for babies ${forecastMinimumAge}.`
+      : 'Log a feed by voice for free, even when you’re offline.',
   },
 ].map(story => ({
   ...story,

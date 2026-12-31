@@ -85,7 +85,7 @@ const jsonLd = [appSchema, {
         <div class="hand">
           <img src="/images/remote/remote-in-hand-640.webp"
             srcset="/images/remote/remote-in-hand-400.webp 400w, /images/remote/remote-in-hand-640.webp 640w, /images/remote/remote-in-hand-920.webp 920w"
-            sizes="(min-width: 75rem) 320px, (min-width: 50rem) 27vw, 210px" width="640" height="1124"
+            sizes="(min-width: 80rem) 450px, (min-width: 50rem) 35vw, 290px" width="640" height="1124"
             loading="lazy" alt="A thumb presses the Sleep button on Nubo Remote." />
         </div>
       </div>
@@ -118,7 +118,7 @@ const jsonLd = [appSchema, {
     content:""; position:absolute; inset:9% 0 0; border-radius:100% 100% 0 0;
     background:var(--color-bg-peach); z-index:-1;
   }
-  .hand img { width:62%; margin:auto }
+  .hand img { width:86%; margin-left:12%; aspect-ratio:5/6; object-fit:cover; object-position:top }
   @media (min-width:50rem) {
     .spread { max-width:var(--content-width); grid-template-columns: .9fr 1fr; gap:clamp(2rem,6vw,6rem) }
     .portrait { width:100% }

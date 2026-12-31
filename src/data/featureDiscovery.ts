@@ -8,7 +8,7 @@ function details(entry: Feature): string {
   ), entry.note].filter(Boolean).join(' ');
 }
 
-// Include available betas, but leave out planned integrations.
+// Leave planned integrations out of the app schema.
 export const featureList = directory.flatMap(topic => topic.entries
   .filter(entry => entry.benefits.length > 0)
   .map(entry => `${entry.title} (${entry.availability}). ${details(entry)}`),

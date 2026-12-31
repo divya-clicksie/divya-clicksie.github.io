@@ -54,7 +54,7 @@ const topics: Topic[] = [
       {
         key: 'voice', id: 'voice', title: 'Natural-language AI voice logging',
         aliases: 'in app speech recognition speech to log voice to text voice catch up dictate hands free offline AI logging breastfeeding height',
-        description: 'Speak naturally in English to log multiple events in one recording. Pause briefly between events. Nubo turns your words into entries you can check and edit on your phone, even offline.',
+        description: 'Speak naturally to log multiple events in one recording. Pause briefly between events. Nubo turns your words into entries you can check and edit on your phone, even offline.',
         details: [
           ['Bottles', 'How much formula, pumped breast milk or both your baby drank'],
           ['Nursing', 'Left, right or both sides and how long your baby nursed'],
@@ -71,7 +71,7 @@ const topics: Topic[] = [
       {
         key: 'voice', id: 'batch-voice-logging', title: 'Catch up on a busy morning by voice',
         aliases: 'batch voice logging multiple events single recording speech natural language AI logging missed retrospective',
-        description: 'Tap the microphone once and describe the morning in English, pausing between events. You can say “five minutes later” and let Nubo work out the time.',
+        description: 'Tap the microphone once and describe the morning, pausing between events. You can say “five minutes later” and let Nubo work out the time.',
         details: [
           ['“She drank three ounces of formula at eight this morning.”', '8:00\u00a0a.m. · 3\u00a0oz of formula'],
           ['“Five minutes later I changed a wet diaper.”', '8:05\u00a0a.m. · Wet diaper'],
@@ -128,7 +128,7 @@ const topics: Topic[] = [
       {
         key: 'offline', id: 'offline-logging', title: 'Offline logging without an account',
         aliases: 'no wifi internet connection airplane local account free no login sign in anonymous',
-        description: 'Quick Log, English voice logging and the nursing and sleep timers work offline without an account. Sign in to share with caregivers.',
+        description: 'Quick Log, voice logging and the nursing and sleep timers work offline without an account. Sign in to share with caregivers.',
         link: ['Check your latest backup', '/faq/#backup-status'],
       },
       {
@@ -157,10 +157,23 @@ const topics: Topic[] = [
         key: 'intelligence', id: 'ai-assisted-tracking', title: privateIntelligence,
         aliases: 'Nubo Intelligence AI logging smart tracking artificial intelligence on device smart insights pattern recognition',
         split: {
-          Free: `Your phone processes English voice entries and answers questions about your logs, even offline. ${voiceTranscriptPrivacy}`,
+          Free: `Your phone processes voice entries and answers questions about your logs, even offline. ${voiceTranscriptPrivacy}`,
           Plus: 'Your phone compares your logs locally so you can check Nubo Noticed any day of the week without uploading your baby’s history for analysis.',
         },
         link: ['What stays on your phone?', '/privacy/#private-intelligence'],
+      },
+      {
+        key: 'askNubo', id: 'ask-nubo', title: 'Ask Nubo about your baby’s logs',
+        tagline: 'Your private AI baby assistant',
+        aliases: 'conversational AI baby tracker ask questions chat baby history on-device offline comparisons averages totals formula mixed bottles',
+        description: 'Ask about sleep, feeds or growth in your own words and get answers from your baby’s logs, even offline. Ask Nubo is designed to understand and answer over 4 million distinct types of questions. For example, it can add up the formula in mixed bottles so you don’t have to check each feed.',
+        note: askNuboPrivacy,
+        questions: [
+          'How much formula did she drink in the last 24 hours?',
+          'Does she sleep longer on nights when we give her a bath?',
+          'When she wakes up, how long does it take her to fall back asleep on average?',
+        ],
+        link: ['How Nubo protects your privacy', '/privacy/#ask-nubo'],
       },
       {
         key: 'photoLogging', id: 'photo-logging', title: 'Photo logging for daycare reports',
@@ -572,21 +585,8 @@ function upcoming(key: UpcomingEntry['key'], id: string, title: string, phone: P
 export const directory = [
   ...currentTopics,
   {
-    id: 'upcoming', title: 'Beta & upcoming', thumbnail: '/images/editorial/voice-mic-224.webp',
+    id: 'upcoming', title: 'Upcoming', thumbnail: '/images/editorial/voice-mic-224.webp',
     entries: [
-      ...currentEntries([{
-        key: 'askNubo', id: 'ask-nubo', title: 'Ask Nubo about your baby’s logs',
-        tagline: `Your private AI baby assistant · ${productFacts.askNubo.caveat}`,
-        aliases: 'conversational AI baby tracker ask questions chat baby history on-device offline comparisons averages totals formula mixed bottles',
-        description: 'Ask about sleep, feeds or growth in your own words and get answers from your baby’s logs, even offline. Ask Nubo is designed to understand and answer over 4 million distinct types of questions. For example, it can add up the formula in mixed bottles so you don’t have to check each feed.',
-        note: askNuboPrivacy,
-        questions: [
-          'How much formula did she drink in the last 24 hours?',
-          'Does she sleep longer on nights when we give her a bath?',
-          'When she wakes up, how long does it take her to fall back asleep on average?',
-        ],
-        link: ['How Nubo protects your privacy', '/privacy/#ask-nubo'],
-      }]),
       upcoming('siri', 'siri', 'Siri voice commands', 'ios',
         'Ask Siri to log a feed in Nubo while your hands are full.', 'Siri integration voice assistant Apple Shortcuts'),
       upcoming('wearOs', 'wear-os', 'Wear OS smartwatch logging', 'android',

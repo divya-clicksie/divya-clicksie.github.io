@@ -1,5 +1,5 @@
 ---
-import { positioning } from '../data/positioning';
+import { freeAppHighlights, positioning } from '../data/positioning';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -28,7 +28,7 @@ const groups: FAQGroup[] = [
       {
         q: 'Is Nubo Baby Tracker free?',
         guide: ['Explore everything included for free', links.free],
-        a: 'Yes. Track feeds, sleep, diapers, medicine, growth and notes for free on iPhone and Android. Quick Log, English voice logging, personal encrypted backups, CSV export and unlimited caregivers are included. Nubo Plus and Nubo Remote are optional.',
+        a: 'Yes, you can track feeds, sleep and diapers for free on iPhone and Android. Share one timeline with unlimited caregivers and log by voice. Ask Nubo can tell you how much formula you logged overnight. Nubo Plus and Nubo Remote are optional.',
       },
       {
         id: 'why-nubo',
@@ -75,12 +75,12 @@ const groups: FAQGroup[] = [
       {
         id: 'photo-logging',
         q: 'How do I add a screenshot from my daycare app to Nubo?',
-        a: 'Take a screenshot of the daily report and copy it. In Nubo Plus, tap Clipboard to paste it, or choose Photos if you saved it. Photo logging uses cloud AI. Review the entries and choose which ones to save. To skip the upload, read the report aloud in English with free voice logging. Your phone processes your words, even offline.',
+        a: 'Take a screenshot of the daily report and copy it. In Nubo Plus, tap Clipboard to paste it, or choose Photos if you saved it. Photo logging uses cloud AI. Review the entries and choose which ones to save. To skip the upload, read the report aloud with free voice logging. Your phone processes your words, even offline.',
       },
       {
         id: 'private-intelligence',
         q: `What does ${privateIntelligence} mean in Nubo?`,
-        a: `Nubo Intelligence helps you catch up by voice and spot changes in your baby’s routine on your phone. Ask Nubo (beta) can add up the formula you logged in the last 24 hours, even in mixed bottles. ${productFacts.askNubo.benefit}`,
+        a: `Nubo Intelligence helps you catch up by voice and spot changes in your baby’s routine on your phone. Ask Nubo can add up the formula you logged in the last 24 hours, even in mixed bottles. ${productFacts.askNubo.benefit}`,
       },
       {
         q: 'Can I track sleep from birth?',
@@ -191,7 +191,7 @@ const groups: FAQGroup[] = [
       },
       {
         q: 'What happens when Plus expires?',
-        a: `Your logs, daily tracking, caregiver sync and CSV export remain free.${hasPlusSharing ? ' An expired subscription no longer gives other caregivers Plus.' : ''} Another valid source of Plus still applies. Without one, you lose Plus tools like Auto Reminders and Midnight Ember. The owner can still read existing Care Vault entries.`,
+        a: `You keep your logs and can continue tracking. ${freeAppHighlights} stay free.${hasPlusSharing ? ' An expired subscription no longer gives other caregivers Plus.' : ''} Another valid source of Plus still applies. Without one, you lose Plus tools like Auto Reminders and Midnight Ember. The owner can still read existing Care Vault entries.`,
       },
     ],
     related: [['Compare plans', '/pricing/'], ['Apple billing help', 'https://support.apple.com/en-us/118428'], ['Google Play billing help', 'https://support.google.com/googleplay/answer/7018481?hl=en']],

@@ -43,7 +43,7 @@ test('Live Glance is exclusive to Nubo Plus, separate from general iPhone Live A
   assert.equal(rows.find(row => row.label === 'iPhone Live Activities').plans.nara, 'paid');
 });
 
-test('Ask Nubo labels the plan as free independently of beta status', () => {
+test('Ask Nubo and offline answers are free', () => {
   const answers = rows.find(row => row.anchor === 'ask-nubo');
   const offline = rows.find(row => row.anchor === 'offline-ai');
   assert.equal(planLabel(answers, 'nubo'), 'Free');
@@ -86,7 +86,7 @@ test('family routines show plan names and distinguish sync groups from separate 
   const routines = ['daily', 'three', 'four', 'voice', 'milk'];
   const plans = Object.fromEntries(freeApps.map(({ name, features }) => [name, routines.map(key => features[key])]));
   assert.deepEqual(plans, {
-    Nubo: ['Free', 'Free', 'Free', 'Free\nEnglish, offline', 'No inventory'],
+    Nubo: ['Free', 'Free', 'Free', 'Free\nWorks offline', 'No inventory'],
     Huckleberry: ['Free', 'Limit unclear', 'Limit unclear', 'Plus', 'Not verified'],
     Miara: ['Free', 'Free', 'Free', 'Free\nBasic commands', 'No inventory'],
     'Baby Tracker by NIGHP': ['Free with ads', 'Free\nSync group', 'Free\nSync group', 'Paid Siri Shortcuts\nQuick Log plan unclear', 'Not verified'],
@@ -150,7 +150,7 @@ test('free guide separates in-app questions, offline answers and assistant conne
   const access = freeApps.map(({ name, features: { chat, offlineQuestions, assistant } }) =>
     [name, chat, offlineQuestions, assistant]);
   assert.deepEqual(access, [
-    ['Nubo', 'Ask Nubo (beta)\nFree on device', 'Free\nOnly verified option', 'No'],
+    ['Nubo', 'Ask Nubo\nFree on device', 'Free\nOnly verified option', 'No'],
     ['Huckleberry', 'Recent logs (Plus)\nBerry (Premium)', 'Not verified', 'None listed'],
     ['Miara', 'No', 'No', 'Optional'],
     ['Baby Tracker by NIGHP', 'Not verified', 'Not listed', 'None listed'],
@@ -171,7 +171,7 @@ test('free guide distinguishes voice logging and optional insights', () => {
   assert.equal(app('Robin Baby').features.photo, 'Premium');
   assert.equal(app('Huckleberry').features.photo, 'Plus');
   assert.equal(freeFeatures.voice, 'Two parents log by voice');
-  assert.equal(app('Nubo').features.voice, 'Free\nEnglish, offline');
+  assert.equal(app('Nubo').features.voice, 'Free\nWorks offline');
   assert.equal(app('Miara').features.voice, 'Free\nBasic commands');
   assert.equal(app('Miara').features.insights, 'Free\nOptional cloud AI');
   assert.equal(freeFeatures.imports, 'Example CSV imports');

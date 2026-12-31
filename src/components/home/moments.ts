@@ -41,7 +41,7 @@ const stories: Moment[] = [
     'Choose your free hand in Nubo’s settings. The logging buttons move within reach of that thumb.'],
   ['voice-newborn', 'voice-newborn',
     'Voice logging', 'You fed her.', 'The log can wait.',
-    'Tap the mic and describe wake-up, a diaper change and a bottle together in English. Review all three before saving.'],
+    'Tap the mic and describe wake-up, a diaper change and a bottle together. Review all three before saving.'],
   ['handoff', 'handoff',
     'Shared nap timer', 'You start the nap.', 'Grandma takes over.',
     'Start the nap timer on your iPhone. Grandma can stop it on her Android when your baby wakes.'],

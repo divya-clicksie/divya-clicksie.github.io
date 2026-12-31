@@ -126,7 +126,7 @@ export function postData(post: Post): Post['data'] {
   if (hasForecasts && post.slug === 'free-huckleberry-alternative') {
     return {
       ...post.data,
-      excerpt: `For a six-month-old, Nubo includes nap predictions${onDevice(forecastsQualifier)} and English voice logging for $0 a year. Keep Huckleberry Plus if you use its full-day schedule.`,
+      excerpt: `For a six-month-old, Nubo includes nap predictions${onDevice(forecastsQualifier)} and voice logging for $0 a year. Keep Huckleberry Plus if you use its full-day schedule.`,
     };
   }
   if (hasForecasts && post.slug === 'best-free-baby-sleep-tracker-apps') {

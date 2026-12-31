@@ -115,7 +115,7 @@ export const productFacts = {
     released),
   watch: feature('Apple Watch', 'Log feeds, sleep, diapers and activities from your wrist.', 'Free',
     'Requires a compatible Apple Watch paired with an iPhone.', 'US App Store compatibility and release notes', iphone),
-  voice: feature('In-app voice logging', 'Say what happened in English, review the entry and save it.', 'Free',
+  voice: feature('In-app voice logging', 'Say what happened, review the entry and save it.', 'Free',
     `Your phone processes your speech. ${voiceTranscriptPrivacy}`, 'Voice logging access policy and US store descriptions', both),
   askNubo: feature('Ask Nubo', askNuboPrivacy, 'Free',
     'Available in beta', 'Ask Nubo beta on iPhone and Android', released),
@@ -254,7 +254,7 @@ export const intelligenceFeatures = [
   }] : []),
   {
     name: 'On-device voice logging',
-    detail: 'Say what happened in English. Your phone picks out details like the time and amount for you to review, even offline.',
+    detail: 'Say what happened. Your phone picks out details like the time and amount for you to review, even offline.',
   },
   {
     name: 'Observation titles and tags',

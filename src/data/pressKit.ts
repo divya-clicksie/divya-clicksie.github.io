@@ -1,6 +1,7 @@
 import { alexaURL, amazonURL, appStoreURL, phoneRequirements, playStoreURL, prices } from './destinations';
 import { hasForecasts, hasImprints, imprintsQualifier, privateIntelligence, productFacts, voiceTranscriptPrivacy } from './productFacts';
 import { privateStorage } from './nuboStory';
+import { freeAppHighlights } from './positioning';
 
 export const mediaContact = 'support@clicksie.io';
 export const shortDescription = 'Nubo Baby Tracker is a free iPhone and Android app for sharing feeds, sleep and diaper changes. The optional Nubo Remote lets caregivers log with dedicated buttons and sync entries over Bluetooth.';
@@ -9,7 +10,7 @@ export const companyDescription = 'Nubo Baby Tracker, by Clicksie LLC, is design
 export const facts = [
   { label: 'Press kit updated', value: '2026-12-30', href: '/app/#releases', link: 'Phone requirements' },
   { label: 'Company', value: 'Clicksie LLC', href: '/about/', link: 'Founder story' },
-  { label: 'Free app', value: 'Feeds, sleep, diapers, growth, notes, English voice logging, scheduled reminders, unlimited caregiver sharing and CSV export. Start offline without an account. Sign in to share.', href: '/app/', link: 'App features' },
+  { label: 'Free app', value: `${freeAppHighlights} are included. Track feeds, sleep and diapers offline without an account. Sign in to share.`, href: '/app/', link: 'App features' },
   { label: 'Free private pumping', value: 'Caregivers see the bottles you log for your baby. Your pumping sessions and milk output stay private.', href: '/exclusive-pumping/', link: 'Pumping privacy' },
   ...(hasForecasts ? [{ label: 'Free Sleep Forecasts', value: `${productFacts.forecasts.benefit} ${productFacts.forecasts.caveat}`, href: '/app/#sleep-forecasts', link: 'Forecast eligibility' }] : []),
   { label: 'Availability', value: `iPhone (${phoneRequirements.ios}) and Android (${phoneRequirements.android}).`, href: '/app/#releases', link: 'Phone requirements' },
@@ -17,7 +18,7 @@ export const facts = [
   { label: 'Nubo Plus', value: `Optional subscription. The US App Store lists ${prices.ios.monthly}/month or ${prices.ios.yearly}/year. Includes Auto Reminders, advanced views, Alexa and optional photo logging with cloud AI.`, href: '/pricing/', link: 'Plan details' },
   { label: 'Nubo Remote', value: `Physical buttons for feeds, nursing, sleep and diapers. Stores events offline and syncs to a nearby paired phone over Bluetooth. Listed at $${prices.remote.amazon} on Amazon US. Each paired phone keeps Plus by reconnecting at least once every 30 days.`, href: '/device/', link: 'Remote details' },
   { label: 'Privacy', value: privateStorage, href: '/privacy/', link: 'Privacy details' },
-  { label: privateIntelligence, value: `Nubo Intelligence processes English voice entries and compares routine logs on the phone. Ask Nubo (beta) answers questions about logged care offline. ${voiceTranscriptPrivacy}`, href: '/privacy/#private-intelligence', link: 'What stays on your phone' },
+  { label: privateIntelligence, value: `Nubo Intelligence processes voice entries and compares routine logs on the phone. Ask Nubo answers questions about logged care offline. ${voiceTranscriptPrivacy}`, href: '/privacy/#private-intelligence', link: 'What stays on your phone' },
   { label: 'Alexa', value: productFacts.alexa.benefit, href: '/alexa/', link: 'Alexa skill' },
   ...(hasImprints ? [{ label: 'Nubo Imprints', value: `Turns eligible baby logs into keepsake artwork${imprintsQualifier ? ` ${imprintsQualifier}` : ''}. Original artwork for the latest eligible period is free. Plus offers personalization and print-ready PDF export.`, href: '/imprints/', link: 'Imprints gallery' }] : []),
 ];
@@ -100,7 +101,7 @@ export const mediaGroups: AssetGroup[] = [
   {
     title: 'Demo videos', folder: 'videos', assets: [
       { title: 'Logging a bottle with Nubo Remote', src: '/images/remote/formula.mp4', filename: 'nubo-remote-bottle-demo.mp4', caption: 'Silent close-up of a thumb pressing the bottle button. The light beside the plus button blinks.', width: 540, height: 720, poster: '/images/remote/formula.jpg', duration: '2 sec' },
-      { title: 'Catching up by voice', src: '/images/voice-demo/morning.mp4', filename: 'nubo-voice-demo.mp4', caption: 'Silent app recording showing a morning described in English and turned into six editable entries, then saved together.', width: 588, height: 1280, poster: '/images/voice-demo/morning.webp', duration: '35 sec' },
+      { title: 'Catching up by voice', src: '/images/voice-demo/morning.mp4', filename: 'nubo-voice-demo.mp4', caption: 'Silent app recording showing how one voice log becomes six entries you can edit and save together.', width: 588, height: 1280, poster: '/images/voice-demo/morning.webp', duration: '35 sec' },
     ],
   },
   ...(hasImprints ? [{

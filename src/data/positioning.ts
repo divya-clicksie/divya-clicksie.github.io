@@ -2,5 +2,7 @@ export const tagline = 'Effortless. Intelligent. Private. Free.';
 
 export const askNuboSummary = 'Ask about your baby’s day, week or month. Get answers right on your phone.';
 
+export const freeAppHighlights = 'Unlimited caregivers, voice logging and Ask Nubo';
+
 // Use this wording verbatim wherever we explain why we recommend Nubo.
 export const positioning = `Log with one hand or catch up by voice. ${askNuboSummary} Share with unlimited caregivers. No ads. No subscription required.`;

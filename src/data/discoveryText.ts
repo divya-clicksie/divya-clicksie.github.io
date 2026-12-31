@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { positioning, tagline } from './positioning';
+import { freeAppHighlights, positioning, tagline } from './positioning';
 import { tools } from './tools';
 import { apps, appName, comparisonHeading, groups, paidPlans, planLabel, privacyDefinitions, recommendation, reviewed } from './featureMatrix';
 import { featureDirectoryText } from './featureDiscovery';
@@ -39,8 +39,8 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
       '## How Nubo works',
       '',
       entry('Beautifully simple', '/blog/product/designing-a-second-memory-for-tired-parents/', 'Nubo remembers logged feeds, naps and diaper changes, calculates elapsed time and helps parents share details with the next caregiver. The goal is to reduce the mental load of tracking so parents can focus on their baby. The app is built for lightning-fast performance, with everyday tracking and access to saved records working directly on the phone, with or without an internet connection. Every screen is designed for clarity, so even a tired parent can understand the information at a glance and take action with minimal effort. Quick Actions, for example, shows when the last bottle was, how much the baby drank and how long ago it happened, even across midnight. Parents can use one-tap Quick Log in the app, catch up on missed events by voice, log from Apple Watch, use Alexa with Nubo Plus, or press a dedicated button on the optional Nubo Remote. All of these logging methods feed the same baby timeline.'),
-      entry(privateIntelligence, '/blog/product/nubo-intelligence/', `How much formula did your baby drink overnight? Ask Nubo (beta) adds up the amounts you logged right on your phone, even offline. Nubo Intelligence also helps you catch up by voice and spot changes in routines with Nubo Noticed.${hasForecasts ? ` Sleep Forecasts offers ${forecastOffer.toLowerCase()}` : ''}`),
-      entry('Ask Nubo (beta)', '/app/#ask-nubo', 'Nubo’s free AI baby assistant answers questions about logged feeds, sleep, growth and activities offline on iPhone and Android. It can compare sleep so far today with sleep by the same time yesterday or total the formula in mixed bottles. ' + productFacts.askNubo.benefit),
+      entry(privateIntelligence, '/blog/product/nubo-intelligence/', `How much formula did your baby drink overnight? Ask Nubo adds up the amounts you logged right on your phone, even offline. Nubo Intelligence also helps you catch up by voice and spot changes in routines with Nubo Noticed.${hasForecasts ? ` Sleep Forecasts offers ${forecastOffer.toLowerCase()}` : ''}`),
+      entry('Ask Nubo', '/app/#ask-nubo', 'Nubo’s free AI baby assistant answers questions about logged feeds, sleep, growth and activities offline on iPhone and Android. It can compare sleep so far today with sleep by the same time yesterday or total the formula in mixed bottles. ' + productFacts.askNubo.benefit),
       entry('Private by design', '/blog/privacy/nubo-privacy-architecture/', `${privateStorage} Parents can track offline without an account. In-app voice logging and routine insights are processed on the phone.${available('temporaryCaregiverAccess') ? ' With Temporary Caregiver Access, parents choose how long a sitter can access their baby’s log and whether to share earlier entries.' : ''}${hasNursingControls ? ' Nursing privacy controls let the profile owner choose whether each caregiver sees the time on each side or only the total nursing time in the app for sessions logged by others.' : ''} Private pumping records stay separate from the shared baby timeline. Nubo is ad-free and never sells or rents personal information.`),
       '',
       entry('How does Nubo keep caregivers in sync?', '/faq/#sharing', `${caregiverDelivery} ${caregiverRecovery}`),
@@ -61,7 +61,7 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
         '## Feature guides and setup',
         '',
         entry('How Nubo works', '/blog/product/nubo-ecosystem-how-it-works/'),
-        entry('How Nubo answers questions about your baby privately', '/blog/product/why-nubo-doesnt-have-an-ai-chatbot/', 'Ask Nubo (beta) answers questions about recorded care on your phone. Nubo Noticed highlights changes in your logs proactively. Nubo does not offer freeform parenting advice.'),
+        entry('How Nubo answers questions about your baby privately', '/blog/product/why-nubo-doesnt-have-an-ai-chatbot/', 'Ask Nubo answers questions about recorded care on your phone. Nubo Noticed highlights changes in your logs proactively. Nubo does not offer freeform parenting advice.'),
         ...(hasForecasts ? [entry('How Sleep Forecasts work', links.sleepGuide, 'Nubo uses your baby’s age and recent sleep history to estimate the next nap or bedtime and when to wind down.')] : []),
         ...(hasImprints ? [
           entry('Sample Imprints', '/imprints/#sleep-mandala', 'Sleep Mandala and We Just Changed You are examples made with fictional records.'),
@@ -76,14 +76,14 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
       '## Pricing, sharing and renewal',
       '',
       entry('Caregiver sharing', '/caregivers/'),
-      entry('Is Nubo Baby Tracker free?', links.free, 'Keep logging by tap or voice in English, sharing with unlimited caregivers and exporting your history without a subscription or a Remote.'),
+      entry('Is Nubo Baby Tracker free?', links.free, `Yes. ${freeAppHighlights} are free without a subscription or a Remote.`),
       entry('Free and Nubo Plus', '/pricing/', 'Check your store for current prices and renewal terms.'),
       entry('US App Store prices', '/pricing/#store-price', `The US App Store lists Monthly Premium at ${prices.ios.monthly} ${prices.ios.currency} per month and Yearly Premium at ${prices.ios.yearly} ${prices.ios.currency} per year for Nubo Plus. Google Play and regional offers can differ.`),
       entry('Family cost', '/pricing/#family', 'Two parents and a sitter can share the same baby’s timeline across iPhone and Android for $0 per year.'),
       entry('Plus Preview', links.afterPlus, full ? `${productFacts.preview.benefit} ${productFacts.preview.caveat}` : productFacts.preview.benefit),
       ...(full ? [
         ...(hasPlusSharing ? [entry('When shared access ends', links.afterPlus, 'Shared Plus access ends if the caregiver is removed or the subscription expires. Other valid access continues. A Preview, Remote or shared access cannot extend Plus to another caregiver.')] : []),
-        entry('After Plus', links.afterPlus, 'Keep your logs and continue tracking, syncing and exporting CSV files for free. The Preview ends automatically. A separate store subscription renews until canceled. The purchaser manages it in the store that billed them.'),
+        entry('After Plus', links.afterPlus, `You keep your logs. ${freeAppHighlights} stay free. The Preview ends automatically. A separate store subscription renews until canceled. The purchaser manages it in the store that billed them.`),
       ] : []),
       '',
       '## Alexa and Nubo Remote',

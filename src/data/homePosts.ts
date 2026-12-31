@@ -45,7 +45,7 @@ export const homePosts = [
       'A nap from 9:14 AM to 9:55 AM lasted 41 minutes. Nubo calculates the duration from the times you log.',
       'A baby in yellow yawns beneath two moons on a Nubo sleep tracking post.', links.sleep, 'See sleep history'),
   post('voice-newborn', 'teal', 'Free offline voice logging', ['Forgot to log', 'the last feed?'],
-    'Tap the mic and say when your baby ate and when you changed a diaper. Review both entries before saving. Voice logging works in English.',
+    'Tap the mic and say when your baby ate and when you changed a diaper. Review both entries before saving.',
     'A newborn makes an O beside a gold sound wave, illustrating voice logging in Nubo Baby Tracker.',
     links.voice, 'See how voice logging works', {
       intelligence: { processor: 'phone', message: 'Nubo processes your speech privately on your phone, even offline.' },

@@ -22,7 +22,7 @@ function row(
 export const comparisonRows = [
   row('logging', 'Feeds, sleep, diapers, medicine, growth and notes'),
   row('quickLog', 'Quick Log and timers'),
-  row('voice', 'English in-app voice logging'),
+  row('voice', 'In-app voice logging'),
   row('sync', 'Invited caregivers', 'Unlimited', 'Unlimited'),
   row('temporaryCaregiverAccess'),
   row('offline', 'Log offline'),

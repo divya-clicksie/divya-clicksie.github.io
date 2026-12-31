@@ -19,7 +19,7 @@ Nubo’s design philosophy is to give tired parents a second memory. Before publ
 - Give separate answers to separate questions. Skip opening scenes, analogies, generic reassurance and follow-up questions that delay the answer. Remove details that belong to another topic.
 - Give each app feature its own clear explanation. Name what a parent can do and show the practical benefit in the same sentence when possible. Add an example only if it helps. Mention related features where they are required, then link to their own entries for details. For example, Live Activities explains what appears on the Lock Screen. Live Glance explains how another caregiver’s entry updates it.
 - **What goes in the bottle log?** Record the time and how much the baby drank. If you offered 4 oz and 1 oz remains, record 3 oz.
-- **Is voice logging free?** Yes. In-app voice logging is free in English, even offline. Alexa requires Nubo Plus.
+- **Is voice logging free?** Yes. In-app voice logging is free, even offline. Alexa requires Nubo Plus.
 - Read the heading and first answer together. A parent asking when the baby last ate needs the last logged feed and how long ago it happened. Explain why a bottle at 11:50 p.m. is still visible at 12:07 a.m. before introducing daily totals.
 - Check what the record supports. “No feeds logged since midnight” leaves room for an entry someone may add later. A suggested bottle amount is editable during logging. Parents choose the timing of reminders.
 - Check the handoff. Can a reader tell what the next caregiver sees after sync, what stays private and what a copied or printed note includes?
@@ -30,12 +30,12 @@ Nubo’s design philosophy is to give tired parents a second memory. Before publ
 | Parent’s question | What the article should explain |
 | --- | --- |
 | Can I start now? | Free daily logging without a Nubo Remote. One phone can start without signing in. Use a specific example such as a 3 oz bottle, a nap or a diaper. |
-| How do I catch up? | Quick Log, manual entry or English in-app voice with review before saving. Voice processing runs on the phone. After you save an entry, no one can read the transcript in the app. Backups can include transcripts. With Nubo Plus and a linked account, Alexa transcribes speech and sends the text to Nubo. Nubo’s servers interpret the request and send a reply for Alexa to read aloud or display. |
+| How do I catch up? | Quick Log, manual entry or in-app voice logging with review before saving. Voice processing runs on the phone. After you save an entry, no one can read the transcript in the app. Backups can include transcripts. With Nubo Plus and a linked account, Alexa transcribes speech and sends the text to Nubo. Nubo’s servers interpret the request and send a reply for Alexa to read aloud or display. |
 | Can someone else see the last feed? | Unlimited caregiver sync is free. Use separate sign-ins, approval and a shared baby profile. Entries can be logged offline. The phones need to connect and sync before another person sees an update. |
 | What stays private? | Keep private pumping separate from the shared bottle log. In feature lists and summaries, say “Private pumping” or “Free private pumping”. Explain sign-in only where it affects setup, access or imports. Use the platform qualifier. Explain exactly which records can sync or appear in a view. Avoid guarantees that nothing leaves a phone. |
-| Can I log a screenshot from my daycare app? | Photo logging in Nubo Plus uses cloud AI on iPhone and Android. After stating the Plus requirement, explain how to copy a screenshot of the daily report and tap Clipboard in Nubo. Use Photos for a saved screenshot and Camera for a paper sheet. Parents check and select drafts before saving. Use the current in-app disclosure in [productFacts.ts](src/data/productFacts.ts) for retention and training. Free English voice logging processes speech on the phone, even offline. |
+| Can I log a screenshot from my daycare app? | Photo logging in Nubo Plus uses cloud AI on iPhone and Android. After stating the Plus requirement, explain how to copy a screenshot of the daily report and tap Clipboard in Nubo. Use Photos for a saved screenshot and Camera for a paper sheet. Parents check and select drafts before saving. Use the current in-app disclosure in [productFacts.ts](src/data/productFacts.ts) for retention and training. Free voice logging processes speech on the phone, even offline. |
 | What does Private intelligence mean? | Use Private intelligence for the brand promise and Nubo Intelligence for the feature name. Show how the phone processes speech or compares logs. Explain what can sync after saving and who processes Alexa requests. Use cloud-connected intelligence only for specific features with documented cloud processing. |
-| Is Ask Nubo free? | Yes. Use “Ask Nubo (beta)” for the feature name and “Free” for the plan. Ask Nubo will stay free after beta. |
+| Is Ask Nubo free? | Yes. Use “Ask Nubo” for the feature name and “Free” for the plan. |
 | What changes with Plus? | Make the free and paid boundaries explicit where the decision depends on them. Reminders and CSV export are free. Auto Reminders, Midnight Ember and iPhone Live Activities require Plus. Receiving a message and sending one have different access rules. Check owner permissions for Care Vault. |
 | Is there a trial? | Check the eligibility rules for the app Preview. A one-time 14-day Preview for an eligible born profile or confirmed arrival ends without starting a charge. A subscription is a separate purchase managed in the buyer’s store. |
 | Can I log from my wrist? | A compatible Apple Watch paired with an iPhone supports free logging. Keep Watch separate from Lock Screen controls and Alexa. |
@@ -1764,6 +1764,8 @@ These are natural minis (500-700 words). Interleave between full posts for publi
 [2026-12-30] REVISED LOCALLY. Independent simulated parent reviews of the daycare, twins and export pages prompted an unanswered pickup message, both twins’ last bottles, cross-phone handoff steps and a per-child checklist for checking records before erasing a phone. Checked the profile picker, second invitation, CSV sharing and import labels against both mobile codebases. The examples are fictional. No deployment.
 
 [2026-12-30] REVISED LOCALLY. Separated the Ask Nubo (beta) label from free access across the site, comparison tables, articles and generated summaries. No deployment.
+
+[2026-12-30] REVISED LOCALLY. Free app summaries now highlight unlimited caregivers, voice logging and Ask Nubo. Removed language and beta labels from feature copy, comparisons, articles and generated summaries. The pricing table links to the free features and Nubo Remote. No deployment.
 
 ---
 

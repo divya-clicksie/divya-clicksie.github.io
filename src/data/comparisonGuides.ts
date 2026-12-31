@@ -74,11 +74,11 @@ export const freeApps: FreeApp[] = [
     features: {
       daily: productFacts.logging.access, three: 'Free', four: 'Free', sharing: 'Unlimited',
       roles: productFacts.caregiverHistory.access, temporary: 'Free\nSet end time',
-      voice: 'Free\nEnglish, offline', photo: productFacts.photoLogging.access,
+      voice: 'Free\nWorks offline', photo: productFacts.photoLogging.access,
       naps: hasForecasts ? productFacts.forecasts.access : 'Not listed',
       reminders: productFacts.autoReminders.access, milk: 'No inventory', ads: 'None',
       charts: productFacts.charts.access, insights: 'On device\nFree Mondays\nPlus anytime',
-      chat: `${productFacts.askNubo.name} (beta)\nFree on device`,
+      chat: `${productFacts.askNubo.name}\nFree on device`,
       offlineQuestions: `${productFacts.askNubo.access}\nOnly verified option`, assistant: 'No',
       storage: 'Caregivers’ phones', csv: productFacts.csvExport.access, imports: 'Nara, Huckleberry, Nubo',
       widgets: productFacts.widgets.access, watch: productFacts.watch.access,
@@ -86,7 +86,7 @@ export const freeApps: FreeApp[] = [
     references: {
       nuboSharing: 'Sharing', nuboData: 'Privacy', nuboBatch: 'Voice',
       nuboPhoto: 'Photo logging', nuboReminders: 'Reminders', nuboPrivacy: 'Milk tracking',
-      nuboMonday: 'Insights', nuboAsk: 'Ask Nubo (beta)', nuboWatch: 'Apple Watch',
+      nuboMonday: 'Insights', nuboAsk: 'Ask Nubo', nuboWatch: 'Apple Watch',
       nuboMigration: 'Imports', nuboExport: 'Export',
     },
   },
