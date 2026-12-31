@@ -35,6 +35,7 @@ Nubo’s design philosophy is to give tired parents a second memory. Before publ
 | What stays private? | Keep private pumping separate from the shared bottle log. In feature lists and summaries, say “Private pumping” or “Free private pumping”. Explain sign-in only where it affects setup, access or imports. Use the platform qualifier. Explain exactly which records can sync or appear in a view. Avoid guarantees that nothing leaves a phone. |
 | Can I log a screenshot from my daycare app? | Photo logging in Nubo Plus uses cloud AI on iPhone and Android. After stating the Plus requirement, explain how to copy a screenshot of the daily report and tap Clipboard in Nubo. Use Photos for a saved screenshot and Camera for a paper sheet. Parents check and select drafts before saving. Use the current in-app disclosure in [productFacts.ts](src/data/productFacts.ts) for retention and training. Free English voice logging processes speech on the phone, even offline. |
 | What does Private intelligence mean? | Use Private intelligence for the brand promise and Nubo Intelligence for the feature name. Show how the phone processes speech or compares logs. Explain what can sync after saving and who processes Alexa requests. Use cloud-connected intelligence only for specific features with documented cloud processing. |
+| Is Ask Nubo free? | Yes. Use “Ask Nubo (beta)” for the feature name and “Free” for the plan. Ask Nubo will stay free after beta. |
 | What changes with Plus? | Make the free and paid boundaries explicit where the decision depends on them. Reminders and CSV export are free. Auto Reminders, Midnight Ember and iPhone Live Activities require Plus. Receiving a message and sending one have different access rules. Check owner permissions for Care Vault. |
 | Is there a trial? | Check the eligibility rules for the app Preview. A one-time 14-day Preview for an eligible born profile or confirmed arrival ends without starting a charge. A subscription is a separate purchase managed in the buyer’s store. |
 | Can I log from my wrist? | A compatible Apple Watch paired with an iPhone supports free logging. Keep Watch separate from Lock Screen controls and Alexa. |
@@ -1748,6 +1749,8 @@ These are natural minis (500-700 words). Interleave between full posts for publi
 [2026-12-29] REVISED LOCALLY. Updated the existing [iPhone Live Activities article](src/content/blog/baby-care-at-a-glance-shared-live-activity.mdx) to explain Live Glance. Verified setup labels against the iPhone app. Added a sample afternoon with Grandma’s phone, Alexa and Nubo Remote updating one locked iPhone. Checked playback, keyboard controls, reduced motion and the static example without JavaScript. The isolated build and site checks passed. No deployment.
 
 [2026-12-29] CORRECTED LOCALLY. The [Live Glance demo](src/components/editorial/LiveGlanceDemo.astro) starts with Last feed, Last diaper change and Sleep already running. Each source updates its own activity in place. Clarified the requirement in the article and checked the controls in different orders on mobile and desktop. No deployment.
+
+[2026-12-30] REVISED LOCALLY. Separated the Ask Nubo (beta) label from free access across the site, comparison tables, articles and generated summaries. No deployment.
 
 ---
 
