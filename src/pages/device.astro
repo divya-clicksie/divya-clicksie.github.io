@@ -7,11 +7,12 @@ import PlusFollowsDevice from '../components/PlusFollowsDevice.astro';
 import RemoteBuyButton from '../components/RemoteBuyButton.astro';
 import RemoteFeedDemo from '../components/RemoteFeedDemo.astro';
 import RemoteNapDemo from '../components/RemoteNapDemo.astro';
-import { amazonURL, amazonCustomerReviewURL, amazonReviewsURL, prices, productNames } from '../data/destinations';
-import { hasPlusSharing } from '../data/productFacts';
+import { amazonURL, amazonCustomerReviewURL, amazonReviewsURL, prices, productNames, phoneRequirements } from '../data/destinations';
+import { remoteSharingQuestions } from '../data/remoteSharing';
+import { hasPlusSharing, productFacts } from '../data/productFacts';
 
 const title = 'Nubo Remote | Screen-Free Baby Tracker for Feeds, Sleep and Diapers';
-const description = 'Log feeds, naps and diaper changes without picking up your phone. Nubo Remote saves each tap and syncs over Bluetooth with the free Nubo Baby Tracker app.';
+const description = 'Log feeds, naps and diapers with a tap. Pair Nubo Remote with Grandma’s phone over Bluetooth and check the shared log from work in the free app.';
 const remoteFront = {
   src: '/images/remote/remote-front-320.webp',
   srcset: '/images/remote/remote-front-320.webp 320w, /images/remote/remote-front-640.webp 640w',
@@ -31,17 +32,19 @@ const features = [
   { photo: 'fridge', caption: 'Built-in magnet', alt: 'Nubo Remote attached magnetically to a stainless steel fridge door.' },
 ];
 const faq = [
-  { q: 'How do I log a bottle?', a: 'Choose the amount per press during setup and show your partner the setting. At 1 oz per press, tap the left bottle three times for 3 oz of formula. For pumped milk, use the right pump button. If your baby drank 2½ oz instead, either of you can adjust the amount in the shared log.' },
+  ...remoteSharingQuestions,
+  { q: 'What if we forget to press Awake?', a: 'Stop the nap timer, then edit the nap in the app to show when your baby woke up. You can correct the time without adding another nap.' },
+  { q: 'Does the Remote need Wi-Fi?', a: 'No. The Remote uses Bluetooth, so you can take it to Grandma’s house without setting up Wi-Fi there. The app can share entries using mobile data or Wi-Fi.' },
+  { q: 'How close should the paired phone be?', a: 'Keep it near the Remote. Walls and floors can affect Bluetooth range. Try a handoff before your first day apart. Take your phone out of range and have your caregiver log the next diaper change with their phone in its usual spot. Check the time in your shared log.' },
+  { q: 'What can a caregiver see when I invite them?', a: productFacts.caregiverHistory.benefit },
+  { q: 'Can a sitter change a shared entry?', a: 'Yes. Caregivers can add, edit and delete entries in the log you share with them. Temporary access ends at the time you choose. To stop sharing sooner, remove the sitter in Settings → Caregivers.' },
+  { q: 'How do I log a bottle?', a: 'Log how much your baby drank.\nLeft bottle button for formula.\nRight pump button for pumped milk.\nIf you set 1 oz per press, three taps record one 3 oz bottle. If your baby drank 2½ oz, edit the amount in the app. Log pumping sessions separately in the app.' },
   { q: 'How do I know my tap registered?', a: 'On a paired Remote, the small light beside the + button blinks when you tap a bottle button. You can also check the amount and time in the app.' },
-  { q: 'What if I press the wrong button?', a: 'Open the entry in the app’s log. You or your partner can correct the amount or delete an extra bottle entry.' },
+  { q: 'What if I press the wrong button?', a: 'Open the entry in the app’s log. You can correct a bottle amount there. If you logged the wrong event, delete that entry and add the right one with its original time.' },
   { q: 'Can I lock the buttons in my bag?', a: 'Yes. Press Sleep three times to lock the Remote. Press Awake three times to unlock it when you’re ready to log again.' },
   { q: 'What comes in the box?', a: 'Along with the Remote, you’ll find a magnetic mount, lanyard, milk volume sticker and guides. The Remote uses a replaceable CR2032 coin battery. Secure the battery cover and keep the Remote, lanyard and new or used batteries out of children’s reach.' },
-  { q: 'Can a grandparent press a button without a phone?', a: 'Yes. Once you’ve set up the Remote, anyone can use its buttons. Invite caregivers who want to see the timeline. Each can pair their own phone with the same Remote.' },
-  { q: 'Does the Remote need Wi-Fi?', a: 'No. It sends events to a paired phone over Bluetooth. That phone needs an internet connection to share the updates with other caregivers.' },
-  { q: 'What if my phone is out of range?', a: 'The Remote stores the event and its time. Bring a paired phone nearby and open the app to sync. Leave Nubo available in the background so it can reconnect between visits.' },
-  { q: 'Can pairing more phones help my logs sync sooner?', a: 'Yes. If your phone is out of range, the Remote can sync with another caregiver’s paired phone nearby.' },
-  { q: 'Which phones work with it?', a: 'Use the free Nubo Baby Tracker app on a compatible iPhone or Android phone with Bluetooth. Check the current system requirements in your phone’s store before buying.' },
-  { q: 'Do I need to pay for the app?', a: 'No. Logging and syncing are free, and your Remote includes Nubo Plus on each phone that connects to it. If you already pay for Plus, your subscription renews separately until you cancel it.' },
+  { q: 'Which phones work with it?', a: `Use the free Nubo Baby Tracker app on an iPhone with ${phoneRequirements.ios} or a phone with ${phoneRequirements.android}. Turn on Bluetooth and allow Nubo to use it.` },
+  { q: 'Do I need to pay for the app?', a: `No. Logging and sharing are free. The Remote costs $${prices.remote.amazon} on Amazon US and includes Nubo Plus for the life of the Remote. Each phone keeps Plus by connecting over Bluetooth at least once every 30 days. Existing subscriptions renew separately until canceled.` },
   ...(hasPlusSharing ? [{ q: 'Can caregivers get Plus without pairing their phones?', a: 'Yes. An eligible subscription can share Plus with approved caregivers on the same baby profile. The Remote gives Plus to each phone that pairs and connects to it.' }] : []),
   { q: 'What if I’m away from my Remote for more than 30 days?', a: 'Plus from your Remote pauses on that phone until it reconnects over Bluetooth. Your logs, free tracking and any other Plus access stay available.' },
 ];
@@ -114,6 +117,39 @@ const jsonLd = [{
 
     <PlusFollowsDevice />
     <RemoteNapDemo />
+
+    <section class="bluetooth" id="why-bluetooth" aria-labelledby="bluetooth-title">
+      <div class="container spread">
+        <div class="story">
+          <p class="overline">Why Bluetooth?</p>
+          <h2 id="bluetooth-title">Grandma’s phone can stay in her pocket.</h2>
+          <p>You can check nap times from work when Grandma’s paired phone is near the Remote and has internet access. No spare phone needed.</p>
+          <p><a class="text-link" href="/caregivers/#invite">Invite Grandma to your baby’s profile</a> in the free app, then <a class="text-link" href="/blog/product/nubo-bluetooth-sync/#pair-the-remote-with-a-phone">pair her phone with the Remote</a>. Yours can stay paired too.</p>
+          <p>Going to Grandma’s house? Take the Remote along. There’s no Wi&#8209;Fi to set up.</p>
+        </div>
+        <figure>
+          <ol>
+            <li>
+              <img src={remoteFront.src} width="320" height="663" alt="" loading="lazy" />
+              <div><strong>Grandma taps Sleep</strong> She taps the sleeping face on the right at 10:32&nbsp;AM, then Awake on the left when the nap ends.</div>
+            </li>
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round">
+                <rect x="19" y="10" width="26" height="44" rx="5" />
+                <path d="M29 15h6m-6 34h6M28 31v-3a4 4 0 0 1 8 0v3" />
+                <rect x="25.5" y="31" width="13" height="10" rx="2" />
+              </svg>
+              <div><strong>Bluetooth</strong> Her phone picks up each tap while it stays locked.</div>
+            </li>
+            <li>
+              <img src="/images/remote/mom-at-work-960.webp" width="960" height="480" alt="" loading="lazy" />
+              <div><strong>Internet</strong> Her app shares each tap over Wi&#8209;Fi or mobile data. You can check the start time at work before Grandma taps Awake.</div>
+            </li>
+          </ol>
+          <figcaption>No paired phone nearby? The Remote saves the time. You’ll see the entry later, when a paired phone reconnects and can share it.</figcaption>
+        </figure>
+      </div>
+    </section>
 
     <section class="container spread buttons" id="device-logs" aria-labelledby="buttons-title">
       <div>
@@ -219,6 +255,31 @@ const jsonLd = [{
   .review figcaption { margin-top: .75rem; font-size: .95rem; }
   .review a { color: #a4ebe1; text-decoration: underline; text-underline-offset: .2em; }
   .review a:focus-visible { outline-color: white; }
+  .bluetooth { background: var(--color-bg-soft); }
+  .bluetooth ol { list-style: none; padding: 0; }
+  .bluetooth li {
+    display: grid;
+    grid-template-columns: clamp(4rem, 16vw, 6rem) 1fr;
+    gap: clamp(.875rem, 2vw, 1.5rem);
+    align-items: center;
+    position: relative;
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+  .bluetooth li + li { margin-top: 1.75rem; }
+  .bluetooth svg { width: 100%; background: var(--color-brand-light); border-radius: 50%; color: var(--color-brand-dark); }
+  .bluetooth img { width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: left; }
+  .bluetooth li:first-child img { object-position: center 16%; background: white; }
+  .bluetooth li + li::before {
+    content: '';
+    position: absolute;
+    left: clamp(2rem, 8vw, 3rem);
+    bottom: calc(100% + .25rem);
+    height: 1.25rem;
+    border-left: 2px dashed var(--color-brand);
+  }
+  .bluetooth strong { display: block; color: var(--color-brand-dark); font: 700 1.25rem/1.35 var(--font-display); }
+  .bluetooth figcaption { margin-top: 1.25rem; font-size: 1rem; color: var(--color-text-secondary); }
   .buttons { row-gap: 1.75rem; }
   .guide { background: var(--color-canvas); padding-block: 2rem; border-radius: var(--radius-2xl); }
   .diagram { position: relative; width: min(46%, 16rem); margin-left: 8%; }
@@ -268,7 +329,7 @@ const jsonLd = [{
   .faq h2 { margin-bottom: .75rem; }
   details { border-bottom: 1px solid var(--color-border); }
   summary { padding-block: 1.1rem; font-weight: 650; }
-  details p { padding-bottom: 1.25rem; color: var(--color-text-secondary); }
+  details p { white-space: pre-line; padding-bottom: 1.25rem; color: var(--color-text-secondary); }
   .end { padding-block: clamp(2.5rem, 5vw, 4rem); background: var(--color-canvas); }
   .end .container { display: grid; align-items: center; gap: 1.5rem; }
   .end h2 { max-width: 20ch; }

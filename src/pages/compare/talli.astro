@@ -10,25 +10,40 @@ import { links } from '../../data/destinations';
 import { media } from '../../data/discoveryMedia';
 
 const title = 'Talli Baby Alternative | Nubo Remote vs Talli Baby Tracker';
-const description = 'Looking for a Talli Baby alternative? Compare Nubo Remote and the Talli Baby One-Touch Tracker for offline logging, Bluetooth, Wi-Fi and caregiver updates.';
+const description = 'Check nap times from work with either tracker. Nubo Remote uses a caregiver’s nearby paired phone to share updates. Talli Baby uses Wi-Fi directly.';
 const talli = 'https://talli.me/';
 const talliFaq = 'https://talli.me/pages/faq-toc';
-const checked = '2026-12-19';
+const checked = '2027-01-01';
 const date = new Date(checked).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 const rows = [
   {
-    question: 'Can I see the last nap from work?',
-    nubo: 'Yes. Leave a paired phone near the Remote. Grandma presses Awake and you can check the nap in the app at work.',
-    other: 'The tracker sends the event over Wi-Fi to the family’s account. You can check the app from work without leaving a phone at home.',
+    question: 'Can I check nap times from work?',
+    nubo: 'Yes. A caregiver’s nearby paired phone shares nap times over the internet. You can check the start and end times in the free Nubo app.',
+    other: 'Yes. The tracker sends the entries over Wi-Fi to your family’s account. You can check both times in the Talli Baby app.',
   },
   {
-    question: 'Can I log a feed without Wi-Fi?',
+    question: 'What if there’s no phone near the tracker?',
+    nubo: 'You’ll see the entry later. The Remote saves the original time until a paired phone comes within Bluetooth range and can share it over the internet.',
+    other: 'You can still check the entry from work if the tracker has Wi-Fi. No phone needs to be nearby.',
+  },
+  {
+    question: 'Can I use the tracker to log a feed without Wi-Fi?',
     nubo: 'Yes. The Remote saves the time of each press and sends it to a nearby paired phone over Bluetooth.',
-    other: 'Talli says its device doesn’t store events. Use the app or connect the tracker to a suitable Wi-Fi network.',
+    other: 'No. Talli says the tracker needs Wi-Fi and doesn’t store events. You can also log feeds in the app.',
+  },
+  {
+    question: 'Do I need to leave my phone at home?',
+    nubo: 'No. Invite your caregiver to your baby’s profile and pair their phone with the same Remote. You can take yours with you.',
+    other: 'No. The tracker connects directly to Wi-Fi.',
+  },
+  {
+    question: 'Does my sitter need to unlock a phone for each feed?',
+    nubo: 'No. Your sitter can tap the formula or pumped milk button with their phone locked.',
+    other: 'No. Your sitter can press the bottle button on the tracker.',
   },
   {
     question: 'Can I customize the buttons?',
-    nubo: 'Customize the + button to log tummy time, play time, or a walk. You can also set the bottle amount per tap in the app.',
+    nubo: 'Set the + button to log a walk. Each bottle tap logs the amount you chose in setup. If your baby drank a different amount, edit the entry in the app.',
     other: 'You can label buttons with activity stickers. Talli lists a premium app subscription as a requirement for customizing buttons.',
   },
   {
@@ -39,7 +54,7 @@ const rows = [
 ];
 const jsonLd = {
   '@type': 'WebPage', name: title, description, url: 'https://www.nubotracker.com/compare/talli/',
-  dateModified: '2026-12-27', lastReviewed: checked,
+  dateModified: checked, lastReviewed: checked,
   mainEntity: { '@id': 'https://www.nubotracker.com/device/#remote' },
   mentions: appIdentity,
   about: [
@@ -57,14 +72,14 @@ const jsonLd = {
     <section class="intro">
       <div class="container opening">
         <div>
-          <h1>A Talli Baby alternative with real buttons</h1>
-          <p>Nubo Remote lets you log feeds, sleep and diapers without unlocking your phone. It saves each tap offline and syncs over Bluetooth when a paired phone is nearby.</p>
-          <p>The Talli Baby tracker sends updates over Wi-Fi, so you can check the last feed from work even if there’s no phone at home.</p>
+          <h1>Nubo Remote vs Talli Baby</h1>
+          <p>Both trackers let you check nap times from work. Nubo Remote uses Grandma’s nearby paired phone to share the times over the internet. Talli Baby connects directly to Wi-Fi.</p>
+          <p>Grandma can tap Sleep with her phone locked in her pocket. If she leaves it out of Bluetooth range, Nubo saves the time and shares it later.</p>
         </div>
         <img {...media['remote-angle']} sizes="(min-width: 80rem) 520px, (min-width: 48rem) 42vw, (min-width: 33rem) 352px, 67vw" loading="eager" fetchpriority="high" />
         <nav aria-label="Explore physical baby trackers">
-          <a class="text-link" href="#buttons">Compare buttons <span aria-hidden="true">↓</span></a>
-          <a class="text-link" href="/device/">Explore Nubo Remote <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="#buttons">Compare trackers <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="/device/#why-bluetooth">How Grandma shares nap times <span aria-hidden="true">→</span></a>
         </nav>
       </div>
     </section>
