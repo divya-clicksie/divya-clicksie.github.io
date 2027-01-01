@@ -38,11 +38,13 @@ interface Feature {
   anchor?: string;
   aliases?: string;
   nuboPaidPlan?: 'Plus';
+  invitationOnly: boolean;
   plans: Record<Rival, Status> & { nubo: NuboStatus };
 }
 
 export function planLabel(feature: Feature, app: App) {
   if (app === 'nubo' && feature.plans.nubo === 'paid' && feature.nuboPaidPlan) return feature.nuboPaidPlan;
+  if (app === 'nubo' && feature.invitationOnly) return 'Free (by invitation)';
   return statuses[feature.plans[app]];
 }
 
@@ -73,7 +75,7 @@ function row(
   label: string, nubo: Capability | NuboStatus, huckleberry: Status, nara: Status, nighp: Status,
   options?: Pick<Feature, 'anchor' | 'aliases' | 'nuboPaidPlan'>,
 ): Feature {
-  return { label, ...options, plans: { nubo: nuboPlan(nubo), huckleberry, nara, nighp } };
+  return { label, ...options, invitationOnly: nubo === 'askNubo' && available(nubo), plans: { nubo: nuboPlan(nubo), huckleberry, nara, nighp } };
 }
 
 export const groups: Group[] = [

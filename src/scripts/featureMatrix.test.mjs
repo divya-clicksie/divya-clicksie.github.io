@@ -43,11 +43,13 @@ test('Live Glance is exclusive to Nubo Plus, separate from general iPhone Live A
   assert.equal(rows.find(row => row.label === 'iPhone Live Activities').plans.nara, 'paid');
 });
 
-test('Ask Nubo and offline answers are free', () => {
+test('Ask Nubo and offline answers are free by invitation', () => {
   const answers = rows.find(row => row.anchor === 'ask-nubo');
   const offline = rows.find(row => row.anchor === 'offline-ai');
-  assert.equal(planLabel(answers, 'nubo'), 'Free');
-  assert.equal(planLabel(offline, 'nubo'), 'Free');
+  for (const row of [answers, offline]) {
+    assert.equal(row.plans.nubo, 'free');
+    assert.equal(planLabel(row, 'nubo'), 'Free (by invitation)');
+  }
   assert.equal(planLabel(answers, 'huckleberry'), 'Paid');
   assert.equal(planLabel(offline, 'huckleberry'), 'Unverified');
   assert.equal(rows.find(row => row.label === 'Freeform AI parenting advice').plans.nubo, 'unavailable');
@@ -150,7 +152,7 @@ test('free guide separates in-app questions, offline answers and assistant conne
   const access = freeApps.map(({ name, features: { chat, offlineQuestions, assistant } }) =>
     [name, chat, offlineQuestions, assistant]);
   assert.deepEqual(access, [
-    ['Nubo', 'Ask Nubo\nFree on device', 'Free\nOnly verified option', 'No'],
+    ['Nubo', 'Ask Nubo\nFree by invitation', 'Free\nBy invitation', 'No'],
     ['Huckleberry', 'Recent logs (Plus)\nBerry (Premium)', 'Not verified', 'None listed'],
     ['Miara', 'No', 'No', 'Optional'],
     ['Baby Tracker by NIGHP', 'Not verified', 'Not listed', 'None listed'],

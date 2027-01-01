@@ -50,6 +50,7 @@ const groups = privacySections.map(({ title, features }) => ({
                   <>
                     <FeatureMark status={plans[name]} editorial />
                     <span class="sr-only">{statuses[plans[name]]}</span>
+                    {key === 'ai' && name === 'Nubo' && <small>Invite only</small>}
                   </>
                 )}
               </td>
@@ -145,6 +146,7 @@ const groups = privacySections.map(({ title, features }) => ({
     background: var(--color-bg-soft);
     box-shadow: inset 0 -1px var(--color-border);
   }
+  td small { display:block; line-height:1.2 }
   thead th:first-child { width: 35%; border-radius: .75rem 0 0; }
   thead th:last-child { border-radius: 0 .75rem 0 0; }
   thead th:nth-child(2) { color: white; background: var(--color-brand-dark); }

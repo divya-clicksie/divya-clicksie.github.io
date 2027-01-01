@@ -1,5 +1,5 @@
 import { links } from './destinations';
-import { aiTrainingPolicy, askNuboPrivacy, attributionAliases, caregiverHistoryAliases, forecastUpdate, photoAliases, platformsFor, privateIntelligence, productFacts, voiceTranscriptPrivacy, type Capability, type Platform } from './productFacts';
+import { aiTrainingPolicy, askNuboAvailability, askNuboHowItWorks, askNuboPrivacy, attributionAliases, bathNightQuestion, caregiverHistoryAliases, forecastUpdate, photoAliases, platformsFor, privateIntelligence, productFacts, voiceTranscriptPrivacy, type Capability, type Platform } from './productFacts';
 
 interface Entry {
   key: Capability;
@@ -157,7 +157,7 @@ const topics: Topic[] = [
         key: 'intelligence', id: 'ai-assisted-tracking', title: privateIntelligence,
         aliases: 'Nubo Intelligence AI logging smart tracking artificial intelligence on device smart insights pattern recognition',
         split: {
-          Free: `Your phone processes voice entries and answers questions about your logs, even offline. ${voiceTranscriptPrivacy}`,
+          Free: `Your phone processes voice entries even offline. ${voiceTranscriptPrivacy}`,
           Plus: 'Your phone compares your logs locally so you can check Nubo Noticed any day of the week without uploading your baby’s history for analysis.',
         },
         link: ['What stays on your phone?', '/privacy/#private-intelligence'],
@@ -165,15 +165,17 @@ const topics: Topic[] = [
       {
         key: 'askNubo', id: 'ask-nubo', title: 'Ask Nubo about your baby’s logs',
         tagline: 'Your private AI baby assistant',
-        aliases: 'conversational AI baby tracker ask questions chat baby history on-device offline comparisons averages totals formula mixed bottles',
-        description: 'Ask about sleep, feeds or growth in your own words and get answers from your baby’s logs, even offline. Ask Nubo is designed to understand and answer over 4 million distinct types of questions. For example, it can add up the formula in mixed bottles so you don’t have to check each feed.',
+        aliases: 'invitation invite conversational AI baby tracker ask questions chat baby history on-device offline comparisons averages totals formula mixed bottles',
+        intro: `Access to Ask Nubo is ${askNuboAvailability.toLowerCase()}.`,
+        description: `Ask about sleep, feeds or growth in your own words. ${askNuboHowItWorks} Ask Nubo is designed to understand and answer over 4 million distinct types of questions.`,
         note: askNuboPrivacy,
         questions: [
           'How much formula did she drink in the last 24 hours?',
-          'Does she sleep longer on nights when we give her a bath?',
+          bathNightQuestion,
           'When she wakes up, how long does it take her to fall back asleep on average?',
         ],
-        link: ['How Nubo protects your privacy', '/privacy/#ask-nubo'],
+        link: ['Explore Ask Nubo examples', links.intelligence],
+        relatedLink: ['How Nubo protects your privacy', '/privacy/#ask-nubo'],
       },
       {
         key: 'photoLogging', id: 'photo-logging', title: 'Photo logging for daycare reports',

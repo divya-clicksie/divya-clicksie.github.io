@@ -1,4 +1,4 @@
-import { alexaURL, amazonURL, appStoreURL, phoneRequirements, playStoreURL, prices } from './destinations';
+import { alexaURL, amazonURL, appStoreURL, links, phoneRequirements, playStoreURL, prices } from './destinations';
 import { hasForecasts, hasImprints, imprintsQualifier, privateIntelligence, productFacts, voiceTranscriptPrivacy } from './productFacts';
 import { privateStorage } from './nuboStory';
 import { freeAppHighlights } from './positioning';
@@ -8,7 +8,7 @@ export const shortDescription = 'Nubo Baby Tracker is a free iPhone and Android 
 export const companyDescription = 'Nubo Baby Tracker, by Clicksie LLC, is designed as a second memory for tired parents, helping families stay in sync with less time spent on their phones. They can check when their baby last ate or slept, log with a tap or their voice, and share a timeline with unlimited caregivers for free. The optional Nubo Remote records care with physical buttons and syncs to a paired phone over Bluetooth. Nubo Plus adds advanced tools and Alexa logging. Everyday tracking works offline. Free personal encrypted backups use the family’s own iCloud or Google Drive account.';
 
 export const facts = [
-  { label: 'Press kit updated', value: '2026-12-30', href: '/app/#releases', link: 'Phone requirements' },
+  { label: 'Press kit updated', value: '2026-12-31', href: '/app/#releases', link: 'Phone requirements' },
   { label: 'Company', value: 'Clicksie LLC', href: '/about/', link: 'Founder story' },
   { label: 'Free app', value: `${freeAppHighlights} are included. Track feeds, sleep and diapers offline without an account. Sign in to share.`, href: '/app/', link: 'App features' },
   { label: 'Free private pumping', value: 'Caregivers see the bottles you log for your baby. Your pumping sessions and milk output stay private.', href: '/exclusive-pumping/', link: 'Pumping privacy' },
@@ -18,7 +18,8 @@ export const facts = [
   { label: 'Nubo Plus', value: `Optional subscription. The US App Store lists ${prices.ios.monthly}/month or ${prices.ios.yearly}/year. Includes Auto Reminders, advanced views, Alexa and optional photo logging with cloud AI.`, href: '/pricing/', link: 'Plan details' },
   { label: 'Nubo Remote', value: `Physical buttons for feeds, nursing, sleep and diapers. Stores events offline and syncs to a nearby paired phone over Bluetooth. Listed at $${prices.remote.amazon} on Amazon US. Each paired phone keeps Plus by reconnecting at least once every 30 days.`, href: '/device/', link: 'Remote details' },
   { label: 'Privacy', value: privateStorage, href: '/privacy/', link: 'Privacy details' },
-  { label: privateIntelligence, value: `Nubo Intelligence processes voice entries and compares routine logs on the phone. Ask Nubo answers questions about logged care offline. ${voiceTranscriptPrivacy}`, href: '/privacy/#private-intelligence', link: 'What stays on your phone' },
+  { label: privateIntelligence, value: `Nubo Intelligence processes voice entries and compares routine logs on the phone. ${voiceTranscriptPrivacy}`, href: '/privacy/#private-intelligence', link: 'What stays on your phone' },
+  { label: 'Ask Nubo', value: `${productFacts.askNubo.caveat} It interprets questions and calculates answers from the family’s logs on the phone, even offline.`, href: links.intelligence, link: 'Explore Nubo Intelligence' },
   { label: 'Alexa', value: productFacts.alexa.benefit, href: '/alexa/', link: 'Alexa skill' },
   ...(hasImprints ? [{ label: 'Nubo Imprints', value: `Turns eligible baby logs into keepsake artwork${imprintsQualifier ? ` ${imprintsQualifier}` : ''}. Original artwork for the latest eligible period is free. Plus offers personalization and print-ready PDF export.`, href: '/imprints/', link: 'Imprints gallery' }] : []),
 ];

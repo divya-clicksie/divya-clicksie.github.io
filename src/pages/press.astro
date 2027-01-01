@@ -203,7 +203,8 @@ const mediaMail = `mailto:${mediaContact}?subject=Nubo%20press%20inquiry`;
     .hero, .overview { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); }
     .founder { border-top: 0; border-left: 1px solid var(--color-border); padding-top: 0; padding-left: clamp(2rem, 4vw, 4rem); }
     .philosophy { grid-column: 1 / -1; }
-    .principles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 2.5rem); }
+    .principles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(1.25rem, 3vw, 2.5rem); }
+    .principles section { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
     .fact { grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr); gap: 1rem; }
   }
   @container page (min-width: 64rem) {

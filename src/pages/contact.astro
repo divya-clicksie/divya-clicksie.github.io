@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import StoreLinks from '../components/StoreLinks.astro';
+import { productFacts } from '../data/productFacts';
 
 const title = 'Contact Nubo Support | App, Billing and Remote Help';
 const description = 'Email Nubo support for help with the app, a caregiver invitation, a subscription, a privacy request or your Nubo Remote. Find quick setup and billing answers.';
@@ -50,6 +51,11 @@ const jsonLd = {
       <div class="guidance">
         <h2>What to include</h2>
         <p>If you know your app version, include it. For Nubo Remote questions, tell us which step you reached in setup. If you send a screenshot, cover names and personal details first.</p>
+        <section id="ask-nubo-beta" aria-labelledby="beta-title">
+          <h3 id="beta-title">Interested in testing Ask Nubo?</h3>
+          <p>{productFacts.askNubo.caveat} We’re inviting a few parents at a time. Email us if you’d like to help test it. If there’s a question you’d like to try, feel free to include it without names, screenshots or private logs.</p>
+          <a class="text-link" href={`mailto:${email}?subject=Ask%20Nubo%20beta`}>Email {email} about the Ask Nubo beta</a>
+        </section>
         <h3>Import or privacy questions</h3>
         <p>You can email us about an import without attaching your file. Include the name of the app you exported from. For privacy requests, tell us which action you need help with. <a class="text-link" href="/privacy/">See how Nubo handles data</a>.</p>
         <h3>Amazon orders</h3>
@@ -79,6 +85,9 @@ const jsonLd = {
   nav a:hover { color: var(--color-brand); text-decoration: underline; text-underline-offset: .2em; }
   .help > div > .text-link { font-size: 1rem; width: fit-content; }
   .guidance p, .install :global(.store-links) { margin-top: .65rem; }
+  #ask-nubo-beta { margin-top:1.6rem; padding:1.25rem; background:#edf5f1; border-radius:var(--radius-xl) }
+  #ask-nubo-beta h3 { margin-top:0 }
+  #ask-nubo-beta a { display:inline-block; margin-top:.5rem; padding-block:.5rem; font-size:1rem }
   @container page (width < 48rem) {
     .container { max-width: 42rem; }
     .help { padding-block: 2.25rem; }

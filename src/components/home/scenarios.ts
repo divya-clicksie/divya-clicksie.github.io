@@ -69,7 +69,7 @@ const pitches: Pitch[] = [
     'Add a Sleep widget and a Diaper widget to her Home Screen. She can see when he woke and when he was last changed.', 'Explore free widgets'],
   ['ask-formula','ask-nubo','pump-sides','violet','Ask Nubo',
     'How much was', 'just formula?',
-    'Ask Nubo how much formula you logged in the past 24 hours. It counts the formula in mixed bottles, too.', 'Try questions about your logs'],
+    'Ask Nubo (by invitation) adds up the formula you logged in 24 hours, even in mixed bottles.', 'See what you can ask'],
   ['flight','offline-logging','feed:offline-flight','teal','Offline voice logging',
     'Airplane mode.', 'A bottle at last.',
     'Tap the mic in Nubo and say the time and amount. Your phone makes a draft even offline.', 'See what works offline'],

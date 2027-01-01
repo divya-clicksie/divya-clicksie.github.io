@@ -1,5 +1,3 @@
-import { privateIntelligence } from './productFacts';
-
 export const founderQuote = '“My husband and I were already exhausted. Every baby tracker we tried felt like another job. We just wanted an easier way to take care of our baby together.”';
 export const founderCredit = 'Divya, mom, engineer and founder of Nubo';
 export const founderStory = 'The trackers Divya and her husband tried gave them one more reason to pick up their phones when they wanted to focus on their baby. They saw how useful a smartphone could be for keeping each other informed, and wanted those benefits with as little screen time as possible. They couldn’t find a tracker that combined simplicity, intelligence and privacy in this way, so they created Nubo.';
@@ -14,8 +12,8 @@ export const designPrinciples = [
     description: 'We judge a design by how little it asks of you when you’re exhausted and how soon you can put your phone down.',
   },
   {
-    title: privateIntelligence,
-    description: 'Technology can help you spot patterns. You know your baby’s cues and decide how to respond.',
+    title: 'Intelligence without intrusion',
+    description: 'Nubo helps you spot patterns, remember details and answer questions about your baby. You know your baby best. You decide what to do next.',
   },
   {
     title: 'Private by design',

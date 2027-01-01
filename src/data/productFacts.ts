@@ -26,6 +26,9 @@ export const forecastAccuracy = 'For children whose parents agreed to let us rev
 export const forecastUpdate = 'If your baby falls asleep early or takes an extra nap, log it as usual. Nubo removes the old forecast or uses the new sleep entry to estimate the next nap or bedtime.';
 export const productFactsReviewed = '2026-12-23';
 export const privateIntelligence = 'Private intelligence';
+export const bathNightQuestion = 'Does she sleep better on bath nights?';
+export const askNuboAvailability = 'Currently by invitation';
+export const askNuboHowItWorks = 'The app interprets your question on your phone. It calculates the answer using only what you and your caregivers logged.';
 export const askNuboPrivacy = 'Your question, the records used and the answer stay on your phone whether you’re online or offline.';
 export const voiceTranscriptPrivacy = 'After you save an entry, no one can read the transcript in the app. Your backups can include it.';
 export const aiTrainingPolicy = 'We do not use your baby’s data or your interactions with Nubo to train AI models. This includes what you say during voice logging, saved transcripts, notes you write, questions you ask Nubo, photos you scan and the details extracted from them.';
@@ -118,7 +121,7 @@ export const productFacts = {
   voice: feature('In-app voice logging', 'Say what happened, review the entry and save it.', 'Free',
     `Your phone processes your speech. ${voiceTranscriptPrivacy}`, 'Voice logging access policy and US store descriptions', both),
   askNubo: feature('Ask Nubo', askNuboPrivacy, 'Free',
-    'Available in beta', 'Ask Nubo beta on iPhone and Android', released),
+    'Ask Nubo is free and currently available by invitation.', 'Ask Nubo on iPhone and Android by invitation', released),
   siri: feature('Siri', 'Siri uses a separate access check from the in-app microphone.', 'Plus',
     'An access check alone does not establish a public Siri entry point.', 'Voice logging access policy',
     { ios: 'unconfirmed', android: 'unsupported' }),

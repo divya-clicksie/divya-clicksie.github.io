@@ -1,27 +1,15 @@
 ---
-import { productFacts } from '../data/productFacts';
-
-interface Props {
-  text?: string;
-  compact?: boolean;
-}
-
-const { name } = productFacts.askNubo;
-const { text = name, compact = false } = Astro.props;
+import { askNuboAvailability, productFacts } from '../data/productFacts';
 ---
-{text.startsWith(name) ? (
-  <><span class="feature">
-    {compact ? <span class="sr-only">{name}</span> : name}{' '}
-    <span class="beta">(beta)</span>
-  </span>{text.slice(name.length)}</>
-) : text}
-
 <style>
   .feature { white-space: nowrap; }
-  .beta {
-    color: var(--beta-color, var(--color-text-secondary));
+  .availability {
+    display: inline-block;
+    color: var(--availability-color, var(--color-text-secondary));
     font-size: clamp(.75rem, .84em, .95rem);
     font-weight: 500;
     letter-spacing: normal;
+    text-wrap: balance;
   }
 </style>
+<span class="feature">{productFacts.askNubo.name}</span>{' '}<span class="availability">({askNuboAvailability.toLowerCase()})</span>

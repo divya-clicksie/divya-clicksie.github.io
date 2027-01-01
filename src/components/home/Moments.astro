@@ -4,6 +4,7 @@ import DaycareReview from './DaycareReview.astro';
 import DaycareScan from './DaycareScan.astro';
 import CardPhoto from './CardPhoto.astro';
 import CardDemo from './CardDemo.astro';
+import ParentReviews from './ParentReviews.astro';
 import StoreLinks from '../StoreLinks.astro';
 import FamilyDemo from '../FamilyDemo.astro';
 import AskNuboLabel from '../AskNuboLabel.astro';
@@ -64,7 +65,7 @@ const sizes = '(min-width: 1350px) 406px, (min-width: 960px) 31vw, (min-width: 6
           <div class:list={['back','demo-theme',post.color,post.art]} inert>
             {daycare ? <DaycareReview href={post.href} /> : <>
               <div class="bar">
-                <h3>{post.art === 'ask-formula' ? <AskNuboLabel text={post.label} /> : post.label}</h3>
+                <h3>{post.art === 'ask-formula' ? <AskNuboLabel /> : post.label}</h3>
                 <button type="button" aria-label={'Back to ' + topic}><span aria-hidden="true">←</span> Back</button>
               </div>
               <div class="demo">
@@ -95,6 +96,7 @@ const sizes = '(min-width: 1350px) 406px, (min-width: 960px) 31vw, (min-width: 6
     <button class="btn-ghost" type="button" hidden>More moments <span aria-hidden="true">↓</span></button>
     <a href="/app/">See all features <span aria-hidden="true">→</span></a>
   </div>
+  <ParentReviews />
   <section class="download" aria-labelledby="download-title">
     <h2 id="download-title">Get Nubo <em>for free</em></h2>
     <div class="plans">
@@ -370,7 +372,7 @@ const sizes = '(min-width: 1350px) 406px, (min-width: 960px) 31vw, (min-width: 6
   }
   .bar { display:flex; align-items:center; justify-content:space-between; gap:.75rem }
   .bar h3 { font-size:1rem; line-height:1.2; color:white; letter-spacing:0 }
-  .ask-formula .bar { --beta-color:#ded5ed }
+  .ask-formula .bar { --availability-color:#ded5ed }
   @container (width < 20rem) {
     .ask-formula .bar { gap:.375rem }
     .ask-formula .bar h3 { font-size:.9375rem }

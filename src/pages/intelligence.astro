@@ -1,0 +1,206 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import AskNuboExamples from '../components/AskNuboExamples.astro';
+import EditorialPicture from '../components/EditorialPicture.astro';
+import StoreLinks from '../components/StoreLinks.astro';
+import { appIdentity } from '../data/appSchema';
+import { links } from '../data/destinations';
+import { media } from '../data/discoveryMedia';
+import { askNuboPrivacy, forecastOffer, hasForecasts, hasMondayNoticed, productFacts } from '../data/productFacts';
+
+const title = 'Nubo Intelligence | Ask Nubo about your baby’s sleep and feeds';
+const description = `See how Ask Nubo compares sleep on bath nights using your baby’s logs on your phone. ${productFacts.askNubo.caveat}`;
+const jsonLd = {
+  '@type': 'WebPage', name: title, description,
+  url: new URL(links.intelligence, Astro.site).href, about: appIdentity,
+};
+const shortcuts = [
+  ['Smart Sessions', 'If your baby wakes briefly and falls back asleep, Nubo can group both stretches into one nap. It leaves the time awake out of the total.'],
+  [productFacts.bottleSuggestions.name, productFacts.bottleSuggestions.benefit],
+  ['Growth estimates', 'Between checkups, Nubo uses your baby’s growth curves to estimate height, weight and head circumference. Each chart shows the latest recorded measurement separately.'],
+  ['Automatic titles and tags', 'Describe an observation by voice or in writing. Nubo suggests a title and adds tags so you can find the note again later.'],
+];
+---
+
+<BaseLayout {title} {description} {jsonLd} stickyCtaVariant="none"
+  ogImage="/images/editorial/voice-whisper-940.webp" ogImageAlt="A parent leans in close to a sleeping newborn.">
+  <Header />
+  <main id="main-content">
+    <AskNuboExamples />
+
+    <section class="container block" aria-labelledby="patterns">
+      <h2 id="patterns">What Nubo notices <em>before you ask</em></h2>
+      <div class="pair">
+        <article id="noticed">
+          <h3>Nubo Noticed</h3>
+          <p>Nubo can spot a change in daily bottle totals across everyone’s shifts. You can see the difference without adding up a week of feeds.</p>
+          <figure class="totals">
+            <figcaption>Example · Average milk logged by bottle per day</figcaption>
+            <dl>
+              <div><dt>Previous 7 days</dt><dd>20 oz</dd></div>
+              <div><dt>Last 3 full days</dt><dd>24 oz</dd></div>
+            </dl>
+          </figure>
+          <p>That’s 4 oz more by bottle each day. In this family, Dad took over a morning feed with pumped milk while Mom slept in.</p>
+          <a class="text-link" href={links.intelligenceGuide}>Read the family’s story <span aria-hidden="true">→</span></a>
+        </article>
+        {hasForecasts && (
+          <article id="forecasts">
+            <h3>Sleep Forecasts</h3>
+            <p>{forecastOffer} Nubo uses your baby’s age and recent sleep patterns to estimate when to start winding down.</p>
+            <figure class="forecast">
+              <img {...media['sleep-window']} sizes="(min-width: 440px) 360px, 80vw" loading="lazy" />
+            </figure>
+            <p>In this example, you can start winding down around 11:45 a.m. for a nap estimated to start at 11:55 a.m.</p>
+            <a class="text-link" href={links.sleepGuide}>How Sleep Forecasts work <span aria-hidden="true">→</span></a>
+          </article>
+        )}
+      </div>
+    </section>
+
+    <section class="catch-up" aria-labelledby="catch-up">
+      <div class="container block">
+        <h2 id="catch-up">Catch up on <em>the day</em></h2>
+        <div class="pair">
+          <article id="voice">
+            <div class="portrait"><EditorialPicture art="voice-newborn" sizes="(min-width: 70rem) 510px, (min-width: 50rem) 44vw, 90vw" /></div>
+            <h3>Say what happened</h3>
+            <p>“She woke up at 6:45, had a wet diaper at seven and drank 4 oz of formula five minutes later.”</p>
+            <p>Voice logging turns those words into three entries on your phone, even offline. Check the times and amounts before saving.</p>
+            <a class="text-link" href={links.voice}>Explore voice logging <span aria-hidden="true">→</span></a>
+          </article>
+          <article id="photo-logging">
+            <div class="portrait"><EditorialPicture art="bag" sizes="(min-width: 70rem) 510px, (min-width: 50rem) 44vw, 90vw" /></div>
+            <h3>Scan a daycare report</h3>
+            <p>With Nubo Plus, photo logging uses cloud AI to turn a paper report or screenshot into drafts. If your partner already logged the last bottle, skip it and save the rest.</p>
+            <p>Prefer to keep the report on your phone? Read it aloud with free voice logging.</p>
+            <a class="text-link" href="/privacy/#photo-logging">How Nubo handles your photo <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+        <aside class="handoff">
+          <div class="grandma"><EditorialPicture art="handoff" sizes="112px" /></div>
+          <div>
+            <h3>Can Grandma add a nap, too?</h3>
+            <p>Yes. Invited caregivers can add entries to the shared log. When Grandma stops the nap timer, you can check the wake-up time and nap length on your phone.</p>
+            <a class="text-link" href="/caregivers/#invite">Invite a caregiver <span aria-hidden="true">→</span></a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="container block" aria-labelledby="details">
+      <h2 id="details">Let Nubo <em>work out the details.</em></h2>
+      <div class="shortcuts">
+        {shortcuts.map(([name, benefit]) => (
+          <article>
+            <h3>{name}</h3>
+            <p>{benefit}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="privacy" aria-labelledby="privacy-title">
+      <div class="container block">
+        <div class="hands"><EditorialPicture art="privacy-hands" sizes="(min-width: 50rem) 320px, 160px" /></div>
+        <div>
+          <h2 id="privacy-title">Intelligence <em>without intrusion.</em></h2>
+          <p>{askNuboPrivacy}</p>
+          <p>You choose who can see your baby’s log. Shared entries are encrypted end-to-end. We never use your baby’s data or your questions to train AI models.</p>
+          <a class="text-link" href="/privacy/#private-intelligence">What stays on your phone <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container block plans" aria-labelledby="plans">
+      <h2 id="plans">What’s free <em>and what’s in Plus?</em></h2>
+      <dl>
+        <div>
+          <dt>Free</dt>
+          <dd>
+            <strong>Ask Nubo is free and will stay free.</strong> Access is currently by invitation. <a class="text-link" href={links.askNuboBetaContact}>Contact us if you’d like to test it.</a>
+            <p>The free app also includes voice logging, Smart Sessions, suggested bottle amounts, growth estimates, automatic titles and tags, and unlimited caregivers. {hasForecasts && forecastOffer} {hasMondayNoticed && 'Read available Nubo Noticed observations free on Mondays.'}</p>
+          </dd>
+        </div>
+        <div>
+          <dt>Nubo Plus</dt>
+          <dd>Scan daycare reports and read available Nubo Noticed observations any day of the week.</dd>
+        </div>
+      </dl>
+      <a class="text-link" href="/pricing/">Compare plans and prices <span aria-hidden="true">→</span></a>
+      <StoreLinks placement="closing" align="center" />
+    </section>
+
+    <section class="container beta" aria-labelledby="beta">
+      <h2 id="beta">Why is <span>Ask Nubo</span> <em>in beta?</em></h2>
+      <div>
+        <p>Ask Nubo is designed to answer over 4 million types of questions. We’re inviting a few parents at a time so we can test it thoroughly and learn from each group before we invite more families.</p>
+        <p>When you ask about “better sleep,” you might care most about fewer wake-ups. Another parent might be hoping for one longer stretch. We want to know whether Ask Nubo understood what you meant and whether its answer matched your logs.</p>
+        <p>We’re excited to share Ask Nubo with you. We’d love to hear what you’d ask first.</p>
+        <a class="text-link" href={links.askNuboBetaContact}>Contact us about testing Ask Nubo <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+  <Footer showTagline={false} showStores={false} />
+</BaseLayout>
+
+<style>
+  .block { max-width:40rem; padding-block:var(--section-space) }
+  h2 { color:#35233f; font-size:clamp(2rem,7.8vw,3.25rem); letter-spacing:-.05em; line-height:1.1; text-align:center }
+  em { color:#963954; font:italic 400 1.04em/1.08 var(--font-speech); letter-spacing:-.045em }
+  h3, dt { font:700 clamp(1.4rem,2.3vw,1.8rem)/1.15 var(--font-display); letter-spacing:-.035em; color:var(--color-brand-dark) }
+  p, dd { line-height:1.5; text-wrap:pretty }
+  p { margin-top:.75rem }
+  .text-link { display:inline-block; padding-block:.65rem; margin-top:.25rem; font-size:1rem }
+  .beta { display:grid; gap:1.25rem; max-width:40rem; padding-block:var(--section-space); border-top:1px solid var(--color-border) }
+  .beta p:first-child { margin-top:0 }
+  .beta h2 span { white-space:nowrap }
+  .pair, .shortcuts { display:grid; gap:2rem; margin-top:clamp(1.8rem,4vw,3rem) }
+  figure {
+    display:grid; align-content:center; margin:1.25rem 0; min-height:10rem;
+    background:#f4effa; border-radius:var(--radius-xl);
+  }
+  .forecast img { width:min(100%,22.5rem); justify-self:center }
+  .totals { background:#fceee9; padding:1rem; text-align:center }
+  figcaption { font-size:.9rem; font-weight:600; text-wrap:balance; line-height:1.4 }
+  .totals dl { display:grid; grid-template-columns:1fr 1fr; margin-top:1rem }
+  .totals dl div + div { border-left:1px solid #d2afaa }
+  .totals dt { font:inherit; font-size:.95rem; letter-spacing:0; color:var(--color-text-secondary) }
+  .totals dd { font:700 clamp(1.8rem,3vw,2.4rem)/1.2 var(--font-display); color:var(--color-formula-ink); margin-top:.25rem }
+  .catch-up { background:var(--color-canvas) }
+  .portrait { aspect-ratio:2; margin-bottom:1.4rem; border-radius:var(--radius-xl); overflow:hidden }
+  .handoff { display:flex; flex-direction:column; gap:1.2rem; align-items:start; margin:2rem auto 0; padding-top:2.25rem; border-top:1px solid var(--color-border) }
+  .grandma, .hands { width:6rem; aspect-ratio:1; flex-shrink:0; border-radius:50%; overflow:hidden }
+  .shortcuts article { border-top:2px solid var(--color-brand-light); padding-top:1.25rem }
+  #privacy { background:#edf5f1 }
+  #privacy .block { display:grid; gap:1.5rem; justify-items:center }
+  .hands { width:10rem }
+  #privacy h2 { margin-bottom:1.25rem }
+  .plans { text-align:center }
+  .plans dl { text-align:left; margin-block:2rem .5rem }
+  .plans dl div { display:grid; gap:.65rem; border-top:1px solid var(--color-border); padding-block:1.25rem }
+  .plans dt { font-size:1.35rem }
+  .plans > .text-link { margin-bottom:1rem }
+  .plans dd .text-link { display:inline; padding:0; font-size:inherit }
+  @media (min-width:36rem) {
+    .handoff { flex-direction:row; gap:2rem; align-items:center }
+    .plans dl div { grid-template-columns:9rem 1fr }
+  }
+  @media (min-width:50rem) {
+    .block { max-width:72rem }
+    .beta { max-width:72rem; grid-template-columns:1fr 2fr; gap:clamp(2rem,5vw,4.5rem) }
+    .beta h2 { text-align:left }
+    .pair, .shortcuts { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:clamp(2rem,5vw,4.5rem) }
+    .pair article { display:grid; grid-template-rows:subgrid; grid-row:span 5; gap:0; justify-items:start }
+    .pair article > :is(figure,.portrait) { width:100% }
+    .shortcuts h3 { font-size:1.55rem }
+    .handoff { gap:2.25rem }
+    .grandma { width:7rem }
+    #privacy .block { grid-template-columns:1fr 2fr; gap:clamp(2.5rem,6vw,5rem); align-items:center; max-width:66rem }
+    #privacy h2 { text-align:left }
+    .hands { width:min(100%,20rem) }
+    .plans { max-width:54rem }
+  }
+</style>

@@ -25,7 +25,7 @@ const description = `Nubo is free on iPhone and Android. ${freeAppHighlights} ar
 const highlights = ['ask-nubo', 'family-sharing', 'voice', 'sleep-forecasts', 'home-screen-widgets',
   'temporary-caregiver-access', 'watch', 'cloud-backup', 'private-pumping', 'doctor-reports', 'csv-export'];
 const shortLabels: Record<string, string> = {
-  'ask-nubo': 'Ask Nubo',
+  'ask-nubo': 'Ask Nubo (by invitation)',
   'family-sharing': 'Unlimited caregivers',
   voice: 'Offline voice logging',
   'sleep-forecasts': forecastOffer,
@@ -139,7 +139,7 @@ const freeFeatures = directory.flatMap(topic => topic.entries)
       </section>}
       <section>
         <h2>Can I ask about my logs for free?</h2>
-        <p>Yes, <a class="text-link" href="/app/#ask-nubo">Ask Nubo</a> answers questions about your logs for free, even offline. It can total the formula you logged overnight, including mixed bottles.</p>
+        <p><a class="text-link" href={links.intelligence}>Ask Nubo</a> is free and currently available by invitation. It answers questions about your logs on your phone, even offline.</p>
       </section>
     </div>
 

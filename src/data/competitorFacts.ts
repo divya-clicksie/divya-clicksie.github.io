@@ -301,7 +301,7 @@ export function pairRows(pair: Rival): PairRow[] {
     question('watch', 'Apple Watch', watch,
       cell('Plus or Premium', 'iOS', 'hwatch', 'Paid', 'Plus or Premium')),
     question('questions', 'Ask about logs',
-      cell(productFacts.askNubo.access, 'Both', 'nuboAsk', 'Free', 'Ask Nubo'),
+      cell(productFacts.askNubo.access, 'Both', 'nuboAsk', 'Free', 'Ask Nubo by invitation'),
       cell('Paid', 'Both', 'hprice', 'Paid', 'Berry with Premium')),
     question('sharing', 'Share a log', sharing,
       cell('Free', 'Both', 'hshare', 'Free', 'Shared login')),

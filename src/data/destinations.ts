@@ -28,6 +28,8 @@ export const prices = {
 
 export const links = {
   downloads: '/app/#app-downloads',
+  intelligence: '/intelligence/',
+  askNuboBetaContact: '/contact/#ask-nubo-beta',
   intelligenceGuide: '/blog/product/nubo-intelligence/',
   voice: '/app/#voice',
   quickLog: '/app/#quick-log',
