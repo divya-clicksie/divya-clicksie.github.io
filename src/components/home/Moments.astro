@@ -8,12 +8,11 @@ import ParentReviews from './ParentReviews.astro';
 import StoreLinks from '../StoreLinks.astro';
 import FamilyDemo from '../FamilyDemo.astro';
 import AskNuboLabel from '../AskNuboLabel.astro';
-import { filters, moments, order, picks } from './moments';
+import { filters, firstPage, moments, order } from './moments';
 import { prices } from '../../data/destinations';
 import { hasForecasts } from '../../data/productFacts';
 
 const sync = moments.find(({post}) => post.art === 'share-shift')?.post;
-const firstPage = picks.length;
 const sizes = '(min-width: 1350px) 406px, (min-width: 960px) 31vw, (min-width: 660px) 47vw, 92vw';
 ---
 <section class="moments" id="features" aria-labelledby="moments-title" data-limit={firstPage}>
@@ -23,7 +22,7 @@ const sizes = '(min-width: 1350px) 406px, (min-width: 960px) 31vw, (min-width: 6
   </div>
   <div class="filters" hidden>
     <div class="choices" role="group" aria-label="Choose moments">
-      {Object.entries(filters).map(([key,name]) => <button type="button" data-filter={key} aria-pressed={key==='all'}>{name}</button>)}
+      {Object.entries(filters).map(([key,name]) => <button type="button" data-filter={key} aria-pressed={key==='latest'}>{name}</button>)}
     </div>
     <label>
       <select aria-label="Choose moments">
@@ -34,12 +33,12 @@ const sizes = '(min-width: 1350px) 406px, (min-width: 960px) 31vw, (min-width: 6
     <span class="sr-only" role="status"></span>
   </div>
 
-  <div class="grid" data-order={JSON.stringify(order)}>
-    {moments.map(({post,photo,topic,title,emphasis,copy}) => {
+  <div class="grid" id="moment-cards" data-order={JSON.stringify(order)}>
+    {moments.map(({post,photo,topic,title,emphasis,copy}, index) => {
       const daycare = post.art === 'daycare-sheet';
       const action = post === sync ? 'Try caregiver sync' : post.art === 'night-feed-hero' ? post.action : topic;
       return (
-        <article id={'moment-'+post.art}>
+        <article id={'moment-'+post.art} hidden={index >= firstPage}>
           <div class="front">
             <div class="picture">
               {daycare ?
@@ -53,7 +52,7 @@ const sizes = '(min-width: 1350px) 406px, (min-width: 960px) 31vw, (min-width: 6
               <button class="example" type="button" aria-label={daycare ? 'Review 8 events from a photo' : undefined} hidden>
                 {daycare ? 'Review 8 events' : action}
                 <span class="flip-cue">
-                  {post.art === picks[0] && <span class="hint">See it in Action</span>}
+                  {index === 0 && <span class="hint">Try it</span>}
                   <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M6 10V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5M6 17v2a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2" />
                     <path d="M21 9c4 4-2 6-9 6-3 0-6-.5-9-2m4-1-4 1 1 4" />
@@ -93,7 +92,7 @@ const sizes = '(min-width: 1350px) 406px, (min-width: 960px) 31vw, (min-width: 6
     <a href={sync.href}>How to invite a caregiver <span aria-hidden="true">→</span></a>
   </dialog>}
   <div class="more">
-    <button class="btn-ghost" type="button" hidden>More moments <span aria-hidden="true">↓</span></button>
+    <button class="btn-ghost" type="button" aria-controls="moment-cards" aria-expanded="false" hidden>Show 3 more</button>
     <a href="/app/">See all features <span aria-hidden="true">→</span></a>
   </div>
   <ParentReviews />
@@ -144,9 +143,9 @@ const sizes = '(min-width: 1350px) 406px, (min-width: 960px) 31vw, (min-width: 6
     const render = (key: string, expanded = false) => {
       select.value = key;
       choices.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.filter === key)));
-      const visible = order[key]
-        ? order[key].flatMap(art => byArt.get(art) ?? [])
-        : cards.slice(0, expanded ? cards.length : limit);
+      const available = order[key].flatMap(art => byArt.get(art) ?? []).slice(0, limit + 3);
+      const visible = expanded ? available : available.slice(0, limit);
+      visible.forEach(card => card.hidden = false);
       // Appending more cards leaves any open walkthroughs running.
       const current = [...grid.children];
       if (current.every((card,i) => visible[i] === card)) {
@@ -155,23 +154,33 @@ const sizes = '(min-width: 1350px) 406px, (min-width: 960px) 31vw, (min-width: 6
         grid.querySelectorAll('.front[inert]').forEach(front => front.parentElement!.dispatchEvent(new Event('reset-card')));
         grid.replaceChildren(...visible);
       }
-      more.hidden = key !== 'all' || visible.length === cards.length;
+      more.hidden = available.length <= limit;
+      more.setAttribute('aria-expanded', String(expanded));
+      more.textContent = expanded ? 'Show fewer' : 'Show ' + (available.length - limit) + ' more';
       feed.querySelector('[role=status]')!.textContent = visible.length + ' moments shown';
     };
     const update = (key: string, expanded = false) => {
       const url = new URL(location.href);
-      if (key === 'all' && !expanded) url.searchParams.delete('moments');
-      else url.searchParams.set('moments', expanded ? 'more' : key);
+      if (key === 'latest' && !expanded) url.searchParams.delete('moments');
+      else url.searchParams.set('moments', expanded ? key + '-more' : key);
       url.hash = 'features';
-      history.replaceState({...history.state, nuboMoments: {key, expanded}}, '', url);
+      history.replaceState(history.state, '', url);
       render(key, expanded);
     };
     choices.forEach(choice => choice.onclick = () => update(choice.dataset.filter!));
     select.onchange = () => update(select.value);
     more.onclick = () => {
-      update('all',true);
-      cards[limit].querySelector<HTMLButtonElement>('button.example')!.focus({preventScroll:true});
-      cards[limit].scrollIntoView({block:'start'});
+      const expand = more.getAttribute('aria-expanded') !== 'true';
+      update(select.value, expand);
+      if (expand) {
+        const firstAdded = grid.children[limit];
+        firstAdded.querySelector<HTMLButtonElement>('button.example')!.focus({preventScroll:true});
+        firstAdded.scrollIntoView({block:'start'});
+      } else {
+        const active = select.offsetWidth ? select : feed.querySelector<HTMLButtonElement>('[data-filter][aria-pressed=true]')!;
+        active.focus({preventScroll:true});
+        feed.scrollIntoView({block:'start'});
+      }
     };
     const dialog = feed.querySelector<HTMLDialogElement>('dialog.share-shift');
     function showFamily() {
@@ -261,10 +270,20 @@ const sizes = '(min-width: 1350px) 406px, (min-width: 960px) 31vw, (min-width: 6
     }
     feed.querySelector<HTMLElement>('.filters')!.hidden = false;
     const restore = (event?: PageTransitionEvent) => {
-      const {nuboMoments, nuboOrigin} = history.state ?? {};
+      const {nuboOrigin} = history.state ?? {};
       const param = new URL(location.href).searchParams.get('moments') ?? '';
-      const key = Object.hasOwn(order,param) ? param : 'all';
-      render(nuboMoments?.key ?? key, nuboMoments?.expanded ?? (param === 'more'));
+      const name = param.replace(/-more$/, '');
+      // Older links used separate Grandma and sitter filters and a full gallery.
+      let key = Object.hasOwn(order, name) ? name : ['grandma', 'sitter'].includes(name) ? 'care' : 'latest';
+      let expanded = param === 'more' || param.endsWith('-more');
+      if (location.hash.startsWith('#moment-')) {
+        const art = location.hash.slice('#moment-'.length);
+        if (!order[key].includes(art)) {
+          key = Object.keys(order).find(group => order[group].includes(art)) ?? key;
+        }
+        expanded ||= order[key].indexOf(art) >= limit;
+      }
+      render(key, expanded);
       if (event && nuboOrigin) {
         history.replaceState({...history.state, nuboOrigin:null}, '');
         requestAnimationFrame(() => {
@@ -419,14 +438,16 @@ const sizes = '(min-width: 1350px) 406px, (min-width: 960px) 31vw, (min-width: 6
     .more a { display:none }
     .more:has(button[hidden]) { display:none }
     .filters { margin:1.5rem 0 }
-    .choices { display:flex; flex-wrap:wrap; gap:.5rem }
+    .choices { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.5rem }
     label { display:none }
-    .choices button { padding-inline:.85rem; font-size:.95rem }
+    .choices button { padding-inline:.25rem; font-size:.95rem }
   }
   @media (min-width:60rem) {
     .moments { padding-top:clamp(3rem,5vw,4.75rem) }
     .grid { grid-template-columns:repeat(3,minmax(0,1fr)) }
     .filters { margin:1.75rem 0 2rem }
+    .choices { display:flex; flex-wrap:wrap }
+    .choices button { padding-inline:clamp(.5rem, 5vw - 2.5rem, .85rem) }
   }
   @media (hover:hover) and (prefers-reduced-motion:no-preference) {
     .front:not([inert]) .example:hover svg { animation:turn .6s ease-in-out }

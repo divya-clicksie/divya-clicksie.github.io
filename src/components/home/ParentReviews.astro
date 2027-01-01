@@ -61,12 +61,14 @@ const reviews = [
     button.addEventListener('click', () => cards.scrollTo({ left: i * step }));
   });
   cards.addEventListener('scroll', updateDots);
-  new ResizeObserver(() => {
+  // Changing the dots' visibility during resize can trigger another layout in WebKit.
+  const measure = () => {
     step = (cards.scrollWidth - cards.clientWidth) / (buttons.length - 1);
     dots.hidden = !step;
     cards.tabIndex = step ? 0 : -1;
     updateDots();
-  }).observe(cards);
+  };
+  new ResizeObserver(() => requestAnimationFrame(measure)).observe(cards);
 </script>
 
 <style>

@@ -4,27 +4,65 @@ import { forecastOffer, hasForecasts } from '../../data/productFacts';
 import type { EditorialArt } from '../../data/editorialMedia';
 import type { homeDemos } from '../../data/homeDemos';
 
-// The homepage study changes the story on the front. The example, feature
-// availability, and destination still come from the site's product library.
 export const filters = {
-  all: 'All moments', new: 'New baby', shifts: 'We take turns',
-  grandma: 'Grandma’s here', sitter: 'Sitter tonight', work: 'Back at work',
-  care: 'I’m a caregiver', feeding: 'Feeding', tech: 'Smart tech', smart: 'Nubo Intelligence',
+  latest: 'What’s new',
+  new: 'New baby',
+  feeding: 'Feeding',
+  sleep: 'Sleep',
+  shifts: 'We take turns',
+  care: 'Grandma & sitters',
+  work: 'Back at work',
+  tech: 'Hands full',
 };
-type Art = keyof typeof homeDemos;
-export const picks = ['midnight-bottle','onehand','handoff','nursing-clock','evening-sitter','daycare-sheet','why-life-signature','pump-sides','encore'];
-export const order: Record<Exclude<keyof typeof filters,'all'>,string[]> = {
-  new: ['nursing-clock','onehand','voice-newborn','twins','ember-night','encore'],
-  shifts: ['overnight','midnight-bottle','song','pump-sides','live-glance','share-shift'],
-  grandma: ['handoff','weekend','grandma-book','widget-grandma','night-feed-hero','first-laugh'],
-  sitter: ['evening-sitter','sitter-drawer','sitter-view','quick-taps','voice-newborn','ember-night'],
-  work: ['work-return','daycare-sheet','daycare-voice','pump-sides','widget-feed','milk-stats'],
-  care: ['share-shift','quick-taps','onehand','twins','song','share-unlimited'],
-  feeding: ['two-milks','widget-feed','ask-formula','nursing-clock','pump-sides','milk-stats'],
-  tech: ['watch-nap','alexa-hands','night-feed-hero','live-glance','widget-feed','interval'],
-  smart: ['ask-formula','flight','yawn','why-life-signature','daycare-sheet','two-milks'],
+export const firstPage = 6;
+
+// Keep the first two rows useful on their own. The last row is optional.
+// Refresh the opening selection when new product stories are ready.
+// Keep ask-formula out of the homepage until Ask Nubo is available to everyone.
+export const order: Record<keyof typeof filters, string[]> = {
+  latest: [
+    'why-life-signature', 'overnight', 'daycare-sheet',
+    'flight', 'yawn', 'pump-sides',
+    'watch-nap', 'evening-sitter', 'encore',
+  ],
+  new: [
+    'midnight-bottle', 'onehand', 'nursing-clock',
+    'quick-taps', 'voice-newborn', 'ember-night',
+    'twins', 'milk-stats', 'encore',
+  ],
+  feeding: [
+    'nursing-clock', 'quick-taps', 'two-milks',
+    'widget-feed', 'pump-sides', 'milk-stats',
+    'interval', 'midnight-bottle', 'sitter-view',
+  ],
+  sleep: [
+    'yawn', 'why-life-signature', 'handoff',
+    'watch-nap', 'overnight', 'twins',
+    'widget-grandma', 'grandma-book', 'sleep-mandala',
+  ],
+  shifts: [
+    'midnight-bottle', 'overnight', 'handoff',
+    'song', 'pump-sides', 'share-shift',
+    'live-glance', 'ember-night', 'share-unlimited',
+  ],
+  care: [
+    'handoff', 'evening-sitter', 'sitter-drawer',
+    'quick-taps', 'sitter-view', 'weekend',
+    'widget-grandma', 'grandma-book', 'first-laugh',
+  ],
+  work: [
+    'work-return', 'daycare-voice', 'pump-sides',
+    'live-glance', 'daycare-sheet', 'widget-feed',
+    'song', 'interval', 'milk-stats',
+  ],
+  tech: [
+    'onehand', 'voice-newborn', 'night-feed-hero',
+    'watch-nap', 'alexa-hands', 'quick-taps',
+    'flight', 'live-glance', 'widget-feed',
+  ],
 };
 
+type Art = keyof typeof homeDemos;
 type Moment = [
   Art, EditorialArt,
   string, string, string, string,
@@ -82,6 +120,6 @@ const originals: Card[] = stories.flatMap(([art, photo, topic, title, emphasis, 
   return [{ post, photo, topic, title, emphasis, copy }];
 });
 
-const options = [...originals,...scenarios];
-const featured = picks.flatMap(id => options.filter(item => item.post.art === id));
-export const moments = [...featured, ...options.filter(item => !featured.includes(item))];
+// Render each demo once, in default order for the static homepage.
+const options = new Map([...originals, ...scenarios].map(card => [card.post.art, card]));
+export const moments = [...new Set(Object.values(order).flat())].flatMap(id => options.get(id) ?? []);
