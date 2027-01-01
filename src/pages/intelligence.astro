@@ -4,6 +4,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import AskNuboExamples from '../components/AskNuboExamples.astro';
 import EditorialPicture from '../components/EditorialPicture.astro';
+import CardPhoto from '../components/home/CardPhoto.astro';
+import DaycareScan from '../components/home/DaycareScan.astro';
 import StoreLinks from '../components/StoreLinks.astro';
 import { appIdentity } from '../data/appSchema';
 import { links } from '../data/destinations';
@@ -72,7 +74,11 @@ const shortcuts = [
             <a class="text-link" href={links.voice}>Explore voice logging <span aria-hidden="true">→</span></a>
           </article>
           <article id="photo-logging">
-            <div class="portrait"><EditorialPicture art="bag" sizes="(min-width: 70rem) 510px, (min-width: 50rem) 44vw, 90vw" /></div>
+            <div class="portrait">
+              <DaycareScan>
+                <CardPhoto art="daycare-sheet" photo="bag" sizes="(min-width: 70rem) 510px, (min-width: 50rem) 44vw, 90vw" />
+              </DaycareScan>
+            </div>
             <h3>Scan a daycare report</h3>
             <p>With Nubo Plus, photo logging uses cloud AI to turn a paper report or screenshot into drafts. If your partner already logged the last bottle, skip it and save the rest.</p>
             <p>Prefer to keep the report on your phone? Read it aloud with free voice logging.</p>
@@ -170,7 +176,8 @@ const shortcuts = [
   .totals dt { font:inherit; font-size:.95rem; letter-spacing:0; color:var(--color-text-secondary) }
   .totals dd { font:700 clamp(1.8rem,3vw,2.4rem)/1.2 var(--font-display); color:var(--color-formula-ink); margin-top:.25rem }
   .catch-up { background:var(--color-canvas) }
-  .portrait { aspect-ratio:2; margin-bottom:1.4rem; border-radius:var(--radius-xl); overflow:hidden }
+  .portrait { position:relative; aspect-ratio:5/4; margin-bottom:1.4rem; border-radius:var(--radius-xl); overflow:hidden }
+  .portrait :global([data-daycare-scan]) { left:0; width:100% }
   .handoff { display:flex; flex-direction:column; gap:1.2rem; align-items:start; margin:2rem auto 0; padding-top:2.25rem; border-top:1px solid var(--color-border) }
   .grandma, .hands { width:6rem; aspect-ratio:1; flex-shrink:0; border-radius:50%; overflow:hidden }
   .shortcuts article { border-top:2px solid var(--color-brand-light); padding-top:1.25rem }
