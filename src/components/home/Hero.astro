@@ -21,10 +21,14 @@ const family = variant === 'family';
       ? 'Log feeds, sleep and diapers with a tap or your voice. Get personalized sleep forecasts, understand your baby\'s patterns, and keep every caregiver in sync.'
       : 'Tap to log feeds, naps and diapers. Catch up by voice. Share one timeline with unlimited caregivers on iPhone and Android.'}</p>
     {single && (
-      <ul class="trust" role="list">
+      <ul class="trust" role="list" aria-label="Nubo Free">
+        <li class="cost">Free forever</li>
         <li>No ads</li>
-        <li>Unlimited caregivers</li>
-        <li>No subscription required</li>
+        <li>No data sales</li>
+        <li class="setup">Unlimited caregivers</li>
+        <li class="cost">No subscription required</li>
+        <li>Works offline</li>
+        <li class="setup">No account to start</li>
       </ul>
     )}
     <a class="rating" href={appStoreURL} target="_blank" rel="noopener noreferrer">
@@ -55,8 +59,11 @@ const family = variant === 'family';
   h1 em { font:italic min(9.5cqi,2.8rem)/1.12 var(--font-speech); color:#963954; letter-spacing:-.048em; display:block; position:relative }
   h1 svg { display:none; width:1.13em; position:absolute; top:.08em; left:calc(100% + .2em) }
   p { font-size:1rem; line-height:1.45; max-width:43ch; text-wrap:balance; letter-spacing:-.015em; color:var(--color-ink) }
-  .trust { display:flex; flex-wrap:wrap; justify-content:center; gap:.35em; list-style:none; font-size:clamp(.75rem,3.45cqi,1rem); line-height:1.25 }
-  .trust li { padding:.2em .55em; border-radius:2em; background:#dde9d2; color:#00732e; white-space:nowrap }
+  .trust {
+    display:flex; flex-wrap:wrap; gap:.4em .3em; list-style:none; max-width:32em;
+    font-size:clamp(.75rem,3.1cqi,1rem); line-height:1.25;
+  }
+  .trust li { padding:.25em .5em; border-radius:2em; background:#dde9d2; color:#00732e; white-space:nowrap }
   .rating { display:none }
   .rating span { color:#996314; font-size:1.25em; letter-spacing:.08em; vertical-align:-.05em; margin-right:.25rem }
   small { color:var(--color-text-secondary); font-size:.875rem; margin-top:-.65rem }
@@ -75,6 +82,15 @@ const family = variant === 'family';
     }
     .single .copy { display:contents }
     .single .copy > p { display:none }
+    .single .trust {
+      justify-content:center; width:calc(100% + 2 * var(--gutter) - 1rem);
+      font-size:.875rem; gap:.25em .5em;
+    }
+    .single .trust li { padding-inline:.65em; white-space:normal; text-wrap:balance }
+    /* Break before and after the middle row. Larger text can still wrap. */
+    .single .trust::before, .single .trust::after { content:""; flex-basis:100% }
+    .single .trust .cost { order:-1 }
+    .single .trust .setup { order:1 }
     .single .rating {
       display:block; font-size:clamp(.875rem,3.9vw,1rem); line-height:1.4;
       min-height:44px; padding-block:.625rem; margin-block:-.5rem; text-wrap:balance;
