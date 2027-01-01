@@ -1769,6 +1769,8 @@ These are natural minis (500-700 words). Interleave between full posts for publi
 
 [2026-12-31] REVISED LOCALLY. Clarified that Ask Nubo is free and currently available by invitation in app descriptions, comparisons, articles and generated summaries. The interactive examples link to the contact page for parents interested in testing. No deployment.
 
+[2027-01-01] REVISED LOCALLY. Updated the Bluetooth guide, Remote and caregiver pages, Talli comparison, FAQs and generated summaries. Explained how to pair a caregiver’s own phone, check logged times from work and test a handoff. The product owner confirmed that only the first paired phone to connect receives each tap and shares it with other caregivers over the internet. Verified Talli’s Wi-Fi and storage details against its device FAQ. No deployment.
+
 ---
 
 ## Summary Tracker

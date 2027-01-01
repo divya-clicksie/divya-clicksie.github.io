@@ -1,5 +1,6 @@
 ---
 import { freeAppHighlights, positioning } from '../data/positioning';
+import { remoteSharingQuestions } from '../data/remoteSharing';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -274,6 +275,7 @@ const groups: FAQGroup[] = [
         q: 'How do I pair a Nubo Remote?',
         a: 'Turn on Bluetooth and give Nubo permission to use it. Open your baby’s profile in the app, start Remote setup and keep the Remote close to the phone. Choose your Remote and follow the prompts. Set the milk amount per press before logging bottles.',
       },
+      ...remoteSharingQuestions,
       {
         q: 'Why can’t another caregiver see a Remote entry?',
         a: 'There are two connections to check. The Remote saves the time of the button press until a paired phone is nearby. Turn on Bluetooth and open Nubo beside the Remote. Once the entry appears, the phones need internet access to share it with other caregivers.',
@@ -295,7 +297,7 @@ const groups: FAQGroup[] = [
         a: 'Look for the magnetic mount, lanyard, milk volume sticker and guides. Check Amazon for the current package, pricing and availability. Use Your Orders on Amazon for delivery details or returns.',
       },
     ],
-    related: [['See the Remote', '/device/'], ['Buy on Amazon', amazonURL], ['Coin battery safety', 'https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Button-Cell-Coin-Battery-Information-Center']],
+    related: [['How Remote sharing works', '/device/#why-bluetooth'], ['Invite a caregiver', '/caregivers/#invite'], ['Buy on Amazon', amazonURL], ['Coin battery safety', 'https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Button-Cell-Coin-Battery-Information-Center']],
   },
 ];
 const jsonLd = {
