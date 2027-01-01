@@ -48,4 +48,6 @@ Three independent AI walkthroughs scored the mobile homepage **7.3/10** on avera
 
 - [ ] **12. Test a compact everyday app preview.** If parents still ask what they will see when they open Nubo, use real Quick Actions, shared journal and daily insight screens to follow one feed. Try integrating them into the existing story first. Keep a separate preview only if it makes the task easier to understand.
 
-- [ ] **13. Test a short FAQ before the closing invitation.** If questions remain after the earlier changes, answer only those still unresolved. Candidates include free access, accounts, mixed phones, optional hardware, privacy and switching. Reuse the existing “What is Nubo?” area and link to deeper answers. Remove duplication so the mobile page stays easy to scan.
+- [x] **13. Test a short FAQ before the closing invitation.** If questions remain after the earlier changes, answer only those still unresolved. Candidates include free access, accounts, mixed phones, optional hardware, privacy and switching. Reuse the existing “What is Nubo?” area and link to deeper answers. Remove duplication so the mobile page stays easy to scan.
+
+  **Keep (January 1, 2027).** Leave “What is Nubo?” visible and lead with “Is it free?” so parents can see what they can do without a subscription or Remote. Follow with sharing across iPhone and Android and importing logs. Verified locally at 320, 390, 800 and 1440 px, including keyboard navigation, links and use without JavaScript.
