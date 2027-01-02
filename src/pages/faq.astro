@@ -7,12 +7,12 @@ import Footer from '../components/Footer.astro';
 import StoreLinks from '../components/StoreLinks.astro';
 import { amazonURL, links } from '../data/destinations';
 import {
-  automaticBackups, backupLimit, backupStatus, caregiverDelivery, caregiverRecovery, caregiverRejoin, onDevice, hasForecasts, forecastsQualifier, forecastUpdate, hasNursingControls, nursingQualifier, hasPlusSharing,
+  accountEmail, caregiverName, googleProfilePhoto, localLogging, signInPurpose, automaticBackups, backupLimit, backupOwnership, backupStatus, caregiverDelivery, caregiverRecovery, caregiverRejoin, onDevice, hasForecasts, forecastsQualifier, forecastUpdate, hasNursingControls, nursingQualifier, hasPlusSharing,
   pumpingQualifier, privateIntelligence, productFacts, hasImprints, imprintsQualifier, freeImportAnswer, voiceTranscriptPrivacy,
 } from '../data/productFacts';
 
 const title = 'Nubo Baby Tracker FAQ | App, Sharing, Plus and Remote Help';
-const description = 'Check your last backup, restore baby logs or move from iPhone to Android. Find help with caregiver invites, Nubo Plus billing and Nubo Remote.';
+const description = 'See when you need a Nubo account, check your last backup or move baby logs to a new phone. Get help with caregivers, Plus and Nubo Remote.';
 
 interface FAQGroup {
   id: string;
@@ -38,8 +38,21 @@ const groups: FAQGroup[] = [
         guide: ['Compare baby tracker apps', links.apps],
       },
       {
-        q: 'Do I need an account or internet connection?',
-        a: `You can start on one phone without an account and log offline. Sign in to share with caregivers or to track pumping privately${onDevice(pumpingQualifier)}. Connect to the internet to sync updates with caregivers or back up to your cloud account.`,
+        id: 'without-an-account',
+        q: 'Can I use Nubo without an account?',
+        a: `${localLogging} Sign in for personal backups, caregiver sharing or private pumping${onDevice(pumpingQualifier)}.`,
+        guide: ['What changes when you sign in', '/privacy/#sign-in'],
+      },
+      {
+        id: 'why-sign-in',
+        q: 'Why does Nubo ask me to sign in with Apple or Google?',
+        a: [signInPurpose, `${backupOwnership} You don’t need a separate Nubo username or password.`],
+        guide: ['How backups and caregiver sharing work', links.signInGuide],
+      },
+      {
+        id: 'offline',
+        q: 'Can I use Nubo without an internet connection?',
+        a: 'Yes, you can log feeds, sleep and diapers offline. Your phone needs an internet connection to exchange updates with caregivers or back up to iCloud or Google Drive.',
       },
       {
         q: 'Which phones and watches work?',
@@ -132,6 +145,12 @@ const groups: FAQGroup[] = [
     id: 'sharing', label: 'Caregivers', heading: 'Caregivers and privacy',
     questions: [
       {
+        id: 'separate-accounts',
+        q: 'Why does each caregiver need a separate account?',
+        a: 'Separate accounts let you give one person access and remove it later without affecting anyone else. Nubo uses each phone’s notification token to deliver shared updates in the background. Your private pumping records stay out of the shared log.',
+        guide: ['Who can see which entries', '/privacy/#sharing'],
+      },
+      {
         q: 'How do I share a baby profile across iPhone and Android?',
         a: 'Each person signs in separately. The profile owner opens Caregivers, taps Add Caregiver and chooses Ongoing or Temporary access. Keep the invitation open and show the QR code only to the person you want to invite. They scan it in Nubo to join.',
       },
@@ -206,6 +225,30 @@ const groups: FAQGroup[] = [
     id: 'account', label: 'Backups and accounts', heading: 'Backups, switching phones and accounts',
     questions: [
       {
+        id: 'account-details',
+        q: 'What information does Nubo store when I sign in?',
+        a: [
+          'Nubo stores your sign-in provider and an ID linked to your Apple or Google sign-in so we can recognize your account when you reinstall the app. We save your name and email address when supplied. Device IDs and notification tokens help us deliver updates to approved caregivers.',
+          googleProfilePhoto,
+        ],
+        guide: ['How Nubo uses each detail', '/privacy/#sign-in'],
+      },
+      {
+        id: 'name-and-email',
+        q: 'Does Nubo need my real name or email address?',
+        a: [
+          `${caregiverName} You can give your baby a nickname in their profile.`,
+          `Nubo doesn’t ask you to enter or verify a separate email address. Apple’s Hide My Email gives Nubo a forwarding address. Google shares the email address on the account you choose. ${accountEmail}`,
+        ],
+        guide: ['What Apple and Google share with Nubo', links.signInGuide],
+      },
+      {
+        id: 'server-storage',
+        q: 'Does signing in give Nubo a permanent copy of my baby’s log?',
+        a: 'No, your routine care history lives on your family’s phones. Nubo can hold encrypted updates temporarily for delivery to approved caregivers. Encrypted backups go to the profile owner’s iCloud or Google Drive.',
+        guide: ['Where your records go', '/privacy/#storage'],
+      },
+      {
         id: 'backup-status',
         q: 'How do I know if my latest logs are backed up?',
         a: [
@@ -218,7 +261,7 @@ const groups: FAQGroup[] = [
         q: 'What can I recover if I lose or replace my phone?',
         a: [
           'You can restore the logs in your last successful backup. ' + backupLimit,
-          'Primary caregivers can restore from Settings → Backup & Restore on the new phone. Use the same iCloud or Google Drive account. You don’t need the same Nubo account.',
+          'On your new phone, sign in to the Nubo account that owns the baby’s profile. Open Settings → Backup & Restore and use the same iCloud or Google Drive account that holds the backup.',
           caregiverRejoin,
         ],
       },
@@ -244,6 +287,7 @@ const groups: FAQGroup[] = [
         a: 'Yes. Email Nubo support and mention which app you exported from. Leave the file out. Sending an in-app import support request uploads the CSV for troubleshooting, including any personal notes it contains.',
       },
       {
+        id: 'delete-account',
         q: 'How do I delete my Nubo account?',
         a: 'Review your cloud backups first. In Nubo Settings, choose Delete Account and read the confirmation. This affects profiles you own and your connections with caregivers. Check iCloud or Google Drive and files you exported separately. Manage store subscriptions in the store that billed you.',
       },

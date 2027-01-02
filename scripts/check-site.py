@@ -562,10 +562,18 @@ def check(root, imprints, indexnow_manifest=None):
                    "app positioning differs from the FAQ in JSON-LD")
     app_summary = next((item.get("description", "") for item in pages["/"].graph
                         if item.get("@id") == f"{ORIGIN}/app/#app"), "")
-    expect(bool(app_summary) and main_text("/").endswith(app_summary),
+    expect(bool(app_summary) and f"What is Nubo? {app_summary}" in main_text("/"),
            "/", "the visible homepage summary must match the app description in JSON-LD")
+    account_guide = "/blog/privacy/why-nubo-asks-you-to-sign-in/"
+    sign_in_reason = answers.get("Why does Nubo ask me to sign in with Apple or Google?", "").partition(". ")[0]
+    expect(bool(sign_in_reason) and sign_in_reason in main_text("/") and sign_in_reason in main_text("/privacy/"),
+           "/faq/", "sign-in explanation differs from the homepage or privacy page")
+    for route in ("/", "/faq/", "/privacy/", "/app/"):
+        expect(account_guide in pages[route].main_links, route, "missing link to sign-in explanation")
     for name in ("llms.txt", "llms-full.txt"):
         discovery = (root / name).read_text(encoding="utf-8")
+        expect(ORIGIN + account_guide in discovery and sign_in_reason in discovery,
+               name, "sign-in explanation differs from the FAQ")
         expect(discovery.partition("\n> ")[2].partition("\n")[0] == app_summary,
                name, "introductory summary differs from the homepage app description")
         expect(discovery.count(tagline) == 1 and discovery.count(positioning) == 1, name,

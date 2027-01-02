@@ -127,9 +127,10 @@ const topics: Topic[] = [
       },
       {
         key: 'offline', id: 'offline-logging', title: 'Offline logging without an account',
-        aliases: 'no wifi internet connection airplane local account free no login sign in anonymous',
-        description: 'Quick Log, voice logging and the nursing and sleep timers work offline without an account. Sign in to share with caregivers.',
-        link: ['Check your latest backup', '/faq/#backup-status'],
+        aliases: 'no wifi internet connection airplane local account free no login sign in apple google email nickname password',
+        description: 'Quick Log, voice logging and the nursing and sleep timers work offline without an account. Sign in to set up personal backups or share with caregivers.',
+        link: ['Why Nubo asks you to sign in', links.signInGuide],
+        relatedLink: ['Check your latest backup', '/faq/#backup-status'],
       },
       {
         key: 'logging', id: 'profiles', title: 'Multiple children, twins and siblings',

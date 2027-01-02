@@ -117,7 +117,7 @@ export const homeDemos = {
   sounds: demo('', { kind: 'sounds' }),
   'live-glance': demo('Without unlocking your phone.', { kind: 'live-activities' }),
   backup: demo('Before switching phones', example('Example · iCloud',
-    ['Last Backup', 'Just now'], ['Automatic backups', 'Always on'])),
+    ['Last Backup', 'Just now'], ['Automatic backups', 'On'])),
   // Day 7 in the apps’ What To Expect dataset: bf_day5_14 and diapers_day4_7.
   'voice-whisper': demo('What to expect at 1 week', example('Example · Age guide and logs',
     ['Nursing', '8–12 feeds a day', 'Your baby’s log · 9 nursing sessions'],

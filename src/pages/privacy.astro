@@ -3,10 +3,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import AskNuboLabel from '../components/AskNuboLabel.astro';
-import { aiTrainingPolicy, askNuboPrivacy, automaticBackups, backupLimit, onDevice, hasImprints, imprintsQualifier, photoDisclosure, privateIntelligence, productFacts, voiceTranscriptPrivacy } from '../data/productFacts';
+import { links } from '../data/destinations';
+import { accountEmail, accountIdentity, caregiverName, backupOwnership, googleProfilePhoto, localLogging, signInPurpose, aiTrainingPolicy, askNuboPrivacy, automaticBackups, backupLimit, onDevice, hasImprints, imprintsQualifier, photoDisclosure, privateIntelligence, productFacts, voiceTranscriptPrivacy } from '../data/productFacts';
 
 const title = 'Privacy in Plain Language | Nubo Baby Tracker';
-const description = 'See what Nubo processes on your phone, how optional photo logging uses cloud AI, what caregivers can see and where backups go.';
+const description = 'Learn why Nubo asks you to sign in, what stays on your phone, where backups go, what caregivers see and how optional photo logging uses cloud AI.';
 const jsonLd = {
   '@type': 'WebPage', name: title, description, url: 'https://www.nubotracker.com/privacy/',
   about: { '@id': 'https://www.nubotracker.com/app/#app' },
@@ -19,12 +20,14 @@ const jsonLd = {
     <header class="container overview">
       <p class="kicker">Nubo Baby Tracker</p>
       <h1>Privacy in plain language</h1>
-      <p>You can log on your phone without a Nubo account. You choose who sees your baby’s timeline. Personal encrypted backups go to your connected iCloud or Google Drive account.</p>
+      <p>{localLogging} Nubo keeps no permanent copy of your baby’s routine care history on our servers.</p>
       <p>We collect information about app use and crashes to improve Nubo. We don’t sell or rent your personal information.</p>
       <a href="/privacy-policy/" class="text-link">Read the full privacy policy <span aria-hidden="true">→</span></a>
     </header>
     <nav aria-label="Privacy topics">
       <div class="container">
+        <a href="#sign-in" class="text-link">Why sign in?</a>
+        <a href="#storage" class="text-link">Where records go</a>
         <a href="#app" class="text-link">App data</a>
         <a href="#private-intelligence" class="text-link">Nubo Intelligence</a>
         <a href="#photo-logging" class="text-link">Photo logging</a>
@@ -36,17 +39,55 @@ const jsonLd = {
       </div>
     </nav>
 
-    <section class="container guide" id="app">
-      <h2>What information does Nubo use?</h2>
+    <section class="container guide" id="sign-in">
+      <h2>Why does Nubo ask me to sign in?</h2>
+      <p>{signInPurpose} You don’t need a separate Nubo password. Signing in alone doesn’t share your baby’s log.</p>
       <dl>
         <div>
-          <dt>Your baby’s records</dt>
-          <dd>Your phone saves entries such as feeds, sleep, medicines, photos and notes. Nubo Remote sends button presses and their times to your phone over Bluetooth. <a href="#backup-status">Check when your last backup succeeded.</a></dd>
+          <dt>Account ID and name</dt>
+          <dd>{accountIdentity} {caregiverName} <a href="#caregiver-list-privacy">See who can view the caregiver list.</a></dd>
         </div>
         <div>
-          <dt>Your account</dt>
-          <dd>When you sign in, we use your account and device IDs to identify caregivers and send updates. We also receive details about how you signed in and any name, email or profile photo you provide.</dd>
+          <dt>Email address</dt>
+          <dd>You don’t have to enter or verify a separate email with Nubo. Google shares your account email. Apple lets you use a forwarding address with Hide My Email. {accountEmail}</dd>
         </div>
+        <div>
+          <dt>Google profile picture</dt>
+          <dd>{googleProfilePhoto}</dd>
+        </div>
+        <div>
+          <dt>Caregiver access</dt>
+          <dd>We keep track of which accounts you approve for each baby. Each caregiver signs in separately, so you can <a href="#sharing">change one person’s access</a> without affecting the others.</dd>
+        </div>
+        <div>
+          <dt>Device IDs and notification tokens</dt>
+          <dd>These tell us which phone to notify. When your partner logs a bottle, your phone can receive the update in the background without you opening Nubo.</dd>
+        </div>
+      </dl>
+      <a class="text-link" href={links.signInGuide}>How backups and caregiver sharing work <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section class="container guide" id="storage">
+      <h2>Where do my baby’s records go?</h2>
+      <dl>
+        <div>
+          <dt>Your phone</dt>
+          <dd>Your phone saves feeds, sleep, medicines, photos and notes. Nubo Remote sends button presses and their times to your phone over Bluetooth.</dd>
+        </div>
+        <div>
+          <dt>Nubo’s servers</dt>
+          <dd>We can hold encrypted updates temporarily for delivery to approved caregivers. We can’t restore your history from our servers.</dd>
+        </div>
+        <div>
+          <dt>Your cloud storage</dt>
+          <dd>{backupOwnership} Nubo encrypts the copy on your phone and saves it to your iCloud or Google Drive. <a href="#backup-status">Check the last successful backup.</a></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="container guide" id="app">
+      <h2>What else does Nubo use?</h2>
+      <dl>
         <div>
           <dt>Purchases</dt>
           <dd>Apple or Google handles payments. Nubo checks your purchases and subscriptions.</dd>
@@ -200,7 +241,7 @@ const jsonLd = {
         <div>
           <dt>What if I lose my phone?</dt>
           <dd>
-            <p>You can restore the records in your last successful backup. {backupLimit}</p>
+            <p>{backupLimit}</p>
             <p>{productFacts.backup.caveat} <a href="/faq/#lost-phone">See how to restore your logs</a> or <a href="/faq/#iphone-to-android">move from iPhone to Android</a>.</p>
           </dd>
         </div>
@@ -253,6 +294,9 @@ const jsonLd = {
   .text-link { display: inline-flex; align-items: center; min-height: 44px; gap: .45rem; font-size: 1rem; }
   .guide { padding-block: clamp(2.5rem, 5vw, 4rem); }
   .guide + .guide { padding-top: 0; }
+  .guide > p { max-width: 65ch; }
+  .guide > dl + .text-link { margin-top: 1rem; }
+  #storage dl { background: var(--color-canvas); padding: 0 1.25rem 1.4rem; }
   dl { margin-top: 1.5rem; border-top: 1px solid var(--color-ink); }
   dl > div { display: grid; gap: .5rem; padding-block: 1.4rem; }
   dl > div:last-child { padding-bottom: 0; }
@@ -267,6 +311,10 @@ const jsonLd = {
   }
   @container page (min-width: 48rem) {
     h1 { font-size: clamp(2.4rem, 4.55vw, 4rem); }
+    #storage dl { display: grid; grid-template-columns: repeat(3, 1fr); padding: 1.5rem 0; }
+    #storage dl > div { display: block; padding: 0 1.5rem; }
+    #storage dl > div + div { border-top: 0; border-left: 1px solid var(--color-border); }
+    #storage dt { margin-bottom: .65rem; }
     .contact .container { grid-template-columns: 1.18fr 1fr; gap: clamp(2rem, 5vw, 4.75rem); }
     dl > div { grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: clamp(1.5rem, 4vw, 4rem); }
   }

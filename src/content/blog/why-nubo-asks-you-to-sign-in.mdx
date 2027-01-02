@@ -1,0 +1,63 @@
+---
+title: "Why does Nubo Baby Tracker ask me to sign in?"
+description: "You can log on one phone without an account. See why Nubo asks you to sign in for personal backups and caregiver sharing, and what Apple and Google share."
+datePublished: "2027-01-01"
+dateModified: "2027-01-01"
+author: "Nubo Team"
+category: "privacy"
+primaryKeyword: "Nubo account"
+excerpt: "You can log daily care without an account. Sign in for personal backups, caregiver sharing or private pumping."
+tags: ["Nubo account", "baby tracker privacy", "Sign in with Apple", "Google sign-in", "encrypted backups", "caregiver sharing"]
+---
+
+import { accountIdentity, automaticBackups, caregiverName, googleProfilePhoto, onDevice, pumpingQualifier } from '../../data/productFacts';
+
+**You can log feeds, sleep and diapers on one phone without a Nubo account.** Sign in to set up automatic backups, share a log with a caregiver or track pumping privately{onDevice(pumpingQualifier)}. Backing up your log doesn’t give anyone else access.
+
+## Why sign in to Nubo if the backup goes to my own cloud?
+
+Your Nubo account tells the app **which baby profiles you own**. If you invite a sitter to log a bottle, for example, your baby’s history won’t become part of the sitter’s automatic backup.
+
+{automaticBackups} Nubo encrypts your log on your phone and saves a copy to **your own iCloud or Google Drive**. You don’t have to remember to make a backup every night, and we don’t keep a permanent copy of your baby’s routine care log on our servers.
+
+## What happens if I lose my phone?
+
+If your phone held the only copy, Nubo can’t recover your log. Signing back in alone won’t bring it back.
+
+- **If you own the baby’s profile**, sign in to the same Nubo account on your new phone. Then [restore the last successful backup](/faq/#lost-phone) from the same iCloud or Google Drive account.
+- **If someone invited you**, ask the profile owner for a fresh invitation to rejoin on your new phone.
+
+## Is my latest entry backed up?
+
+Open **Settings → Backup & Restore** and check **Last Backup**. If it says 8:10 p.m., the bottle you logged at 8:25 p.m. isn’t in that copy yet. Before trading in your phone, start a manual backup and wait for confirmation.
+
+If you’re [moving from iPhone to Android](/faq/#iphone-to-android), export your entries first. An iCloud backup won’t restore on Android.
+
+## Why does my partner need a separate sign-in?
+
+Separate accounts let you give a sitter access for one evening without changing your partner’s access. A partner with ongoing access can read past notes and add, edit or delete shared entries. Your pumping records{onDevice(pumpingQualifier)} stay private.
+
+Imagine you log a 4 oz bottle at 2:14 a.m. Your phone encrypts the entry. Nubo checks which caregivers you’ve approved. A notification token tells us which phone to alert so your partner’s app can receive the update in the background. Your partner can check the time and amount without waking you to ask.
+
+Our servers can hold that encrypted update temporarily for delivery. The shared history lives on the phones. [Inviting a caregiver](/caregivers/#invite) doesn’t create a backup, and making a backup doesn’t invite anyone.
+
+## Which name can a caregiver see?
+
+{caregiverName} You can use a nickname for your baby. Changing your baby’s name in their profile doesn’t change the name on your account.
+
+## What else does Nubo receive when I sign in?
+
+{accountIdentity} You don’t need a separate Nubo username or password.
+
+Nubo saves your email address if Apple or Google supplies it. You don’t need to type in or verify a separate email address with us. We can use the address we receive to contact you about an incident.
+
+- **On iPhone**, choose <a href="https://support.apple.com/en-us/105078" target="_blank" rel="noopener noreferrer">Hide My Email</a> when you first sign in with Apple to give Nubo a forwarding address.
+- **On Android**, <a href="https://support.google.com/accounts/answer/12921417?hl=en" target="_blank" rel="noopener noreferrer">Sign in with Google</a> shares the name and email address on the account you choose. {googleProfilePhoto}
+
+You can [check what Nubo stores and why](/privacy/#sign-in), including which details help us deliver caregiver updates.
+
+## What if I stop using Nubo?
+
+If you want to keep your history, [export your baby’s logs](/blog/privacy/export-baby-tracker-data/) before deleting your account. Store that file somewhere private. Anyone with the file can read the notes in it.
+
+To close your account, open **Settings → Delete Account**. This affects the profiles you own and your caregiver connections. [Review the deletion policy](/privacy-policy/#deletion) and check your personal cloud storage separately. The deletion screen can’t confirm whether a backup remains there.

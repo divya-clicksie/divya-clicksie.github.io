@@ -39,6 +39,7 @@ export const links = {
   sleepGuide: '/blog/product/why-nubo-does-not-predict-your-baby/',
   watch: '/app/#watch',
   sharing: '/app/#share',
+  signInGuide: '/blog/privacy/why-nubo-asks-you-to-sign-in/',
   migration: '/app/#switch',
   releases: '/app/#releases',
   free: '/free-baby-tracker/',

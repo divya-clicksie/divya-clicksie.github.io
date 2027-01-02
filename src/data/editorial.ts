@@ -1,4 +1,5 @@
 import type { CollectionEntry } from 'astro:content';
+import { links } from './destinations';
 import { editorialMedia, type EditorialArt } from './editorialMedia';
 import { forecastMinimumAge, forecastsQualifier, hasForecasts, onDevice } from './productFacts';
 
@@ -83,6 +84,7 @@ export const topics: Record<Category, Topic> = {
     question: 'What can a photo of a log reveal?',
     example: 'A screenshot can show your baby’s name and private notes alongside a feed. If your sitter only needs the time and amount, a short message may be enough. A saved copy can remain on their phone after access ends.',
     shortcuts: [
+      ['Why Nubo asks you to sign in', links.signInGuide],
       ['Why Nubo keeps your history on your phones', '/blog/privacy/nubo-privacy-architecture/'],
       ['Set an end time for a sitter’s access', '/caregivers/#temporary-caregiver-access'],
     ],
@@ -185,6 +187,7 @@ const portraits: Partial<Record<string, EditorialArt>> = {
   'staying-connected-with-your-baby-in-the-nicu': 'privacy-yours',
   'track-feeding-sleep-diapers-first-12-weeks': 'growth-door',
   'what-to-expect-age-specific-guidance': 'expect-month',
+  'why-nubo-asks-you-to-sign-in': 'share-unlimited',
   'why-nubo-doesnt-have-an-ai-chatbot': 'using-nubo',
   'why-track-baby-sleep-feeds-diapers': 'laugh-washer',
 };
@@ -336,8 +339,8 @@ export function articlePreview(slug: string) {
     const { src, alt } = editorialMedia[slug === 'daycare-daily-report' ? 'bag' : 'export-plane'];
     return { src, alt };
   }
-  if (slug === 'baby-tracking-fatigue') {
-    const { src, alt } = editorialMedia['family-park'];
+  if (slug === 'why-nubo-asks-you-to-sign-in' || slug === 'baby-tracking-fatigue') {
+    const { src, alt } = editorialMedia[portraits[slug]!];
     return { src, alt };
   }
   const name = hasForecasts && slug === 'why-nubo-does-not-predict-your-baby' ? 'sleep-forecasts' : slug;

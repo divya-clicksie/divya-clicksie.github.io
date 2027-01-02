@@ -38,7 +38,13 @@ export const photoDisclosure = `Nubo and OpenAI process your photo. ${photoReten
 export const photoAliases = 'photo logging scan scanning daycare app daily report sheet handwritten care log camera photo library screenshot copy paste clipboard image recognition AI logging';
 export const attributionAliases = 'individual caregiver tracking caregiver activity attribution who logged an event who last added edited deleted a log entry show hide caregiver names who can see who logged an entry';
 export const caregiverHistoryAliases = 'log-only caregiver role logging only limited history access sitter babysitter nanny without full prior history';
-export const automaticBackups = 'Automatic backups are always on.';
+export const localLogging = 'You can log feeds, sleep and diapers on one phone without a Nubo account.';
+export const accountIdentity = 'Nubo uses an ID linked to your Apple or Google sign-in to recognize your account when you reinstall the app.';
+export const caregiverName = 'Nubo saves the name Apple or Google shares when you sign in. That name can appear in caregiver invitations.';
+export const backupOwnership = 'Nubo uses your account ID to tell which baby profiles you own. Only those profiles go into your automatic backup.';
+export const googleProfilePhoto = 'Even if Google provides a link to your profile picture, Nubo leaves it out of the information it sends to our servers when you sign in.';
+export const accountEmail = 'Nubo can use the email address it receives to contact you about an incident.';
+export const automaticBackups = 'Automatic backups are on by default once you sign in and connect your cloud storage.';
 export const backupStatus = 'Open Settings → Backup & Restore and look under Last Backup for the time of your most recent successful backup.';
 export const backupLimit = 'If the only copy was on a lost phone, signing in can’t bring those entries back.';
 export const caregiverRejoin = 'Invited caregivers can rejoin on the new phone with a fresh invitation. The primary caregiver can deregister the old phone.';
@@ -87,10 +93,10 @@ export const productFacts = {
   newbornGuidance: feature('What To Expect', 'See what’s typical for your baby’s stage of development. Nubo checks your baby’s recent sleep, feeding and wet diaper logs against the guidance for their current age.', 'Free',
     'Available from birth through day 90 for babies born at 37 weeks or later with a birth date in their profile.', 'What To Expect guide for iPhone and Android', both),
   offline: feature('Offline tracking', 'Keep logging when you lose your connection.', 'Free',
-    'You can log feeds, sleep and diapers without an account.', 'Free plan and local event storage', released),
+    localLogging, 'Free plan and local event storage', released),
   backup: feature('Personal encrypted backups',
     `${automaticBackups} Nubo saves an encrypted copy to your connected iCloud account on iPhone or Google Drive on Android. ${backupStatus} You can also start a backup manually.`, 'Free',
-    'To restore a backup, use the same cloud account. You don’t need the same Nubo account.', 'Backup & Restore on iPhone and Android', released),
+    'To restore your last successful backup, sign in to the Nubo account that owns the profile and use the same iCloud or Google Drive account that holds the backup. Invited caregivers can rejoin with a fresh invitation.', 'Backup & Restore on iPhone and Android', released),
   sync: feature('Caregiver sync', 'Invite unlimited caregivers on iPhone and Android.', 'Free',
     'Each caregiver signs in separately and joins the same baby profile.', 'US store descriptions and caregiver plan', both),
   caregiverAttribution: feature('Caregiver-specific log attribution',
@@ -244,6 +250,7 @@ export const hasNursingControls = available('nursing');
 export const nursingQualifier = qualifierFor('nursing');
 export const pumpingPlatforms = platformsFor('pumping');
 export const pumpingQualifier = qualifierFor('pumping');
+export const signInPurpose = `Sign in with Apple on iPhone or Google on Android to set up encrypted backups, share a log with caregivers you approve or track pumping privately${onDevice(pumpingQualifier)}.`;
 export const hasPlusSharing = platformsFor('plusSharing').length === 2;
 export const hasMondayNoticed = available('noticedMonday');
 export const intelligenceFeatures = [

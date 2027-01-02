@@ -112,6 +112,7 @@ Blog and guide layouts provide article metadata and store links. Keep the public
 | Understand Nubo’s design philosophy | `/blog/product/designing-a-second-memory-for-tired-parents/` | `/about/#philosophy`, `/app/#last-feed`, `/caregivers/` |
 | Save a keepsake when supported | `/imprints/` | Qualifying logs and completion in the app, then `/pricing/` for extras |
 | Compare privacy for a shared log | `/blog/privacy/best-private-baby-tracker-apps/` | `/blog/privacy/nubo-privacy-architecture/`, `/blog/privacy/what-data-does-baby-tracking-app-collect/` |
+| Decide whether to sign in | `/blog/privacy/why-nubo-asks-you-to-sign-in/` | `/privacy/#sign-in`, `/faq/#backup-status`, `/privacy-policy/#app` |
 | Understand Nubo’s privacy philosophy | `/blog/privacy/nubo-privacy-architecture/` | `/privacy/`, `/privacy-policy/` |
 | Choose paper, the app or buttons | `/blog/tracking/physical-baby-tracker-vs-app/` | `/compare/#hardware`, `/compare/talli/`, `/device/` |
 | Find more help | `/resources/` | `/blog/`, `/guides/`, `/faq/`, `/contact/` |
@@ -1771,6 +1772,14 @@ These are natural minis (500-700 words). Interleave between full posts for publi
 
 [2027-01-01] REVISED LOCALLY. Updated the Bluetooth guide, Remote and caregiver pages, Talli comparison, FAQs and generated summaries. Explained how to pair a caregiver’s own phone, check logged times from work and test a handoff. The product owner confirmed that only the first paired phone to connect receives each tap and shares it with other caregivers over the internet. Verified Talli’s Wi-Fi and storage details against its device FAQ. No deployment.
 
+[2027-01-01] DONE LOCALLY. Added “Why does Nubo Baby Tracker ask me to sign in?” and linked it from the homepage, app directory, FAQ, privacy page and related articles. Explained the privacy trade-off, separate caregiver accounts, notification tokens and recovery from a personal backup. Aligned the policy and generated summaries. Checked sign-in and backup requirements against the mobile source and provider guidance. After two simulated reader reviews, clarified which profiles are backed up, how invited caregivers rejoin and what ongoing access includes. No deployment.
+
+[2027-01-01] REVISED LOCALLY. Corrected the Android sign-in disclosures in the FAQ, privacy pages, articles and generated summaries. The updated Android login request omits the Google profile picture link. The product owner confirmed Nubo never stored the Google profile picture on its servers. No deployment.
+
+[2027-01-01] REVISED LOCALLY. Simplified the Google profile picture explanation across the site to describe what happens on the phone during sign-in. No deployment.
+
+[2027-01-01] REVISED LOCALLY. Clarified what Nubo sends at sign-in, which name appears in caregiver invitations, when private pumping requires sign-in and which accounts to use for recovery. Explained the default backup setting in the article and related copy. No deployment.
+
 ---
 
 ## Summary Tracker
@@ -1817,3 +1826,4 @@ Original IDs, planned lengths and completion dates are retained. See the executi
 | BONUS | When baby tracking starts to feel like another chore | 4 | Short | 400-450 | `DONE` | 2026-12-30 |
 | BONUS | How to log a daycare report without counting a bottle twice | 4 | Mini | 600-800 | `DONE` | 2026-12-30 |
 | BONUS | How to keep your baby’s history when you switch apps | 4 | Guide | 800-1,000 | `DONE` | 2026-12-30 |
+| BONUS | Why does Nubo Baby Tracker ask me to sign in? | 4 | Mini | 600-800 | `DONE` | 2027-01-01 |

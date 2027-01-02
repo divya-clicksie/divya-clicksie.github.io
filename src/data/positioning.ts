@@ -2,7 +2,7 @@ import { askNuboAvailability } from './productFacts';
 
 export const tagline = 'Effortless. Intelligent. Private. Free.';
 
-export const productSummary = 'Nubo is a free baby tracker app for iPhone and Android that supports breastfeeding, bottle feeding, pumping, sleep, diaper tracking, offline voice logging, personalized sleep forecasts and unlimited caregiver sharing. Nubo Plus and the Nubo Remote are optional.';
+export const productSummary = 'Nubo is a free baby tracker app for iPhone and Android. Log feeds, sleep and diapers with a tap or your voice, even offline. You can share one timeline with unlimited caregivers.';
 
 export const askNuboSummary = `Ask Nubo (${askNuboAvailability.toLowerCase()}) answers questions about your baby’s day right on your phone.`;
 

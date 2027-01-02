@@ -4,7 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/legal.css';
 import { appStoreURL, playStoreURL } from '../data/destinations';
-import { aiTrainingPolicy, hasImprints, imprintsQualifier, photoDisclosure, productFacts, voiceTranscriptPrivacy } from '../data/productFacts';
+import { aiTrainingPolicy, googleProfilePhoto, hasImprints, imprintsQualifier, photoDisclosure, productFacts, voiceTranscriptPrivacy } from '../data/productFacts';
 
 const title = 'Privacy Policy | Nubo Baby Tracker';
 const description = 'How Clicksie LLC handles Nubo accounts, baby logs, caregiver sync, voice entries, photo scanning with OpenAI, backups, support files and analytics.';
@@ -28,7 +28,7 @@ const jsonLd = {
 
     <article class="container document">
       <div class="index">
-        <p class="date">Last updated <time datetime="2026-12-27">December 27, 2026</time></p>
+        <p class="date">Last updated <time datetime="2027-01-01">January 1, 2027</time></p>
         <nav aria-label="Privacy policy sections">
           <a href="#app">App data</a>
           <a href="#ai-training">AI training</a>
@@ -44,11 +44,14 @@ const jsonLd = {
         <h2 id="app">1. App data and accounts</h2>
         <p>You can log daily care on your phone without creating a Nubo account. Your phone stores profiles and entries you add, such as feeds, sleep, diapers, measurements, medicines, photos and notes. If you use Nubo Remote, it records button presses and times and transfers entries over Bluetooth to a paired phone.</p>
         <p class="notice" id="ai-training"><strong>AI training.</strong> {aiTrainingPolicy}</p>
-        <p>Features including caregiver sharing and private pumping require sign-in. When you sign in, we process the sign-in provider and account ID, your name, email and profile image when supplied, and device identifiers and notification tokens. We use these details to connect your account, identify caregivers and deliver updates.</p>
+        <p>Personal cloud backups, caregiver sharing and private pumping require sign-in. We store your sign-in provider (Apple on iPhone or Google on Android) and an identifier linked to that sign-in to recognize your account across installations. We also store the name and email address when supplied. The name supplied at sign-in can appear in caregiver invitations. Nubo does not require a separate password.</p>
+        <p>We may use an email address supplied by Apple or Google to contact you about an incident. Nubo does not separately verify the address. Apple’s Hide My Email supplies a forwarding address. Google supplies the email address of the selected account.</p>
+        <p>{googleProfilePhoto}</p>
+        <p>We use device identifiers and notification tokens to associate a phone with an account and notify it of updates, including in the background. <a href="/privacy/#sign-in">Read about your sign-in choices.</a></p>
         <p>Apple and Google process store purchases. Nubo checks purchase and subscription information to determine which features you can use. See our <a href="/terms-of-use/#subscriptions">subscription terms</a>.</p>
 
         <h2 id="sharing">2. Caregiver sharing and encryption</h2>
-        <p>When you approve a caregiver, you share the selected profile and its activity history. Connected caregivers can view shared logs, add entries and make changes. The app encrypts shared activity entries before sending them through our service to caregivers’ devices. Our service uses account, recipient and profile identifiers to route these updates.</p>
+        <p>When you approve a caregiver, you share the selected profile and its activity history. Connected caregivers can view shared logs, add entries and make changes. The app encrypts shared activity entries before sending them through our service to caregivers’ devices. Our service uses account, recipient and profile identifiers to route these updates. It can hold encrypted updates temporarily for delivery. We keep no permanent archive of routine care logs on our servers.</p>
         <p>Messages go to caregivers on the profile and stay visible for seven days. If you enable Care Vault sharing, care instructions and emergency contacts can sync to connected devices even when hidden in the app.</p>
         <p>You can <a href="/caregivers/">manage caregivers</a> and remove access. Changes need a connection to sync. Removing access cannot recall copies someone saved or shared separately.</p>
 
@@ -60,7 +63,7 @@ const jsonLd = {
         <p>If you link the <a href="/alexa/">Nubo skill for Alexa</a>, you share your child’s name and recent activities with Amazon’s Alexa service. {productFacts.alexa.benefit}</p>
 
         <h2>4. Cloud backups and private pumping</h2>
-        <p>A profile owner can back up baby records to their own iCloud on iPhone or Google Drive on Android. The app encrypts the backup before uploading it. Backup and restore use the connected cloud account.</p>
+        <p>A profile owner can back up baby records to their own iCloud on iPhone or Google Drive on Android. The app uses the signed-in account ID to select the profiles the account owns for automatic backup. It encrypts the backup before uploading it. To restore a backup, sign in to the Nubo account that owns the profile and use the cloud account that holds the backup. Signing in to Nubo alone does not confirm a successful backup.</p>
         <p>Private pumping records belong to the signed-in person and stay separate from caregiver sync. They can use private storage in iCloud or Google Drive for recovery. A bottle of pumped milk saved in a shared baby profile is a separate entry visible to caregivers.</p>
 
         <h2 id="support">5. Imports, support and exports</h2>

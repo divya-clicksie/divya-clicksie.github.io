@@ -2,7 +2,7 @@
 title: "How we built privacy into Nubo Baby Tracker"
 description: "How Nubo protects baby tracker privacy, from on-device AI and caregiver permissions to what happens to your family’s records when you stop tracking."
 datePublished: "2026-03-28"
-dateModified: "2026-12-31"
+dateModified: "2027-01-01"
 author: "Nubo Team"
 category: "privacy"
 primaryKeyword: "baby tracker privacy"
@@ -12,7 +12,7 @@ tags: ["baby tracker privacy", "privacy by design", "caregiver access", "on-devi
 
 import FeatureDemo from '../../components/editorial/FeatureDemo.astro';
 import { media } from '../../data/discoveryMedia';
-import { onDevice, hasNursingControls, nursingQualifier, photoRetention, pumpingQualifier, hasImprints, imprintsQualifier } from '../../data/productFacts';
+import { accountIdentity, automaticBackups, googleProfilePhoto, onDevice, hasNursingControls, nursingQualifier, photoRetention, pumpingQualifier, hasImprints, imprintsQualifier } from '../../data/productFacts';
 
 **Nubo keeps no permanent copy of your baby’s routine care logs on our servers.** Your history lives on your family’s phones. Encrypted backups go to your own iCloud or Google Drive account.
 
@@ -53,7 +53,7 @@ If you link the optional [Alexa skill](/alexa/) with Nubo Plus, Alexa transcribe
 
 [Everyday tracking is free](/free-baby-tracker/). Running Ask Nubo on your phone saves us the cost of paying an AI provider for each question. Families who choose Nubo Plus or the Remote help fund development and support. We don’t run ads or sell or rent your personal information.
 
-- **Sign-in.** For sharing and private pumping, we use account and device identifiers. We receive your name, email and profile picture if supplied.
+- **Sign-in.** {accountIdentity} We save your name and email address when supplied. Your account name can appear in caregiver invitations. {googleProfilePhoto} Device IDs and notification tokens help us reach the right phone. [Why we ask you to sign in for backups and sharing](/blog/privacy/why-nubo-asks-you-to-sign-in/).
 - **Diagnostics.** Firebase Analytics and Crashlytics help us understand feature use and investigate errors. A usage event can indicate that you use pumping. Our [analytics disclosures](/privacy-policy/#analytics) also cover this website.
 - **Import help.** Your phone reads a CSV locally for import. Sending an in-app import support request uploads the file to us, including any personal notes. You can [email us without attaching it](/contact/).
 
@@ -77,11 +77,11 @@ You can also remove someone in **Caregivers**. In either case, Nubo clears the s
 
 ## Who keeps the backup?
 
-Automatic backups are always on. Nubo encrypts the backup before sending it to the profile owner’s connected iCloud account on iPhone or Google Drive on Android. Backing up doesn’t invite anyone to your timeline. Inviting someone doesn’t create a backup.
+{automaticBackups} Nubo encrypts the backup before sending it to the profile owner’s connected iCloud account on iPhone or Google Drive on Android. Backing up doesn’t invite anyone to your timeline. Inviting someone doesn’t create a backup.
 
 <FeatureDemo art="backup" caption="Open Settings → Backup & Restore and check Last Backup for the most recent successful copy." />
 
-There’s a trade-off. If you lose the only phone holding an entry, we can’t retrieve it from a permanent archive. You can [restore your last successful backup](/faq/#lost-phone) using the same cloud account.
+There’s a trade-off. If you lose the only phone holding an entry, we can’t retrieve it from a permanent archive. To [restore your last successful backup](/faq/#lost-phone), sign in to the Nubo account that owns the profile and use the same iCloud or Google Drive account.
 
 ## What happens when you stop tracking?
 

@@ -8,7 +8,7 @@ import { guidePaths } from './comparisonGuides';
 import { checked, comparisons, rivals } from './competitorFacts';
 import { alexaURL, amazonURL, appStoreURL, links, playStoreURL, prices, productNames, phoneRequirements } from './destinations';
 import { articleLink, latestFirst, postData, topics } from './editorial';
-import { available, backupLimit, bathNightQuestion, caregiverDelivery, caregiverRecovery, caregiverRejoin, forecastOffer, hasForecasts, hasImprints, hasNursingControls, hasPlusSharing, photoDisclosure, productFacts } from './productFacts';
+import { accountEmail, accountIdentity, caregiverName, googleProfilePhoto, available, localLogging, signInPurpose, backupLimit, backupOwnership, bathNightQuestion, caregiverDelivery, caregiverRecovery, caregiverRejoin, forecastOffer, hasForecasts, hasImprints, hasNursingControls, hasPlusSharing, photoDisclosure, productFacts } from './productFacts';
 import { designPrinciples, founderStory, philosophyIntro, privateStorage } from './nuboStory';
 
 // Both text files use the same build-time availability and canonical links as the pages.
@@ -41,7 +41,7 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
       entry('Beautifully simple', '/blog/product/designing-a-second-memory-for-tired-parents/', 'Nubo remembers logged feeds, naps and diaper changes, calculates elapsed time and helps parents share details with the next caregiver. The goal is to reduce the mental load of tracking so parents can focus on their baby. The app is built for lightning-fast performance, with everyday tracking and access to saved records working directly on the phone, with or without an internet connection. Every screen is designed for clarity, so even a tired parent can understand the information at a glance and take action with minimal effort. Quick Actions, for example, shows when the last bottle was, how much the baby drank and how long ago it happened, even across midnight. Parents can use one-tap Quick Log in the app, catch up on missed events by voice, log from Apple Watch, use Alexa with Nubo Plus, or press a dedicated button on the optional Nubo Remote. All of these logging methods feed the same baby timeline.'),
       entry('Nubo Intelligence', links.intelligence, `Nubo Intelligence helps you catch up by voice and spot changes in routines with Nubo Noticed.${hasForecasts ? ' ' + forecastOffer : ''}`),
       entry('Ask Nubo', '/app/#ask-nubo', `${productFacts.askNubo.caveat} For “${bathNightQuestion}” Ask Nubo compares total sleep, the longest stretch and the number of interruptions. ${productFacts.askNubo.benefit}`),
-      entry('Private by design', '/blog/privacy/nubo-privacy-architecture/', `${privateStorage} Parents can track offline without an account. In-app voice logging and routine insights are processed on the phone.${available('temporaryCaregiverAccess') ? ' With Temporary Caregiver Access, parents choose how long a sitter can access their baby’s log and whether to share earlier entries.' : ''}${hasNursingControls ? ' Nursing privacy controls let the profile owner choose whether each caregiver sees the time on each side or only the total nursing time in the app for sessions logged by others.' : ''} Private pumping records stay separate from the shared baby timeline. Nubo is ad-free and never sells or rents personal information.`),
+      entry('Private by design', '/blog/privacy/nubo-privacy-architecture/', `${privateStorage} In-app voice logging and routine insights are processed on the phone.${available('temporaryCaregiverAccess') ? ' With Temporary Caregiver Access, parents choose how long a sitter can access their baby’s log and whether to share earlier entries.' : ''}${hasNursingControls ? ' Nursing privacy controls let the profile owner choose whether each caregiver sees the time on each side or only the total nursing time in the app for sessions logged by others.' : ''} Private pumping records stay separate from the shared baby timeline. Nubo is ad-free and never sells or rents personal information.`),
       '',
       entry('How does Nubo keep caregivers in sync?', '/faq/#sharing', `${caregiverDelivery} ${caregiverRecovery}`),
       '',
@@ -136,6 +136,7 @@ export function discoveryText(format: 'summary' | 'full'): APIRoute {
       '',
       '## Privacy and help',
       '',
+      entry('Why Nubo asks you to sign in', links.signInGuide, `${localLogging} ${signInPurpose} ${backupOwnership} ${accountIdentity} ${caregiverName} ${accountEmail} ${googleProfilePhoto} Nubo uses device notification tokens to deliver shared updates in the background. Signing in does not create a permanent archive of routine baby logs on Nubo’s servers.`),
       entry('Data and sharing', '/privacy/', full ? 'The app uses Firebase Analytics and Crashlytics. The website uses cookieless Plausible analytics.' : ''),
       entry('Lost or replacement phone', '/faq/#lost-phone', `${backupLimit} ${productFacts.backup.caveat}`),
       entry('Moving from iOS to Android', '/faq/#iphone-to-android', `${productFacts.nuboImport.benefit} ${caregiverRejoin}`),
